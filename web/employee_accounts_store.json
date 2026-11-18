@@ -11,9 +11,9 @@
     "avatar": "AP",
     "createdAt": "2026-10-01T09:00:00Z",
     "createdBy": "SYSTEM",
-    "temporaryPasswordHash": null,
-    "tempPasswordExpiresAt": null,
-    "updatedAt": "2026-11-18T15:26:00.612Z"
+    "temporaryPasswordHash": "da345b71b0504e25a98f8554a57200c815aabba7f8fcd6815189a9f8008109e3",
+    "tempPasswordExpiresAt": 1795298644143,
+    "updatedAt": "2026-11-18T22:04:09.177Z"
   },
   {
     "id": "BNR-MGR-002",
