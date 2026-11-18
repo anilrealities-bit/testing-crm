@@ -1296,6 +1296,53 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+    if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const result = authStore.createEmployeeAccount('ADMIN', {
+            name: String(payload.name || '').trim(),
+            role: String(payload.role || '').trim(),
+            email: String(payload.email || '').trim(),
+            phone: String(payload.phone || '').trim()
+          });
+          if (!result.success) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: result.error }));
+            return;
+          }
+          const adminEmail = authStore.ADMIN_EMAIL;
+          const mailResults = await Promise.allSettled([
+            titanEmailService.smtpSend({
+              to: adminEmail,
+              subject: `[Bombay Nest Realities] New Employee Registration: ${result.employee.name} (${result.employee.id})`,
+              text: `A new employee has registered for Bombay Nest Realities CRM.\n\nEmployee Name: ${result.employee.name}\nEmployee ID: ${result.employee.id}\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\nRegistered Email: ${result.employee.email}\nMobile: ${result.employee.phone}\nTemporary Password: ${result.temporaryPassword}\nValidity: 72 hours; mandatory permanent password change on first login.\n\nPlease securely share the temporary password with the employee.`
+            }),
+            titanEmailService.smtpSend({
+              to: result.employee.email,
+              subject: `[Bombay Nest Realities] Your Employee Login Credentials (${result.employee.id})`,
+              text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account is created.\nEmployee ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nValid for 72 hours. On first login, you must set a permanent password before accessing CRM.\n\nPlease keep your credentials confidential.\nBombay Nest Realities`
+            })
+          ]);
+          result.emailDispatch = {
+            admin: mailResults[0].status === 'fulfilled' ? 'SENT' : 'FAILED',
+            employee: mailResults[1].status === 'fulfilled' ? 'SENT' : 'FAILED',
+            errors: mailResults.filter(x => x.status === 'rejected').map(x => x.reason?.message || 'SMTP send failed')
+          };
+          if (result.emailDispatch.admin === 'FAILED') console.warn('Admin registration email failed:', result.emailDispatch.errors[0]);
+          if (result.emailDispatch.employee === 'FAILED') console.warn('Employee credential email failed:', result.emailDispatch.errors.at(-1));
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: true, ...result }));
+        } catch (err) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/admin/create-employee' && req.method === 'POST') {
       const adminSess = requireAdminSession(req, res);
       if (!adminSess) return;
