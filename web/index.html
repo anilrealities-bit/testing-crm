@@ -5188,7 +5188,21 @@
     #loginScreen .login-card a { color:#f0c96e; }
     @media (prefers-reduced-motion: reduce) { #loginScreen .bnr-signin-3d,#loginScreen .bnr-create-employee-3d { transition:none !important; } }
   </style>
-\n  <div id="loginScreen" style="display: none;">
+\n  <style id="bnr-approved-login-reference-bg">
+    #loginScreen{position:relative;isolation:isolate;overflow:hidden;background:#061a34!important}
+    #loginScreen::before{content:"";position:absolute;inset:-20px;z-index:-1;background-image:linear-gradient(rgba(3,13,28,.78),rgba(3,13,28,.78)),url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAEMuMjoyKkM6NjpLR0NPZKZsZFxcZMySmnmm8dT++u3U6eX//////////+Xp////////////////////////////2wBDAUdLS2RXZMRsbMT//+n/////////////////////////////////////////////////////////////////////wAARCACbAHgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAxEAACAgADBgMIAgMBAAAAAAAAAQIREiFRAzFBYZGhEyJTBBQyUmJxgZJCQzM0Y/D/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQID/8QAGxEBAQEBAQADAAAAAAAAAAAAAAEREgIxYYH/2gAMAwEAAhEDEQA/AONGkVZKQ3OlkKR0Q2kNkreb0Mtv7TPaOrqOiMG23bESeVtADA0yuC+FKKcpaml+T4IXphM0n5akk0sr+5rb+LyYtbIrKa3qUVFpXkQVK7k3JNtcHzJLEAABQCGIgAAANZtO1H4Vx1M3mzbbqMajF3W8xJFoAAKins5rfEThJK2si3tpPhkxxnJxdVSVASoSrOL8uj3FqUmv7N1/FwBznclSbebz5CU5Jp0vLmvs+BFQ18VResmDhJK2uRUVKLlTV7rCU5Yc0qk7yKifDlbVZrfmSW9pJu2uDRCAaE0OxpgQA2swALAcI4pJamkobNZK3zKM1FV8SHhXzIdR0fUVR0fUgK+tBVJ1JB5dO4eXTuA6z+NA19SrcNOHGPcrFsq/x9yKjP51mKrS8yKbhwj3Jbj8vcqCvrDCvmQstO4ZadwHhXzIkeWncMtAEANUwAcHUvwWnmzOO8pXeQGuHy3a6EpNq0kTcv8AzDPTuBWF6xDC6/iR+O4fjuBeD7CUbXAm+XcL5dwKwtaBgf0k3y7hfLuA2qdZCC+XcL5dwATWY75dwbz3UApbwE94FAt5Ud5K3jirkluINLWCsiVVZocopSpT4cRYfrXUB+XR9RPfkgrP411Bp/OuoCChW9WFvVgOgoVvVhb1YDoB4W/59wwv5xopOGCmszOXArC/nXUiWT32AMAYAC3lbPZvaTUV1JRpsZKMnbq0S/Cxt7n/ANF0D3J+ouhak9UUpPU59VrmM/cX6i6CXsdultY39jbE3/JdRRUlK8a48bL3TlC9h/6LoUvYVx2nYfhNvKdZ3vK8J5ed5cx0YzfsK4bTsT7lptF0NXs6b8+++JL2abvGr5Oh0Yj3F+ougvcn6i6G0U1FJSVLmDx6ondOY537G/nXQx2mzezlhfY623qupzbeSlNU7pbzXm21LJGYAwNshACLg0ottJvmBFBS1NfEWkeiHCSlKsMfxFAY0tQpam2LzYcMf1RSxPdCL/CAwVal4dnhvG70o081pOMFfJDWL5IdERXO0tRUtTpufpw/VBcm2sELSv4UBzUtQ/J0W3/CHREytK3GK/CAxoRpjWi6EyppOioTAGAAt5SpppuuZK3jSsClCPqRKUYL+yOfIzpBSJi62w7N1e2WW4ahsvXRjGGJ0kPwndV3Jn2a28PZcNug8GFf7ETF7Np1XcfhS3V3H6NHs4evElwh60e5HhvTuHhu6azKKwx9ZdxOMX/aheE7qu4/CencBOEfUiKWFJJO+LYqjoD5FxCe8B02wASGhLeNAaQfldVd76smbWNUqyzJzW4ACO/j+C6WkuqIReN+Hg4fYApXx6hS+rqgU2lSr9R+JLRfqBNLR9R1Hn1Q/EdVUf1FjfL9QFS59QuP1BKTlvpfZCq2AnXCwGojwlGuxlHZ+aSt1kBjPKVAYvna1KgdrQQGmTyDLmIAHlzHceYhAWnDjZV7Kv5WZATFW3DhYvLzJKRUOloxrZurppHf7Ls4PZYnFNme33mOmscnlXBjjtYwzULfMUt5LNyphOTbbebYCAI//9k=");background-size:cover;background-position:center;filter:blur(10px) brightness(.62);transform:scale(1.05)}
+    #loginScreen .login-container{position:relative;z-index:1}
+    #loginScreen .login-card{background:linear-gradient(145deg,rgba(16,39,68,.86),rgba(5,20,40,.9))!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    #loginScreen .bnr-login-heading{margin:0 0 15px;text-align:left;font-family:'Cinzel',serif;font-size:18px;font-weight:800;letter-spacing:2.2px;color:#f4d58c;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+    #loginScreen .text-input{min-height:58px;padding:14px 18px!important;font-size:15px!important}
+    #loginScreen .bnr-signin-3d{min-height:62px;border:1px solid #e9c16a!important;border-radius:16px!important;color:#ffe4a1!important;background:linear-gradient(155deg,#263f5e 0%,#102947 55%,#071a31 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -4px 0 rgba(0,0,0,.34),0 4px 0 #80551c,0 9px 17px rgba(0,0,0,.32),0 0 13px rgba(220,169,69,.13)!important;text-shadow:0 1px 2px rgba(0,0,0,.35);font-size:16px;font-weight:900;letter-spacing:.4px}
+    #loginScreen .bnr-signin-3d::before{content:"";position:absolute;inset:1px 1px 52%;border-radius:14px 14px 45% 45%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none}
+    #loginScreen .bnr-signin-3d:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    #loginScreen .bnr-signin-3d:active{transform:translateY(3px)}
+    @media(max-width:480px){#loginScreen{padding:16px 12px}#loginScreen .login-brand-title{font-size:23px}#loginScreen .login-tagline{font-size:11px}#loginScreen .login-card{padding:22px 17px}}
+  </style>
+
+  <div id="loginScreen" style="display: none;">
     <div class="login-container">
       <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" class="brand-hero-crest">
       <h1 class="login-brand-title">BOMBAY NEST <span>REALITIES</span></h1>
@@ -5198,8 +5212,9 @@
         <!-- SINGLE LOGIN: ADMIN AND EMPLOYEES USE THEIR REGISTERED CREDENTIALS -->
         <div id="formEmployeeLogin">
           <form onsubmit="event.preventDefault(); handleEmployeeLogin();">
+            <h2 class="bnr-login-heading">LOG IN</h2>
             <div class="input-field-group">
-              <input type="text" id="employeeIdentInput" class="text-input" placeholder="Enter your User ID, email, or mobile number" value="" autocomplete="username" aria-label="User ID, email, or mobile number" required>
+              <input type="text" id="employeeIdentInput" class="text-input" placeholder="Email / Mobile" value="" autocomplete="username" aria-label="Email or mobile number" required>
             </div>
             <div class="input-field-group" style="margin-bottom: 8px;">
               <label class="input-label" for="employeePassInput">Password</label>
@@ -5219,7 +5234,7 @@
               </button>
             </div>
             <button type="submit" class="btn-gold bnr-signin-3d" id="btnEmployeeSignIn">
-              <span aria-hidden="true">↪</span> Sign In to CRM Portal
+              <span aria-hidden="true">↪</span> Sign In to CRM
             </button>
           </form>
 
