@@ -5166,7 +5166,29 @@
     .bnr-credential-email { color:#ffdc8b !important; }
   </style>
 
-  <div id="loginScreen" style="display: none;">
+
+  <style id="bnr-reference-one-luxury-login">
+    #loginScreen .login-card { background:linear-gradient(145deg,rgba(16,39,68,.97),rgba(5,20,40,.985)) !important; border:1px solid rgba(226,184,91,.72) !important; border-radius:24px !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.06),0 18px 48px rgba(0,0,0,.36),0 0 22px rgba(218,166,62,.12) !important; color:#f7f4ed !important; }
+    #loginScreen .input-label { color:#f0d18a !important; }
+    #loginScreen .text-input { color:#f8f5ed !important; background:linear-gradient(145deg,rgba(35,57,83,.9),rgba(13,34,60,.96)) !important; border:1px solid rgba(160,181,207,.58) !important; border-radius:14px !important; box-shadow:inset 0 2px 7px rgba(0,0,0,.22),0 2px 5px rgba(0,0,0,.12) !important; }
+    #loginScreen .text-input::placeholder { color:#c1c9d5 !important; opacity:.82; }
+    #loginScreen #toggleEmployeePassword { color:#f2cf79 !important; }
+    #loginScreen #rememberMeCb { accent-color:#d9a441; }
+    #loginScreen .bnr-signin-3d { display:flex; align-items:center; justify-content:center; gap:12px; min-height:62px; padding:14px 18px !important; border:1px solid #ffe3a0 !important; border-radius:17px !important; color:#101d30 !important; background:linear-gradient(180deg,#fff0b8 0%,#e9bd5c 34%,#c68c2c 72%,#a96e19 100%) !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(110,67,13,.24),0 4px 0 #875719,0 10px 18px rgba(0,0,0,.32),0 0 18px rgba(231,183,83,.2) !important; font-size:16px; font-weight:900; letter-spacing:.35px; transition:transform .16s ease,filter .16s ease; }
+    #loginScreen .bnr-signin-3d:hover { transform:translateY(-2px); filter:brightness(1.06); }
+    #loginScreen .bnr-signin-3d:active { transform:translateY(3px); }
+    #loginScreen .bnr-create-employee-3d { min-height:62px; border:1px solid #f2d28a !important; border-radius:16px !important; color:#ffe4a1 !important; background:linear-gradient(155deg,#263f5e 0%,#102947 55%,#071a31 100%) !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -4px 0 rgba(0,0,0,.34),0 4px 0 #80551c,0 9px 17px rgba(0,0,0,.32),0 0 13px rgba(220,169,69,.13) !important; text-shadow:0 1px 2px rgba(0,0,0,.45) !important; }
+    #loginScreen .bnr-create-employee-3d::before { background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0)) !important; }
+    #loginScreen .bnr-create-employee-icon { color:#8f611b !important; background:linear-gradient(145deg,#fff3c9,#dcae51) !important; }
+    #loginScreen .bnr-create-employee-arrow { color:#f5d58e; }
+    #loginScreen .bnr-credential-note { border:1px solid rgba(220,174,83,.55) !important; background:linear-gradient(145deg,rgba(37,61,87,.96),rgba(12,31,54,.98)) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 7px 18px rgba(0,0,0,.2) !important; }
+    #loginScreen .bnr-credential-kicker { color:#f2cf79 !important; }
+    #loginScreen .bnr-credential-description { color:#d5dce6 !important; }
+    #loginScreen .bnr-credential-email { color:#ffe2a0 !important; }
+    #loginScreen .login-card a { color:#f0c96e; }
+    @media (prefers-reduced-motion: reduce) { #loginScreen .bnr-signin-3d,#loginScreen .bnr-create-employee-3d { transition:none !important; } }
+  </style>
+\n  <div id="loginScreen" style="display: none;">
     <div class="login-container">
       <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" class="brand-hero-crest">
       <h1 class="login-brand-title">BOMBAY NEST <span>REALITIES</span></h1>
@@ -5196,8 +5218,8 @@
                 Forgot Password?
               </button>
             </div>
-            <button type="submit" class="btn-gold" id="btnEmployeeSignIn" style="width: 100%; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(217, 164, 65, 0.3);">
-              Sign In to CRM Portal
+            <button type="submit" class="btn-gold bnr-signin-3d" id="btnEmployeeSignIn">
+              <span aria-hidden="true">↪</span> Sign In to CRM Portal
             </button>
           </form>
 
