@@ -345,7 +345,7 @@ Worli Sea Face, South Mumbai
     expiresAt: expiresAt,
     emailNotification: {
       sentTo: ADMIN_EMAIL,
-      status: 'DELIVERED_TO_ADMIN_QUEUE',
+      status: 'QUEUED_IN_CRM_ADMIN_INBOX',
       subject: emailPayload.subject
     }
   };
@@ -434,7 +434,7 @@ function requestPasswordReset(identifier) {
     return {
       success: true,
       pending: true,
-      message: `A password reset request for ${user.name} (${user.id}) is already pending Admin approval. Notification previously sent to ${ADMIN_EMAIL}.`
+      message: `A password reset request for ${user.name} (${user.id}) is already pending Admin approval. An alert is recorded in the CRM Admin Inbox.`
     };
   }
 
@@ -474,7 +474,7 @@ No password has been reset yet. A temporary password will only be generated upon
 
   return {
     success: true,
-    message: `Password reset request submitted for ${user.name}. Admin (${ADMIN_EMAIL}) has been notified. A new temporary password will only be issued upon Admin approval.`
+    message: `Password reset request submitted for ${user.name}. An alert is recorded in the CRM Admin Inbox. A new temporary password will only be issued upon Admin approval.`
   };
 }
 
@@ -592,7 +592,7 @@ Bombay Nest Realities Security System
       sentTo: ADMIN_EMAIL,
       subject: emailPayload.subject
     },
-    message: `Reset request approved. New temporary password generated and dispatched to Admin email (${ADMIN_EMAIL}).`
+    message: `Reset request approved. New temporary password generated. The notification is recorded in the CRM Admin Inbox; no email dispatch is confirmed by this workflow.`
   };
 }
 
