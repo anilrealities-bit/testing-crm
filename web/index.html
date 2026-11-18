@@ -9537,7 +9537,7 @@ Owner Direct"></textarea>
         if (formWrap) formWrap.style.display = 'none';
         if (resultWrap) resultWrap.style.display = 'block';
         if (msgEl) msgEl.textContent = data.message;
-        showToast("Reset request dispatched to Admin email (admin@bombaynestrealities.com)", "success");
+        showToast("Reset request recorded in the CRM Admin Inbox.", "success");
       })
       .catch(err => {
         if (btn) {
@@ -9660,7 +9660,7 @@ Owner Direct"></textarea>
           }
         }
 
-        showToast(`Account created: ${data.employee.id}. Credentials emailed to admin@bombaynestrealities.com`, "success");
+        showToast(`Account created: ${data.employee.id}. Credentials are shown here; notification recorded in CRM Admin Inbox.`, "success");
       })
       .catch(err => {
         if (btn) {
@@ -9783,7 +9783,7 @@ Portal URL: https://preview.realities.bombaynest.com`;
         }
 
         if (action === 'APPROVE') {
-          showToast(`Approved! New temp password: ${data.temporaryPassword} (Emailed to admin@bombaynestrealities.com)`, "success");
+          showToast(`Approved! New temporary password: ${data.temporaryPassword}. Notification recorded in CRM Admin Inbox.`, "success");
         } else {
           showToast("Request rejected. Existing password preserved.", "info");
         }
@@ -9817,7 +9817,7 @@ Portal URL: https://preview.realities.bombaynest.com`;
             <div style="text-align: center; padding: 30px; background: rgba(255,255,255,0.03); border-radius: 14px; border: 1px dashed rgba(217,164,65,0.3);">
               <div style="font-size: 32px; margin-bottom: 6px;">📬</div>
               <div style="color: #F3C66A; font-weight: 700; font-size: 14px;">No Dispatched Security Emails Yet</div>
-              <div style="color: #94A3B8; font-size: 12px; margin-top: 4px;">All credentials and alerts sent to admin@bombaynestrealities.com will appear here.</div>
+              <div style="color: #94A3B8; font-size: 12px; margin-top: 4px;">CRM security notifications recorded for Admin will appear here.</div>
             </div>
           `;
           return;
