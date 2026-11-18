@@ -5154,6 +5154,16 @@
     .bnr-credential-description { color:#69778b; font-size:10px; line-height:1.35; }
     .bnr-credential-email { color:#102748; font-size:13px; font-weight:800; letter-spacing:.15px; }
     @media (prefers-reduced-motion: reduce) { .bnr-create-employee-3d { transition:none; } }
+    /* Reference 1: Luxury Glass & Gold login actions */
+    #btnEmployeeSignIn { position:relative; overflow:hidden; border:1px solid #f5d58b !important; color:#101d32 !important; background:linear-gradient(180deg,#fff0bd 0%,#e8bd59 34%,#c58a27 72%,#a96d18 100%) !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.88),inset 0 -3px 0 rgba(111,68,12,.28),0 3px 0 #805516,0 8px 18px rgba(178,126,35,.3) !important; letter-spacing:.35px; transition:transform .16s ease,filter .16s ease,box-shadow .16s ease; }
+    #btnEmployeeSignIn::before { content:""; position:absolute; inset:1px 2px 48%; border-radius:inherit; background:linear-gradient(180deg,rgba(255,255,255,.48),rgba(255,255,255,0)); pointer-events:none; }
+    #btnEmployeeSignIn:hover { transform:translateY(-2px); filter:brightness(1.04); box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(111,68,12,.25),0 5px 0 #805516,0 12px 22px rgba(178,126,35,.34) !important; }
+    #btnEmployeeSignIn:active { transform:translateY(2px); box-shadow:inset 0 2px 5px rgba(111,68,12,.25),0 1px 0 #805516,0 3px 8px rgba(178,126,35,.2) !important; }
+    .bnr-create-employee-3d { color:#fff5d9 !important; background:linear-gradient(155deg,rgba(35,59,89,.98),rgba(8,25,48,.99)) !important; border:1px solid #e9c16a !important; box-shadow:inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 0 #8c641f,0 8px 17px rgba(4,16,33,.3) !important; }
+    .bnr-create-employee-3d::before { background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0)); }
+    .bnr-credential-note { background:linear-gradient(145deg,rgba(26,48,74,.98),rgba(8,25,47,.98)) !important; border:1px solid rgba(220,177,87,.65) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(3,14,29,.2) !important; }
+    .bnr-credential-description { color:#d6deea !important; }
+    .bnr-credential-email { color:#ffdc8b !important; }
   </style>
 
   <div id="loginScreen" style="display: none;">
@@ -5203,7 +5213,7 @@
             <div class="bnr-credential-note">
               <span class="bnr-credential-kicker"><span aria-hidden="true">✦</span> SECURE CREDENTIAL DELIVERY</span>
               <span class="bnr-credential-description">New employee credentials are sent exclusively to</span>
-              <strong class="bnr-credential-email">anilrealities@gmail.com</strong>
+              <strong class="bnr-credential-email">admin@bombaynestrealities.com</strong>
             </div>
           </div>
         </div>
