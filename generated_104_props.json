@@ -1,0 +1,3850 @@
+[
+  {
+    "id": "BNR-CL-001",
+    "title": "Maker Maxity Corporate Suite",
+    "location": "Bandra Kurla Complex",
+    "building": "Maker Maxity Tower 3",
+    "area": "4,500 sq.ft",
+    "price": "₹ 15.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "10th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-001",
+    "ownerPhone": "+91 98200 10000",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-002",
+    "title": "One BKC Finance Wing",
+    "location": "Bandra Kurla Complex",
+    "building": "One BKC C Wing",
+    "area": "6,200 sq.ft",
+    "price": "₹ 22.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Under Negotiation",
+    "furnishing": "Bare Shell",
+    "floor": "11th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-002",
+    "ownerPhone": "+91 98200 10317",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-003",
+    "title": "Express Towers Sea View Office",
+    "location": "Nariman Point",
+    "building": "Express Towers",
+    "area": "3,800 sq.ft",
+    "price": "₹ 14.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "12th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-003",
+    "ownerPhone": "+91 98200 10634",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-004",
+    "title": "Maker Chambers VI Executive HQ",
+    "location": "Nariman Point",
+    "building": "Maker Chambers VI",
+    "area": "2,900 sq.ft",
+    "price": "₹ 10.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "13th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-004",
+    "ownerPhone": "+91 98200 10951",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-005",
+    "title": "One World Center Corporate Floor",
+    "location": "Lower Parel",
+    "building": "Tower 1 One World Center",
+    "area": "8,500 sq.ft",
+    "price": "₹ 28.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "14th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-005",
+    "ownerPhone": "+91 98200 11268",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-006",
+    "title": "Marathon Futurex IT Wing",
+    "location": "Lower Parel",
+    "building": "Marathon Futurex B Wing",
+    "area": "5,100 sq.ft",
+    "price": "₹ 17.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "On Hold",
+    "furnishing": "Bare Shell",
+    "floor": "15th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-006",
+    "ownerPhone": "+91 98200 11585",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-007",
+    "title": "Peninsula Corporate Park High Rise",
+    "location": "Lower Parel",
+    "building": "Peninsula Tower",
+    "area": "7,400 sq.ft",
+    "price": "₹ 24.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "16th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-007",
+    "ownerPhone": "+91 98200 11902",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-008",
+    "title": "Godrej BKC Private Penthouse Office",
+    "location": "Bandra Kurla Complex",
+    "building": "Godrej BKC G Block",
+    "area": "11,000 sq.ft",
+    "price": "₹ 42.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "17th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-008",
+    "ownerPhone": "+91 98200 12219",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-009",
+    "title": "Albatross Commercial Bay",
+    "location": "Worli Sea Face",
+    "building": "Albatross Business Tower",
+    "area": "3,600 sq.ft",
+    "price": "₹ 12.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Rented",
+    "furnishing": "Bare Shell",
+    "floor": "18th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-009",
+    "ownerPhone": "+91 98200 12536",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-010",
+    "title": "Indiabulls Finance Centre Suite",
+    "location": "Lower Parel",
+    "building": "Indiabulls Tower 2",
+    "area": "4,200 sq.ft",
+    "price": "₹ 16.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "19th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-010",
+    "ownerPhone": "+91 98200 12853",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-011",
+    "title": "Mittal Towers Frontal Suite",
+    "location": "Nariman Point",
+    "building": "Mittal Towers B Wing",
+    "area": "2,400 sq.ft",
+    "price": "₹ 8.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "20th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-011",
+    "ownerPhone": "+91 98200 13170",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-012",
+    "title": "Free Press Journal House Floor",
+    "location": "Nariman Point",
+    "building": "Free Press House",
+    "area": "3,200 sq.ft",
+    "price": "₹ 11.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "21th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-012",
+    "ownerPhone": "+91 98200 13487",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-013",
+    "title": "The Capital Grade A Tech Floor",
+    "location": "Bandra Kurla Complex",
+    "building": "The Capital BKC",
+    "area": "9,200 sq.ft",
+    "price": "₹ 32.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "22th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-013",
+    "ownerPhone": "+91 98200 13804",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-014",
+    "title": "Parinee Crescenzo Executive Bay",
+    "location": "Bandra Kurla Complex",
+    "building": "Parinee Crescenzo",
+    "area": "5,800 sq.ft",
+    "price": "₹ 19.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Under Negotiation",
+    "furnishing": "Bare Shell",
+    "floor": "23th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-014",
+    "ownerPhone": "+91 98200 14121",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-015",
+    "title": "Naman Midtown Boutique Office",
+    "location": "Prabhadevi",
+    "building": "Naman Midtown A",
+    "area": "2,600 sq.ft",
+    "price": "₹ 9.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "24th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-015",
+    "ownerPhone": "+91 98200 14438",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-016",
+    "title": "Urmi Estate Panoramic Floor",
+    "location": "Lower Parel",
+    "building": "Urmi Estate High Rise",
+    "area": "6,800 sq.ft",
+    "price": "₹ 23.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "25th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-016",
+    "ownerPhone": "+91 98200 14755",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-017",
+    "title": "Mafatlal Centre South Wing",
+    "location": "Nariman Point",
+    "building": "Mafatlal Centre",
+    "area": "4,100 sq.ft",
+    "price": "₹ 13.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "26th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-017",
+    "ownerPhone": "+91 98200 15072",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-018",
+    "title": "Raheja Platinum Business Suite",
+    "location": "Worli Sea Face",
+    "building": "Raheja Platinum",
+    "area": "3,400 sq.ft",
+    "price": "₹ 11.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "27th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-018",
+    "ownerPhone": "+91 98200 15389",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-019",
+    "title": "One International Center Mid Floor",
+    "location": "Prabhadevi",
+    "building": "Tower 4 One International",
+    "area": "7,100 sq.ft",
+    "price": "₹ 25.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "28th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-019",
+    "ownerPhone": "+91 98200 15706",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-020",
+    "title": "Kamla Mills Creative Loft",
+    "location": "Lower Parel",
+    "building": "Kamla Heritage Compound",
+    "area": "3,900 sq.ft",
+    "price": "₹ 14.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "On Hold",
+    "furnishing": "Bare Shell",
+    "floor": "29th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-020",
+    "ownerPhone": "+91 98200 16023",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-021",
+    "title": "Trade World Corporate Annex",
+    "location": "Lower Parel",
+    "building": "Trade World C Block",
+    "area": "5,400 sq.ft",
+    "price": "₹ 18.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "30th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-021",
+    "ownerPhone": "+91 98200 16340",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-022",
+    "title": "Piramal Tower Corporate Floor",
+    "location": "Lower Parel",
+    "building": "Piramal Tower Peninsula",
+    "area": "6,500 sq.ft",
+    "price": "₹ 21.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "31th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-022",
+    "ownerPhone": "+91 98200 16657",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-023",
+    "title": "Century Bhavan Boutique Suite",
+    "location": "Worli Sea Face",
+    "building": "Century Bhavan Worli",
+    "area": "2,800 sq.ft",
+    "price": "₹ 9.8 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "32th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CL-023",
+    "ownerPhone": "+91 98200 16974",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-024",
+    "title": "Nariman Bhavan Sea View Office",
+    "location": "Nariman Point",
+    "building": "Nariman Bhavan",
+    "area": "3,500 sq.ft",
+    "price": "₹ 12.0 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "33th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CL-024",
+    "ownerPhone": "+91 98200 17291",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CL-025",
+    "title": "Platina Business Bay",
+    "location": "Bandra Kurla Complex",
+    "building": "Platina G Block BKC",
+    "area": "4,800 sq.ft",
+    "price": "₹ 16.5 L/mo",
+    "category": "COMMERCIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Bare Shell",
+    "floor": "34th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CL-025",
+    "ownerPhone": "+91 98200 17608",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-001",
+    "title": "Signature Island Corporate Bare Shell",
+    "location": "Bandra Kurla Complex",
+    "building": "Signature Island BKC",
+    "area": "4,800 sq.ft",
+    "price": "₹ 32.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "10th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-001",
+    "ownerPhone": "+91 98200 10000",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-002",
+    "title": "One BKC North Wing Bare Shell",
+    "location": "Bandra Kurla Complex",
+    "building": "One BKC A Wing",
+    "area": "7,500 sq.ft",
+    "price": "₹ 54.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "11th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-002",
+    "ownerPhone": "+91 98200 10317",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-003",
+    "title": "One World Center High Floor",
+    "location": "Lower Parel",
+    "building": "One World Center",
+    "area": "6,200 sq.ft",
+    "price": "₹ 41.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "12th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-003",
+    "ownerPhone": "+91 98200 10634",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-004",
+    "title": "Express Towers Executive Suite",
+    "location": "Nariman Point",
+    "building": "Express Towers 22nd Fl",
+    "area": "3,400 sq.ft",
+    "price": "₹ 29.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "13th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-004",
+    "ownerPhone": "+91 98200 10951",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-005",
+    "title": "Peninsula Business Park Tower B",
+    "location": "Lower Parel",
+    "building": "Peninsula Business Park",
+    "area": "8,000 sq.ft",
+    "price": "₹ 52.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "14th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-005",
+    "ownerPhone": "+91 98200 11268",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-006",
+    "title": "Maker Chambers IV Corporate Outright",
+    "location": "Nariman Point",
+    "building": "Maker Chambers IV",
+    "area": "2,600 sq.ft",
+    "price": "₹ 22.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "15th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-006",
+    "ownerPhone": "+91 98200 11585",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-007",
+    "title": "Marathon Futurex Platinum Wing",
+    "location": "Lower Parel",
+    "building": "Marathon Futurex",
+    "area": "5,900 sq.ft",
+    "price": "₹ 38.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "16th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-007",
+    "ownerPhone": "+91 98200 11902",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-008",
+    "title": "The Capital Full Floor Office",
+    "location": "Bandra Kurla Complex",
+    "building": "The Capital",
+    "area": "10,500 sq.ft",
+    "price": "₹ 75.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Sold",
+    "furnishing": "Fully Furnished",
+    "floor": "17th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-008",
+    "ownerPhone": "+91 98200 12219",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-009",
+    "title": "Parinee Crescenzo High Floor",
+    "location": "Bandra Kurla Complex",
+    "building": "Parinee Crescenzo",
+    "area": "4,900 sq.ft",
+    "price": "₹ 34.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "18th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-009",
+    "ownerPhone": "+91 98200 12536",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-010",
+    "title": "Naman Midtown Outright Floor",
+    "location": "Prabhadevi",
+    "building": "Naman Midtown",
+    "area": "3,100 sq.ft",
+    "price": "₹ 21.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "19th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-010",
+    "ownerPhone": "+91 98200 12853",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-011",
+    "title": "Indiabulls Dual Floor Office",
+    "location": "Lower Parel",
+    "building": "Indiabulls Finance Centre",
+    "area": "9,800 sq.ft",
+    "price": "₹ 68.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "20th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-011",
+    "ownerPhone": "+91 98200 13170",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-012",
+    "title": "Mittal Court Corner Suite",
+    "location": "Nariman Point",
+    "building": "Mittal Court C Wing",
+    "area": "2,200 sq.ft",
+    "price": "₹ 18.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "On Hold",
+    "furnishing": "Fully Furnished",
+    "floor": "21th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-012",
+    "ownerPhone": "+91 98200 13487",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-013",
+    "title": "Urmi Estate Penthouse Office",
+    "location": "Lower Parel",
+    "building": "Urmi Estate",
+    "area": "7,200 sq.ft",
+    "price": "₹ 49.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "22th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-013",
+    "ownerPhone": "+91 98200 13804",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-014",
+    "title": "Platina BKC Sole Mandate Outright",
+    "location": "Bandra Kurla Complex",
+    "building": "Platina BKC",
+    "area": "5,300 sq.ft",
+    "price": "₹ 36.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "23th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-014",
+    "ownerPhone": "+91 98200 14121",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-015",
+    "title": "Mafatlal Centre Executive Outright",
+    "location": "Nariman Point",
+    "building": "Mafatlal Centre",
+    "area": "3,700 sq.ft",
+    "price": "₹ 26.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "24th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-015",
+    "ownerPhone": "+91 98200 14438",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-016",
+    "title": "Century Bhavan Outright Floor",
+    "location": "Worli Sea Face",
+    "building": "Century Bhavan",
+    "area": "4,400 sq.ft",
+    "price": "₹ 31.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "25th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-016",
+    "ownerPhone": "+91 98200 14755",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-017",
+    "title": "Free Press Tower Mid Floor",
+    "location": "Nariman Point",
+    "building": "Free Press Tower",
+    "area": "2,800 sq.ft",
+    "price": "₹ 20.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "26th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-017",
+    "ownerPhone": "+91 98200 15072",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-018",
+    "title": "Trade Centre Penthouse Floor",
+    "location": "Bandra Kurla Complex",
+    "building": "Trade Centre G Block",
+    "area": "6,600 sq.ft",
+    "price": "₹ 46.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "27th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-018",
+    "ownerPhone": "+91 98200 15389",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-019",
+    "title": "Raheja Platinum Outright Bay",
+    "location": "Worli Sea Face",
+    "building": "Raheja Platinum Worli",
+    "area": "3,800 sq.ft",
+    "price": "₹ 27.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "28th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-019",
+    "ownerPhone": "+91 98200 15706",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-020",
+    "title": "Trade World Outright Wing",
+    "location": "Lower Parel",
+    "building": "Trade World Tower B",
+    "area": "5,000 sq.ft",
+    "price": "₹ 35.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "29th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-020",
+    "ownerPhone": "+91 98200 16023",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-021",
+    "title": "Maker Chambers V High Rise",
+    "location": "Nariman Point",
+    "building": "Maker Chambers V",
+    "area": "3,000 sq.ft",
+    "price": "₹ 24.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "30th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-021",
+    "ownerPhone": "+91 98200 16340",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-022",
+    "title": "Kamla Executive Office",
+    "location": "Lower Parel",
+    "building": "Kamla Mills Annex",
+    "area": "2,500 sq.ft",
+    "price": "₹ 17.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Withdrawn",
+    "furnishing": "Fully Furnished",
+    "floor": "31th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-022",
+    "ownerPhone": "+91 98200 16657",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-023",
+    "title": "Piramal Tower Outright Suite",
+    "location": "Lower Parel",
+    "building": "Piramal Tower Peninsula",
+    "area": "4,600 sq.ft",
+    "price": "₹ 33.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "32th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client CO-023",
+    "ownerPhone": "+91 98200 16974",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-024",
+    "title": "Godrej BKC Outright Corporate Office",
+    "location": "Bandra Kurla Complex",
+    "building": "Godrej BKC",
+    "area": "8,200 sq.ft",
+    "price": "₹ 62.0 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "33th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client CO-024",
+    "ownerPhone": "+91 98200 17291",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-CO-025",
+    "title": "Nariman Bhavan Outright Bay",
+    "location": "Nariman Point",
+    "building": "Nariman Bhavan High Rise",
+    "area": "3,200 sq.ft",
+    "price": "₹ 23.5 Cr",
+    "category": "COMMERCIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "34th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client CO-025",
+    "ownerPhone": "+91 98200 17608",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-001",
+    "title": "Samudra Mahal Sea Facing Lease Villa",
+    "location": "Worli Sea Face",
+    "building": "Samudra Mahal",
+    "area": "3,600 sq.ft",
+    "price": "₹ 6.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "10th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-001",
+    "ownerPhone": "+91 98200 10000",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-002",
+    "title": "The World Towers Luxury Furnished 3BHK",
+    "location": "Lower Parel",
+    "building": "World One",
+    "area": "2,800 sq.ft",
+    "price": "₹ 4.8 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "11th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-002",
+    "ownerPhone": "+91 98200 10317",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-003",
+    "title": "Vivarea Tower A High Floor 4BHK",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower A",
+    "area": "3,400 sq.ft",
+    "price": "₹ 5.2 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "12th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-003",
+    "ownerPhone": "+91 98200 10634",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-004",
+    "title": "IL Palazzo Malabar Hill Sea View Lease",
+    "location": "Malabar Hill",
+    "building": "IL Palazzo",
+    "area": "4,500 sq.ft",
+    "price": "₹ 8.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "13th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-004",
+    "ownerPhone": "+91 98200 10951",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-005",
+    "title": "Beaumonde Tower C Luxury 3BHK",
+    "location": "Prabhadevi",
+    "building": "Beaumonde Tower C",
+    "area": "2,900 sq.ft",
+    "price": "₹ 4.2 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "14th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-005",
+    "ownerPhone": "+91 98200 11268",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-006",
+    "title": "Lodha Altamount Designer 4BHK",
+    "location": "Malabar Hill",
+    "building": "Lodha Altamount",
+    "area": "4,800 sq.ft",
+    "price": "₹ 9.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "15th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-006",
+    "ownerPhone": "+91 98200 11585",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-007",
+    "title": "NCPA Apartments High Floor Sea View",
+    "location": "Nariman Point",
+    "building": "NCPA Apartments",
+    "area": "3,700 sq.ft",
+    "price": "₹ 7.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Rented",
+    "furnishing": "Fully Furnished",
+    "floor": "16th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-007",
+    "ownerPhone": "+91 98200 11902",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-008",
+    "title": "Usha Kiran Penthouse Residence",
+    "location": "Malabar Hill",
+    "building": "Usha Kiran",
+    "area": "5,000 sq.ft",
+    "price": "₹ 9.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "17th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-008",
+    "ownerPhone": "+91 98200 12219",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-009",
+    "title": "Raheja Legend 4BHK Sky Suite",
+    "location": "Worli Sea Face",
+    "building": "Raheja Legend",
+    "area": "4,200 sq.ft",
+    "price": "₹ 7.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "18th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-009",
+    "ownerPhone": "+91 98200 12536",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-010",
+    "title": "World One 3BHK South Tower",
+    "location": "Lower Parel",
+    "building": "World One",
+    "area": "2,600 sq.ft",
+    "price": "₹ 4.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "19th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-010",
+    "ownerPhone": "+91 98200 12853",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-011",
+    "title": "Vivarea Tower B Furnished 3BHK",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower B",
+    "area": "2,800 sq.ft",
+    "price": "₹ 4.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "On Hold",
+    "furnishing": "Fully Furnished",
+    "floor": "20th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-011",
+    "ownerPhone": "+91 98200 13170",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-012",
+    "title": "Samudra Mahal 3BHK Mid Floor",
+    "location": "Worli Sea Face",
+    "building": "Samudra Mahal",
+    "area": "2,900 sq.ft",
+    "price": "₹ 5.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "21th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-012",
+    "ownerPhone": "+91 98200 13487",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-013",
+    "title": "Sterling Seaface Penthouse",
+    "location": "Worli Sea Face",
+    "building": "Sterling Seaface",
+    "area": "4,600 sq.ft",
+    "price": "₹ 8.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "22th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-013",
+    "ownerPhone": "+91 98200 13804",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-014",
+    "title": "Ahuja Towers 4BHK Full Floor",
+    "location": "Prabhadevi",
+    "building": "Ahuja Towers",
+    "area": "5,200 sq.ft",
+    "price": "₹ 10.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "23th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-014",
+    "ownerPhone": "+91 98200 14121",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-015",
+    "title": "Rustomjee Crown 3BHK Luxury Residence",
+    "location": "Prabhadevi",
+    "building": "Rustomjee Crown",
+    "area": "2,400 sq.ft",
+    "price": "₹ 3.8 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "24th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-015",
+    "ownerPhone": "+91 98200 14438",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-016",
+    "title": "Kalpataru Avana 4BHK Sky Mansion",
+    "location": "Parel",
+    "building": "Kalpataru Avana",
+    "area": "3,900 sq.ft",
+    "price": "₹ 5.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "25th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-016",
+    "ownerPhone": "+91 98200 14755",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-017",
+    "title": "Lodha Bellissimo Sea View Duplex",
+    "location": "Mahalaxmi",
+    "building": "Lodha Bellissimo",
+    "area": "4,300 sq.ft",
+    "price": "₹ 6.8 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "26th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-017",
+    "ownerPhone": "+91 98200 15072",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-018",
+    "title": "Beau Palais Designer 4BHK",
+    "location": "Malabar Hill",
+    "building": "Beau Palais",
+    "area": "3,800 sq.ft",
+    "price": "₹ 6.2 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "27th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-018",
+    "ownerPhone": "+91 98200 15389",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-019",
+    "title": "Sea Face Park Heritage Residence",
+    "location": "Worli Sea Face",
+    "building": "Sea Face Park",
+    "area": "3,200 sq.ft",
+    "price": "₹ 5.5 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "28th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-019",
+    "ownerPhone": "+91 98200 15706",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-020",
+    "title": "World Crest 3BHK Designer Suite",
+    "location": "Lower Parel",
+    "building": "World Crest",
+    "area": "2,500 sq.ft",
+    "price": "₹ 3.9 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "29th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-020",
+    "ownerPhone": "+91 98200 16023",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-021",
+    "title": "Vivarea Tower C 3BHK Furnished",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower C",
+    "area": "2,700 sq.ft",
+    "price": "₹ 4.3 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "30th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-021",
+    "ownerPhone": "+91 98200 16340",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-022",
+    "title": "NCPA Tower 4BHK Panoramic Suite",
+    "location": "Marine Drive",
+    "building": "NCPA Tower",
+    "area": "4,100 sq.ft",
+    "price": "₹ 8.2 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "31th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-022",
+    "ownerPhone": "+91 98200 16657",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-023",
+    "title": "Lodha Altamount High Rise 3BHK",
+    "location": "Malabar Hill",
+    "building": "Lodha Altamount",
+    "area": "3,100 sq.ft",
+    "price": "₹ 6.0 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "32th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-023",
+    "ownerPhone": "+91 98200 16974",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-024",
+    "title": "Beaumonde Tower A 4BHK",
+    "location": "Prabhadevi",
+    "building": "Beaumonde Tower A",
+    "area": "3,600 sq.ft",
+    "price": "₹ 5.8 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "33th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RL-024",
+    "ownerPhone": "+91 98200 17291",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-025",
+    "title": "Tahnee Heights Sea View 4BHK",
+    "location": "Malabar Hill",
+    "building": "Tahnee Heights",
+    "area": "4,000 sq.ft",
+    "price": "₹ 7.2 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "34th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RL-025",
+    "ownerPhone": "+91 98200 17608",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RL-026",
+    "title": "Mehr-Naz Panoramic Marine Drive Flat",
+    "location": "Marine Drive",
+    "building": "Mehr-Naz Building",
+    "area": "3,300 sq.ft",
+    "price": "₹ 5.9 L/mo",
+    "category": "RESIDENTIAL",
+    "transactionType": "LEASE",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "35th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RL-026",
+    "ownerPhone": "+91 98200 17925",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-001",
+    "title": "Samudra Mahal Sky Villa (Sole Mandate)",
+    "location": "Worli Sea Face",
+    "building": "Samudra Mahal",
+    "area": "3,800 sq.ft",
+    "price": "₹ 25.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "10th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-001",
+    "ownerPhone": "+91 98200 10000",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-002",
+    "title": "The World Towers Signature Residence",
+    "location": "Lower Parel",
+    "building": "World One",
+    "area": "2,900 sq.ft",
+    "price": "₹ 18.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "11th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-002",
+    "ownerPhone": "+91 98200 10317",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-003",
+    "title": "Vivarea Luxury Suite Tower B",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower B",
+    "area": "3,200 sq.ft",
+    "price": "₹ 15.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "12th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-003",
+    "ownerPhone": "+91 98200 10634",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-004",
+    "title": "IL Palazzo Panoramic Penthouse",
+    "location": "Malabar Hill",
+    "building": "IL Palazzo",
+    "area": "5,500 sq.ft",
+    "price": "₹ 45.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "13th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-004",
+    "ownerPhone": "+91 98200 10951",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-005",
+    "title": "Lodha Altamount Bilateral Villa",
+    "location": "Malabar Hill",
+    "building": "Lodha Altamount",
+    "area": "6,200 sq.ft",
+    "price": "₹ 65.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "14th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-005",
+    "ownerPhone": "+91 98200 11268",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-006",
+    "title": "Beaumonde Sky Penthouse",
+    "location": "Prabhadevi",
+    "building": "Beaumonde Tower B",
+    "area": "5,800 sq.ft",
+    "price": "₹ 38.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "15th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-006",
+    "ownerPhone": "+91 98200 11585",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-007",
+    "title": "NCPA Apartments Luxury Outright",
+    "location": "Nariman Point",
+    "building": "NCPA Apartments",
+    "area": "4,200 sq.ft",
+    "price": "₹ 34.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "16th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-007",
+    "ownerPhone": "+91 98200 11902",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-008",
+    "title": "Ahuja Towers Penthouse Suite",
+    "location": "Prabhadevi",
+    "building": "Ahuja Towers",
+    "area": "6,900 sq.ft",
+    "price": "₹ 52.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Sold",
+    "furnishing": "Fully Furnished",
+    "floor": "17th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-008",
+    "ownerPhone": "+91 98200 12219",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-009",
+    "title": "Kalpataru Avana Grand 4BHK",
+    "location": "Parel",
+    "building": "Kalpataru Avana",
+    "area": "4,600 sq.ft",
+    "price": "₹ 28.5 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "18th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-009",
+    "ownerPhone": "+91 98200 12536",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-010",
+    "title": "Raheja Legend Ultra Luxury 5BHK",
+    "location": "Worli Sea Face",
+    "building": "Raheja Legend",
+    "area": "5,400 sq.ft",
+    "price": "₹ 42.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "19th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-010",
+    "ownerPhone": "+91 98200 12853",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-011",
+    "title": "World One 4BHK Presidential Suite",
+    "location": "Lower Parel",
+    "building": "World One",
+    "area": "4,800 sq.ft",
+    "price": "₹ 35.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "20th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-011",
+    "ownerPhone": "+91 98200 13170",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-012",
+    "title": "Vivarea Tower D Sky Suite",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower D",
+    "area": "3,500 sq.ft",
+    "price": "₹ 19.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "21th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-012",
+    "ownerPhone": "+91 98200 13487",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-013",
+    "title": "Usha Kiran Historic Penthouse",
+    "location": "Malabar Hill",
+    "building": "Usha Kiran",
+    "area": "6,000 sq.ft",
+    "price": "₹ 58.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "On Hold",
+    "furnishing": "Fully Furnished",
+    "floor": "22th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-013",
+    "ownerPhone": "+91 98200 13804",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-014",
+    "title": "Lodha Bellissimo High Rise Sky Villa",
+    "location": "Mahalaxmi",
+    "building": "Lodha Bellissimo",
+    "area": "5,100 sq.ft",
+    "price": "₹ 33.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "23th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-014",
+    "ownerPhone": "+91 98200 14121",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-015",
+    "title": "Sterling Seaface Duplex",
+    "location": "Worli Sea Face",
+    "building": "Sterling Seaface",
+    "area": "4,900 sq.ft",
+    "price": "₹ 36.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "24th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-015",
+    "ownerPhone": "+91 98200 14438",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-016",
+    "title": "Tahnee Heights Sea View 4BHK Outright",
+    "location": "Malabar Hill",
+    "building": "Tahnee Heights",
+    "area": "4,400 sq.ft",
+    "price": "₹ 31.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "25th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-016",
+    "ownerPhone": "+91 98200 14755",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-017",
+    "title": "Rustomjee Crown 4BHK Outright",
+    "location": "Prabhadevi",
+    "building": "Rustomjee Crown",
+    "area": "3,800 sq.ft",
+    "price": "₹ 22.5 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "26th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-017",
+    "ownerPhone": "+91 98200 15072",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-018",
+    "title": "Beau Palais Malabar Hill Outright",
+    "location": "Malabar Hill",
+    "building": "Beau Palais",
+    "area": "4,100 sq.ft",
+    "price": "₹ 29.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "27th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-018",
+    "ownerPhone": "+91 98200 15389",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-019",
+    "title": "World Crest Penthouse 4BHK",
+    "location": "Lower Parel",
+    "building": "World Crest",
+    "area": "4,500 sq.ft",
+    "price": "₹ 29.5 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "28th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-019",
+    "ownerPhone": "+91 98200 15706",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-020",
+    "title": "Vivarea Tower A 3BHK Outright",
+    "location": "Mahalaxmi",
+    "building": "Vivarea Tower A",
+    "area": "3,000 sq.ft",
+    "price": "₹ 16.5 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "29th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-020",
+    "ownerPhone": "+91 98200 16023",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-021",
+    "title": "Sea Face Park Grand Residence",
+    "location": "Worli Sea Face",
+    "building": "Sea Face Park",
+    "area": "4,000 sq.ft",
+    "price": "₹ 27.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "30th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-021",
+    "ownerPhone": "+91 98200 16340",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-022",
+    "title": "Lodha Altamount 4BHK Tower Villa",
+    "location": "Malabar Hill",
+    "building": "Lodha Altamount",
+    "area": "5,000 sq.ft",
+    "price": "₹ 48.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Under Negotiation",
+    "furnishing": "Fully Furnished",
+    "floor": "31th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-022",
+    "ownerPhone": "+91 98200 16657",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-023",
+    "title": "Ahuja Towers 3BHK Sea View",
+    "location": "Prabhadevi",
+    "building": "Ahuja Towers",
+    "area": "3,100 sq.ft",
+    "price": "₹ 20.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "32th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-023",
+    "ownerPhone": "+91 98200 16974",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-024",
+    "title": "Samudra Mahal 4BHK Sunset Residence",
+    "location": "Worli Sea Face",
+    "building": "Samudra Mahal",
+    "area": "4,200 sq.ft",
+    "price": "₹ 30.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "33th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-024",
+    "ownerPhone": "+91 98200 17291",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-025",
+    "title": "NCPA Marine Drive Penthouse",
+    "location": "Marine Drive",
+    "building": "NCPA Penthouse Tower",
+    "area": "5,600 sq.ft",
+    "price": "₹ 46.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "34th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-025",
+    "ownerPhone": "+91 98200 17608",
+    "agentId": "BNR-ADM-001",
+    "agentName": "Anil Patil",
+    "agentRole": "Root Admin",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Anil Patil",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Anil Patil",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-026",
+    "title": "Beaumonde Tower B 3BHK Outright",
+    "location": "Prabhadevi",
+    "building": "Beaumonde Tower B",
+    "area": "3,200 sq.ft",
+    "price": "₹ 21.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "35th of 50 Floors",
+    "carParks": "3 Covered Basements",
+    "ownerName": "Mandate Client RO-026",
+    "ownerPhone": "+91 98200 17925",
+    "agentId": "BNR-MGR-002",
+    "agentName": "Priya Desai",
+    "agentRole": "Branch Manager",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Priya Desai",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Priya Desai",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-027",
+    "title": "Mehr-Naz Heritage 3BHK Outright",
+    "location": "Marine Drive",
+    "building": "Mehr-Naz",
+    "area": "3,500 sq.ft",
+    "price": "₹ 24.5 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "36th of 50 Floors",
+    "carParks": "4 Covered Basements",
+    "ownerName": "Mandate Client RO-027",
+    "ownerPhone": "+91 98200 18242",
+    "agentId": "BNR-STF-003",
+    "agentName": "Sunil Kadam",
+    "agentRole": "Operations Staff",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Sunil Kadam",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Sunil Kadam",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  },
+  {
+    "id": "BNR-RO-028",
+    "title": "Kalpataru Avana 5BHK Duplex",
+    "location": "Parel",
+    "building": "Kalpataru Avana",
+    "area": "5,800 sq.ft",
+    "price": "₹ 39.0 Cr",
+    "category": "RESIDENTIAL",
+    "transactionType": "OUTRIGHT",
+    "status": "Available",
+    "furnishing": "Fully Furnished",
+    "floor": "37th of 50 Floors",
+    "carParks": "2 Covered Basements",
+    "ownerName": "Mandate Client RO-028",
+    "ownerPhone": "+91 98200 18559",
+    "agentId": "BNR-AGT-101",
+    "agentName": "Rohan Mehta",
+    "agentRole": "Senior Luxury Associate",
+    "images": [
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.15_AM_798ffd6e.jpeg",
+      "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg"
+    ],
+    "image": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg",
+    "remarks": "Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.",
+    "createdAt": "2026-11-01 09:30 AM",
+    "createdBy": "Rohan Mehta",
+    "updatedAt": "2026-11-03 04:15 PM",
+    "updatedBy": "Anil Patil",
+    "activityHistory": [
+      {
+        "action": "Listing Mandate Registered",
+        "user": "Rohan Mehta",
+        "time": "2026-11-01 09:30 AM"
+      }
+    ]
+  }
+]

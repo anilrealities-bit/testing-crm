@@ -1,0 +1,6 @@
+{
+  "name": "Bombay Nest Realities",
+  "description": "Enterprise-grade luxury real estate CRM for South Mumbai properties, inventory, lead pipeline, 2-hour mandatory update system, WhatsApp inventory inbox, and agent tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "email_1793902119508_222",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:39.508Z",
+    "type": "NEW_TEMPORARY_PASSWORD_APPROVED",
+    "subject": "[CONFIDENTIAL] Approved Temporary Password for Tanya Roy 9481 (BNR-AGT-103)",
+    "body": "Dear Admin (Anil Patil),\n\nYou have APPROVED the password reset request for:\n• Employee Name: Tanya Roy 9481\n• User ID: BNR-AGT-103\n• Role: SALES_AGENT\n• New Temporary Password: BNR@fx5s2Z#\n• Validity: 72 Hours (Mandatory password change on next login)\n\nPlease securely share this temporary password with the employee.\n\nRegards,\nBombay Nest Realities Security System",
+    "employeeId": "BNR-AGT-103"
+  },
+  {
+    "id": "email_1793902119504_462",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:39.504Z",
+    "type": "PASSWORD_RESET_REQUESTED",
+    "subject": "[Action Required] Password Reset Request: Tanya Roy 9481 (BNR-AGT-103)",
+    "body": "Employee Tanya Roy 9481 (BNR-AGT-103, SALES_AGENT) has requested a password reset.\n• Email: tanya.9481@example.com\n• Mobile: +91 98200 94812\n• Request ID: PR-1793902119504-446\n\nPlease review this request in the CRM Admin Panel to Approve or Reject.\nNo password has been reset yet. A temporary password will only be generated upon your explicit approval.",
+    "requestId": "PR-1793902119504-446",
+    "employeeId": "BNR-AGT-103"
+  },
+  {
+    "id": "email_1793902119494_570",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:39.494Z",
+    "type": "PASSWORD_CHANGED",
+    "subject": "[Security Notice] Password Updated for Tanya Roy 9481 (BNR-AGT-103)",
+    "body": "Employee Tanya Roy 9481 (BNR-AGT-103) has successfully set their permanent password."
+  },
+  {
+    "id": "email_1793902119485_893",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:39.485Z",
+    "type": "NEW_EMPLOYEE_CREDENTIALS",
+    "subject": "[Bombay Nest Realities] New Employee Account Created: Tanya Roy 9481 (BNR-AGT-103)",
+    "body": "Dear Admin (Anil Patil),\n\nA new employee account has been successfully created in the Bombay Nest Realities CRM:\n\n• Employee Name: Tanya Roy 9481\n• User ID: BNR-AGT-103\n• Assigned Role: Luxury Sales Associate\n• Registered Email: tanya.9481@example.com\n• Registered Mobile: +91 98200 94812\n• Temporary Password: BNR@rF79if#\n• Temporary Password Expiry: 72 Hours (Mandatory change on first login)\n\nPlease securely share these credentials with the employee.\n\nRegards,\nBombay Nest Realities Security Dispatch\nWorli Sea Face, South Mumbai",
+    "employeeId": "BNR-AGT-103",
+    "employeeName": "Tanya Roy 9481"
+  },
+  {
+    "id": "email_1793902119482_859",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:39.482Z",
+    "type": "NEW_EMPLOYEE_CREDENTIALS",
+    "subject": "[Bombay Nest Realities] New Employee Account Created: Kunal Singhania 9481 (BNR-MGR-005)",
+    "body": "Dear Admin (Anil Patil),\n\nA new employee account has been successfully created in the Bombay Nest Realities CRM:\n\n• Employee Name: Kunal Singhania 9481\n• User ID: BNR-MGR-005\n• Assigned Role: Branch Manager\n• Registered Email: kunal.9481@example.com\n• Registered Mobile: +91 98200 94811\n• Temporary Password: BNR@B8gp25#\n• Temporary Password Expiry: 72 Hours (Mandatory change on first login)\n\nPlease securely share these credentials with the employee.\n\nRegards,\nBombay Nest Realities Security Dispatch\nWorli Sea Face, South Mumbai",
+    "employeeId": "BNR-MGR-005",
+    "employeeName": "Kunal Singhania 9481"
+  },
+  {
+    "id": "email_1793902080898_856",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:00.898Z",
+    "type": "NEW_TEMPORARY_PASSWORD_APPROVED",
+    "subject": "[CONFIDENTIAL] Approved Temporary Password for Tanya Roy 0864 (BNR-AGT-102)",
+    "body": "Dear Admin (Anil Patil),\n\nYou have APPROVED the password reset request for:\n• Employee Name: Tanya Roy 0864\n• User ID: BNR-AGT-102\n• Role: SALES_AGENT\n• New Temporary Password: BNR@kkwun3#\n• Validity: 72 Hours (Mandatory password change on next login)\n\nPlease securely share this temporary password with the employee.\n\nRegards,\nBombay Nest Realities Security System",
+    "employeeId": "BNR-AGT-102"
+  },
+  {
+    "id": "email_1793902080894_514",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:00.894Z",
+    "type": "PASSWORD_RESET_REQUESTED",
+    "subject": "[Action Required] Password Reset Request: Tanya Roy 0864 (BNR-AGT-102)",
+    "body": "Employee Tanya Roy 0864 (BNR-AGT-102, SALES_AGENT) has requested a password reset.\n• Email: tanya.0864@example.com\n• Mobile: +91 98200 08642\n• Request ID: PR-1793902080894-956\n\nPlease review this request in the CRM Admin Panel to Approve or Reject.\nNo password has been reset yet. A temporary password will only be generated upon your explicit approval.",
+    "requestId": "PR-1793902080894-956",
+    "employeeId": "BNR-AGT-102"
+  },
+  {
+    "id": "email_1793902080881_846",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:00.881Z",
+    "type": "PASSWORD_CHANGED",
+    "subject": "[Security Notice] Password Updated for Tanya Roy 0864 (BNR-AGT-102)",
+    "body": "Employee Tanya Roy 0864 (BNR-AGT-102) has successfully set their permanent password."
+  },
+  {
+    "id": "email_1793902080869_538",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:00.869Z",
+    "type": "NEW_EMPLOYEE_CREDENTIALS",
+    "subject": "[Bombay Nest Realities] New Employee Account Created: Tanya Roy 0864 (BNR-AGT-102)",
+    "body": "Dear Admin (Anil Patil),\n\nA new employee account has been successfully created in the Bombay Nest Realities CRM:\n\n• Employee Name: Tanya Roy 0864\n• User ID: BNR-AGT-102\n• Assigned Role: Luxury Sales Associate\n• Registered Email: tanya.0864@example.com\n• Registered Mobile: +91 98200 08642\n• Temporary Password: BNR@F9y2GW#\n• Temporary Password Expiry: 72 Hours (Mandatory change on first login)\n\nPlease securely share these credentials with the employee.\n\nRegards,\nBombay Nest Realities Security Dispatch\nWorli Sea Face, South Mumbai",
+    "employeeId": "BNR-AGT-102",
+    "employeeName": "Tanya Roy 0864"
+  },
+  {
+    "id": "email_1793902080866_626",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T18:08:00.866Z",
+    "type": "NEW_EMPLOYEE_CREDENTIALS",
+    "subject": "[Bombay Nest Realities] New Employee Account Created: Kunal Singhania 0864 (BNR-MGR-004)",
+    "body": "Dear Admin (Anil Patil),\n\nA new employee account has been successfully created in the Bombay Nest Realities CRM:\n\n• Employee Name: Kunal Singhania 0864\n• User ID: BNR-MGR-004\n• Assigned Role: Branch Manager\n• Registered Email: kunal.0864@example.com\n• Registered Mobile: +91 98200 08641\n• Temporary Password: BNR@7S84LF#\n• Temporary Password Expiry: 72 Hours (Mandatory change on first login)\n\nPlease securely share these credentials with the employee.\n\nRegards,\nBombay Nest Realities Security Dispatch\nWorli Sea Face, South Mumbai",
+    "employeeId": "BNR-MGR-004",
+    "employeeName": "Kunal Singhania 0864"
+  },
+  {
+    "id": "email_1793901580622_123",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T17:59:40.622Z",
+    "type": "NEW_TEMPORARY_PASSWORD_APPROVED",
+    "subject": "[CONFIDENTIAL] Approved Temporary Password for Kavita Sharma (BNR-MGR-003)",
+    "body": "Dear Admin (Anil Patil),\n\nYou have APPROVED the password reset request for:\n• Employee Name: Kavita Sharma\n• User ID: BNR-MGR-003\n• Role: MANAGER\n• New Temporary Password: BNR@Czttyu#\n• Validity: 72 Hours (Mandatory password change on next login)\n\nPlease securely share this temporary password with the employee.\n\nRegards,\nBombay Nest Realities Security System",
+    "employeeId": "BNR-MGR-003"
+  },
+  {
+    "id": "email_1793901562292_20",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T17:59:22.292Z",
+    "type": "PASSWORD_RESET_REQUESTED",
+    "subject": "[Action Required] Password Reset Request: Kavita Sharma (BNR-MGR-003)",
+    "body": "Employee Kavita Sharma (BNR-MGR-003, MANAGER) has requested a password reset.\n• Email: kavita.sharma@example.com\n• Mobile: +91 98200 11005\n• Request ID: PR-1793901562292-287\n\nPlease review this request in the CRM Admin Panel to Approve or Reject.\nNo password has been reset yet. A temporary password will only be generated upon your explicit approval.",
+    "requestId": "PR-1793901562292-287",
+    "employeeId": "BNR-MGR-003"
+  },
+  {
+    "id": "email_1793901543864_712",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T17:59:03.864Z",
+    "type": "PASSWORD_CHANGED",
+    "subject": "[Security Notice] Password Updated for Kavita Sharma (BNR-MGR-003)",
+    "body": "Employee Kavita Sharma (BNR-MGR-003) has successfully set their permanent password."
+  },
+  {
+    "id": "email_1793901531456_206",
+    "sentTo": "anilrealities@gmail.com",
+    "timestamp": "2026-11-05T17:58:51.456Z",
+    "type": "NEW_EMPLOYEE_CREDENTIALS",
+    "subject": "[Bombay Nest Realities] New Employee Account Created: Kavita Sharma (BNR-MGR-003)",
+    "body": "Dear Admin (Anil Patil),\n\nA new employee account has been successfully created in the Bombay Nest Realities CRM:\n\n• Employee Name: Kavita Sharma\n• User ID: BNR-MGR-003\n• Assigned Role: Branch Manager\n• Registered Email: kavita.sharma@example.com\n• Registered Mobile: +91 98200 11005\n• Temporary Password: BNR@x6stDj#\n• Temporary Password Expiry: 72 Hours (Mandatory change on first login)\n\nPlease securely share these credentials with the employee.\n\nRegards,\nBombay Nest Realities Security Dispatch\nWorli Sea Face, South Mumbai",
+    "employeeId": "BNR-MGR-003",
+    "employeeName": "Kavita Sharma"
+  }
+]
