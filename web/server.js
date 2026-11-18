@@ -10,6 +10,7 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const gmailService = require('./gmail_service.js');
+const titanEmailService = require('./titan_email_service.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -974,6 +975,37 @@ const server = http.createServer((req, res) => {
           res.end(JSON.stringify({ ok: false, error: 'Invalid request payload' }));
         }
       });
+      return;
+    }
+
+    // ========================================================================
+    // TITAN SMTP STATUS & CONTROLLED TEST EMAIL (ROOT ADMIN ONLY)
+    // ========================================================================
+    if (pathname === '/api/admin/titan-email/status' && req.method === 'GET') {
+      const adminSess = requireAdminSession(req, res);
+      if (!adminSess) return;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, ...titanEmailService.getStatus() }));
+      return;
+    }
+
+    if (pathname === '/api/admin/titan-email/test-send' && req.method === 'POST') {
+      const adminSess = requireAdminSession(req, res);
+      if (!adminSess) return;
+      titanEmailService.sendTestEmail()
+        .then(result => {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            ok: true,
+            result,
+            message: 'Titan SMTP accepted the controlled test email for ' + titanEmailService.SENDER_EMAIL + '. Check Inbox and Spam.'
+          }));
+        })
+        .catch(err => {
+          console.warn('Titan SMTP test failed:', err.message);
+          res.writeHead(502, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        });
       return;
     }
 
