@@ -5138,6 +5138,24 @@
   <!-- ==========================================================================
        1. LOGIN SCREEN (CLEAN LUXURY BRANDING & FIREBASE GATE)
        ========================================================================== -->
+
+  <style id="bnr-login-onboarding-polish">
+    .bnr-create-employee-3d { position:relative; width:100%; min-height:68px; padding:12px 16px; display:flex; align-items:center; justify-content:center; gap:12px; overflow:hidden; border:1px solid #f4d58c; border-radius:14px; cursor:pointer; color:#fffaf0; background:linear-gradient(180deg,#f8d98e 0%,#dba83f 42%,#b77a1d 100%); box-shadow:inset 0 2px 0 rgba(255,255,255,.72),inset 0 -3px 0 rgba(103,61,8,.28),0 3px 0 #8c5d17,0 7px 14px rgba(119,78,17,.24); text-shadow:0 1px 1px rgba(83,52,9,.35); transition:transform .16s ease,box-shadow .16s ease,filter .16s ease; }
+    .bnr-create-employee-3d::before { content:""; position:absolute; inset:1px 1px 52%; border-radius:12px 12px 45% 45%; background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0)); pointer-events:none; }
+    .bnr-create-employee-3d:hover { filter:brightness(1.045); transform:translateY(-2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.78),inset 0 -3px 0 rgba(103,61,8,.25),0 5px 0 #8c5d17,0 11px 18px rgba(119,78,17,.28); }
+    .bnr-create-employee-3d:active { transform:translateY(3px); box-shadow:inset 0 2px 4px rgba(103,61,8,.22),0 1px 0 #8c5d17,0 3px 7px rgba(119,78,17,.2); }
+    .bnr-create-employee-icon { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; border-radius:9px; color:#9b6818; background:linear-gradient(145deg,#fff8e7,#f0d18a); box-shadow:inset 0 1px 2px #fff,0 2px 4px rgba(91,55,9,.22); font-size:23px; line-height:1; text-shadow:none; }
+    .bnr-create-employee-copy { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+    .bnr-create-employee-copy strong { font-size:13px; line-height:1.2; font-weight:800; letter-spacing:.2px; }
+    .bnr-create-employee-copy small { font-size:9px; line-height:1; font-weight:800; letter-spacing:1.7px; opacity:.9; }
+    .bnr-create-employee-arrow { margin-left:auto; font-size:27px; line-height:1; opacity:.9; }
+    .bnr-credential-note { margin:13px auto 0; padding:10px 12px 9px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; border:1px solid rgba(196,145,49,.22); border-radius:12px; background:linear-gradient(180deg,rgba(255,250,239,.96),rgba(248,243,232,.72)); box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 10px rgba(15,35,64,.045); }
+    .bnr-credential-kicker { display:flex; align-items:center; gap:6px; color:#ad7b27; font-size:9px; font-weight:800; letter-spacing:1.35px; }
+    .bnr-credential-description { color:#69778b; font-size:10px; line-height:1.35; }
+    .bnr-credential-email { color:#102748; font-size:13px; font-weight:800; letter-spacing:.15px; }
+    @media (prefers-reduced-motion: reduce) { .bnr-create-employee-3d { transition:none; } }
+  </style>
+
   <div id="loginScreen" style="display: none;">
     <div class="login-container">
       <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" class="brand-hero-crest">
@@ -5174,11 +5192,18 @@
           </form>
 
           <div style="margin-top: 14px; text-align: center; padding-top: 12px; border-top: 1px solid rgba(217, 164, 65, 0.2);">
-            <button type="button" class="btn-outline-gold" onclick="openCreateAccountModal()" style="width: 100%; padding: 10px; font-size: 12px; font-weight: 700; border-radius: 10px; border: 1px dashed var(--gold-500); color: var(--gold-500); background: rgba(217,164,65,0.06); cursor: pointer;">
-              ➕ Create Employee Account (Admin Onboarding)
+            <button type="button" class="btn-outline-gold bnr-create-employee-3d" onclick="openCreateAccountModal()">
+              <span class="bnr-create-employee-icon" aria-hidden="true">＋</span>
+              <span class="bnr-create-employee-copy">
+                <strong>Create Employee Account</strong>
+                <small>ADMIN ONBOARDING</small>
+              </span>
+              <span class="bnr-create-employee-arrow" aria-hidden="true">›</span>
             </button>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 5px;">
-              Credentials generated &amp; emailed exclusively to: <strong style="color:var(--navy-900);">anilrealities@gmail.com</strong>
+            <div class="bnr-credential-note">
+              <span class="bnr-credential-kicker"><span aria-hidden="true">✦</span> SECURE CREDENTIAL DELIVERY</span>
+              <span class="bnr-credential-description">New employee credentials are sent exclusively to</span>
+              <strong class="bnr-credential-email">anilrealities@gmail.com</strong>
             </div>
           </div>
         </div>
