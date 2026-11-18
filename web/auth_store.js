@@ -7,7 +7,7 @@ const STORE_PATH = path.resolve(__dirname, 'employee_accounts_store.json');
 const RESETS_PATH = path.resolve(__dirname, 'password_reset_requests.json');
 const EMAIL_LOG_PATH = path.resolve(__dirname, 'admin_email_inbox.json');
 
-const ADMIN_EMAIL = 'anilrealities@gmail.com';
+const ADMIN_EMAIL = 'admin@bombaynestrealities.com';
 const SALT = 'BNR_AUTH_SALT_2026_MUMBAI';
 
 // Cryptographically secure server-side session store
