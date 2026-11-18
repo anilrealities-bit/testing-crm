@@ -11,6 +11,7 @@ const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const gmailService = require('./gmail_service.js');
 const titanEmailService = require('./titan_email_service.js');
+const brevoEmailService = require('./brevo_email_service.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1010,6 +1011,37 @@ const server = http.createServer((req, res) => {
     }
 
     // ========================================================================
+    // BREVO HTTPS API STATUS & CONTROLLED TEST EMAIL (ROOT ADMIN ONLY)
+    // ========================================================================
+    if (pathname === '/api/admin/brevo-email/status' && req.method === 'GET') {
+      const adminSess = requireAdminSession(req, res);
+      if (!adminSess) return;
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, ...brevoEmailService.getStatus() }));
+      return;
+    }
+
+    if (pathname === '/api/admin/brevo-email/test-send' && req.method === 'POST') {
+      const adminSess = requireAdminSession(req, res);
+      if (!adminSess) return;
+      brevoEmailService.sendTestEmail()
+        .then(result => {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            ok: true,
+            result,
+            message: 'Brevo accepted the controlled test email for ' + brevoEmailService.SENDER_EMAIL + '. Check Inbox and Spam.'
+          }));
+        })
+        .catch(err => {
+          console.warn('Brevo API test failed:', err.message);
+          res.writeHead(502, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        });
+      return;
+    }
+
+    // ========================================================================
     // GMAIL API OAUTH 2.0 & CONTROLLED TEST EMAIL ENDPOINTS
     // ========================================================================
     if (pathname === '/api/admin/gmail/status' && req.method === 'GET') {
@@ -1315,12 +1347,12 @@ const server = http.createServer((req, res) => {
           }
           const adminEmail = authStore.ADMIN_EMAIL;
           const mailResults = await Promise.allSettled([
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: adminEmail,
               subject: `[Bombay Nest Realities] New Employee Registration: ${result.employee.name} (${result.employee.id})`,
               text: `A new employee has registered for Bombay Nest Realities CRM.\n\nEmployee Name: ${result.employee.name}\nEmployee ID: ${result.employee.id}\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\nRegistered Email: ${result.employee.email}\nMobile: ${result.employee.phone}\nTemporary Password: ${result.temporaryPassword}\nValidity: 72 hours; mandatory permanent password change on first login.\n\nPlease securely share the temporary password with the employee.`
             }),
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: result.employee.email,
               subject: `[Bombay Nest Realities] Your Employee Login Credentials (${result.employee.id})`,
               text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account is created.\nEmployee ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nValid for 72 hours. On first login, you must set a permanent password before accessing CRM.\n\nPlease keep your credentials confidential.\nBombay Nest Realities`
@@ -1366,12 +1398,12 @@ const server = http.createServer((req, res) => {
           }
 
           const mailResults = await Promise.allSettled([
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: result.employee.email,
               subject: `[Bombay Nest Realities] Your CRM Login Credentials (${result.employee.id})`,
               text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account has been created.\nUser ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nThis temporary password expires in 72 hours and must be changed on first login.\n\nPlease keep these credentials confidential.\nBombay Nest Realities`
             }),
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
               subject: `[Bombay Nest Realities] Employee Account Created: ${result.employee.id}`,
               text: `A new CRM employee account was created.\nName: ${result.employee.name}\nUser ID: ${result.employee.id}\nRole: ${result.employee.role}\nEmployee email: ${result.employee.email}\nPlease review the CRM Admin Inbox for the account record.`
@@ -1449,7 +1481,7 @@ const server = http.createServer((req, res) => {
           let adminEmailDispatch = 'NOT_REQUIRED';
           if (!result.pending) {
             try {
-              await titanEmailService.smtpSend({
+              await brevoEmailService.sendEmail({
                 to: authStore.ADMIN_EMAIL,
                 subject: '[Bombay Nest Realities] Password Reset Approval Required',
                 text: `${result.message}\n\nPlease open the CRM Admin Panel and approve or reject the pending reset request. No password has been changed at this stage.`
@@ -1506,7 +1538,7 @@ const server = http.createServer((req, res) => {
 
           if (result.action === 'APPROVED' && result.employee?.email && result.temporaryPassword) {
             try {
-              await titanEmailService.smtpSend({
+              await brevoEmailService.sendEmail({
                 to: result.employee.email,
                 subject: `[Bombay Nest Realities] Your Approved Temporary Password (${result.employee.id})`,
                 text: `Namaste ${result.employee.name},\n\nYour password reset request has been approved.\nUser ID: ${result.employee.id}\nNew Temporary Password: ${result.temporaryPassword}\nThis temporary password expires in 72 hours and must be changed on your next login.\n\nIf you did not request this reset, contact the CRM administrator immediately.\nBombay Nest Realities`
