@@ -79,7 +79,7 @@ function generateTemporaryPassword() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
   let rand = '';
   for (let i = 0; i < 6; i++) {
-    rand += chars.charAt(Math.floor(Math.random() * chars.length));
+    rand += chars.charAt(crypto.randomInt(0, chars.length));
   }
   return `BNR@${rand}#`;
 }
@@ -104,12 +104,30 @@ function loadAccounts() {
   return [];
 }
 
-function saveAccounts(accounts) {
+function writeJsonAtomically(filePath, data, label) {
+  const tempPath = `${filePath}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  let fd;
   try {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(accounts, null, 2), 'utf8');
+    fd = fs.openSync(tempPath, 'wx', 0o600);
+    fs.writeFileSync(fd, JSON.stringify(data, null, 2), 'utf8');
+    fs.fsyncSync(fd);
+    fs.closeSync(fd);
+    fd = null;
+    fs.renameSync(tempPath, filePath);
+    return true;
   } catch (e) {
-    console.error('Error saving employee_accounts_store.json:', e.message);
+    if (fd !== undefined && fd !== null) {
+      try { fs.closeSync(fd); } catch (_) {}
+    }
+    try { if (fs.existsSync(tempPath)) fs.unlinkSync(tempPath); } catch (_) {}
+    console.error(`Error saving ${label}:`, e.message);
+    return false;
   }
+}
+
+function saveAccounts(accounts) {
+  if (!Array.isArray(accounts)) return false;
+  return writeJsonAtomically(STORE_PATH, accounts, 'employee_accounts_store.json');
 }
 
 function loadResetRequests() {
@@ -126,11 +144,8 @@ function loadResetRequests() {
 }
 
 function saveResetRequests(requests) {
-  try {
-    fs.writeFileSync(RESETS_PATH, JSON.stringify(requests, null, 2), 'utf8');
-  } catch (e) {
-    console.error('Error saving password_reset_requests.json:', e.message);
-  }
+  if (!Array.isArray(requests)) return false;
+  return writeJsonAtomically(RESETS_PATH, requests, 'password_reset_requests.json');
 }
 
 function recordAdminEmailNotification(emailData) {
@@ -283,7 +298,9 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }) {
   };
 
   accounts.push(newAccount);
-  saveAccounts(accounts);
+  if (!saveAccounts(accounts)) {
+    return { success: false, error: 'Account could not be saved securely. No credentials were issued; please retry.' };
+  }
 
   // Phase 3: Send notification to Admin's registered email
   const emailPayload = {
@@ -368,7 +385,9 @@ function changePassword(userId, currentPassword, newPassword) {
   user.mustChangePassword = false;
   user.updatedAt = new Date().toISOString();
 
-  saveAccounts(accounts);
+  if (!saveAccounts(accounts)) {
+    return { success: false, error: 'Password could not be saved securely. Your previous password remains active; please retry.' };
+  }
 
   recordAdminEmailNotification({
     type: 'PASSWORD_CHANGED',
@@ -432,7 +451,9 @@ function requestPasswordReset(identifier) {
   };
 
   requests.unshift(newRequest);
-  saveResetRequests(requests);
+  if (!saveResetRequests(requests)) {
+    return { success: false, error: 'Reset request could not be saved. Please retry.' };
+  }
 
   // Notify Admin
   recordAdminEmailNotification({
@@ -485,7 +506,9 @@ function reviewResetRequest(adminRole, requestId, action) {
   if (action === 'REJECT') {
     req.status = 'REJECTED';
     req.reviewedAt = new Date().toISOString();
-    saveResetRequests(requests);
+    if (!saveResetRequests(requests)) {
+      return { success: false, error: 'Rejection could not be saved. The request remains pending; please retry.' };
+    }
 
     recordAdminEmailNotification({
       type: 'PASSWORD_RESET_REJECTED',
@@ -504,16 +527,30 @@ function reviewResetRequest(adminRole, requestId, action) {
   const newTempPassword = generateTemporaryPassword();
   const expiresAt = Date.now() + 72 * 60 * 60 * 1000;
 
+  const previousUserState = {
+    temporaryPasswordHash: user.temporaryPasswordHash,
+    tempPasswordExpiresAt: user.tempPasswordExpiresAt,
+    mustChangePassword: user.mustChangePassword,
+    updatedAt: user.updatedAt
+  };
   user.temporaryPasswordHash = hashPassword(newTempPassword);
   user.tempPasswordExpiresAt = expiresAt;
   user.mustChangePassword = true;
   user.updatedAt = new Date().toISOString();
-  saveAccounts(accounts);
+  if (!saveAccounts(accounts)) {
+    return { success: false, error: 'Temporary password could not be saved. The reset request remains pending.' };
+  }
 
   req.status = 'APPROVED';
   req.reviewedAt = new Date().toISOString();
   req.temporaryPasswordIssued = true;
-  saveResetRequests(requests);
+  if (!saveResetRequests(requests)) {
+    Object.assign(user, previousUserState);
+    if (!saveAccounts(accounts)) {
+      return { success: false, error: 'Critical save error: reset approval could not be recorded and account rollback failed. Stop and contact system administrator.' };
+    }
+    return { success: false, error: 'Reset approval could not be recorded. The account was rolled back and the request remains pending.' };
+  }
 
   // Email exclusively to Admin
   const emailPayload = {
