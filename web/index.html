@@ -9652,7 +9652,7 @@ Owner Direct"></textarea>
       if (!name) { showToast("Employee Full Name is required.", "error"); return; }
       if (!role) { showToast("Role selection is required.", "error"); return; }
       if (!email || !email.includes('@')) { showToast("Valid registered email is required.", "error"); return; }
-      if (!phone || phone.replace(/\\D/g, '').length < 10) { showToast("Valid 10-digit mobile number is required.", "error"); return; }
+      if (!phone || phone.replace(/\D/g, '').length < 10) { showToast("Valid 10-digit mobile number is required.", "error"); return; }
       if (!adminIdent || !adminPass) { showToast("Root Admin ID/email and password are required to authorize account creation.", "error"); return; }
 
       const btn = document.getElementById('btnSubmitCreateEmp');
