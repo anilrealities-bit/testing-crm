@@ -1995,10 +1995,10 @@ const server = http.createServer((req, res) => {
 
     // Check if requesting a direct file in web/
     if (pathname !== '/' && pathname.length > 1) {
-      const relativeRequestPath = pathname.replace(/^\\/+/, '');
+      const relativeRequestPath = pathname.replace(/^\/+/, '');
       const directFile = path.resolve(WEB_DIR, relativeRequestPath);
       const webRoot = path.resolve(WEB_DIR) + path.sep;
-      const blockedPrivateFile = /(^|\\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|gmail_oauth_config)(?:\\.[^/]*)?$|\\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\\/)(?:backup|backups|staging)(?:\\/|$)/i.test(relativeRequestPath);
+      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|gmail_oauth_config)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
       if (!directFile.startsWith(webRoot) || blockedPrivateFile) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); res.end('Not Found'); return; }
       if (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
         const ext = path.extname(directFile).toLowerCase();
