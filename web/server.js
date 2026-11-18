@@ -1302,7 +1302,7 @@ const server = http.createServer((req, res) => {
 
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const result = authStore.createEmployeeAccount(adminSess.role, {
@@ -1318,6 +1318,25 @@ const server = http.createServer((req, res) => {
             return;
           }
 
+          const mailResults = await Promise.allSettled([
+            titanEmailService.smtpSend({
+              to: result.employee.email,
+              subject: `[Bombay Nest Realities] Your CRM Login Credentials (${result.employee.id})`,
+              text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account has been created.\nUser ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nThis temporary password expires in 72 hours and must be changed on first login.\n\nPlease keep these credentials confidential.\nBombay Nest Realities`
+            }),
+            titanEmailService.smtpSend({
+              to: authStore.ADMIN_EMAIL,
+              subject: `[Bombay Nest Realities] Employee Account Created: ${result.employee.id}`,
+              text: `A new CRM employee account was created.\nName: ${result.employee.name}\nUser ID: ${result.employee.id}\nRole: ${result.employee.role}\nEmployee email: ${result.employee.email}\nPlease review the CRM Admin Inbox for the account record.`
+            })
+          ]);
+          result.emailDispatch = {
+            employee: mailResults[0].status === 'fulfilled' ? 'SENT' : 'FAILED',
+            admin: mailResults[1].status === 'fulfilled' ? 'SENT' : 'FAILED',
+            errors: mailResults.filter(x => x.status === 'rejected').map(x => x.reason?.message || 'SMTP send failed')
+          };
+          if (result.emailDispatch.employee === 'FAILED') console.warn('Employee credential email failed:', result.emailDispatch.errors[0]);
+          if (result.emailDispatch.admin === 'FAILED') console.warn('Admin account notice email failed:', result.emailDispatch.errors.at(-1));
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: true, ...result }));
         } catch (err) {
@@ -1368,7 +1387,7 @@ const server = http.createServer((req, res) => {
     if (pathname === '/api/auth/forgot-password-request' && req.method === 'POST') {
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const identifier = String(payload.identifier || '').trim();
@@ -1380,8 +1399,22 @@ const server = http.createServer((req, res) => {
             return;
           }
 
+          let adminEmailDispatch = 'NOT_REQUIRED';
+          if (!result.pending) {
+            try {
+              await titanEmailService.smtpSend({
+                to: authStore.ADMIN_EMAIL,
+                subject: '[Bombay Nest Realities] Password Reset Approval Required',
+                text: `${result.message}\n\nPlease open the CRM Admin Panel and approve or reject the pending reset request. No password has been changed at this stage.`
+              });
+              adminEmailDispatch = 'SENT';
+            } catch (mailError) {
+              adminEmailDispatch = 'FAILED';
+              console.warn('Password reset request email failed:', mailError.message);
+            }
+          }
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, ...result }));
+          res.end(JSON.stringify({ ok: true, ...result, adminEmailDispatch }));
         } catch (err) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: false, error: err.message }));
@@ -1411,7 +1444,7 @@ const server = http.createServer((req, res) => {
 
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const requestId = String(payload.requestId || '').trim();
@@ -1424,6 +1457,20 @@ const server = http.createServer((req, res) => {
             return;
           }
 
+          if (result.action === 'APPROVED' && result.employee?.email && result.temporaryPassword) {
+            try {
+              await titanEmailService.smtpSend({
+                to: result.employee.email,
+                subject: `[Bombay Nest Realities] Your Approved Temporary Password (${result.employee.id})`,
+                text: `Namaste ${result.employee.name},\n\nYour password reset request has been approved.\nUser ID: ${result.employee.id}\nNew Temporary Password: ${result.temporaryPassword}\nThis temporary password expires in 72 hours and must be changed on your next login.\n\nIf you did not request this reset, contact the CRM administrator immediately.\nBombay Nest Realities`
+              });
+              result.emailDispatch = 'SENT_TO_EMPLOYEE';
+            } catch (mailError) {
+              result.emailDispatch = 'FAILED';
+              result.emailDispatchError = mailError.message;
+              console.warn('Approved reset temporary password email failed:', mailError.message);
+            }
+          }
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: true, ...result }));
         } catch (err) {
