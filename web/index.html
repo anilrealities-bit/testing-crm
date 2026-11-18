@@ -5154,18 +5154,27 @@
           </button>
         </div>
 
-        <!-- FORM A: ROOT ADMIN LOGIN -->
+        <!-- FORM A: ROOT ADMIN LOGIN — server-verified BNR account -->
         <div id="formAdminLogin">
           <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
-            Authoritative access verified against Firebase Authentication & Firestore <code style="color:var(--navy-900); font-weight:700;">/system_admins/BNR-ADM-001</code>.
+            Secure Root Admin access. Sign in with the registered Admin ID or email and your existing CRM password.
           </p>
-          <button class="btn-gold" id="btnDirectAdminLogin" style="width: 100%; margin-bottom: 10px; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer; box-shadow: 0 4px 15px rgba(217, 164, 65, 0.3);" onclick="handleDirectAdminLogin()">
-            👑 Sign In as Root Admin (Anil Patil)
-          </button>
-          <button class="btn-google-auth" id="btnGoogleSignIn" style="width: 100%; padding: 12px; cursor: pointer;" onclick="handleAdminGoogleLogin()">
-            <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/><path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.175 0 7.55 0 9s.347 2.825.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/></svg>
-            Sign In with Google (Root Admin)
-          </button>
+          <form onsubmit="event.preventDefault(); handleDirectAdminLogin();">
+            <div class="input-field-group">
+              <label class="input-label" for="rootAdminIdentInput">Root Admin ID or Registered Email</label>
+              <input type="text" id="rootAdminIdentInput" class="text-input" placeholder="BNR-ADM-001 or admin@bombaynestrealities.com" autocomplete="username" required>
+            </div>
+            <div class="input-field-group" style="margin-bottom: 8px;">
+              <label class="input-label" for="rootAdminPassInput">Password</label>
+              <input type="password" id="rootAdminPassInput" class="text-input" placeholder="Enter your existing Admin password" autocomplete="current-password" required>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+              <button type="button" onclick="openForgotPasswordModal(); document.getElementById('forgotIdentInput').value = document.getElementById('rootAdminIdentInput').value.trim();" style="background:none; border:none; color:var(--gold-600); font-size:12px; font-weight:700; cursor:pointer; text-decoration:underline; padding:0;">Forgot Password?</button>
+            </div>
+            <button type="submit" class="btn-gold" id="btnDirectAdminLogin" style="width:100%; padding:13px; font-weight:800; border-radius:10px; cursor:pointer; box-shadow:0 4px 15px rgba(217,164,65,0.3);">
+              👑 Sign In as Root Admin
+            </button>
+          </form>
         </div>
 
         <!-- FORM B: EMPLOYEE LOGIN (PHASE 6: USER ID, EMAIL, OR MOBILE NUMBER) -->
@@ -9223,11 +9232,25 @@ Owner Direct"></textarea>
       }
     }
 
-    // Direct Root Admin Login for 1-tap instant access on iPhone/Safari & Desktop
+    // Root Admin uses the same server-verified credential gateway as all BNR accounts.
+    let rootAdminLoginAttempt = false;
     function handleDirectAdminLogin() {
-      showToast('Use your registered Admin ID/email and password to sign in.', 'warning');
-      const ident = document.getElementById('employeeIdentInput');
-      if (ident) ident.focus();
+      const rootIdent = document.getElementById('rootAdminIdentInput');
+      const rootPass = document.getElementById('rootAdminPassInput');
+      const employeeIdent = document.getElementById('employeeIdentInput');
+      const employeePass = document.getElementById('employeePassInput');
+      if (!rootIdent || !rootPass || !employeeIdent || !employeePass) {
+        showToast('Root Admin login form is unavailable. Please refresh and retry.', 'error');
+        return;
+      }
+      if (!rootIdent.value.trim() || !rootPass.value) {
+        showToast('Enter your registered Root Admin ID/email and password.', 'error');
+        return;
+      }
+      employeeIdent.value = rootIdent.value.trim();
+      employeePass.value = rootPass.value;
+      rootAdminLoginAttempt = true;
+      handleEmployeeLogin();
     }
 
     // Robust session reader supporting iOS Safari Storage Partitioning & 24h Expiry
@@ -9359,6 +9382,17 @@ Owner Direct"></textarea>
         }
 
         const user = data.user;
+
+        // The Root Admin tab must never accept an employee/manager account.
+        if (rootAdminLoginAttempt && (!user || user.id !== 'BNR-ADM-001' || String(user.role).toUpperCase() !== 'ADMIN')) {
+          rootAdminLoginAttempt = false;
+          apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+          sessionStorage.removeItem('bnr_session_token');
+          showLoginScreen();
+          showToast('Access denied. This sign-in tab is reserved for Root Admin account BNR-ADM-001.', 'error');
+          return;
+        }
+        rootAdminLoginAttempt = false;
 
         // Check if account is suspended or inactive
         if (user.status === 'INACTIVE' || data.suspended) {
