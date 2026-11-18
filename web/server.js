@@ -979,6 +979,45 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+    // TEMPORARY DEVELOPMENT-ONLY BREVO HTTPS VERIFICATION (single-use token; fixed recipient)
+    if (pathname === '/brevo-email-check' && req.method === 'GET') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') {
+        res.writeHead(404); res.end('Not found'); return;
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Brevo Email Check</title><style>body{font-family:Arial,sans-serif;background:#071f43;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}.panel{width:min(440px,100%);background:#102d55;border:1px solid #d9a441;border-radius:18px;padding:24px;box-sizing:border-box}h2{color:#f3c66a}input,button{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;margin-top:12px;font-size:16px}input{border:1px solid #d9a441}button{background:#d9a441;border:0;font-weight:bold;color:#071f43}#result{white-space:pre-wrap;line-height:1.5}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p>One-time Brevo HTTPS verification. Sends one test email only to the configured BNR mailbox. No password or employee workflow is triggered.</p><input id="token" type="password" autocomplete="off" placeholder="One-time verification code"><button id="send">Send test email</button><p id="result" role="status"></p></main><script>document.getElementById('send').addEventListener('click',async()=>{const b=document.getElementById('send'),r=document.getElementById('result'),t=document.getElementById('token').value;b.disabled=true;r.textContent='Sending…';try{const x=await fetch('/api/dev/brevo-email-test',{method:'POST',headers:{'X-BNR-Test-Token':t}});const j=await x.json();r.textContent=j.message||j.error||'Request failed';}catch(e){r.textContent='Could not reach the test service.';} });</script></body></html>`);
+      return;
+    }
+
+    if (pathname === '/api/dev/brevo-email-test' && req.method === 'POST') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') {
+        res.writeHead(404); res.end(JSON.stringify({ ok: false, error: 'Not found' })); return;
+      }
+      const expected = String(process.env.BNR_BREVO_TEST_TOKEN || '');
+      const supplied = String(req.headers['x-bnr-test-token'] || '');
+      if (!expected || supplied.length !== expected.length || supplied !== expected) {
+        res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Invalid or expired verification code.' })); return;
+      }
+      if (global.__bnrBrevoTestUsed) {
+        res.writeHead(410, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'This one-time test has already been used.' })); return;
+      }
+      global.__bnrBrevoTestUsed = true;
+      brevoEmailService.sendTestEmail()
+        .then(result => {
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, message: 'Brevo accepted the one-time test email for the configured BNR mailbox. Check Inbox and Spam.', result }));
+        })
+        .catch(err => {
+          global.__bnrBrevoTestUsed = false;
+          console.warn('Temporary Brevo HTTPS verification failed:', err.message);
+          res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        });
+      return;
+    }
+
     // TEMPORARY DEVELOPMENT-ONLY TITAN SMTP VERIFICATION (single-use token; fixed recipient)
     if (pathname === '/titan-email-check' && req.method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
