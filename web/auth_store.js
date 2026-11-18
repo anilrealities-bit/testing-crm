@@ -163,6 +163,8 @@ function authenticateUser(identifier, password) {
   const phoneDigits = normalizePhone(identifier);
 
   const user = accounts.find(acc => {
+    // Simple "Admin" login alias maps only to the existing Root Admin account.
+    if (identClean === 'admin' && acc.id === 'BNR-ADM-001' && String(acc.role).toUpperCase() === 'ADMIN') return true;
     if (acc.id.toLowerCase() === identClean) return true;
     if (acc.email.toLowerCase() === identClean) return true;
     if (phoneDigits.length >= 8 && normalizePhone(acc.phone).includes(phoneDigits.slice(-10))) return true;
