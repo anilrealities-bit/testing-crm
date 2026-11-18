@@ -6660,6 +6660,14 @@
             <input type="tel" id="newEmpPhone" class="text-input" style="background: #0B2553; border-color: #D9A441; color: #FFFFFF;" placeholder="e.g. +91 98200 12345" required>
           </div>
 
+          <div style="background: rgba(11,37,83,0.9); border: 1px solid rgba(217,164,65,0.45); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
+            <div style="color:#F3C66A; font-size:12px; font-weight:800; margin-bottom:8px;">🔐 ROOT ADMIN VERIFICATION REQUIRED</div>
+            <label class="input-label" style="color:#CBD5E1;">Root Admin ID / Registered Email *</label>
+            <input type="text" id="createEmpAdminIdent" class="text-input" autocomplete="username" placeholder="BNR-ADM-001 / registered email" required style="background:#071F43; border-color:#D9A441; color:#FFFFFF; margin-bottom:10px;">
+            <label class="input-label" style="color:#CBD5E1;">Root Admin Password *</label>
+            <input type="password" id="createEmpAdminPass" class="text-input" autocomplete="current-password" placeholder="Enter Root Admin password" required style="background:#071F43; border-color:#D9A441; color:#FFFFFF;">
+          </div>
+
           <div style="background: rgba(217, 164, 65, 0.12); border: 1px solid rgba(217, 164, 65, 0.3); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 12px; color: #CBD5E1; line-height: 1.4;">
             🛡️ <strong>Admin Security Policy:</strong><br>
             1. Only Root Admin can create employee accounts.<br>
@@ -6699,7 +6707,7 @@
           </div>
           <div style="display: flex; justify-content: space-between;">
             <span style="color: #94A3B8; font-size: 12px;">Email Dispatch:</span>
-            <span style="color: #38BDF8; font-size: 12px; font-weight: 600;">admin@bombaynestrealities.com ✓</span>
+            <span id="resNewEmpEmailStatus" style="color: #38BDF8; font-size: 12px; font-weight: 600;">Checking email dispatch…</span>
           </div>
         </div>
 
@@ -9638,92 +9646,80 @@ Owner Direct"></textarea>
       const role = (document.getElementById('newEmpRole')?.value || '').trim();
       const email = (document.getElementById('newEmpEmail')?.value || '').trim();
       const phone = (document.getElementById('newEmpPhone')?.value || '').trim();
+      const adminIdent = (document.getElementById('createEmpAdminIdent')?.value || '').trim();
+      const adminPass = document.getElementById('createEmpAdminPass')?.value || '';
 
       if (!name) { showToast("Employee Full Name is required.", "error"); return; }
       if (!role) { showToast("Role selection is required.", "error"); return; }
       if (!email || !email.includes('@')) { showToast("Valid registered email is required.", "error"); return; }
-      if (!phone || phone.replace(/\D/g, '').length < 10) { showToast("Valid 10-digit mobile number is required.", "error"); return; }
+      if (!phone || phone.replace(/\\D/g, '').length < 10) { showToast("Valid 10-digit mobile number is required.", "error"); return; }
+      if (!adminIdent || !adminPass) { showToast("Root Admin ID/email and password are required to authorize account creation.", "error"); return; }
 
       const btn = document.getElementById('btnSubmitCreateEmp');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Generating Account & Disagreeing...";
-      }
+      if (btn) { btn.disabled = true; btn.textContent = "Verifying Root Admin..."; }
 
-      // Root Admin authorization: currentRole or prompt if from login screen
-      let adminRole = (currentRole === 'admin') ? 'ADMIN' : 'ADMIN';
-
-      apiFetch('/api/admin/create-employee', {
+      const deviceLabel = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone Safari' : 'Web/Mobile';
+      apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminRole, name, role, email, phone })
+        body: JSON.stringify({ identifier: adminIdent, password: adminPass, device: deviceLabel })
       })
-      .then(res => res.json())
-      .then(data => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Create Account & Email Credentials";
+      .then(async authRes => {
+        const authData = await authRes.json();
+        if (!authRes.ok || !authData.ok || !authData.token || !['ADMIN','ROOT_ADMIN','ROOT ADMIN'].includes(String(authData.user?.role || '').toUpperCase())) {
+          throw new Error(authData.error || 'Root Admin authentication failed. Only the registered Root Admin can create accounts.');
         }
-
-        if (!data.ok) {
-          showToast(data.error || "Failed to create employee account.", "error");
-          return;
-        }
-
+        sessionStorage.setItem('bnr_session_token', authData.token);
+        if (btn) btn.textContent = "Creating Employee Account...";
+        return apiFetch('/api/admin/create-employee', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, role, email, phone })
+        });
+      })
+      .then(async res => {
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to create employee account.');
         lastCreatedEmployeeCredentials = {
-          id: data.employee.id,
-          name: data.employee.name,
-          role: data.employee.role,
-          email: data.employee.email,
-          phone: data.employee.phone,
-          tempPass: data.temporaryPassword
+          id: data.employee.id, name: data.employee.name, role: data.employee.role,
+          email: data.employee.email, phone: data.employee.phone, tempPass: data.temporaryPassword
         };
-
         const formWrap = document.getElementById('createEmpFormWrap');
         const resultWrap = document.getElementById('createEmpResultWrap');
         if (formWrap) formWrap.style.display = 'none';
         if (resultWrap) resultWrap.style.display = 'block';
-
-        const resId = document.getElementById('resNewEmpId');
-        const resName = document.getElementById('resNewEmpName');
-        const resRole = document.getElementById('resNewEmpRole');
-        const resPass = document.getElementById('resNewEmpTempPass');
-
-        if (resId) resId.textContent = data.employee.id;
-        if (resName) resName.textContent = data.employee.name;
-        if (resRole) resRole.textContent = (data.employee.role === 'MANAGER') ? 'Branch Manager' : 'Luxury Sales Associate';
-        if (resPass) resPass.textContent = data.temporaryPassword;
-
-        // Dynamically add to STAGING_TEAM if not already present
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        setText('resNewEmpId', data.employee.id);
+        setText('resNewEmpName', data.employee.name);
+        setText('resNewEmpRole', data.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate');
+        setText('resNewEmpTempPass', data.temporaryPassword);
+        const emailStatus = data.emailDispatch?.employee === 'SENT' ? 'Employee email sent ✓' : 'Account created; employee email FAILED';
+        setText('resNewEmpEmailStatus', emailStatus);
         const existingMember = STAGING_TEAM.find(m => m.id === data.employee.id);
         if (!existingMember) {
           STAGING_TEAM.push({
-            id: data.employee.id,
-            name: data.employee.name,
-            role: data.employee.role,
-            email: data.employee.email,
-            phone: data.employee.phone,
-            unmasked: false,
-            status: 'ACTIVE',
-            online: false,
-            sessionStartTime: null,
-            lastLoginLabel: 'Newly Created',
-            activity: 'Onboarding',
+            id: data.employee.id, name: data.employee.name, role: data.employee.role,
+            email: data.employee.email, phone: data.employee.phone, unmasked: false,
+            status: 'ACTIVE', online: false, sessionStartTime: null,
+            lastLoginLabel: 'Newly Created', activity: 'Onboarding',
             avatar: data.employee.avatar || data.employee.name.slice(0, 2).toUpperCase()
           });
-          if (typeof renderTeamModule === 'function') {
-            try { renderTeamModule(); } catch (e) {}
-          }
+          if (typeof renderTeamModule === 'function') { try { renderTeamModule(); } catch (e) {} }
         }
-
-        showToast(`Account created: ${data.employee.id}. Credentials are shown here; notification recorded in CRM Admin Inbox.`, "success");
+        const adminPassField = document.getElementById('createEmpAdminPass');
+        if (adminPassField) adminPassField.value = '';
+        const adminIdentField = document.getElementById('createEmpAdminIdent');
+        if (adminIdentField) adminIdentField.value = '';
+        const emailNote = data.emailDispatch?.employee === 'SENT'
+          ? 'Temporary credentials email sent to employee.'
+          : 'Account created, but employee email was not sent. Check SMTP configuration and server logs.';
+        showToast('Account created successfully: ' + data.employee.id + '. ' + emailNote, data.emailDispatch?.employee === 'SENT' ? 'success' : 'error');
       })
       .catch(err => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Create Account & Email Credentials";
-        }
-        showToast("Network error creating employee account.", "error");
+        showToast(err.message || 'Unable to create account. Please try again.', 'error');
+      })
+      .finally(() => {
+        if (btn) { btn.disabled = false; btn.textContent = "Create Account & Email Credentials"; }
       });
     }
 
