@@ -5149,15 +5149,16 @@
         <div id="formEmployeeLogin">
           <form onsubmit="event.preventDefault(); handleEmployeeLogin();">
             <div class="input-field-group">
-              <label class="input-label" style="display:flex; justify-content:space-between; align-items:center;">
-                <span>User ID, Email, or Mobile Number</span>
-                <span style="font-size:10px; color:var(--gold-500); font-weight:700;">3-Option Login</span>
-              </label>
-              <input type="text" id="employeeIdentInput" class="text-input" placeholder="e.g. BNR-ADM-001 / anilrealities@gmail.com / 9820011001" value="" autocomplete="username" required>
+              <input type="text" id="employeeIdentInput" class="text-input" placeholder="Enter your User ID, email, or mobile number" value="" autocomplete="username" aria-label="User ID, email, or mobile number" required>
             </div>
             <div class="input-field-group" style="margin-bottom: 8px;">
-              <label class="input-label">Password</label>
-              <input type="password" id="employeePassInput" class="text-input" placeholder="••••••••••••" value="" autocomplete="current-password" required>
+              <label class="input-label" for="employeePassInput">Password</label>
+              <div style="position:relative; width:100%;">
+                <input type="password" id="employeePassInput" class="text-input" placeholder="••••••••••••" value="" autocomplete="current-password" aria-label="Password" style="padding-right:52px;" required>
+                <button type="button" id="toggleEmployeePassword" aria-label="Show password" aria-pressed="false" onclick="toggleEmployeePasswordVisibility()" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:36px; height:36px; display:flex; align-items:center; justify-content:center; border:0; border-radius:8px; background:transparent; color:var(--text-muted); cursor:pointer; padding:0;">
+                  <svg id="employeePasswordEyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
               <label style="font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
@@ -9122,6 +9123,19 @@ Owner Direct"></textarea>
     }
 
     // Single Employee Login gateway is used by Admin and all employees.
+    function toggleEmployeePasswordVisibility() {
+      const input = document.getElementById('employeePassInput');
+      const button = document.getElementById('toggleEmployeePassword');
+      const icon = document.getElementById('employeePasswordEyeIcon');
+      if (!input || !button || !icon) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+      icon.innerHTML = show
+        ? '<path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.8 15.8 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4-.8"></path>'
+        : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
 
     function testLoginAs(role) {
       if (role === 'admin') launchStagingSession('admin', null, true);
