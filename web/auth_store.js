@@ -202,8 +202,12 @@ function authenticateUser(identifier, password) {
     matched = true;
     // Transparently upgrade legacy hash to bcrypt if needed
     if (!String(user.passwordHash).startsWith('$2')) {
+      const previousHash = user.passwordHash;
       user.passwordHash = hashPassword(password);
-      saveAccounts(accounts);
+      if (!saveAccounts(accounts)) {
+        user.passwordHash = previousHash;
+        return { success: false, error: 'Password verified, but secure credential migration could not be saved. Please retry; your existing password remains unchanged.' };
+      }
     }
   } else if (user.temporaryPasswordHash && verifyPassword(password, user.temporaryPasswordHash)) {
     // Backend enforcement of 72-hour temporary password expiry
