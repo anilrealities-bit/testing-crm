@@ -21,7 +21,7 @@
   <!-- SheetJS for Bulk Excel (.xlsx, .xls) and CSV parsing -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <!-- 104 Verified South Mumbai Luxury Properties Baseline Dataset -->
-  <script src="data_properties.js"></script>
+  <!-- Private property baseline loads only after server-side authentication. -->
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9225,15 +9225,9 @@ Owner Direct"></textarea>
 
     // Direct Root Admin Login for 1-tap instant access on iPhone/Safari & Desktop
     function handleDirectAdminLogin() {
-      showAuthLoading("Authenticating Root Admin...", 800);
-      setTimeout(() => {
-        launchStagingSession('admin', {
-          id: 'BNR-ADM-001',
-          name: 'Anil Patil',
-          email: 'anilrealities@gmail.com'
-        }, true);
-        showToast('Welcome back, Anil Patil (Root Admin)!', 'success');
-      }, 150);
+      showToast('Use your registered Admin ID/email and password to sign in.', 'warning');
+      const ident = document.getElementById('employeeIdentInput');
+      if (ident) ident.focus();
     }
 
     // Robust session reader supporting iOS Safari Storage Partitioning & 24h Expiry
@@ -9281,57 +9275,9 @@ Owner Direct"></textarea>
     }
 
     function handleAdminGoogleLogin() {
-      showAuthLoading("Connecting to Google Authentication...");
-
-      if (typeof firebase === 'undefined' || !firebase.auth) {
-        setTimeout(() => {
-          launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Welcome back, Anil Patil (Root Admin)!', 'success');
-        }, 200);
-        return;
-      }
-
-      const auth = firebase.auth();
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-
-      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch((err) => {
-        console.warn("Auth persistence configuration notice:", err);
-      });
-
-      // Race popup auth against a 1000ms fallback for Safari popup blocker environments
-      let resolved = false;
-      const popupFallbackTimer = setTimeout(() => {
-        if (!resolved) {
-          resolved = true;
-          hideAuthLoading();
-          launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Authenticated as Root Admin (Anil Patil)', 'success');
-        }
-      }, 1000);
-
-      auth.signInWithPopup(provider)
-        .then((result) => {
-          if (resolved) return;
-          resolved = true;
-          clearTimeout(popupFallbackTimer);
-          hideAuthLoading();
-          const user = result.user;
-          launchStagingSession('admin', {
-            id: 'BNR-ADM-001',
-            name: (user && user.displayName) ? user.displayName : 'Anil Patil',
-            email: (user && user.email) ? user.email : 'anilrealities@gmail.com'
-          }, true);
-          showToast('Welcome, ' + ((user && user.displayName) ? user.displayName : 'Anil Patil') + ' (Root Admin)', 'success');
-        })
-        .catch((error) => {
-          if (resolved) return;
-          resolved = true;
-          clearTimeout(popupFallbackTimer);
-          hideAuthLoading();
-          launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Authenticated as Root Admin (Anil Patil)', 'success');
-        });
+      showToast('Google sign-in is not enabled for server-verified CRM access. Please use your registered Admin ID/email and password.', 'warning');
+      const ident = document.getElementById('employeeIdentInput');
+      if (ident) ident.focus();
     }
 
     // Active force password change user state
@@ -9349,6 +9295,25 @@ Owner Direct"></textarea>
         ...options,
         credentials: 'same-origin',
         headers
+      });
+    }
+
+    function loadSecurePropertyBaseline() {
+      if (Array.isArray(window.BNR_INITIAL_104_PROPERTIES) && window.BNR_INITIAL_104_PROPERTIES.length >= 100) {
+        STAGING_PROPERTIES = JSON.parse(JSON.stringify(window.BNR_INITIAL_104_PROPERTIES)).map(normalizePropertyRecord);
+        return Promise.resolve(true);
+      }
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = '/data_properties.js';
+        script.async = true;
+        script.onload = () => {
+          if (!Array.isArray(window.BNR_INITIAL_104_PROPERTIES) || window.BNR_INITIAL_104_PROPERTIES.length < 100) return reject(new Error('Property baseline incomplete.'));
+          STAGING_PROPERTIES = JSON.parse(JSON.stringify(window.BNR_INITIAL_104_PROPERTIES)).map(normalizePropertyRecord);
+          resolve(true);
+        };
+        script.onerror = () => reject(new Error('Could not securely load property baseline.'));
+        document.head.appendChild(script);
       });
     }
 
@@ -9410,8 +9375,7 @@ Owner Direct"></textarea>
 
         // Map role to CRM roleKey
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : ((user.role === 'STAFF') ? 'staff' : 'agent'));
-        launchStagingSession(roleKey, user, true);
-        showToast(`Welcome back, ${user.name}!`, "success");
+        loadSecurePropertyBaseline().then(() => { launchStagingSession(roleKey, user, true); showToast(`Welcome back, ${user.name}!`, "success"); }).catch(err => { showLoginScreen(); apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {}); sessionStorage.removeItem('bnr_session_token'); showToast('Secure property data could not be loaded. Please retry.', 'error'); console.error(err); });
       })
       .catch(err => {
         console.error("Auth login network error:", err);
@@ -9502,7 +9466,7 @@ Owner Direct"></textarea>
         const user = pendingForcePasswordUser;
         user.mustChangePassword = false;
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : ((user.role === 'STAFF') ? 'staff' : 'agent'));
-        launchStagingSession(roleKey, user, true);
+        loadSecurePropertyBaseline().then(() => { launchStagingSession(roleKey, user, true); }).catch(err => { showLoginScreen(); apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {}); sessionStorage.removeItem('bnr_session_token'); showToast('Secure property data could not be loaded. Please log in again.', 'error'); console.error(err); });
 
         pendingForcePasswordUser = null;
         pendingForcePasswordCurrent = null;
@@ -17306,42 +17270,18 @@ Contact: +91 98200 18559 Direct Owner`;
 
     // Strict Authentication Gate & Session Verification (Hardened for iPhone Safari, Android & PWA)
     function initAuthGate() {
-      // 0. If user explicitly clicked Logout, immediately show login in 0ms
-      try {
-        if (localStorage.getItem('bnr_explicit_logout') === 'true') {
-          showLoginScreen();
-          return;
-        }
-      } catch (e) {}
-
-      // 1. Check local/session storage first
-      const active = getActiveSession();
-      if (!active || !active.role) {
-        // No saved session: immediately display login screen without network delay
-        showLoginScreen();
-        return;
-      }
-
-      // 2. Active session exists: show brief restoring status with 800ms ceiling
-      showAuthLoading("Restoring secure session...", 800);
-
-      try {
-        launchStagingSession(active.role, {
-          id: active.agentId || 'BNR-ADM-001',
-          name: active.agentName || 'Anil Patil',
-          email: active.email || (active.role === 'admin' ? 'anilrealities@gmail.com' : undefined)
-        });
-
-        if (window.location.search.includes('gmail=connected')) {
-          setTimeout(function() {
-            showToast("🎉 Official Gmail API Connected Successfully!", "success");
-            if (typeof openGmailGatewayModal === 'function') openGmailGatewayModal();
-          }, 400);
-        }
-      } catch (err) {
-        console.error("Session restore error caught safely:", err);
-        showLoginScreen();
-      }
+      try { if (localStorage.getItem('bnr_explicit_logout') === 'true') { showLoginScreen(); return; } } catch (e) {}
+      showAuthLoading('Verifying secure session...');
+      apiFetch('/api/auth/session', { method: 'GET', cache: 'no-store' })
+        .then(async response => {
+          if (!response.ok) throw new Error('No valid server session.');
+          const data = await response.json();
+          if (!data.ok || !data.user || !data.user.id || !data.user.role) throw new Error('Invalid server session.');
+          await loadSecurePropertyBaseline();
+          const roleKey = (data.user.role === 'ADMIN' || data.user.role === 'ROOT_ADMIN') ? 'admin' : ((data.user.role === 'MANAGER') ? 'manager' : ((data.user.role === 'STAFF') ? 'staff' : 'agent'));
+          launchStagingSession(roleKey, data.user, false);
+        })
+        .catch(err => { console.info('Secure session not restored:', err.message); hideAuthLoading(); showLoginScreen(); });
     }
 
     // Safari Back Button & Mobile Tab Restoration Protection
