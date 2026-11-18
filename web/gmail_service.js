@@ -3,7 +3,7 @@ const path = require('path');
 const https = require('https');
 
 const CONFIG_PATH = path.resolve(__dirname, 'gmail_oauth_config.json');
-const SENDER_EMAIL = 'anilrealities@gmail.com';
+const SENDER_EMAIL = 'admin@bombaynestrealities.com';
 const GMAIL_SEND_SCOPE = 'https://www.googleapis.com/auth/gmail.send';
 
 function loadGmailConfig() {
@@ -22,7 +22,7 @@ function loadGmailConfig() {
     refreshToken: process.env.GMAIL_REFRESH_TOKEN || fileConfig.refreshToken || '',
     accessToken: fileConfig.accessToken || '',
     expiresAt: fileConfig.expiresAt || 0,
-    connectedEmail: fileConfig.connectedEmail || (fileConfig.refreshToken ? SENDER_EMAIL : null),
+    connectedEmail: null, // Re-authorize the official mailbox before enabling email dispatch.
     lastConnectedAt: fileConfig.lastConnectedAt || null
   };
 }
@@ -156,7 +156,7 @@ async function exchangeCodeForTokens(code, redirectUri, clientIdOverride = null,
 async function getValidAccessToken() {
   const config = loadGmailConfig();
   if (!config.refreshToken) {
-    throw new Error('Gmail API not connected. Missing OAuth refresh token for anilrealities@gmail.com.');
+    throw new Error('Gmail API not connected. Missing OAuth refresh token. Re-authorize the official Bombay Nest Realities mailbox.');
   }
 
   // If existing access token is valid, reuse it
