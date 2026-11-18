@@ -1382,12 +1382,12 @@ const server = http.createServer((req, res) => {
           }
           const adminEmail = authStore.ADMIN_EMAIL;
           const mailResults = await Promise.allSettled([
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: adminEmail,
               subject: `[Bombay Nest Realities] New Employee Registration: ${result.employee.name} (${result.employee.id})`,
               text: `A new employee has registered for Bombay Nest Realities CRM.\n\nEmployee Name: ${result.employee.name}\nEmployee ID: ${result.employee.id}\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\nRegistered Email: ${result.employee.email}\nMobile: ${result.employee.phone}\nTemporary Password: ${result.temporaryPassword}\nValidity: 72 hours; mandatory permanent password change on first login.\n\nPlease securely share the temporary password with the employee.`
             }),
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: result.employee.email,
               subject: `[Bombay Nest Realities] Your Employee Login Credentials (${result.employee.id})`,
               text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account is created.\nEmployee ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nValid for 72 hours. On first login, you must set a permanent password before accessing CRM.\n\nPlease keep your credentials confidential.\nBombay Nest Realities`
@@ -1433,12 +1433,12 @@ const server = http.createServer((req, res) => {
           }
 
           const mailResults = await Promise.allSettled([
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: result.employee.email,
               subject: `[Bombay Nest Realities] Your CRM Login Credentials (${result.employee.id})`,
               text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account has been created.\nUser ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nThis temporary password expires in 72 hours and must be changed on first login.\n\nPlease keep these credentials confidential.\nBombay Nest Realities`
             }),
-            titanEmailService.smtpSend({
+            brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
               subject: `[Bombay Nest Realities] Employee Account Created: ${result.employee.id}`,
               text: `A new CRM employee account was created.\nName: ${result.employee.name}\nUser ID: ${result.employee.id}\nRole: ${result.employee.role}\nEmployee email: ${result.employee.email}\nPlease review the CRM Admin Inbox for the account record.`
@@ -1516,7 +1516,7 @@ const server = http.createServer((req, res) => {
           let adminEmailDispatch = 'NOT_REQUIRED';
           if (!result.pending) {
             try {
-              await titanEmailService.smtpSend({
+              await brevoEmailService.sendEmail({
                 to: authStore.ADMIN_EMAIL,
                 subject: '[Bombay Nest Realities] Password Reset Approval Required',
                 text: `${result.message}\n\nPlease open the CRM Admin Panel and approve or reject the pending reset request. No password has been changed at this stage.`
@@ -1573,7 +1573,7 @@ const server = http.createServer((req, res) => {
 
           if (result.action === 'APPROVED' && result.employee?.email && result.temporaryPassword) {
             try {
-              await titanEmailService.smtpSend({
+              await brevoEmailService.sendEmail({
                 to: result.employee.email,
                 subject: `[Bombay Nest Realities] Your Approved Temporary Password (${result.employee.id})`,
                 text: `Namaste ${result.employee.name},\n\nYour password reset request has been approved.\nUser ID: ${result.employee.id}\nNew Temporary Password: ${result.temporaryPassword}\nThis temporary password expires in 72 hours and must be changed on your next login.\n\nIf you did not request this reset, contact the CRM administrator immediately.\nBombay Nest Realities`
