@@ -938,6 +938,13 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+    if (pathname === '/api/auth/session' && req.method === 'GET') {
+      const session = getAuthenticatedSession(req);
+      if (!session) { res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false })); return; }
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
+    }
+
     // Backend permission enforcement for bulk delete operations
     if (pathname === '/api/bulk-delete' && req.method === 'POST') {
       let body = '';
@@ -1977,9 +1984,22 @@ const server = http.createServer((req, res) => {
       }
     }
 
+    if (pathname === '/data_properties.js' && req.method === 'GET') {
+      const propertySession = requireAuthenticatedSession(req, res);
+      if (!propertySession) return;
+      const propertyPath = path.join(WEB_DIR, 'data_properties.js');
+      if (!fs.existsSync(propertyPath)) { res.writeHead(404); res.end('Not Found'); return; }
+      safeServeFile(propertyPath, res, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'private, no-store, max-age=0', 'Vary': 'Cookie, Authorization' });
+      return;
+    }
+
     // Check if requesting a direct file in web/
     if (pathname !== '/' && pathname.length > 1) {
-      const directFile = path.join(WEB_DIR, pathname.replace(/^\//, ''));
+      const relativeRequestPath = pathname.replace(/^\\/+/, '');
+      const directFile = path.resolve(WEB_DIR, relativeRequestPath);
+      const webRoot = path.resolve(WEB_DIR) + path.sep;
+      const blockedPrivateFile = /(^|\\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|gmail_oauth_config)(?:\\.[^/]*)?$|\\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\\/)(?:backup|backups|staging)(?:\\/|$)/i.test(relativeRequestPath);
+      if (!directFile.startsWith(webRoot) || blockedPrivateFile) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); res.end('Not Found'); return; }
       if (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
         const ext = path.extname(directFile).toLowerCase();
         const contentType = MIME_TYPES[ext] || 'application/octet-stream';
