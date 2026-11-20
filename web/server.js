@@ -1000,8 +1000,7 @@ const server = http.createServer((req, res) => {
         res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: false, error: 'Invalid or expired verification code.' })); return;
       }
-      try {
-        const result = await brevoEmailService.verifyApiKey();
+      brevoEmailService.verifyApiKey().then((result) => {
         const message = result.category === 'AUTHENTICATED'
           ? 'Brevo API key is valid. Account authentication passed; no email was sent.'
           : result.category === 'MISSING_KEY'
@@ -1011,12 +1010,14 @@ const server = http.createServer((req, res) => {
               : result.category === 'FORBIDDEN'
                 ? 'Brevo authenticated the request but denied access (HTTP 403).'
                 : 'Brevo account verification returned an unexpected HTTP status.';
+        if (res.writableEnded) return;
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: result.valid, ...result, message }));
-      } catch (err) {
+      }).catch((err) => {
+        if (res.writableEnded) return;
         res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: false, category: 'NETWORK_ERROR', message: err.message }));
-      }
+      });
       return;
     }
 
