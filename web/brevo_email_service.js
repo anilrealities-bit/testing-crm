@@ -79,8 +79,11 @@ function sendTestEmail() {
 function verifyApiKey() {
   const apiKey = process.env.BREVO_API_KEY || '';
   if (!apiKey) {
-    return Promise.resolve({ configured: false, valid: false, category: 'MISSING_KEY' });
+    return Promise.resolve({ configured: false, valid: false, category: 'MISSING_KEY', keyFormat: 'NO_KEY' });
   }
+  // Safe format-only diagnostics: never expose the key, prefix fragment, or length.
+  const keyFormat = apiKey.startsWith('xkeysib-') ? 'API_V3_PREFIX_MATCH' : 'NOT_API_V3_PREFIX';
+  const whitespace = apiKey !== apiKey.trim() ? 'EDGE_WHITESPACE_PRESENT' : 'NO_EDGE_WHITESPACE';
 
   return new Promise((resolve, reject) => {
     const req = https.request({
@@ -96,13 +99,13 @@ function verifyApiKey() {
       res.on('end', () => {
         const status = Number(res.statusCode || 0);
         if (status >= 200 && status < 300) {
-          resolve({ configured: true, valid: true, category: 'AUTHENTICATED', httpStatus: status });
+          resolve({ configured: true, valid: true, category: 'AUTHENTICATED', httpStatus: status, keyFormat, whitespace });
         } else if (status === 401) {
-          resolve({ configured: true, valid: false, category: 'UNAUTHORIZED_KEY', httpStatus: status });
+          resolve({ configured: true, valid: false, category: 'UNAUTHORIZED_KEY', httpStatus: status, keyFormat, whitespace });
         } else if (status === 403) {
-          resolve({ configured: true, valid: false, category: 'FORBIDDEN', httpStatus: status });
+          resolve({ configured: true, valid: false, category: 'FORBIDDEN', httpStatus: status, keyFormat, whitespace });
         } else {
-          resolve({ configured: true, valid: false, category: 'PROVIDER_HTTP_ERROR', httpStatus: status });
+          resolve({ configured: true, valid: false, category: 'PROVIDER_HTTP_ERROR', httpStatus: status, keyFormat, whitespace });
         }
       });
     });
