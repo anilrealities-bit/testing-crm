@@ -89,7 +89,7 @@ function verifyApiKey() {
     const req = https.request({
       hostname: API_HOST,
       port: 443,
-      path: '/v3/account',
+      path: '/v3/smtp/templates',
       method: 'GET',
       headers: { accept: 'application/json', 'api-key': apiKey },
       timeout: 12000
