@@ -2316,7 +2316,7 @@ process.on('unhandledRejection', (err) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
 
-  // DEVELOPMENT-only, no-email Brevo API authentication check. Logs safe status only.
+  // DEVELOPMENT-only, no-email Brevo transactional-permission check. Logs safe status only.
   if (process.env.RENDER_GIT_BRANCH === 'DEVELOPMENT') {
     brevoEmailService.verifyApiKey()
       .then(result => console.log('[BNR Brevo diagnostic]', result.category, result.httpStatus || '', result.keyFormat || '', result.whitespace || ''))
