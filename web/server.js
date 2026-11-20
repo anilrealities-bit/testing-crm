@@ -2316,21 +2316,5 @@ process.on('unhandledRejection', (err) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
 
-  // DEVELOPMENT-only controlled one-time Brevo delivery verification.
-  if (process.env.RENDER_GIT_BRANCH === 'DEVELOPMENT') {
-    brevoEmailService.verifyApiKey()
-      .then(result => {
-        console.log('[BNR Brevo diagnostic]', result.category, result.httpStatus || '', result.keyFormat || '', result.whitespace || '');
-        if (result.category === 'AUTHENTICATED' && !global.__bnrBrevoStartupTestSent) {
-          global.__bnrBrevoStartupTestSent = true;
-          return brevoEmailService.sendTestEmail()
-            .then(() => console.log('[BNR Brevo delivery test] ACCEPTED_BY_PROVIDER'))
-            .catch(err => {
-              global.__bnrBrevoStartupTestSent = false;
-              console.warn('[BNR Brevo delivery test] FAILED', String(err.message || 'send failed').replace(/[^a-zA-Z0-9 _:-]/g, '').slice(0, 160));
-            });
-        }
-      })
-      .catch(() => console.log('[BNR Brevo diagnostic] NETWORK_OR_TIMEOUT'));
-  }
+  // No automatic email test on server startup.
 });
