@@ -2319,7 +2319,7 @@ server.listen(PORT, '0.0.0.0', () => {
   // DEVELOPMENT-only, no-email Brevo API authentication check. Logs safe status only.
   if (process.env.RENDER_GIT_BRANCH === 'DEVELOPMENT') {
     brevoEmailService.verifyApiKey()
-      .then(result => console.log('[BNR Brevo diagnostic]', result.category, result.httpStatus || ''))
+      .then(result => console.log('[BNR Brevo diagnostic]', result.category, result.httpStatus || '', result.keyFormat || '', result.whitespace || ''))
       .catch(() => console.log('[BNR Brevo diagnostic] NETWORK_OR_TIMEOUT'));
   }
 });
