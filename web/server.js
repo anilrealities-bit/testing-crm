@@ -979,6 +979,47 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+
+    // DEVELOPMENT-ONLY BREVO ACCOUNT AUTH CHECK (no email is sent)
+    if (pathname === '/brevo-account-check' && req.method === 'GET') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') {
+        res.writeHead(404); res.end('Not found'); return;
+      }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Brevo Account Check</title><style>body{font-family:Arial,sans-serif;background:#071f43;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}.panel{width:min(440px,100%);background:#102d55;border:1px solid #d9a441;border-radius:18px;padding:24px;box-sizing:border-box}h2{color:#f3c66a}input,button{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;margin-top:12px;font-size:16px}input{border:1px solid #d9a441}button{background:#d9a441;border:0;font-weight:bold;color:#071f43}#result{white-space:pre-wrap;line-height:1.5}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p>Brevo API account authentication check. This verifies the configured API key only. It does not send an email or change employee/CRM data.</p><input id="token" type="password" autocomplete="off" placeholder="Development verification code"><button id="check">Verify API key</button><p id="result" role="status"></p></main><script>document.getElementById('check').addEventListener('click',async()=>{const b=document.getElementById('check'),r=document.getElementById('result'),t=document.getElementById('token').value;b.disabled=true;r.textContent='Checking Brevo account authentication…';try{const x=await fetch('/api/dev/brevo-account-check',{method:'POST',headers:{'X-BNR-Test-Token':t}});const j=await x.json();r.textContent=j.message||j.category||'Verification failed';}catch(e){r.textContent='Could not reach the diagnostic service.';}finally{b.disabled=false;}});</script></body></html>`);
+      return;
+    }
+
+    if (pathname === '/api/dev/brevo-account-check' && req.method === 'POST') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') {
+        res.writeHead(404); res.end(JSON.stringify({ ok: false, error: 'Not found' })); return;
+      }
+      const expected = String(process.env.BNR_BREVO_TEST_TOKEN || '');
+      const supplied = String(req.headers['x-bnr-test-token'] || '');
+      if (!expected || supplied.length !== expected.length || supplied !== expected) {
+        res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Invalid or expired verification code.' })); return;
+      }
+      try {
+        const result = await brevoEmailService.verifyApiKey();
+        const message = result.category === 'AUTHENTICATED'
+          ? 'Brevo API key is valid. Account authentication passed; no email was sent.'
+          : result.category === 'MISSING_KEY'
+            ? 'BREVO_API_KEY is not configured on this Development service.'
+            : result.category === 'UNAUTHORIZED_KEY'
+              ? 'Brevo rejected the configured API key (HTTP 401). No email was sent.'
+              : result.category === 'FORBIDDEN'
+                ? 'Brevo authenticated the request but denied access (HTTP 403).'
+                : 'Brevo account verification returned an unexpected HTTP status.';
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: result.valid, ...result, message }));
+      } catch (err) {
+        res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, category: 'NETWORK_ERROR', message: err.message }));
+      }
+      return;
+    }
+
     // TEMPORARY DEVELOPMENT-ONLY BREVO HTTPS VERIFICATION (single-use token; fixed recipient)
     if (pathname === '/brevo-email-check' && req.method === 'GET') {
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') {
