@@ -72,4 +72,44 @@ function sendTestEmail() {
   });
 }
 
-module.exports = { SENDER_EMAIL, getStatus, sendEmail, sendTestEmail };
+/**
+ * Verifies only the configured API key against Brevo's account endpoint.
+ * This performs no email send and never returns/logs the secret or raw response body.
+ */
+function verifyApiKey() {
+  const apiKey = process.env.BREVO_API_KEY || '';
+  if (!apiKey) {
+    return Promise.resolve({ configured: false, valid: false, category: 'MISSING_KEY' });
+  }
+
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: API_HOST,
+      port: 443,
+      path: '/v3/account',
+      method: 'GET',
+      headers: { accept: 'application/json', 'api-key': apiKey },
+      timeout: 12000
+    }, res => {
+      // Consume response without exposing account data or provider response text.
+      res.resume();
+      res.on('end', () => {
+        const status = Number(res.statusCode || 0);
+        if (status >= 200 && status < 300) {
+          resolve({ configured: true, valid: true, category: 'AUTHENTICATED', httpStatus: status });
+        } else if (status === 401) {
+          resolve({ configured: true, valid: false, category: 'UNAUTHORIZED_KEY', httpStatus: status });
+        } else if (status === 403) {
+          resolve({ configured: true, valid: false, category: 'FORBIDDEN', httpStatus: status });
+        } else {
+          resolve({ configured: true, valid: false, category: 'PROVIDER_HTTP_ERROR', httpStatus: status });
+        }
+      });
+    });
+    req.on('error', err => reject(new Error(err && err.code === 'ETIMEDOUT' ? 'Brevo account verification timed out.' : 'Brevo account verification network error.')));
+    req.on('timeout', () => req.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })));
+    req.end();
+  });
+}
+
+module.exports = { SENDER_EMAIL, getStatus, sendEmail, sendTestEmail, verifyApiKey };
