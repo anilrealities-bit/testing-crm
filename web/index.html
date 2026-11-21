@@ -5776,7 +5776,6 @@
               <button class="team-lux-chart-btn" id="teamAdminAddEmpBtn" onclick="openCreateAccountModal()" title="Admin: Create Employee Account">➕ Add</button>
               <button class="team-lux-chart-btn" id="teamAdminResetReqBtn" onclick="openAdminResetRequestsModal()" title="Admin: Password Reset Requests">🔔 Resets</button>
               <button class="team-lux-chart-btn" id="teamAdminInboxBtn" onclick="openAdminInboxModal()" title="Admin: Security Email Audit Inbox">📬 Mail</button>
-              <button class="team-lux-chart-btn" id="teamAdminGmailBtn" onclick="openGmailGatewayModal()" title="Admin: Official Gmail API Gateway">📧 Gmail</button>
               <button class="team-lux-chart-btn" onclick="switchTeamSubScreen('performance')" title="Team Performance Analytics">📊</button>
               <button class="team-lux-chart-btn" onclick="switchTeamSubScreen('attendance')" title="Team Attendance Calendar">📅</button>
             </div>
@@ -6498,17 +6497,6 @@
           </div>
         </div>
 
-        <!-- 5. GMAIL API GATEWAY (ADMIN CONTROL) -->
-        <div class="panel-card-v2" id="settingsGmailCard" style="border: 1.5px solid #D9A441; background: #071F43; color: #FFF;">
-          <div class="settings-sec-title" style="color: #F3C66A;">📧 Official Gmail API (OAuth 2.0) Gateway</div>
-          <div style="font-size: 12px; color: #CBD5E1; margin-bottom: 12px; line-height: 1.5;">
-            Automated notifications, temporary passwords, and reset alerts are dispatched via the official Google Gmail API from <strong style="color:#FFF;">admin@bombaynestrealities.com</strong> using strictly the <code style="color:#38BDF8;">gmail.send</code> scope.
-          </div>
-          <button class="btn-gold" style="width: fit-content; padding: 10px 20px; font-size: 12px;" onclick="openGmailGatewayModal()">
-            Launch Gmail API Gateway &amp; Controlled Test →
-          </button>
-        </div>
-
         <!-- 6. APP PREFERENCES -->
         <div class="panel-card-v2">
           <div class="settings-sec-title">📱 App Preferences</div>
@@ -6805,108 +6793,6 @@
 
       <div id="adminEmailInboxList" style="display: flex; flex-direction: column; gap: 12px;">
         <!-- Populated dynamically via loadAdminEmailInbox() -->
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL F: OFFICIAL GMAIL API GATEWAY & CONTROLLED TEST (PHASE 2) -->
-  <div class="modal-overlay" id="modalGmailGateway" style="z-index: 99990;">
-    <div class="modal-box" style="max-width: 660px; background: #071F43; border: 1.5px solid #D9A441; border-radius: 22px; padding: 24px; color: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.85); position: relative; max-height: 90vh; overflow-y: auto;">
-      <button class="modal-close-danger-btn" onclick="closeModal('modalGmailGateway')" style="position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: #94A3B8; font-size: 20px; cursor: pointer;">✕</button>
-
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(217, 164, 65, 0.2);">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span style="font-size: 28px;">📧</span>
-          <div>
-            <h3 style="font-size: 18px; font-weight: 800; color: #F3C66A; margin: 0;">Official Gmail API Gateway</h3>
-            <p style="font-size: 12px; color: #94A3B8; margin: 2px 0 0 0;">Authorized Sender: <strong>admin@bombaynestrealities.com</strong> • OAuth 2.0</p>
-          </div>
-        </div>
-        <button class="team-lux-chart-btn" onclick="refreshGmailGatewayStatus()" title="Refresh Status" style="padding: 6px 12px; font-size: 12px;">🔄 Check Status</button>
-      </div>
-
-      <!-- SAFEGUARD BANNER -->
-      <div style="background: rgba(217, 164, 65, 0.12); border-left: 3px solid #D9A441; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; color: #E2E8F0; line-height: 1.5;">
-        <strong style="color: #F3C66A;">🛡️ Controlled Verification Active:</strong> Automated employee credential dispatch and password reset approvals are held until you verify receipt of exactly ONE controlled test email in both your Gmail Inbox and Sent folder.
-      </div>
-
-      <!-- CONNECTION STATUS CARD -->
-      <div style="background: #0B2553; border: 1px solid rgba(217, 164, 65, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-          <span style="font-weight: 700; font-size: 13px; color: #F3C66A;">Google OAuth 2.0 Connection</span>
-          <span id="gmailStatusBadge" style="padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; background: rgba(248, 113, 113, 0.2); color: #F87171;">
-            ● Checking...
-          </span>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; margin-bottom: 10px;">
-          <div><span style="color:#94A3B8;">Sender Account:</span> <strong style="color:#FFFFFF;">admin@bombaynestrealities.com</strong></div>
-          <div><span style="color:#94A3B8;">Authorized Scope:</span> <code style="color:#38BDF8;">gmail.send</code></div>
-          <div><span style="color:#94A3B8;">Google Cloud Project:</span> <span style="color:#CBD5E1;">gen-lang-client-0852514008</span></div>
-          <div><span style="color:#94A3B8;">Project Number:</span> <span style="color:#CBD5E1;">387543244886</span></div>
-        </div>
-        <div id="gmailLastConnectedRow" style="font-size: 11px; color: #94A3B8; display: none;">
-          Last Connected: <span id="gmailLastConnectedVal" style="color: #4ADE80; font-weight:600;"></span>
-        </div>
-      </div>
-
-      <!-- OAUTH CLIENT CONFIGURATION & AUTHORIZATION ACCORDION -->
-      <div style="background: #0B2553; border: 1px solid rgba(217, 164, 65, 0.3); border-radius: 14px; padding: 16px; margin-bottom: 16px;">
-        <div style="font-weight: 700; font-size: 13px; color: #F3C66A; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-          <span>🔐</span> Google OAuth Client Configuration
-        </div>
-        <p style="font-size: 11px; color: #94A3B8; margin: 0 0 10px 0; line-height: 1.4;">
-          Configured in Google Cloud Console under project <strong style="color:#FFF;">gen-lang-client-0852514008</strong> with redirect URI:
-        </p>
-        <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 12px;">
-          <input type="text" id="gmailRedirectUriDisplay" readonly style="flex: 1; background: #040F22; border: 1px solid rgba(217, 164, 65, 0.4); border-radius: 8px; padding: 6px 10px; font-size: 11px; color: #38BDF8; font-family: monospace;" value="/api/auth/google/callback">
-          <button class="team-lux-chart-btn" onclick="copyGmailRedirectUri()" style="padding: 6px 12px; font-size: 11px;">📋 Copy</button>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-          <div>
-            <label style="display: block; font-size: 11px; color: #94A3B8; margin-bottom: 4px;">OAuth Client ID</label>
-            <input type="text" id="gmailClientIdInput" placeholder="387543244886-...apps.googleusercontent.com" style="width: 100%; box-sizing: border-box; background: #040F22; border: 1px solid rgba(217, 164, 65, 0.4); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #FFF;">
-          </div>
-          <div>
-            <label style="display: block; font-size: 11px; color: #94A3B8; margin-bottom: 4px;">OAuth Client Secret</label>
-            <input type="password" id="gmailClientSecretInput" placeholder="••••••••••••" style="width: 100%; box-sizing: border-box; background: #040F22; border: 1px solid rgba(217, 164, 65, 0.4); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #FFF;">
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 10px;">
-          <button class="team-lux-chart-btn" onclick="saveGmailCredentialsFromUI()" style="flex: 1; padding: 8px; font-size: 12px; background: rgba(217, 164, 65, 0.2); border-color: #D9A441; color: #F3C66A;">
-            💾 Save OAuth Keys to Backend
-          </button>
-          <button class="team-lux-chart-btn" id="gmailAuthorizeBtn" onclick="initiateGoogleOAuthFlow()" style="flex: 1; padding: 8px; font-size: 12px; background: #D9A441; color: #040F22; font-weight: 800;">
-            🔐 Connect with Google →
-          </button>
-        </div>
-
-        <!-- UNVERIFIED APP NOTICE -->
-        <div style="margin-top: 12px; padding: 10px; background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 8px; font-size: 11px; color: #CBD5E1; line-height: 1.5;">
-          ℹ️ <strong>Personal Account Unverified App Step:</strong> On Google consent screen, click <strong>"Advanced"</strong> → then click <strong>"Go to Bombay Nest Realities (unsafe)"</strong> → check <strong>"Send email on your behalf"</strong> → Click <strong>"Continue"</strong>.
-        </div>
-      </div>
-
-      <!-- CONTROLLED SINGLE TEST EMAIL CARD -->
-      <div style="background: #0B2553; border: 1.5px solid #D9A441; border-radius: 14px; padding: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <div style="font-weight: 800; font-size: 14px; color: #F3C66A; display: flex; align-items: center; gap: 6px;">
-            <span>✉️</span> Controlled Single Test Email
-          </div>
-          <span style="font-size: 11px; color: #94A3B8;">Destination: admin@bombaynestrealities.com</span>
-        </div>
-        <p style="font-size: 12px; color: #CBD5E1; margin: 0 0 14px 0; line-height: 1.4;">
-          Sends exactly one RFC 2822 MIME message via official Gmail API (<code>gmail.send</code>). Check your Inbox and Sent folder immediately after sending.
-        </p>
-
-        <button id="gmailSendTestBtn" onclick="triggerControlledGmailTestEmail()" style="width: 100%; padding: 12px; background: #D9A441; color: #040F22; border: none; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>🚀</span> Dispatch Single Verification Email to admin@bombaynestrealities.com
-        </button>
-
-        <div id="gmailTestResultBox" style="margin-top: 14px; display: none;">
-          <!-- Dynamically populated on send -->
-        </div>
       </div>
     </div>
   </div>
@@ -9893,192 +9779,6 @@ Portal URL: https://preview.realities.bombaynest.com`;
       });
     }
 
-    // ========================================================================
-    // OFFICIAL GMAIL API GATEWAY (PHASE 2 CONTROLLED TEST)
-    // ========================================================================
-    function openGmailGatewayModal() {
-      const modal = document.getElementById('modalGmailGateway');
-      if (modal) modal.classList.add('active');
-      refreshGmailGatewayStatus();
-    }
-
-    function refreshGmailGatewayStatus() {
-      const badge = document.getElementById('gmailStatusBadge');
-      const testBtn = document.getElementById('gmailSendTestBtn');
-      const lastRow = document.getElementById('gmailLastConnectedRow');
-      const lastVal = document.getElementById('gmailLastConnectedVal');
-      const redirInput = document.getElementById('gmailRedirectUriDisplay');
-
-      if (redirInput) {
-        redirInput.value = window.location.origin + '/api/auth/google/callback';
-      }
-
-      if (badge) {
-        badge.innerHTML = '● Checking...';
-        badge.style.background = 'rgba(248, 113, 113, 0.2)';
-        badge.style.color = '#F87171';
-      }
-
-      apiFetch('/api/admin/gmail/status')
-        .then(r => r.json())
-        .then(data => {
-          if (!data.ok) return;
-          if (data.connected) {
-            if (badge) {
-              badge.innerHTML = '● Connected &amp; Authorized';
-              badge.style.background = 'rgba(34, 197, 94, 0.2)';
-              badge.style.color = '#4ADE80';
-            }
-            if (lastRow && lastVal && data.lastConnectedAt) {
-              lastRow.style.display = 'block';
-              lastVal.textContent = new Date(data.lastConnectedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-            }
-            if (testBtn) {
-              testBtn.disabled = false;
-              testBtn.style.opacity = '1';
-              testBtn.style.cursor = 'pointer';
-            }
-          } else {
-            if (badge) {
-              badge.innerHTML = data.hasClientId ? '● OAuth Keys Stored • Authorization Pending' : '● Not Configured';
-              badge.style.background = 'rgba(245, 158, 11, 0.2)';
-              badge.style.color = '#F59E0B';
-            }
-            if (lastRow) lastRow.style.display = 'none';
-          }
-        })
-        .catch(() => {});
-    }
-
-    function copyGmailRedirectUri() {
-      const el = document.getElementById('gmailRedirectUriDisplay');
-      if (!el) return;
-      navigator.clipboard.writeText(el.value).then(() => {
-        showToast("Redirect URI copied to clipboard!", "success");
-      });
-    }
-
-    function saveGmailCredentialsFromUI() {
-      const cId = document.getElementById('gmailClientIdInput')?.value?.trim();
-      const cSec = document.getElementById('gmailClientSecretInput')?.value?.trim();
-      if (!cId) {
-        showToast("Please enter OAuth Client ID from Google Cloud Console.", "error");
-        return;
-      }
-      apiFetch('/api/admin/gmail/configure', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          adminRole: 'ADMIN',
-          clientId: cId,
-          clientSecret: cSec
-        })
-      })
-      .then(r => r.json())
-      .then(data => {
-        if (data.ok) {
-          showToast("OAuth credentials safely saved on backend!", "success");
-          refreshGmailGatewayStatus();
-        } else {
-          showToast(data.error || "Failed to save configuration", "error");
-        }
-      })
-      .catch(() => {
-        showToast("Network error saving configuration", "error");
-      });
-    }
-
-    function initiateGoogleOAuthFlow() {
-      const redirectUri = window.location.origin + '/api/auth/google/callback';
-      const cId = document.getElementById('gmailClientIdInput')?.value?.trim();
-      let queryUrl = '/api/admin/gmail/auth-url?redirectUri=' + encodeURIComponent(redirectUri);
-      if (cId) queryUrl += '&clientId=' + encodeURIComponent(cId);
-
-      apiFetch(queryUrl)
-        .then(r => r.json())
-        .then(data => {
-          if (data.ok && data.authUrl) {
-            window.location.href = data.authUrl;
-          } else {
-            showToast(data.error || "Please enter and save your OAuth Client ID first.", "error");
-          }
-        })
-        .catch(() => {
-          showToast("Network error generating OAuth URL.", "error");
-        });
-    }
-
-    function triggerControlledGmailTestEmail() {
-      const btn = document.getElementById('gmailSendTestBtn');
-      const box = document.getElementById('gmailTestResultBox');
-      if (!btn || !box) return;
-
-      btn.disabled = true;
-      btn.innerHTML = `<span>⏳</span> Transmitting MIME payload via Gmail API...`;
-      box.style.display = 'block';
-      box.innerHTML = `
-        <div style="background: rgba(4, 15, 34, 0.6); border: 1px dashed rgba(217, 164, 65, 0.4); border-radius: 10px; padding: 14px; text-align: center; color: #CBD5E1; font-size: 12px;">
-          ⏳ Sending RFC 2822 base64url MIME message to <strong>admin@bombaynestrealities.com</strong>...
-        </div>
-      `;
-
-      apiFetch('/api/admin/gmail/test-send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminRole: 'ADMIN' })
-      })
-      .then(r => r.json())
-      .then(data => {
-        btn.disabled = false;
-        btn.innerHTML = `<span>🚀</span> Dispatch Single Verification Email to admin@bombaynestrealities.com`;
-
-        if (data.ok && data.result) {
-          const res = data.result;
-          box.innerHTML = `
-            <div style="background: rgba(34, 197, 94, 0.12); border: 1.5px solid #4ADE80; border-radius: 12px; padding: 16px;">
-              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-                <span style="font-size: 20px;">✅</span>
-                <span style="color: #4ADE80; font-weight: 800; font-size: 14px;">Official Gmail API Transmission Successful!</span>
-              </div>
-              <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; color: #CBD5E1;">
-                <tr><td style="color:#94A3B8; padding:3px 0;">Gmail Message ID:</td><td style="font-family:monospace; color:#38BDF8; font-weight:700;">${res.messageId}</td></tr>
-                <tr><td style="color:#94A3B8; padding:3px 0;">Gmail Thread ID:</td><td style="font-family:monospace; color:#E2E8F0;">${res.threadId}</td></tr>
-                <tr><td style="color:#94A3B8; padding:3px 0;">Delivered To:</td><td style="font-weight:700; color:#FFFFFF;">${res.deliveredTo}</td></tr>
-                <tr><td style="color:#94A3B8; padding:3px 0;">Dispatched Timestamp:</td><td style="color:#FFFFFF;">${new Date(res.dispatchedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</td></tr>
-              </table>
-              <div style="background: rgba(4, 15, 34, 0.7); border-radius: 8px; padding: 10px; font-size: 11px; line-height: 1.5; color: #E2E8F0;">
-                📋 <strong>Immediate Verification Instructions:</strong><br>
-                1. Open your Gmail Inbox for <strong>admin@bombaynestrealities.com</strong>.<br>
-                2. Verify the subject: <em>[Bombay Nest Realities] Official Gmail API Verification Test</em>.<br>
-                3. Open your Gmail <strong>Sent</strong> folder to confirm it is logged in Sent messages.<br>
-                4. Confirm receipt in chat so we can safely activate automated employee account &amp; password reset notifications!
-              </div>
-            </div>
-          `;
-          showToast("Single test email transmitted successfully via Gmail API!", "success");
-        } else {
-          box.innerHTML = `
-            <div style="background: rgba(248, 113, 113, 0.15); border: 1px solid #F87171; border-radius: 12px; padding: 14px; font-size: 12px;">
-              <div style="color: #F87171; font-weight: 700; margin-bottom: 6px;">❌ Gmail API Error:</div>
-              <div style="color: #CBD5E1; line-height: 1.4;">${data.error || 'Failed to dispatch email.'}</div>
-              <div style="margin-top: 8px; font-size: 11px; color: #94A3B8;">Please authorize with Google using the button above before sending.</div>
-            </div>
-          `;
-          showToast("Gmail API transmission failed: " + (data.error || 'Check authorization'), "error");
-        }
-      })
-      .catch(err => {
-        btn.disabled = false;
-        btn.innerHTML = `<span>🚀</span> Dispatch Single Verification Email to admin@bombaynestrealities.com`;
-        box.innerHTML = `
-          <div style="background: rgba(248, 113, 113, 0.15); border: 1px solid #F87171; border-radius: 12px; padding: 14px; font-size: 12px; color: #F87171;">
-            Network error: ${err.message}
-          </div>
-        `;
-        showToast("Network error sending test email", "error");
-      });
-    }
-
     function launchStagingSession(role, userObj = null, isFreshLogin = false) {
       currentRole = role;
       hideAuthLoading();
@@ -12888,11 +12588,9 @@ Portal URL: https://preview.realities.bombaynest.com`;
       const addEmpBtn = document.getElementById('teamAdminAddEmpBtn');
       const resetReqBtn = document.getElementById('teamAdminResetReqBtn');
       const inboxBtn = document.getElementById('teamAdminInboxBtn');
-      const gmailBtn = document.getElementById('teamAdminGmailBtn');
       if (addEmpBtn) addEmpBtn.style.display = isAdmin ? 'inline-flex' : 'none';
       if (resetReqBtn) resetReqBtn.style.display = isAdmin ? 'inline-flex' : 'none';
       if (inboxBtn) inboxBtn.style.display = isAdmin ? 'inline-flex' : 'none';
-      if (gmailBtn) gmailBtn.style.display = isAdmin ? 'inline-flex' : 'none';
 
       const visible = getVisibleTeamMembers();
       const showCheckboxes = (canUserBulkDelete() && teamSelectionMode);
@@ -17348,12 +17046,6 @@ Contact: +91 98200 18559 Direct Owner`;
           email: active.email || (active.role === 'admin' ? 'anilrealities@gmail.com' : undefined)
         });
 
-        if (window.location.search.includes('gmail=connected')) {
-          setTimeout(function() {
-            showToast("🎉 Official Gmail API Connected Successfully!", "success");
-            if (typeof openGmailGatewayModal === 'function') openGmailGatewayModal();
-          }, 400);
-        }
       } catch (err) {
         console.error("Session restore error caught safely:", err);
         showLoginScreen();
