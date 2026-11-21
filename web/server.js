@@ -10,7 +10,6 @@ const WEB_DIR = path.resolve(__dirname);
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
-const titanEmailService = require('./titan_email_service.js');
 const brevoEmailService = require('./brevo_email_service.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
@@ -1034,7 +1033,6 @@ verifyButton.addEventListener('click',async()=>{
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
       const accounts = authStore.loadAccounts();
       const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
-      const titan = titanEmailService.getStatus();
       const brevo = brevoEmailService.getStatus();
       res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
       res.end(JSON.stringify({
@@ -1043,9 +1041,8 @@ verifyButton.addEventListener('click',async()=>{
         adminAccountVerified: !!admin,
         adminPasswordHashPresent: !!(admin && admin.passwordHash),
         mailProviders: {
-          titanConfigured: !!titan.configured,
           brevoConfigured: !!brevo.configured,
-          selected: titan.configured ? 'TITAN_SMTP' : (brevo.configured ? 'BREVO' : 'NONE')
+          selected: brevo.configured ? 'BREVO' : 'NONE'
         },
         otpActive: !!(global.__bnrRootAdminRecovery && Date.now() <= global.__bnrRootAdminRecovery.expiresAt),
         otpExpiresAt: global.__bnrRootAdminRecovery && Date.now() <= global.__bnrRootAdminRecovery.expiresAt ? new Date(global.__bnrRootAdminRecovery.expiresAt).toISOString() : null
@@ -1230,41 +1227,6 @@ verifyButton.addEventListener('click',async()=>{
         .catch(err => {
           global.__bnrBrevoTestUsed = false;
           console.warn('Temporary Brevo HTTPS verification failed:', err.message);
-          res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: false, error: err.message }));
-        });
-      return;
-    }
-
-    // TEMPORARY DEVELOPMENT-ONLY TITAN SMTP VERIFICATION (single-use token; fixed recipient)
-    if (pathname === '/titan-email-check' && req.method === 'GET') {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
-      res.end(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Titan Email Check</title><style>body{font-family:Arial,sans-serif;background:#071f43;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px;box-sizing:border-box}.panel{width:min(440px,100%);background:#102d55;border:1px solid #d9a441;border-radius:18px;padding:24px;box-sizing:border-box}h2{color:#f3c66a}input,button{width:100%;box-sizing:border-box;padding:14px;border-radius:10px;margin-top:12px;font-size:16px}input{border:1px solid #d9a441}button{background:#d9a441;border:0;font-weight:bold;color:#071f43}#result{white-space:pre-wrap;line-height:1.5}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p>One-time Titan SMTP verification. This sends one test email only to the configured BNR mailbox. It does not reset any password.</p><input id="token" type="password" autocomplete="off" placeholder="One-time verification code"><button id="send">Send test email</button><p id="result" role="status"></p></main><script>document.getElementById('send').addEventListener('click',async()=>{const b=document.getElementById('send'),r=document.getElementById('result'),t=document.getElementById('token').value;b.disabled=true;r.textContent='Sending…';try{const x=await fetch('/api/dev/titan-email-test',{method:'POST',headers:{'X-BNR-Test-Token':t}});const j=await x.json();r.textContent=j.message||j.error||'Request failed';}catch(e){r.textContent='Could not reach the test service.';} });</script></body></html>`);
-      return;
-    }
-
-    if (pathname === '/api/dev/titan-email-test' && req.method === 'POST') {
-      const expected = String(process.env.BNR_TITAN_TEST_TOKEN || '');
-      const supplied = String(req.headers['x-bnr-test-token'] || '');
-      if (!expected || supplied.length !== expected.length || supplied !== expected) {
-        res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify({ ok: false, error: 'Invalid or expired verification code.' }));
-        return;
-      }
-      if (global.__bnrTitanTestUsed) {
-        res.writeHead(410, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify({ ok: false, error: 'This one-time test has already been used.' }));
-        return;
-      }
-      global.__bnrTitanTestUsed = true;
-      titanEmailService.sendTestEmail()
-        .then(result => {
-          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, message: 'SMTP server accepted the test email for the configured BNR mailbox. Please check Inbox and Spam.', result }));
-        })
-        .catch(err => {
-          global.__bnrTitanTestUsed = false;
-          console.warn('Temporary Titan SMTP verification failed:', err.message);
           res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: err.message }));
         });
