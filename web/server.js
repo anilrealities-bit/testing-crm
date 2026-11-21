@@ -1038,7 +1038,7 @@ const server = http.createServer((req, res) => {
             res.writeHead(410, {'Content-Type':'application/json','Cache-Control':'no-store'});
             res.end(JSON.stringify({ok:false,message:'OTP expired or unavailable. Request a new OTP.'})); return;
           }
-          if (!/^\\d{6}$/.test(otp) || newPassword.length < 12 || newPassword.length > 128) {
+          if (!/^\d{6}$/.test(otp) || newPassword.length < 12 || newPassword.length > 128) {
             res.writeHead(400, {'Content-Type':'application/json','Cache-Control':'no-store'});
             res.end(JSON.stringify({ok:false,message:'Enter the 6-digit OTP and a password between 12 and 128 characters.'})); return;
           }
