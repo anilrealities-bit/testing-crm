@@ -1074,7 +1074,7 @@ verifyButton.addEventListener('click',async()=>{
         text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
       };
       // DEVELOPMENT uses one transactional email provider consistently: Brevo.
-      // Titan remains available only for controlled diagnostics until final cleanup.
+      // Brevo is the sole transactional email provider in Development.
       const mailProvider = 'BREVO';
       const mailPromise = brevoEmailService.sendEmail(recoveryEmail);
       mailPromise.then(() => {
@@ -1228,37 +1228,6 @@ verifyButton.addEventListener('click',async()=>{
           global.__bnrBrevoTestUsed = false;
           console.warn('Temporary Brevo HTTPS verification failed:', err.message);
           res.writeHead(502, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: false, error: err.message }));
-        });
-      return;
-    }
-
-    // ========================================================================
-    // TITAN SMTP STATUS & CONTROLLED TEST EMAIL (ROOT ADMIN ONLY)
-    // ========================================================================
-    if (pathname === '/api/admin/titan-email/status' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: true, ...titanEmailService.getStatus() }));
-      return;
-    }
-
-    if (pathname === '/api/admin/titan-email/test-send' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      titanEmailService.sendTestEmail()
-        .then(result => {
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({
-            ok: true,
-            result,
-            message: 'Titan SMTP accepted the controlled test email for ' + titanEmailService.SENDER_EMAIL + '. Check Inbox and Spam.'
-          }));
-        })
-        .catch(err => {
-          console.warn('Titan SMTP test failed:', err.message);
-          res.writeHead(502, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: false, error: err.message }));
         });
       return;
