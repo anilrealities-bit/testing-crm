@@ -1359,6 +1359,8 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
+      const adminSession = requireAdminSession(req, res);
+      if (!adminSession) return;
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => {
@@ -1375,31 +1377,35 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
-          const adminEmail = authStore.ADMIN_EMAIL;
-          const mailResults = await Promise.allSettled([
-            brevoEmailService.sendEmail({
-              to: adminEmail,
-              subject: `[Bombay Nest Realities] New Employee Registration: ${result.employee.name} (${result.employee.id})`,
-              text: `A new employee has registered for Bombay Nest Realities CRM.\n\nEmployee Name: ${result.employee.name}\nEmployee ID: ${result.employee.id}\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\nRegistered Email: ${result.employee.email}\nMobile: ${result.employee.phone}\nTemporary Password: ${result.temporaryPassword}\nValidity: 72 hours; mandatory permanent password change on first login.\n\nPlease securely share the temporary password with the employee.`
-            }),
-            brevoEmailService.sendEmail({
-              to: result.employee.email,
-              subject: `[Bombay Nest Realities] Your Employee Login Credentials (${result.employee.id})`,
-              text: `Namaste ${result.employee.name},\n\nYour Bombay Nest Realities CRM account is created.\nEmployee ID: ${result.employee.id}\nTemporary Password: ${result.temporaryPassword}\nRole: ${result.employee.role}\nValid for 72 hours. On first login, you must set a permanent password before accessing CRM.\n\nPlease keep your credentials confidential.\nBombay Nest Realities`
-            })
-          ]);
-          result.emailDispatch = {
-            admin: mailResults[0].status === 'fulfilled' ? 'SENT' : 'FAILED',
-            employee: mailResults[1].status === 'fulfilled' ? 'SENT' : 'FAILED',
-            errors: mailResults.filter(x => x.status === 'rejected').map(x => x.reason?.message || 'SMTP send failed')
-          };
-          if (result.emailDispatch.admin === 'FAILED') console.warn('Admin registration email failed:', result.emailDispatch.errors[0]);
-          if (result.emailDispatch.employee === 'FAILED') console.warn('Employee credential email failed:', result.emailDispatch.errors.at(-1));
+          try {
+            await brevoEmailService.sendEmail({
+              to: authStore.ADMIN_EMAIL,
+              subject: `[Bombay Nest Realities] New Employee Credentials: ${result.employee.name} (${result.employee.id})`,
+              text: `A new employee account has been created for Bombay Nest Realities CRM.\\n\\nEmployee Name: ${result.employee.name}\\nEmployee ID: ${result.employee.id}\\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\\nRegistered Email: ${result.employee.email}\\nMobile: ${result.employee.phone}\\nTemporary Password: ${result.temporaryPassword}\\nValidity: 72 hours. The employee must set a permanent password on first login.\\n\\nPlease securely share the temporary password with the employee.`
+            });
+          } catch (mailError) {
+            const rollback = authStore.rollbackNewEmployeeAccount(result.employee.id, result.employee.email);
+            console.warn('Employee credential email failed; account rollback:', rollback.success ? 'completed' : 'failed');
+            res.writeHead(502, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED',
+              error: rollback.success
+                ? 'Email delivery could not be confirmed. No employee account was retained. Please try again.'
+                : 'Email failed and automatic account rollback needs Admin attention. Do not retry until the account list is checked.'
+            }));
+            return;
+          }
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, ...result }));
+          res.end(JSON.stringify({
+            ok: true,
+            employee: result.employee,
+            emailDispatch: { admin: 'ACCEPTED_BY_BREVO' },
+            message: 'Employee created and credentials accepted by the Admin email provider.'
+          }));
         } catch (err) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: false, error: err.message }));
+          res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to create employee account.' }));
         }
       });
       return;
