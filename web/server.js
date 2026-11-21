@@ -1031,6 +1031,29 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/dev/root-admin-recovery/health' && req.method === 'GET') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
+      const accounts = authStore.loadAccounts();
+      const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
+      const titan = titanEmailService.getStatus();
+      const brevo = brevoEmailService.getStatus();
+      res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
+      res.end(JSON.stringify({
+        ok: true,
+        environment: 'DEVELOPMENT',
+        adminAccountVerified: !!admin,
+        adminPasswordHashPresent: !!(admin && admin.passwordHash),
+        mailProviders: {
+          titanConfigured: !!titan.configured,
+          brevoConfigured: !!brevo.configured,
+          selected: titan.configured ? 'TITAN_SMTP' : (brevo.configured ? 'BREVO' : 'NONE')
+        },
+        otpActive: !!(global.__bnrRootAdminRecovery && Date.now() <= global.__bnrRootAdminRecovery.expiresAt),
+        otpExpiresAt: global.__bnrRootAdminRecovery && Date.now() <= global.__bnrRootAdminRecovery.expiresAt ? new Date(global.__bnrRootAdminRecovery.expiresAt).toISOString() : null
+      }));
+      return;
+    }
+
     if (pathname === '/api/dev/root-admin-recovery/request' && req.method === 'POST') {
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end(JSON.stringify({ok:false})); return; }
       const now = Date.now();
@@ -1049,18 +1072,23 @@ verifyButton.addEventListener('click',async()=>{
       const salt = crypto.randomBytes(16).toString('hex');
       const otpHash = crypto.createHash('sha256').update(salt + ':' + otp).digest('hex');
       global.__bnrRootAdminRecovery = { salt, otpHash, expiresAt: now + 10*60*1000, attempts: 0, lastSentAt: now };
-      brevoEmailService.sendEmail({
+      const recoveryEmail = {
         to: 'admin@bombaynestrealities.com',
         subject: '[Bombay Nest Realities] Root Admin Recovery OTP',
         text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
-      }).then(() => {
+      };
+      const mailProvider = titanEmailService.getStatus().configured ? 'TITAN_SMTP' : 'BREVO';
+      const mailPromise = mailProvider === 'TITAN_SMTP'
+        ? titanEmailService.smtpSend(recoveryEmail)
+        : brevoEmailService.sendEmail(recoveryEmail);
+      mailPromise.then(() => {
         res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
-        res.end(JSON.stringify({ok:true,message:'OTP sent to admin@bombaynestrealities.com. Check Inbox and Spam. The OTP expires in 10 minutes.'}));
+        res.end(JSON.stringify({ok:true,message:'OTP email accepted by ' + mailProvider + ' for admin@bombaynestrealities.com. Check Inbox and Spam. The OTP expires in 10 minutes.',provider:mailProvider}));
       }).catch(e => {
         global.__bnrRootAdminRecovery = null;
-        console.warn('Root Admin recovery OTP email failed:', e.message);
+        console.warn('Root Admin recovery OTP email failed via ' + mailProvider + ':', e.message);
         res.writeHead(502, {'Content-Type':'application/json','Cache-Control':'no-store'});
-        res.end(JSON.stringify({ok:false,message:'OTP email could not be sent. No password or account data was changed.'}));
+        res.end(JSON.stringify({ok:false,message:'OTP email could not be sent through ' + mailProvider + '. No password or account data was changed. Check DEVELOPMENT email configuration.'}));
       });
       return;
     }
@@ -1111,11 +1139,15 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ok:false,message:'Password could not be saved. Existing credential remains unchanged.'})); return;
           }
           global.__bnrRootAdminRecovery = null;
-          brevoEmailService.sendEmail({
+          const confirmationEmail = {
             to: 'admin@bombaynestrealities.com',
             subject: '[Bombay Nest Realities] Root Admin Password Changed',
             text: 'The Root Admin password for BNR DEVELOPMENT was changed successfully after email OTP verification. If this was not you, secure the mailbox and contact the system administrator.'
-          }).catch(e => console.warn('Root Admin recovery confirmation email failed:', e.message));
+          };
+          const confirmationSend = titanEmailService.getStatus().configured
+            ? titanEmailService.smtpSend(confirmationEmail)
+            : brevoEmailService.sendEmail(confirmationEmail);
+          confirmationSend.catch(e => console.warn('Root Admin recovery confirmation email failed:', e.message));
           res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
           res.end(JSON.stringify({ok:true,message:'Root Admin DEVELOPMENT password updated successfully. You can now sign in with User ID BNR-ADM-001 and your new password.'}));
         } catch (e) {
