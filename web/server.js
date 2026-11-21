@@ -1077,10 +1077,10 @@ verifyButton.addEventListener('click',async()=>{
         subject: '[Bombay Nest Realities] Root Admin Recovery OTP',
         text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
       };
-      const mailProvider = titanEmailService.getStatus().configured ? 'TITAN_SMTP' : 'BREVO';
-      const mailPromise = mailProvider === 'TITAN_SMTP'
-        ? titanEmailService.smtpSend(recoveryEmail)
-        : brevoEmailService.sendEmail(recoveryEmail);
+      // DEVELOPMENT uses one transactional email provider consistently: Brevo.
+      // Titan remains available only for controlled diagnostics until final cleanup.
+      const mailProvider = 'BREVO';
+      const mailPromise = brevoEmailService.sendEmail(recoveryEmail);
       mailPromise.then(() => {
         res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
         res.end(JSON.stringify({ok:true,message:'OTP email accepted by ' + mailProvider + ' for admin@bombaynestrealities.com. Check Inbox and Spam. The OTP expires in 10 minutes.',provider:mailProvider}));
@@ -1144,9 +1144,8 @@ verifyButton.addEventListener('click',async()=>{
             subject: '[Bombay Nest Realities] Root Admin Password Changed',
             text: 'The Root Admin password for BNR DEVELOPMENT was changed successfully after email OTP verification. If this was not you, secure the mailbox and contact the system administrator.'
           };
-          const confirmationSend = titanEmailService.getStatus().configured
-            ? titanEmailService.smtpSend(confirmationEmail)
-            : brevoEmailService.sendEmail(confirmationEmail);
+          // Keep Root Admin recovery confirmation on the same Brevo transport.
+          const confirmationSend = brevoEmailService.sendEmail(confirmationEmail);
           confirmationSend.catch(e => console.warn('Root Admin recovery confirmation email failed:', e.message));
           res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
           res.end(JSON.stringify({ok:true,message:'Root Admin DEVELOPMENT password updated successfully. You can now sign in with User ID BNR-ADM-001 and your new password.'}));
