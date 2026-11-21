@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
+const crypto = require('crypto');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -979,6 +980,110 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+
+    // ROOT ADMIN EMAIL-OTP RECOVERY — DEVELOPMENT ONLY
+    if (pathname === '/root-admin-recovery' && req.method === 'GET') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Root Admin Recovery</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#07152e;color:#fff;min-height:100vh;display:grid;place-items:center;margin:0;padding:20px}.panel{width:min(460px,100%);background:#102b50;border:1px solid #d9a441;border-radius:18px;padding:24px}h2{color:#f3c66a;margin-top:0}p{line-height:1.5;color:#dbe5f3}input,button{width:100%;padding:14px;margin-top:12px;border-radius:10px;font-size:16px}input{background:#fff;color:#111;border:1px solid #d9a441}button{background:#d9a441;color:#07152e;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}#result{white-space:pre-wrap;min-height:24px;margin-top:16px}.note{font-size:13px;color:#b8c7da}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p><b>Root Admin password recovery</b><br>Development preview only. A one-time code will be sent to the registered admin mailbox. No employee or inventory data will be changed.</p><button id="send" type="button">Send OTP to admin mailbox</button><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit email OTP"><input id="pw" type="password" autocomplete="new-password" placeholder="New password (minimum 12 characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Confirm new password"><button id="verify" type="button">Verify OTP & set new password</button><p class="note">OTP expires in 10 minutes and allows up to 5 attempts. Choose a unique password and save it securely.</p><p id="result" role="status"></p></main><script>const result=document.getElementById('result');document.getElementById('send').onclick=async()=>{const b=document.getElementById('send');b.disabled=true;result.textContent='Sending OTP…';try{const r=await fetch('/api/dev/root-admin-recovery/request',{method:'POST'});const j=await r.json();result.textContent=j.message||'Request failed.';}catch(e){result.textContent='Could not reach recovery service.';}finally{b.disabled=false;}};document.getElementById('verify').onclick=async()=>{const b=document.getElementById('verify'),otp=document.getElementById('otp').value.trim(),p=document.getElementById('pw').value,p2=document.getElementById('pw2').value;if(p!==p2){result.textContent='Passwords do not match.';return;}b.disabled=true;result.textContent='Verifying OTP…';try{const r=await fetch('/api/dev/root-admin-recovery/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({otp,newPassword:p})});const j=await r.json();result.textContent=j.message||j.error||'Recovery failed.';if(j.ok){document.getElementById('otp').value='';document.getElementById('pw').value='';document.getElementById('pw2').value='';}}catch(e){result.textContent='Could not reach recovery service.';}finally{b.disabled=false;}};</script></body></html>`);
+      return;
+    }
+
+    if (pathname === '/api/dev/root-admin-recovery/request' && req.method === 'POST') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end(JSON.stringify({ok:false})); return; }
+      const now = Date.now();
+      const prior = global.__bnrRootAdminRecovery;
+      if (prior && now - prior.lastSentAt < 60000) {
+        res.writeHead(429, {'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:false,message:'Please wait 60 seconds before requesting another OTP.'})); return;
+      }
+      const accounts = authStore.loadAccounts();
+      const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE');
+      if (!admin || String(admin.email).toLowerCase() !== 'admin@bombaynestrealities.com') {
+        res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:false,message:'Registered Root Admin account could not be verified. No change made.'})); return;
+      }
+      const otp = String(crypto.randomInt(100000, 1000000));
+      const salt = crypto.randomBytes(16).toString('hex');
+      const otpHash = crypto.createHash('sha256').update(salt + ':' + otp).digest('hex');
+      try {
+        await brevoEmailService.sendEmail({
+          to: 'admin@bombaynestrealities.com',
+          subject: '[Bombay Nest Realities] Root Admin Recovery OTP',
+          text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
+        });
+        global.__bnrRootAdminRecovery = { salt, otpHash, expiresAt: now + 10*60*1000, attempts: 0, lastSentAt: now };
+        res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:true,message:'OTP sent to admin@bombaynestrealities.com. Check Inbox and Spam. The OTP expires in 10 minutes.'}));
+      } catch (e) {
+        global.__bnrRootAdminRecovery = null;
+        console.warn('Root Admin recovery OTP email failed:', e.message);
+        res.writeHead(502, {'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:false,message:'OTP email could not be sent. No password or account data was changed.'}));
+      }
+      return;
+    }
+
+    if (pathname === '/api/dev/root-admin-recovery/complete' && req.method === 'POST') {
+      if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end(JSON.stringify({ok:false})); return; }
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 5000) req.destroy(); });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const otp = String(payload.otp || '').trim();
+          const newPassword = String(payload.newPassword || '');
+          const state = global.__bnrRootAdminRecovery;
+          if (!state || Date.now() > state.expiresAt || state.attempts >= 5) {
+            global.__bnrRootAdminRecovery = null;
+            res.writeHead(410, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'OTP expired or unavailable. Request a new OTP.'})); return;
+          }
+          if (!/^\\d{6}$/.test(otp) || newPassword.length < 12 || newPassword.length > 128) {
+            res.writeHead(400, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'Enter the 6-digit OTP and a password between 12 and 128 characters.'})); return;
+          }
+          const suppliedHash = crypto.createHash('sha256').update(state.salt + ':' + otp).digest();
+          const expectedHash = Buffer.from(state.otpHash, 'hex');
+          if (!crypto.timingSafeEqual(suppliedHash, expectedHash)) {
+            state.attempts += 1;
+            res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'OTP is incorrect. Remaining attempts: ' + Math.max(0, 5-state.attempts)})); return;
+          }
+          const accounts = authStore.loadAccounts();
+          const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
+          if (!admin) {
+            global.__bnrRootAdminRecovery = null;
+            res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'Root Admin account verification failed. No change made.'})); return;
+          }
+          const old = {passwordHash:admin.passwordHash,temporaryPasswordHash:admin.temporaryPasswordHash,tempPasswordExpiresAt:admin.tempPasswordExpiresAt,mustChangePassword:admin.mustChangePassword,updatedAt:admin.updatedAt};
+          admin.passwordHash = authStore.hashPassword(newPassword);
+          admin.temporaryPasswordHash = null;
+          admin.tempPasswordExpiresAt = null;
+          admin.mustChangePassword = false;
+          admin.updatedAt = new Date().toISOString();
+          if (!authStore.saveAccounts(accounts)) {
+            Object.assign(admin, old);
+            global.__bnrRootAdminRecovery = null;
+            res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'Password could not be saved. Existing credential remains unchanged.'})); return;
+          }
+          global.__bnrRootAdminRecovery = null;
+          brevoEmailService.sendEmail({
+            to: 'admin@bombaynestrealities.com',
+            subject: '[Bombay Nest Realities] Root Admin Password Changed',
+            text: 'The Root Admin password for BNR DEVELOPMENT was changed successfully after email OTP verification. If this was not you, secure the mailbox and contact the system administrator.'
+          }).catch(e => console.warn('Root Admin recovery confirmation email failed:', e.message));
+          res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
+          res.end(JSON.stringify({ok:true,message:'Root Admin DEVELOPMENT password updated successfully. You can now sign in with User ID BNR-ADM-001 and your new password.'}));
+        } catch (e) {
+          res.writeHead(400, {'Content-Type':'application/json','Cache-Control':'no-store'});
+          res.end(JSON.stringify({ok:false,message:'Invalid recovery request. No password was changed.'}));
+        }
+      });
+      return;
+    }
 
     // DEVELOPMENT-ONLY BREVO ACCOUNT AUTH CHECK (no email is sent)
     if (pathname === '/brevo-account-check' && req.method === 'GET') {
