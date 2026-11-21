@@ -10,7 +10,6 @@ const WEB_DIR = path.resolve(__dirname);
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
-const gmailService = require('./gmail_service.js');
 const titanEmailService = require('./titan_email_service.js');
 const brevoEmailService = require('./brevo_email_service.js');
 
@@ -1335,199 +1334,6 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     // ========================================================================
-    // GMAIL API OAUTH 2.0 & CONTROLLED TEST EMAIL ENDPOINTS
-    // ========================================================================
-    if (pathname === '/api/admin/gmail/status' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      const cfg = gmailService.loadGmailConfig();
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({
-        ok: true,
-        connected: !!cfg.refreshToken,
-        connectedEmail: cfg.connectedEmail,
-        lastConnectedAt: cfg.lastConnectedAt,
-        hasClientId: !!cfg.clientId,
-        hasClientSecret: !!cfg.clientSecret,
-        scope: gmailService.GMAIL_SEND_SCOPE,
-        senderEmail: gmailService.SENDER_EMAIL
-      }));
-      return;
-    }
-
-    if (pathname === '/api/admin/gmail/configure' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        try {
-          const payload = JSON.parse(body || '{}');
-          const updates = {};
-          if (payload.clientId) updates.clientId = String(payload.clientId).trim();
-          if (payload.clientSecret) updates.clientSecret = String(payload.clientSecret).trim();
-          if (payload.refreshToken) updates.refreshToken = String(payload.refreshToken).trim();
-          gmailService.saveGmailConfig(updates);
-
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, message: 'Gmail OAuth configuration safely stored on backend.' }));
-        } catch (e) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: false, error: e.message }));
-        }
-      });
-      return;
-    }
-
-    if (pathname === '/api/admin/gmail/auth-url' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      try {
-        const host = req.headers.host || 'localhost:3000';
-        const protocol = req.headers['x-forwarded-proto'] || (host.includes('run.app') ? 'https' : 'http');
-        const defaultRedirectUri = (process.env.APP_URL && !host.includes('localhost'))
-          ? `${process.env.APP_URL}/api/auth/google/callback`
-          : `${protocol}://${host}/api/auth/google/callback`;
-        const redirectUri = parsedUrl.query?.redirectUri || defaultRedirectUri;
-        const clientIdParam = parsedUrl.query?.clientId || null;
-
-        const authUrl = gmailService.getAuthUrl(redirectUri, clientIdParam);
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: true, authUrl, redirectUri }));
-      } catch (e) {
-        res.writeHead(400, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: e.message }));
-      }
-      return;
-    }
-
-    if (pathname === '/api/auth/google/callback' && req.method === 'GET') {
-      const code = parsedUrl.query?.code;
-      const error = parsedUrl.query?.error;
-
-      if (error) {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(`
-          <!DOCTYPE html>
-          <html><head><title>Gmail Auth Notice</title></head>
-          <body style="font-family:-apple-system, sans-serif; background:#071F43; color:#fff; text-align:center; padding:50px 20px;">
-            <div style="max-width:500px; margin:0 auto; background:#0B2553; border:1px solid #F87171; border-radius:16px; padding:30px;">
-              <div style="font-size:36px;">⚠️</div>
-              <h2 style="color:#F87171; margin:10px 0;">Google Authorization Cancelled / Error</h2>
-              <p style="color:#CBD5E1; font-size:14px; line-height:1.5;">${error}</p>
-              <a href="/" style="display:inline-block; margin-top:16px; padding:10px 20px; background:#D9A441; color:#040F22; font-weight:bold; border-radius:8px; text-decoration:none;">← Return to CRM Dashboard</a>
-            </div>
-          </body></html>
-        `);
-        return;
-      }
-
-      if (!code) {
-        res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('Missing authorization code.');
-        return;
-      }
-
-      const host = req.headers.host || 'localhost:3000';
-      const protocol = req.headers['x-forwarded-proto'] || (host.includes('run.app') ? 'https' : 'http');
-      const redirectUri = (process.env.APP_URL && !host.includes('localhost'))
-        ? `${process.env.APP_URL}/api/auth/google/callback`
-        : `${protocol}://${host}/api/auth/google/callback`;
-
-      gmailService.exchangeCodeForTokens(code, redirectUri)
-        .then(() => {
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(`
-            <!DOCTYPE html>
-            <html><head><title>Gmail Connected</title>
-            <meta http-equiv="refresh" content="3;url=/?gmail=connected&openModal=gmailGateway">
-            </head>
-            <body style="font-family:-apple-system, sans-serif; background:#071F43; color:#fff; text-align:center; padding:50px 20px;">
-              <div style="max-width:520px; margin:0 auto; background:#0B2553; border:1.5px solid #D9A441; border-radius:18px; padding:32px; box-shadow:0 20px 50px rgba(0,0,0,0.8);">
-                <div style="font-size:40px; margin-bottom:8px;">🎉</div>
-                <h2 style="color:#4ADE80; margin:10px 0; font-size:20px;">Gmail API Connected Successfully!</h2>
-                <p style="color:#CBD5E1; font-size:14px; line-height:1.6; margin:12px 0;">
-                  Authorized account: <strong style="color:#F3C66A;">${gmailService.SENDER_EMAIL}</strong><br>
-                  Requested Scope: <code style="color:#38BDF8; background:rgba(56,189,248,0.1); padding:2px 6px; border-radius:4px;">gmail.send</code> (Send-only)
-                </p>
-                <div style="margin:20px 0; padding:12px; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:10px; font-size:12px; color:#4ADE80;">
-                  ✓ Refresh token safely encrypted on backend server.<br>
-                  ✓ Ready to trigger controlled single test email.
-                </div>
-                <a href="/?gmail=connected&openModal=gmailGateway" style="display:inline-block; padding:12px 26px; background:#D9A441; color:#040F22; font-weight:800; border-radius:10px; text-decoration:none; font-size:14px;">
-                  Open CRM &amp; Send Single Test Email →
-                </a>
-              </div>
-            </body></html>
-          `);
-        })
-        .catch(err => {
-          res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8' });
-          res.end(`
-            <!DOCTYPE html>
-            <html><head><title>Token Exchange Failed</title></head>
-            <body style="font-family:-apple-system, sans-serif; background:#071F43; color:#fff; text-align:center; padding:50px 20px;">
-              <div style="max-width:500px; margin:0 auto; background:#0B2553; border:1px solid #F87171; border-radius:16px; padding:30px;">
-                <div style="font-size:36px;">❌</div>
-                <h2 style="color:#F87171; margin:10px 0;">Token Exchange Failed</h2>
-                <p style="color:#CBD5E1; font-size:13px; line-height:1.5;">${err.message}</p>
-                <a href="/" style="display:inline-block; margin-top:16px; padding:10px 20px; background:#D9A441; color:#040F22; font-weight:bold; border-radius:8px; text-decoration:none;">← Return to CRM Dashboard</a>
-              </div>
-            </body></html>
-          `);
-        });
-      return;
-    }
-
-    if (pathname === '/api/admin/gmail/test-send' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
-      if (!adminSess) return;
-      let body = '';
-      req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
-        gmailService.sendTestVerificationEmail()
-          .then(result => {
-            try {
-              const inboxPath = path.resolve(__dirname, 'admin_email_inbox.json');
-              let inboxList = [];
-              if (fs.existsSync(inboxPath)) {
-                inboxList = JSON.parse(fs.readFileSync(inboxPath, 'utf8') || '[]');
-              }
-              inboxList.unshift({
-                id: 'email_test_' + Date.now(),
-                timestamp: new Date().toISOString(),
-                sentTo: gmailService.SENDER_EMAIL,
-                subject: `[Gmail API Verified] Single Test Verification Email`,
-                body: `Controlled Test Email successfully delivered via official Gmail API (gmail.send) to ${gmailService.SENDER_EMAIL}.\nMessage ID: ${result.messageId}\nThread ID: ${result.threadId}\nDispatched At: ${result.dispatchedAt}\nStatus: DELIVERED TO INBOX & SENT FOLDER`,
-                status: 'DELIVERED_VIA_GMAIL_API',
-                messageId: result.messageId,
-                threadId: result.threadId
-              });
-              fs.writeFileSync(inboxPath, JSON.stringify(inboxList.slice(0, 100), null, 2), 'utf8');
-            } catch (e) {
-              console.warn('Could not write to admin_email_inbox.json:', e.message);
-            }
-
-            res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-              ok: true,
-              result,
-              message: `Official test email transmitted via Gmail API to ${gmailService.SENDER_EMAIL}. Message ID: ${result.messageId}. Please inspect your Inbox and Sent folder.`
-            }));
-          })
-          .catch(err => {
-            res.writeHead(500, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-              ok: false,
-              error: err.message,
-              details: err.response || null
-            }));
-          });
-      });
-      return;
-    }
-
-    // ========================================================================
     // AUTHENTICATION & ADMIN-CONTROLLED CREDENTIALS MANAGEMENT (PHASES 2 - 6)
     // ========================================================================
     if (pathname === '/api/auth/login' && req.method === 'POST') {
@@ -2449,7 +2255,7 @@ verifyButton.addEventListener('click',async()=>{
       const relativeRequestPath = pathname.replace(/^\/+/, '');
       const directFile = path.resolve(WEB_DIR, relativeRequestPath);
       const webRoot = path.resolve(WEB_DIR) + path.sep;
-      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|gmail_oauth_config)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
+      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
       if (!directFile.startsWith(webRoot) || blockedPrivateFile) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); res.end('Not Found'); return; }
       if (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
         const ext = path.extname(directFile).toLowerCase();
