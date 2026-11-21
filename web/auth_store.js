@@ -130,6 +130,20 @@ function saveAccounts(accounts) {
   return writeJsonAtomically(STORE_PATH, accounts, 'employee_accounts_store.json');
 }
 
+function rollbackNewEmployeeAccount(employeeId, employeeEmail) {
+  const accounts = loadAccounts();
+  const target = accounts.find(a =>
+    a.id === String(employeeId) &&
+    a.email === String(employeeEmail).trim().toLowerCase() &&
+    (a.role === 'MANAGER' || a.role === 'SALES_AGENT') &&
+    a.createdBy === 'BNR-ADM-001'
+  );
+  if (!target) return { success: false, error: 'New employee record could not be safely identified for rollback.' };
+  const next = accounts.filter(a => a !== target);
+  if (!saveAccounts(next)) return { success: false, error: 'Could not roll back the unsent employee account.' };
+  return { success: true };
+}
+
 function loadResetRequests() {
   try {
     if (fs.existsSync(RESETS_PATH)) {
@@ -306,35 +320,8 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }) {
     return { success: false, error: 'Account could not be saved securely. No credentials were issued; please retry.' };
   }
 
-  // Phase 3: Send notification to Admin's registered email
-  const emailPayload = {
-    type: 'NEW_EMPLOYEE_CREDENTIALS',
-    subject: `[Bombay Nest Realities] New Employee Account Created: ${newAccount.name} (${newAccount.id})`,
-    body: `
-Dear Admin (Anil Patil),
-
-A new employee account has been successfully created in the Bombay Nest Realities CRM:
-
-• Employee Name: ${newAccount.name}
-• User ID: ${newAccount.id}
-• Assigned Role: ${newAccount.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}
-• Registered Email: ${newAccount.email}
-• Registered Mobile: ${newAccount.phone}
-• Temporary Password: ${temporaryPassword}
-• Temporary Password Expiry: 72 Hours (Mandatory change on first login)
-
-Please securely share these credentials with the employee.
-
-Regards,
-Bombay Nest Realities Security Dispatch
-Worli Sea Face, South Mumbai
-    `.trim(),
-    employeeId: newAccount.id,
-    employeeName: newAccount.name
-  };
-
-  recordAdminEmailNotification(emailPayload);
-
+  // Temporary credentials are dispatched only by the authenticated server route.
+  // Never store plaintext passwords in the local CRM Admin Inbox.
   return {
     success: true,
     employee: {
@@ -629,6 +616,7 @@ module.exports = {
   saveAccounts,
   authenticateUser,
   createEmployeeAccount,
+  rollbackNewEmployeeAccount,
   changePassword,
   requestPasswordReset,
   reviewResetRequest,
