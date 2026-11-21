@@ -1006,21 +1006,20 @@ const server = http.createServer((req, res) => {
       const otp = String(crypto.randomInt(100000, 1000000));
       const salt = crypto.randomBytes(16).toString('hex');
       const otpHash = crypto.createHash('sha256').update(salt + ':' + otp).digest('hex');
-      try {
-        await brevoEmailService.sendEmail({
-          to: 'admin@bombaynestrealities.com',
-          subject: '[Bombay Nest Realities] Root Admin Recovery OTP',
-          text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
-        });
-        global.__bnrRootAdminRecovery = { salt, otpHash, expiresAt: now + 10*60*1000, attempts: 0, lastSentAt: now };
+      global.__bnrRootAdminRecovery = { salt, otpHash, expiresAt: now + 10*60*1000, attempts: 0, lastSentAt: now };
+      brevoEmailService.sendEmail({
+        to: 'admin@bombaynestrealities.com',
+        subject: '[Bombay Nest Realities] Root Admin Recovery OTP',
+        text: 'Your BNR DEVELOPMENT Root Admin recovery code is: ' + otp + '\\n\\nIt expires in 10 minutes and can be used for up to 5 attempts. If you did not request this, ignore this email. No password has been changed.'
+      }).then(() => {
         res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
         res.end(JSON.stringify({ok:true,message:'OTP sent to admin@bombaynestrealities.com. Check Inbox and Spam. The OTP expires in 10 minutes.'}));
-      } catch (e) {
+      }).catch(e => {
         global.__bnrRootAdminRecovery = null;
         console.warn('Root Admin recovery OTP email failed:', e.message);
         res.writeHead(502, {'Content-Type':'application/json','Cache-Control':'no-store'});
         res.end(JSON.stringify({ok:false,message:'OTP email could not be sent. No password or account data was changed.'}));
-      }
+      });
       return;
     }
 
