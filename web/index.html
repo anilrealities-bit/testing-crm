@@ -6711,43 +6711,14 @@
         </form>
       </div>
 
-      <div id="createEmpResultWrap" style="display: none; padding: 10px 0;">
-        <div style="text-align: center; margin-bottom: 14px;">
-          <div style="font-size: 34px;">🎉</div>
-          <h4 style="color: #4ADE80; font-size: 17px; margin: 4px 0;">Employee Account Successfully Created</h4>
-          <p style="font-size: 12px; color: #94A3B8; margin: 0;">Dispatched to Root Admin Email (admin@bombaynestrealities.com)</p>
-        </div>
-
-        <div style="background: #0B2553; border: 1.5px solid #D9A441; border-radius: 14px; padding: 16px; margin-bottom: 16px;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span style="color: #94A3B8; font-size: 12px;">User ID:</span>
-            <span style="color: #F3C66A; font-weight: 800; font-size: 14px;" id="resNewEmpId">BNR-AGT-102</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span style="color: #94A3B8; font-size: 12px;">Employee:</span>
-            <span style="color: #FFFFFF; font-weight: 700; font-size: 13px;" id="resNewEmpName">Vikram Malhotra</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span style="color: #94A3B8; font-size: 12px;">Role:</span>
-            <span style="color: #FFFFFF; font-weight: 600; font-size: 13px;" id="resNewEmpRole">Sales Associate</span>
-          </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-            <span style="color: #94A3B8; font-size: 12px;">Temporary Password:</span>
-            <span style="color: #4ADE80; font-family: monospace; font-weight: 800; font-size: 15px;" id="resNewEmpTempPass">BNR@xyz12#</span>
-          </div>
-          <div style="display: flex; justify-content: space-between;">
-            <span style="color: #94A3B8; font-size: 12px;">Email Dispatch:</span>
-            <span id="resNewEmpEmailStatus" style="color: #38BDF8; font-size: 12px; font-weight: 600;">Checking email dispatch…</span>
-          </div>
-        </div>
-
-        <div style="display: flex; gap: 10px;">
-          <button type="button" class="btn-gold" onclick="copyCreatedCredentials()" style="flex: 1; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;">
-            📋 Copy Credentials
-          </button>
-          <button type="button" class="btn-outline-gold" onclick="closeModal('modalCreateEmployee'); resetCreateEmpForm();" style="flex: 1; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; background: transparent; border: 1px solid #D9A441; color: #F3C66A; cursor: pointer;">
-            Close
-          </button>
+      <div id="createEmpResultWrap" style="display:none; position:fixed; inset:0; z-index:100000; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.78); backdrop-filter:blur(9px);">
+        <div id="createEmpFeedbackCard" style="width:min(100%,480px); box-sizing:border-box; text-align:center; position:relative; border-radius:34px; padding:34px 28px 28px; background:radial-gradient(circle at 50% 0%,rgba(15,110,48,.38),transparent 48%),linear-gradient(145deg,#03190d,#001006 70%,#062512); border:2px solid #19e66b; box-shadow:0 0 18px rgba(0,255,92,.45),0 0 65px rgba(0,255,92,.16),inset 0 1px 0 rgba(255,255,255,.12); color:#fff;">
+          <button type="button" onclick="closeCreateEmployeeFeedback()" aria-label="Close" style="position:absolute;right:18px;top:14px;background:transparent;border:0;color:#fff;font-size:30px;cursor:pointer;">×</button>
+          <div id="createEmpFeedbackIcon" style="width:92px;height:92px;margin:0 auto 18px;border:6px solid #eafff0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:#fff;background:radial-gradient(circle,#20d85c,#006d28 72%);box-shadow:0 0 0 7px rgba(22,220,90,.2),0 0 28px #00e85b;">✓</div>
+          <h3 id="createEmpFeedbackTitle" style="font-size:clamp(23px,5vw,31px);line-height:1.2;font-weight:900;margin:0 0 16px;color:#fff;">Employee Created Successfully!</h3>
+          <p id="createEmpFeedbackMessage" style="font-size:16px;line-height:1.55;color:#e5e7eb;margin:0 auto 24px;max-width:360px;">Login credentials have been sent to the Admin Email.</p>
+          <button id="createEmpFeedbackPrimary" type="button" onclick="closeCreateEmployeeFeedback()" style="width:min(100%,280px);padding:15px 20px;border-radius:18px;border:2px solid #20f36b;color:#fff;background:linear-gradient(180deg,#12b94d,#00621f);font-size:19px;font-weight:900;box-shadow:0 0 18px rgba(0,255,91,.32);cursor:pointer;">✓ OK</button>
+          <button id="createEmpFeedbackSecondary" type="button" onclick="closeCreateEmployeeFeedback()" style="display:none;width:min(100%,280px);margin:10px auto 0;padding:13px 18px;border-radius:16px;border:1px solid #eab308;color:#fff;background:linear-gradient(180deg,#6b4b0d,#302006);font-size:16px;font-weight:800;cursor:pointer;">← Go Back</button>
         </div>
       </div>
     </div>
@@ -9538,8 +9509,6 @@ Owner Direct"></textarea>
     // ========================================================================
     // PHASE 2 & 3: ADMIN-CONTROLLED EMPLOYEE SIGNUP FLOW
     // ========================================================================
-    let lastCreatedEmployeeCredentials = null;
-
     function openCreateAccountModal() {
       resetCreateEmpForm();
       const modal = document.getElementById('modalCreateEmployee');
@@ -9551,84 +9520,101 @@ Owner Direct"></textarea>
       const resultWrap = document.getElementById('createEmpResultWrap');
       if (formWrap) formWrap.style.display = 'block';
       if (resultWrap) resultWrap.style.display = 'none';
-
-      const nameIn = document.getElementById('newEmpName');
-      const roleIn = document.getElementById('newEmpRole');
-      const emailIn = document.getElementById('newEmpEmail');
-      const phoneIn = document.getElementById('newEmpPhone');
-
-      if (nameIn) nameIn.value = '';
-      if (roleIn) roleIn.value = 'SALES_AGENT';
-      if (emailIn) emailIn.value = '';
-      if (phoneIn) phoneIn.value = '';
-      lastCreatedEmployeeCredentials = null;
+      ['newEmpName','newEmpEmail','newEmpPhone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const role = document.getElementById('newEmpRole');
+      if (role) role.value = 'SALES_AGENT';
     }
 
-    function submitCreateEmployeeAccount() {
+    function showCreateEmployeeFeedback(kind, message, retryAllowed = true) {
+      const wrap = document.getElementById('createEmpResultWrap');
+      const card = document.getElementById('createEmpFeedbackCard');
+      const icon = document.getElementById('createEmpFeedbackIcon');
+      const title = document.getElementById('createEmpFeedbackTitle');
+      const copy = document.getElementById('createEmpFeedbackMessage');
+      const primary = document.getElementById('createEmpFeedbackPrimary');
+      const secondary = document.getElementById('createEmpFeedbackSecondary');
+      const success = kind === 'success';
+      card.style.background = success
+        ? 'radial-gradient(circle at 50% 0%,rgba(15,110,48,.38),transparent 48%),linear-gradient(145deg,#03190d,#001006 70%,#062512)'
+        : 'radial-gradient(circle at 50% 0%,rgba(160,0,0,.4),transparent 48%),linear-gradient(145deg,#260303,#100000 70%,#350606)';
+      card.style.borderColor = success ? '#19e66b' : '#ff3939';
+      card.style.boxShadow = success ? '0 0 18px rgba(0,255,92,.45),0 0 65px rgba(0,255,92,.16)' : '0 0 18px rgba(255,35,35,.48),0 0 65px rgba(255,35,35,.18)';
+      icon.textContent = success ? '✓' : '!';
+      icon.style.background = success ? 'radial-gradient(circle,#20d85c,#006d28 72%)' : 'radial-gradient(circle,#ff4b4b,#760000 72%)';
+      icon.style.boxShadow = success ? '0 0 0 7px rgba(22,220,90,.2),0 0 28px #00e85b' : '0 0 0 7px rgba(255,40,40,.2),0 0 28px #ff2525';
+      icon.style.borderColor = '#fff';
+      title.textContent = success ? 'Employee Created Successfully!' : 'Email Delivery Failed!';
+      copy.textContent = success
+        ? 'Login credentials have been sent to the Admin Email.'
+        : (message || 'Credentials could not be sent to the Admin Email. No employee account was retained. Please try again.');
+      primary.textContent = success ? '✓ OK' : (retryAllowed ? '↻ Try Again' : 'Close');
+      primary.style.borderColor = success ? '#20f36b' : '#ff4545';
+      primary.style.background = success ? 'linear-gradient(180deg,#12b94d,#00621f)' : 'linear-gradient(180deg,#c51d1d,#650000)';
+      primary.onclick = success || !retryAllowed ? closeCreateEmployeeFeedback : submitCreateEmployeeAccount;
+      secondary.style.display = success ? 'none' : 'block';
+      wrap.style.display = 'flex';
+    }
+
+    function closeCreateEmployeeFeedback() {
+      const wrap = document.getElementById('createEmpResultWrap');
+      if (wrap) wrap.style.display = 'none';
+      const formWrap = document.getElementById('createEmpFormWrap');
+      if (formWrap) formWrap.style.display = 'block';
+      const modal = document.getElementById('modalCreateEmployee');
+      if (modal) modal.classList.remove('active');
+      if (typeof renderTeamModule === 'function') { try { renderTeamModule(); } catch (e) {} }
+    }
+
+    async function submitCreateEmployeeAccount() {
       const name = (document.getElementById('newEmpName')?.value || '').trim();
       const role = (document.getElementById('newEmpRole')?.value || '').trim();
       const email = (document.getElementById('newEmpEmail')?.value || '').trim();
       const phone = (document.getElementById('newEmpPhone')?.value || '').trim();
-      if (!name) { showToast("Employee Full Name is required.", "error"); return; }
-      if (!role) { showToast("Role selection is required.", "error"); return; }
-      if (!email || !email.includes('@')) { showToast("Valid registered email is required.", "error"); return; }
-      if (!phone || phone.replace(/\D/g, '').length < 10) { showToast("Valid 10-digit mobile number is required.", "error"); return; }
+      if (!name) { showToast('Employee Full Name is required.', 'error'); return; }
+      if (!role) { showToast('Role selection is required.', 'error'); return; }
+      if (!email || !email.includes('@')) { showToast('Valid registered email is required.', 'error'); return; }
+      if (!phone || phone.replace(/\D/g, '').length < 10) { showToast('Valid 10-digit mobile number is required.', 'error'); return; }
 
       const btn = document.getElementById('btnSubmitCreateEmp');
-      if (btn) { btn.disabled = true; btn.textContent = "Creating Account..."; }
-      apiFetch('/api/auth/register-employee', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, role, email, phone })
-      })
-      .then(async res => {
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending Secure Credentials...'; }
+      try {
+        const res = await apiFetch('/api/auth/register-employee', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, role, email, phone })
+        });
         const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Unable to create employee account.');
-        lastCreatedEmployeeCredentials = {
-          id: data.employee.id, name: data.employee.name, role: data.employee.role,
-          email: data.employee.email, phone: data.employee.phone, tempPass: data.temporaryPassword
-        };
-        const formWrap = document.getElementById('createEmpFormWrap');
-        const resultWrap = document.getElementById('createEmpResultWrap');
-        if (formWrap) formWrap.style.display = 'none';
-        if (resultWrap) resultWrap.style.display = 'block';
-        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
-        setText('resNewEmpId', data.employee.id);
-        setText('resNewEmpName', data.employee.name);
-        setText('resNewEmpRole', data.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate');
-        setText('resNewEmpTempPass', data.temporaryPassword);
-        setText('resNewEmpEmailStatus', data.emailDispatch?.admin === 'SENT' ? 'Admin email sent ✓' : 'Account created; Admin email FAILED');
+        if (!res.ok || !data.ok) {
+          if (data.code === 'EMAIL_FAILED_ROLLBACK_FAILED') {
+            showCreateEmployeeFeedback('error', data.error, false);
+          } else if (data.code === 'EMAIL_DISPATCH_FAILED') {
+            showCreateEmployeeFeedback('error', data.error, true);
+          } else {
+            showToast(data.error || 'Unable to create employee account.', 'error');
+          }
+          return;
+        }
         const existingMember = STAGING_TEAM.find(m => m.id === data.employee.id);
         if (!existingMember) {
-          STAGING_TEAM.push({ id:data.employee.id, name:data.employee.name, role:data.employee.role, email:data.employee.email, phone:data.employee.phone, unmasked:false, status:'ACTIVE', online:false, sessionStartTime:null, lastLoginLabel:'Newly Created', activity:'Onboarding', avatar:data.employee.avatar || data.employee.name.slice(0,2).toUpperCase() });
-          if (typeof renderTeamModule === 'function') { try { renderTeamModule(); } catch (e) {} }
+          STAGING_TEAM.push({
+            id:data.employee.id, name:data.employee.name, role:data.employee.role,
+            email:data.employee.email, phone:data.employee.phone, unmasked:false,
+            status:'ACTIVE', online:false, sessionStartTime:null,
+            lastLoginLabel:'Newly Created', activity:'Onboarding',
+            avatar:data.employee.avatar || data.employee.name.slice(0,2).toUpperCase()
+          });
         }
-        showToast('Employee account created: ' + data.employee.id + (data.emailDispatch?.admin === 'SENT' ? '. Admin email sent.' : '. Admin email failed; check SMTP.'), data.emailDispatch?.admin === 'SENT' ? 'success' : 'error');
-      })
-      .catch(err => showToast(err.message || 'Network error creating employee account.', 'error'))
-      .finally(() => { if (btn) { btn.disabled = false; btn.textContent = "Create Account & Email Credentials"; } });
-    }
-
-    function copyCreatedCredentials() {
-      if (!lastCreatedEmployeeCredentials) {
-        showToast("No credentials available to copy.", "error");
-        return;
+        const formWrap = document.getElementById('createEmpFormWrap');
+        if (formWrap) formWrap.style.display = 'none';
+        showCreateEmployeeFeedback('success');
+      } catch (err) {
+        showCreateEmployeeFeedback('error', 'A network or server error occurred. Check the Employee List before retrying to avoid duplicate accounts.', false);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Create Account & Email Credentials'; }
       }
-      const text = `[Bombay Nest Realities] Official Employee Onboarding Credentials
-Employee Name: ${lastCreatedEmployeeCredentials.name}
-User ID: ${lastCreatedEmployeeCredentials.id}
-Role: ${lastCreatedEmployeeCredentials.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}
-Registered Email: ${lastCreatedEmployeeCredentials.email}
-Registered Mobile: ${lastCreatedEmployeeCredentials.phone}
-Temporary Password: ${lastCreatedEmployeeCredentials.tempPass}
-Validity: 72 Hours (Mandatory password update on first login)
-Portal URL: https://preview.realities.bombaynest.com`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("Credentials copied to clipboard!", "success");
-      }).catch(() => {
-        showToast("User ID & Temp Password ready.", "success");
-      });
     }
 
     // ========================================================================
