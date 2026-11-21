@@ -985,7 +985,49 @@ const server = http.createServer((req, res) => {
     if (pathname === '/root-admin-recovery' && req.method === 'GET') {
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
-      res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Root Admin Recovery</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#07152e;color:#fff;min-height:100vh;display:grid;place-items:center;margin:0;padding:20px}.panel{width:min(460px,100%);background:#102b50;border:1px solid #d9a441;border-radius:18px;padding:24px}h2{color:#f3c66a;margin-top:0}p{line-height:1.5;color:#dbe5f3}input,button{width:100%;padding:14px;margin-top:12px;border-radius:10px;font-size:16px}input{background:#fff;color:#111;border:1px solid #d9a441}button{background:#d9a441;color:#07152e;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}#result{white-space:pre-wrap;min-height:24px;margin-top:16px}.note{font-size:13px;color:#b8c7da}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p><b>Root Admin password recovery</b><br>Development preview only. A one-time code will be sent to the registered admin mailbox. No employee or inventory data will be changed.</p><button id="send" type="button">Send OTP to admin mailbox</button><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit email OTP"><input id="pw" type="password" autocomplete="new-password" placeholder="New password (minimum 12 characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Confirm new password"><button id="verify" type="button">Verify OTP & set new password</button><p class="note">OTP expires in 10 minutes and allows up to 5 attempts. Choose a unique password and save it securely.</p><p id="result" role="status"></p></main><script>const result=document.getElementById('result');document.getElementById('send').onclick=async()=>{const b=document.getElementById('send');b.disabled=true;result.textContent='Sending OTP…';try{const r=await fetch('/api/dev/root-admin-recovery/request',{method:'POST'});const j=await r.json();result.textContent=j.message||'Request failed.';}catch(e){result.textContent='Could not reach recovery service.';}finally{b.disabled=false;}};document.getElementById('verify').onclick=async()=>{const b=document.getElementById('verify'),otp=document.getElementById('otp').value.trim(),p=document.getElementById('pw').value,p2=document.getElementById('pw2').value;if(p!==p2){result.textContent='Passwords do not match.';return;}b.disabled=true;result.textContent='Verifying OTP…';try{const r=await fetch('/api/dev/root-admin-recovery/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({otp,newPassword:p})});const j=await r.json();result.textContent=j.message||j.error||'Recovery failed.';if(j.ok){document.getElementById('otp').value='';document.getElementById('pw').value='';document.getElementById('pw2').value='';}}catch(e){result.textContent='Could not reach recovery service.';}finally{b.disabled=false;}};</script></body></html>`);
+      res.end(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BNR Root Admin Recovery</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#07152e;color:#fff;min-height:100vh;display:grid;place-items:center;margin:0;padding:20px}.panel{width:min(460px,100%);background:#102b50;border:1px solid #d9a441;border-radius:18px;padding:24px}h2{color:#f3c66a;margin-top:0}p{line-height:1.5;color:#dbe5f3}input,button{width:100%;padding:14px;margin-top:12px;border-radius:10px;font-size:16px}input{background:#fff;color:#111;border:1px solid #d9a441}button{background:#d9a441;color:#07152e;border:0;font-weight:bold;cursor:pointer}button:disabled{opacity:.6}#result{white-space:pre-wrap;min-height:24px;margin-top:16px}.note{font-size:13px;color:#b8c7da}</style></head><body><main class="panel"><h2>Bombay Nest Realities</h2><p><b>Root Admin password recovery</b><br>Development preview only. A one-time code will be sent to the registered admin mailbox. No employee or inventory data will be changed.</p><button id="send" type="button">Send OTP to admin mailbox</button><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit email OTP"><input id="pw" type="password" autocomplete="new-password" placeholder="New password (minimum 12 characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Confirm new password"><button id="verify" type="button">Verify OTP & set new password</button><p class="note">OTP expires in 10 minutes and allows up to 5 attempts. Choose a unique password and save it securely.</p><p id="result" role="status"></p></main><script>
+const result=document.getElementById('result');
+const sendButton=document.getElementById('send');
+const verifyButton=document.getElementById('verify');
+function showResult(message,kind='info'){result.textContent=message;result.style.color=kind==='error'?'#ffb4ab':kind==='success'?'#9be7b0':'#f3c66a';result.setAttribute('role','status');}
+async function postJson(endpoint,payload){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:payload?JSON.stringify(payload):'{}',cache:'no-store',credentials:'same-origin',signal:controller.signal});
+    const raw=await response.text();
+    let data={};
+    try{data=raw?JSON.parse(raw):{};}catch(_){throw new Error('Server returned a non-JSON response (HTTP '+response.status+'). Please contact support; do not keep retrying.');}
+    if(!response.ok||data.ok===false)throw new Error((data.message||data.error||'Request failed')+' (HTTP '+response.status+').');
+    return data;
+  }catch(error){
+    if(error.name==='AbortError')throw new Error('Server took longer than 20 seconds. Check the connection before retrying.');
+    if(error instanceof TypeError)throw new Error('Could not connect to the recovery service. Check the network and try once.');
+    throw error;
+  }finally{clearTimeout(timeout);}
+}
+sendButton.addEventListener('click',async()=>{
+  sendButton.disabled=true;showResult('Sending OTP request…');
+  try{const data=await postJson('/api/dev/root-admin-recovery/request',null);showResult(data.message||'OTP email accepted by the mail provider. Check Inbox and Spam.','success');}
+  catch(error){showResult(error.message,'error');}
+  finally{sendButton.disabled=false;}
+});
+verifyButton.addEventListener('click',async()=>{
+  const otp=document.getElementById('otp').value.trim();
+  const password=document.getElementById('pw').value;
+  const confirmation=document.getElementById('pw2').value;
+  if(!/^\\d{6}$/.test(otp)){showResult('Enter all 6 digits of the email OTP.','error');return;}
+  if(password.length<12||password.length>128){showResult('New password must be 12–128 characters.','error');return;}
+  if(password!==confirmation){showResult('Passwords do not match.','error');return;}
+  verifyButton.disabled=true;showResult('Verifying OTP and saving the new password…');
+  try{
+    const data=await postJson('/api/dev/root-admin-recovery/complete',{otp,newPassword:password});
+    showResult(data.message||'Password update confirmed by the server.','success');
+    document.getElementById('otp').value='';document.getElementById('pw').value='';document.getElementById('pw2').value='';
+  }catch(error){showResult(error.message,'error');}
+  finally{verifyButton.disabled=false;}
+});
+</script></body></html>`);
       return;
     }
 
