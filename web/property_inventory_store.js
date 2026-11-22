@@ -24,7 +24,7 @@ function createPropertyInventoryStore(options = {}) {
 
   function loadBaseline() {
     const source = fs.readFileSync(baselinePath, 'utf8');
-    const match = source.match(/window\\.BNR_INITIAL_104_PROPERTIES\\s*=\\s*(\\[[\\s\\S]*?\\]);\\s*\\n/);
+    const match = source.match(/window\.BNR_INITIAL_104_PROPERTIES\s*=\s*(\[[\s\S]*?\]);\s*\n/);
     if (!match) throw new Error('Could not safely locate the verified property baseline.');
     const records = JSON.parse(match[1]);
     if (!isPropertyList(records) || records.length < 100) {
