@@ -99,4 +99,18 @@ function deleteProperty(id) {
   return { deleted: true, count: next.length };
 }
 
-module.exports = { loadProperties, addProperties, createProperty, updateProperty, deleteProperty, INVENTORY_PATH };
+function deleteProperties(ids) {
+  if (!Array.isArray(ids) || ids.length === 0 || ids.length > 500 ||
+      !ids.every(id => typeof id === 'string' && id.trim())) {
+    throw new TypeError('A non-empty list of up to 500 property IDs is required.');
+  }
+  const uniqueIds = new Set(ids.map(id => id.trim()));
+  if (uniqueIds.size !== ids.length) throw new TypeError('Duplicate property IDs are not allowed.');
+  const current = loadProperties();
+  const next = current.filter(item => !uniqueIds.has(String(item.id)));
+  const deletedCount = current.length - next.length;
+  if (deletedCount) store.write(next);
+  return { deletedCount, count: next.length };
+}
+
+module.exports = { loadProperties, addProperties, createProperty, updateProperty, deleteProperty, deleteProperties, INVENTORY_PATH };
