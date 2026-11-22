@@ -9,8 +9,11 @@ const path = require('path');
 const crypto = require('crypto');
 
 function createJsonFileStore(options = {}) {
-  const filePath = path.resolve(String(options.filePath || ''));
-  if (!options.filePath || !path.isAbsolute(filePath)) {
+  if (typeof options.filePath !== 'string' || !path.isAbsolute(options.filePath)) {
+    throw new TypeError('An absolute filePath is required.');
+  }
+  const filePath = path.resolve(options.filePath);
+  if (!path.isAbsolute(filePath)) {
     throw new TypeError('An absolute filePath is required.');
   }
   const validate = typeof options.validate === 'function' ? options.validate : () => true;
