@@ -10338,7 +10338,7 @@ Owner Direct"></textarea>
 
     // Navigation Tabs Engine
     function navigateTab(tabId) {
-      const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'connect', 'studio', 'admin', 'settings'];
+      const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'brokerConnect', 'connect', 'studio', 'admin', 'settings'];
       views.forEach(v => {
         const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
         if (el) el.style.display = (v === tabId) ? 'flex' : 'none';
