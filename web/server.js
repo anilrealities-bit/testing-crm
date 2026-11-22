@@ -1448,17 +1448,56 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+// In-memory OTP request throttling for the development service. The counters
+// are intentionally separate from account data and contain no OTP or password.
+const passwordResetRequestLimits = new Map();
+function allowPasswordResetRequest(req, identifier) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  for (const [key, value] of passwordResetRequestLimits) {
+    if (now - value.startedAt >= windowMs) passwordResetRequestLimits.delete(key);
+  }
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
+  const normalizedIdentifier = String(identifier || '').trim().toLowerCase();
+  const keys = [
+    'ip:' + crypto.createHash('sha256').update(ip).digest('hex'),
+    'account:' + crypto.createHash('sha256').update(normalizedIdentifier).digest('hex')
+  ];
+  const limits = [5, 3];
+  for (let i = 0; i < keys.length; i++) {
+    const entry = passwordResetRequestLimits.get(keys[i]);
+    if (entry && entry.count >= limits[i]) return false;
+  }
+  for (let i = 0; i < keys.length; i++) {
+    const entry = passwordResetRequestLimits.get(keys[i]) || { startedAt: now, count: 0 };
+    entry.count += 1;
+    passwordResetRequestLimits.set(keys[i], entry);
+  }
+  return true;
+}
+
     if (pathname === '/api/auth/forgot-password-request' && req.method === 'POST') {
       let body = '';
-      req.on('data', chunk => { body += chunk; });
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 4096) req.destroy();
+      });
       req.on('end', async () => {
         let issued;
         try {
           const payload = JSON.parse(body || '{}');
-          issued = authStore.issuePasswordResetOtp(String(payload.identifier || '').trim());
+          const identifier = String(payload.identifier || '').trim();
+          if (!allowPasswordResetRequest(req, identifier)) {
+            res.writeHead(429, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '900' });
+            res.end(JSON.stringify({ ok: false, error: 'Too many password reset attempts. Please wait 15 minutes before trying again.' }));
+            return;
+          }
+          issued = authStore.issuePasswordResetOtp(identifier);
           if (!issued.success) {
-            res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, error: issued.error }));
+            // Avoid confirming whether a particular employee ID/email/mobile exists.
+            res.writeHead(202, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, message: 'If the details match an active account, an OTP will be sent to the Admin mailbox.' }));
             return;
           }
           await brevoEmailService.sendEmail({
@@ -1466,12 +1505,12 @@ verifyButton.addEventListener('click',async()=>{
             subject: '[Bombay Nest Realities] Password Reset OTP',
             text: `A password reset was requested for ${issued.user.name} (${issued.user.id}, ${issued.user.role}).\\n\\nYour 6-digit verification code is: ${issued.otp}\\nThis code expires in 10 minutes and allows up to 5 attempts. Share this code only with the person whose reset you are authorizing.\\n\\nIf you did not request this, ignore this email. No password has been changed yet.\\nBombay Nest Realities`
           });
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, message: issued.message, adminEmailDispatch: 'SENT' }));
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, message: 'OTP email accepted by Brevo for the Admin mailbox. Check Inbox and Spam.', adminEmailDispatch: 'ACCEPTED_BY_BREVO' }));
         } catch (err) {
           if (issued?.user?.id) authStore.cancelPasswordResetOtp(issued.user.id);
           console.warn('Password reset OTP dispatch failed:', err.message);
-          res.writeHead(503, { 'Content-Type': 'application/json' });
+          res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: 'Could not send the OTP to the Admin mailbox. No password was changed. Please retry later.' }));
         }
       });
