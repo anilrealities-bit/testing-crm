@@ -1452,36 +1452,48 @@ verifyButton.addEventListener('click',async()=>{
       let body = '';
       req.on('data', chunk => { body += chunk; });
       req.on('end', async () => {
+        let issued;
         try {
           const payload = JSON.parse(body || '{}');
-          const identifier = String(payload.identifier || '').trim();
-
-          const result = authStore.requestPasswordReset(identifier);
-          if (!result.success) {
+          issued = authStore.issuePasswordResetOtp(String(payload.identifier || '').trim());
+          if (!issued.success) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, error: result.error }));
+            res.end(JSON.stringify({ ok: false, error: issued.error }));
             return;
           }
-
-          let adminEmailDispatch = 'NOT_REQUIRED';
-          if (!result.pending) {
-            try {
-              await brevoEmailService.sendEmail({
-                to: authStore.ADMIN_EMAIL,
-                subject: '[Bombay Nest Realities] Password Reset Approval Required',
-                text: `${result.message}\n\nPlease open the CRM Admin Panel and approve or reject the pending reset request. No password has been changed at this stage.`
-              });
-              adminEmailDispatch = 'SENT';
-            } catch (mailError) {
-              adminEmailDispatch = 'FAILED';
-              console.warn('Password reset request email failed:', mailError.message);
-            }
-          }
+          await brevoEmailService.sendEmail({
+            to: authStore.ADMIN_EMAIL,
+            subject: '[Bombay Nest Realities] Password Reset OTP',
+            text: `A password reset was requested for ${issued.user.name} (${issued.user.id}, ${issued.user.role}).\\n\\nYour 6-digit verification code is: ${issued.otp}\\nThis code expires in 10 minutes and allows up to 5 attempts. Share this code only with the person whose reset you are authorizing.\\n\\nIf you did not request this, ignore this email. No password has been changed yet.\\nBombay Nest Realities`
+          });
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, ...result, adminEmailDispatch }));
+          res.end(JSON.stringify({ ok: true, message: issued.message, adminEmailDispatch: 'SENT' }));
+        } catch (err) {
+          if (issued?.user?.id) authStore.cancelPasswordResetOtp(issued.user.id);
+          console.warn('Password reset OTP dispatch failed:', err.message);
+          res.writeHead(503, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Could not send the OTP to the Admin mailbox. No password was changed. Please retry later.' }));
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/auth/verify-password-reset-otp' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const result = authStore.verifyPasswordResetOtp(
+            String(payload.identifier || '').trim(),
+            String(payload.otp || '').trim(),
+            String(payload.newPassword || '')
+          );
+          res.writeHead(result.success ? 200 : 400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: result.success, ...result }));
         } catch (err) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: false, error: err.message }));
+          res.end(JSON.stringify({ ok: false, error: 'Invalid password reset request.' }));
         }
       });
       return;
