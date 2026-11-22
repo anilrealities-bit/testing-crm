@@ -1897,14 +1897,27 @@ verifyButton.addEventListener('click',async()=>{
       try {
         const directory = await brokerStore.list();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify({ ok: true, brokers: directory.brokers, recycleBin: directory.recycleBin, managerCanDelete: directory.managerCanDelete, role: session.role }));
+        res.end(JSON.stringify({ ok: true, brokers: directory.brokers, recycleBin: directory.recycleBin, managerCanDelete: directory.managerCanDelete, managerCanEdit: directory.managerCanEdit, associateCanEdit: directory.associateCanEdit, role: session.role }));
       } catch (err) { console.error('Broker directory read failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: 'Broker directory is temporarily unavailable. Verify Supabase server configuration.' })); }
       return;
     }
     if (pathname === '/api/brokers' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res); if (!session) return;
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
-      req.on('end', async () => { try { const broker = await brokerStore.save(JSON.parse(body || '{}')); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker })); } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
+      req.on('end', async () => { try {
+        const payload = JSON.parse(body || '{}');
+        const directory = await brokerStore.list();
+        const role = String(session.role || '').toUpperCase().replace(/[ -]/g, '_');
+        const allowed = ['ADMIN','ROOT_ADMIN'].includes(role) || (role === 'MANAGER' && directory.managerCanEdit) || (role === 'ASSOCIATE' && directory.associateCanEdit);
+        if (!allowed) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Add/Edit permission is disabled for your role. Ask Admin to enable it.' })); return; }
+        const broker = await brokerStore.save(payload); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
+      } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
+      return;
+    }
+    if (pathname === '/api/brokers/permissions' && req.method === 'PATCH') {
+      const session = await requireAdminSession(req, res); if (!session) return;
+      let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 4096) req.destroy(); });
+      req.on('end', async () => { try { const payload = JSON.parse(body || '{}'); const permissions = await brokerStore.setPermissions(payload); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, permissions })); } catch (err) { console.error('Broker permissions update failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Broker permissions could not be saved.' })); } });
       return;
     }
     if (pathname === '/api/brokers/settings' && req.method === 'PATCH') {
