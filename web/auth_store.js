@@ -91,7 +91,13 @@ async function getSession(token) {
 
 async function destroySessionToken(token) {
   if (!token) return;
-  if (supabaseSessionStore.isConfigured()) await supabaseSessionStore.revokeSession(token);
+  if (supabaseSessionStore.isConfigured()) {
+    // Supabase is the source of truth in configured mode. Revoke remotely
+    // and clear only the in-memory cache; do not write a local session file.
+    await supabaseSessionStore.revokeSession(token);
+    activeSessionsMap.delete(token);
+    return;
+  }
   activeSessionsMap.delete(token);
   persistSessions();
 }
