@@ -6486,24 +6486,11 @@
           </div>
         </div>
 
-        <!-- 4. SECURITY & PASSWORD -->
+        <!-- 4. ACCOUNT SECURITY -->
         <div class="panel-card-v2">
-          <div class="settings-sec-title">🛡️ Security & Password</div>
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <div style="font-size: 12px; color: var(--text-muted); line-height: 1.4;">
-              Change your own CRM password. Your current password is verified securely before the new password is saved.
-            </div>
-            <div class="settings-grid-row" style="margin-top: 4px;">
-              <div class="input-field-group" style="margin-bottom: 0;">
-                <label class="input-label">Current Password</label>
-                <input type="password" id="secCurrentPass" class="text-input" placeholder="••••••••••••">
-              </div>
-              <div class="input-field-group" style="margin-bottom: 0;">
-                <label class="input-label">New Password</label>
-                <input type="password" id="secNewPass" class="text-input" placeholder="New strong password">
-              </div>
-            </div>
-            <button class="btn-gold" id="btnSettingsPasswordUpdate" style="width: fit-content; padding: 8px 18px; font-size: 11px; margin-top: 6px;" onclick="savePasswordUpdate()">Update Password</button>
+          <div class="settings-sec-title">🛡️ Account Security</div>
+          <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+            For password recovery, use <strong style="color:var(--navy-900);">Forgot Password</strong> on the CRM login screen. A one-time verification code is sent to the registered Admin mailbox.
           </div>
         </div>
 
@@ -10186,61 +10173,7 @@ Owner Direct"></textarea>
       }
     }
 
-    async function savePasswordUpdate() {
-      const curInput = document.getElementById('secCurrentPass');
-      const newInput = document.getElementById('secNewPass');
-      const btn = document.getElementById('btnSettingsPasswordUpdate');
-      const cur = curInput ? curInput.value : '';
-      const nw = newInput ? newInput.value : '';
 
-      if (!cur || !nw) {
-        showToast("Please enter your current and new password.", "error");
-        return;
-      }
-      if (nw.length < 6) {
-        showToast("New password must be at least 6 characters long.", "error");
-        return;
-      }
-      if (!currentAgentId) {
-        showToast("Your signed-in account could not be identified. Please sign in again.", "error");
-        return;
-      }
-
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Updating Password...";
-      }
-
-      try {
-        const response = await apiFetch('/api/auth/change-password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            userId: currentAgentId,
-            currentPassword: cur,
-            newPassword: nw
-          })
-        });
-        const data = await response.json();
-
-        if (!response.ok || !data.ok) {
-          showToast(data.error || "Password update failed. Your existing password remains unchanged.", "error");
-          return;
-        }
-
-        curInput.value = '';
-        newInput.value = '';
-        showToast(data.message || "Password updated successfully.", "success");
-      } catch (error) {
-        console.error("Settings password update failed:", error);
-        showToast("Could not connect to the security server. Your existing password has not been confirmed as changed.", "error");
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Update Password";
-        }
-      }
-    }
 
     // Scroll smoothly to section
     function scrollSection(secId) {
