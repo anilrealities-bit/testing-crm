@@ -1913,6 +1913,29 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/properties/bulk-delete' && req.method === 'POST') {
+      const adminSess = requireAdminSession(req, res);
+      if (!adminSess) return;
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 1024 * 1024) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const ids = payload && payload.ids;
+          const result = propertyInventoryStore.deleteProperties(ids);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, deletedCount: result.deletedCount, count: result.count }));
+        } catch (err) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: err.message || 'Bulk deletion failed safely.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/properties' && req.method === 'POST') {
       const userSess = requireAuthenticatedSession(req, res);
       if (!userSess) return;
