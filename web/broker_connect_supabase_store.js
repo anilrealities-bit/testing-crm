@@ -88,7 +88,7 @@ async function remove(id) {
   return { ...found[0].data, deletedAt: now };
 }
 async function restore(id) {
-  const found = await request('/broker_contacts?select=id,data,deleted_at&id=eq.' + encodeURIComponent(String(id)) + '&not.deleted_at=is.null&limit=1');
+  const found = await request('/broker_contacts?select=id,data,deleted_at&id=eq.' + encodeURIComponent(String(id)) + '&deleted_at=not.is.null&limit=1');
   if (!found?.[0]) throw new Error('Deleted broker not found.');
   const phone = found[0].data?.phone;
   const dup = await request('/broker_contacts?select=id&phone=eq.' + encodeURIComponent(phone) + '&deleted_at=is.null&limit=1');
