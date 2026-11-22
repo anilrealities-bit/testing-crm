@@ -1913,8 +1913,8 @@ verifyButton.addEventListener('click',async()=>{
       req.on('end', async () => { try { const payload = JSON.parse(body || '{}'); const enabled = await brokerStore.setManagerDelete(payload.managerCanDelete === true); res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, managerCanDelete: enabled })); } catch (err) { console.error('Broker permission update failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Permission setting could not be saved.' })); } });
       return;
     }
-    const brokerRestoreMatch = pathname.match(/^\\/api\\/brokers\\/([^/]+)\\/restore$/);
-    const brokerDeleteMatch = pathname.match(/^\\/api\\/brokers\\/([^/]+)$/);
+    const brokerRestoreMatch = pathname.match(/^\/api\/brokers\/([^/]+)\/restore$/);
+    const brokerDeleteMatch = pathname.match(/^\/api\/brokers\/([^/]+)$/);
     if ((brokerRestoreMatch && req.method === 'POST') || (brokerDeleteMatch && req.method === 'DELETE')) {
       const session = await getAuthenticatedSession(req);
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Authentication required.' })); return; }
