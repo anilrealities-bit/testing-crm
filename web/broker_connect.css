@@ -69,3 +69,61 @@
  .bc-results-actions .bc-add,.bc-results-actions .bc-import{padding:0 9px;font-size:10px}
  .bc-brand-actions{font-size:7px}
 }
+
+/* Broker Connect — screenshot-aligned premium directory */
+.bc-shell{max-width:1120px;padding:22px 22px 34px}
+.bc-page-heading{display:flex;align-items:center;gap:18px;padding:18px 10px 22px;color:#fff}
+.bc-page-heading .bc-handshake{width:82px;height:82px;flex:0 0 82px;border:2px solid #dcae4c;border-radius:25px;font-size:38px}
+.bc-page-heading h1{font:700 clamp(30px,4vw,42px) Georgia,serif;margin:0;color:#fff}
+.bc-page-heading h1 span{color:#e9bd5d}
+.bc-page-heading p{font-size:16px;color:#d7dfeb;margin:5px 0 0}
+.bc-search-wrap{margin:10px 0 22px}
+.bc-search{min-height:64px;border:2px solid #d7ad55;border-radius:20px;padding:0 22px}
+.bc-search input{font-size:16px}
+.bc-search>span{font-size:30px}
+.bc-results-bar{border:0;background:transparent;box-shadow:none;padding:8px 8px 18px;margin:0;gap:14px}
+.bc-results-count{font-size:18px}.bc-results-count strong{font-size:25px}
+.bc-results-actions{gap:12px}
+.bc-results-actions .bc-add,.bc-results-actions .bc-import{min-height:54px;padding:0 22px;border-radius:17px;font-size:15px}
+.bc-import{border:1px solid #dfb650;background:transparent;color:#f2d38a}
+.bc-overflow{width:42px;height:48px;border:0;background:transparent;color:#e8bd63;font-size:30px;cursor:pointer}
+.bc-grid{grid-template-columns:1fr;gap:16px}
+.bc-card{min-height:154px;padding:18px 20px;border:1.5px solid #c39a4b;border-radius:22px;background:linear-gradient(110deg,#06152e,#0a2347 62%,#06152e);display:flex;align-items:center;gap:18px}
+.bc-card-main{gap:20px}
+.bc-avatar-wrap{width:132px;flex:0 0 132px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bc-avatar{width:104px;height:104px;flex:0 0 104px;border-radius:50%;border:2px solid #e4b94f;background:#0b1b32;overflow:hidden;font-size:24px}
+.bc-avatar img{width:100%;height:100%;object-fit:cover}
+.bc-kind{min-width:82px;text-align:center;padding:4px 13px;border-radius:999px;background:linear-gradient(135deg,#ffdf83,#c48a24);color:#16233b;font-size:12px;font-weight:900}
+.bc-card h3{font-size:21px;margin:0 0 8px}
+.bc-firm{font-size:16px;color:#e7eaf1;font-weight:500;margin:4px 0}
+.bc-meta{font-size:15px;margin-top:8px}
+.bc-card-actions{flex-direction:row;align-items:center;min-width:auto;margin:0 0 0 auto;padding:0 0 0 16px;border:0;gap:10px}
+.bc-card-actions a{min-height:54px;padding:0 18px;border-radius:15px;font-size:15px}
+.bc-card-actions .bc-more,.bc-card-actions .bc-delete{width:35px;min-width:35px;height:38px;min-height:38px;padding:0;border:0;background:transparent;color:#e9bd5d;font-size:22px}
+.bc-call{background:linear-gradient(135deg,#142c4c,#06152c);border:1.5px solid #e2b64f;color:#f5d27a}
+.bc-wa{background:linear-gradient(135deg,#13c85b,#008a3e);border:1px solid #38df72;color:#fff}
+.bc-empty{background:#071a36;color:#fff}
+@media(max-width:700px){
+ .bc-shell{padding:12px 12px 24px}
+ .bc-page-heading{gap:12px;padding:12px 3px 18px}
+ .bc-page-heading .bc-handshake{width:66px;height:66px;flex-basis:66px;border-radius:19px;font-size:30px}
+ .bc-page-heading h1{font-size:30px}
+ .bc-page-heading p{font-size:13px}
+ .bc-search{min-height:56px;border-radius:16px;padding:0 14px}
+ .bc-search input{font-size:14px}
+ .bc-results-bar{padding:6px 0 14px;flex-wrap:wrap}
+ .bc-results-count{font-size:15px}
+ .bc-results-actions{gap:7px}
+ .bc-results-actions .bc-add,.bc-results-actions .bc-import{min-height:44px;padding:0 12px;font-size:12px}
+ .bc-card{min-height:130px;padding:12px;border-radius:17px;gap:8px}
+ .bc-card-main{gap:10px}
+ .bc-avatar-wrap{width:76px;flex-basis:76px;gap:4px}
+ .bc-avatar{width:68px;height:68px;flex-basis:68px;font-size:18px}
+ .bc-kind{min-width:64px;padding:3px 8px;font-size:10px}
+ .bc-card h3{font-size:16px;margin-bottom:5px}
+ .bc-firm{font-size:12px}
+ .bc-meta{font-size:11px;margin-top:5px}
+ .bc-card-actions{flex-direction:column;gap:6px;padding-left:7px}
+ .bc-card-actions a{min-height:37px;padding:0 9px;border-radius:11px;font-size:11px}
+ .bc-card-actions .bc-more,.bc-card-actions .bc-delete{width:28px;min-width:28px;height:25px;min-height:25px}
+}
