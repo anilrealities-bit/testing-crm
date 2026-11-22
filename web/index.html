@@ -5108,6 +5108,55 @@
       border: 1.5px solid #F87171;
       color: #FCA5A5;
     }
+   
+    /* BNR premium dashboard reference implementation */
+    .bnr-premium-dashboard{padding:0 0 28px;gap:16px;max-width:1440px}
+    .bnr-dash-hero{padding:22px 26px 24px;color:#fff;background:linear-gradient(115deg,rgba(4,15,34,.98),rgba(7,31,67,.94) 58%,rgba(18,52,110,.90)),linear-gradient(180deg,#071f43,#102f60);position:relative;overflow:hidden;border-bottom:2px solid var(--gold-500)}
+    .bnr-dash-hero:after{content:"";position:absolute;inset:auto 0 0;height:56px;opacity:.26;background:linear-gradient(180deg,transparent,rgba(217,164,65,.28));clip-path:polygon(0 80%,8% 58%,13% 68%,20% 30%,27% 62%,34% 18%,42% 65%,50% 28%,58% 60%,66% 12%,74% 55%,82% 25%,90% 65%,100% 20%,100% 100%,0 100%)}
+    .bnr-dash-brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:1;min-height:66px}
+    .bnr-dash-brand img{width:54px;height:54px;object-fit:cover;border:1px solid var(--gold-500);border-radius:15px}
+    .bnr-dash-brand-name{font:700 19px 'Cinzel',serif;color:#fff;letter-spacing:.3px}
+    .bnr-dash-brand-sub{font-size:9px;letter-spacing:2px;color:#e6b85c;text-align:center;margin-top:3px}
+    .bnr-dash-bell{position:absolute;right:0;top:4px;border:1px solid rgba(230,184,92,.35);border-radius:50%;width:42px;height:42px;background:rgba(255,255,255,.08);color:white;font-size:18px}
+    .bnr-dash-bell span{position:absolute;right:-3px;top:-4px;background:#dc2626;color:white;border-radius:20px;font-size:10px;padding:2px 5px}
+    .bnr-dash-welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:18px;position:relative;z-index:1}
+    .bnr-dash-welcome h1{font-size:clamp(19px,3vw,27px);font-weight:800;color:#fff}
+    .bnr-dash-welcome h1 span{color:#f1cc7b}
+    .bnr-dash-welcome p{font-size:12px;color:#cbd5e1;margin-top:5px}
+    .bnr-dash-date{text-align:right;font-size:11px;color:#f8fafc;white-space:nowrap}
+    .bnr-dash-date small{display:block;color:#cbd5e1;margin-top:6px;font-size:10px}
+    .bnr-dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px}
+    .bnr-dash-kpi{min-width:0;min-height:108px;border:1px solid #d9a441;border-radius:17px;background:linear-gradient(145deg,#071f43,#0c2856);color:#fff;box-shadow:0 7px 20px rgba(7,31,67,.18),inset 0 0 18px rgba(217,164,65,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+    .bnr-dash-kpi>span{font-size:25px;color:#f1cc7b}.bnr-dash-kpi strong{font-size:25px;line-height:1.1}.bnr-dash-kpi small{font-size:10px;color:#e2e8f0}
+    .bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{margin:0 18px;background:var(--surface-white);border:1px solid #dfe7f1;border-radius:21px;padding:16px 18px;box-shadow:0 8px 24px rgba(7,31,67,.07)}
+    .bnr-dash-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:11px;border-bottom:1px solid var(--border-subtle);margin-bottom:4px}
+    .bnr-dash-panel-head h2{font-size:17px;font-weight:800;color:var(--navy-900)}
+    .bnr-dash-panel-head button{border:0;background:transparent;color:var(--text-main);font-weight:700;font-size:12px}
+    .bnr-dash-panel-head button span{font-size:18px;color:var(--gold-600);margin-left:4px}
+    .bnr-dash-recent-list .recent-lead-row{padding:11px 4px;border-bottom:1px solid var(--border-subtle);min-height:72px}
+    .bnr-dash-recent-list .recent-lead-row:last-child{border-bottom:0}
+    .bnr-dash-intelligence{display:grid;grid-template-columns:1fr;gap:16px;margin:0}
+    .bnr-dash-intelligence .role-intel-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .bnr-dash-intelligence .role-intel-card{margin:0 18px;padding:17px 18px;border-radius:21px}
+    .bnr-dash-intelligence .role-intel-title{font-size:17px;margin-bottom:14px}
+    .bnr-dash-intelligence .role-intel-list{gap:9px}
+    .bnr-dash-intelligence .role-intel-row{padding:12px 13px;border-radius:13px;min-height:54px;font-size:12px;gap:10px}
+    .bnr-dash-intelligence .role-intel-row>strong{font-size:13px}
+    @media(min-width:900px){.bnr-dash-intelligence .role-intel-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){
+      .bnr-premium-dashboard{padding:0 0 22px;gap:13px}
+      .bnr-dash-hero{padding:18px 16px 22px}
+      .bnr-dash-brand img{width:45px;height:45px}.bnr-dash-brand-name{font-size:16px}
+      .bnr-dash-welcome{align-items:flex-start;margin-top:16px}.bnr-dash-welcome h1{font-size:18px}
+      .bnr-dash-date{font-size:9px}.bnr-dash-date small{font-size:9px}
+      .bnr-dash-kpis{padding:0 12px;gap:8px}
+      .bnr-dash-kpi{min-height:94px;border-radius:14px}.bnr-dash-kpi>span{font-size:21px}.bnr-dash-kpi strong{font-size:22px}.bnr-dash-kpi small{font-size:9px}
+      .bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{margin-left:12px;margin-right:12px;padding:13px 14px;border-radius:18px}
+      .bnr-dash-panel-head h2,.bnr-dash-intelligence .role-intel-title{font-size:15px}
+      .bnr-dash-intelligence .role-intel-row{padding:10px 9px;font-size:10px}
+      .bnr-dash-intelligence .role-intel-row>strong{font-size:11px}
+    }
+
   </style>
   <link rel="stylesheet" href="/broker_connect.css">
 </head>
@@ -5655,179 +5704,33 @@
       <!-- ====================================================================
            VIEW 1: REFERENCE V1 LUXURY DASHBOARD
            ==================================================================== -->
-      <div class="dashboard-content-scroll" id="viewDashboard">
-        
-        <!-- B. QUICK ACTION GRID (4 CARDS MATCHING REFERENCE SCREENSHOT) -->
-        <div class="quick-actions-grid-v1">
-          <div class="qa-card-v1" onclick="openNewLeadModal()" title="One tap: Open Add Lead form">
-            <div class="qa-icon-v1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#071F43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="8.5" cy="7" r="4"></circle>
-                <line x1="20" y1="8" x2="20" y2="14"></line>
-                <line x1="23" y1="11" x2="17" y2="11"></line>
-              </svg>
-            </div>
-            <div class="qa-label-v1">Add New<br>Lead</div>
+      <div class="dashboard-content-scroll bnr-premium-dashboard" id="viewDashboard">
+        <section class="bnr-dash-hero">
+          <div class="bnr-dash-brand">
+            <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" />
+            <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">LUXURY REAL ESTATE CRM</div></div>
+            <button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button>
           </div>
-
-          <div class="qa-card-v1" onclick="openScheduleFollowupModal()" title="One tap: Open scheduling form">
-            <div class="qa-icon-v1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#071F43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-                <circle cx="8" cy="14" r="1" fill="#071F43"></circle>
-                <circle cx="12" cy="14" r="1" fill="#071F43"></circle>
-                <circle cx="16" cy="14" r="1" fill="#071F43"></circle>
-              </svg>
-            </div>
-            <div class="qa-label-v1">Schedule<br>Follow-up</div>
+          <div class="bnr-dash-welcome">
+            <div><h1>Namaste, <span id="bnrDashUserName">Welcome</span> 👋</h1><p id="bnrDashGreeting">Your South Mumbai business at a glance</p></div>
+            <div class="bnr-dash-date"><span>📅</span><span id="bnrDashDate"></span><small>📍 Mumbai, Maharashtra</small></div>
           </div>
+        </section>
 
-          <div class="qa-card-v1" onclick="openNewPropModal()" title="One tap: Open Add Property form">
-            <div class="qa-icon-v1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#071F43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"></path>
-                <polyline points="9 21 9 12 15 12 15 21"></polyline>
-              </svg>
-            </div>
-            <div class="qa-label-v1">Add<br>Property</div>
-          </div>
+        <section class="bnr-dash-kpis" aria-label="Business overview">
+          <button class="bnr-dash-kpi" onclick="navigateTab('team')"><span>👥</span><strong id="bnrDashTeamCount">—</strong><small>Team Members</small></button>
+          <button class="bnr-dash-kpi" onclick="navigateTab('inventory')"><span>🏢</span><strong id="bnrDashPropertyCount">—</strong><small>Properties</small></button>
+          <button class="bnr-dash-kpi" onclick="navigateTab('leads'); filterLeadsView('ACTIVE');"><span>🎯</span><strong id="kpiActiveLeads">—</strong><small>Active Leads</small></button>
+          <button class="bnr-dash-kpi" onclick="navigateTab('leads'); filterLeadsView('NEGOTIATION');"><span>🤝</span><strong id="bnrDashNegotiationCount">—</strong><small>In Negotiation</small></button>
+        </section>
 
-          <div class="qa-card-v1" onclick="openAddSiteVisitModal()" title="One tap: Open Site Visit form">
-            <div class="qa-icon-v1">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#071F43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="qa-label-v1">Add Site<br>Visit</div>
-          </div>
-        </div>
+        <section class="bnr-dash-panel">
+          <header class="bnr-dash-panel-head"><h2>👥 Recent Leads</h2><button onclick="navigateTab('leads'); filterLeadsView('ALL');">View All <span>→</span></button></header>
+          <div class="reference-recent-leads-list bnr-dash-recent-list" id="referenceRecentLeadsList"></div>
+        </section>
 
-        <!-- C. KPI DASHBOARD (4 DEEP NAVY CARDS MATCHING REFERENCE SCREENSHOT) -->
-        <div class="kpi-metric-grid-v1">
-          <div class="kpi-card-navy" onclick="navigateTab('leads'); filterLeadsView('ALL');" title="One tap: View all leads">
-            <div class="kpi-top-row">
-              <span class="kpi-icon-gold">👥</span>
-              <span class="kpi-arrow-chevron">›</span>
-            </div>
-            <div class="kpi-number-v1" id="kpiTotalLeads">28</div>
-            <div class="kpi-title-v1" id="kpiTotalLeadsLabel">Total Leads</div>
-          </div>
-
-          <div class="kpi-card-navy" onclick="navigateTab('leads'); filterLeadsView('ACTIVE');" title="One tap: View active leads">
-            <div class="kpi-top-row">
-              <span class="kpi-icon-gold">🤝</span>
-              <span class="kpi-arrow-chevron">›</span>
-            </div>
-            <div class="kpi-number-v1" id="kpiActiveLeads">12</div>
-            <div class="kpi-title-v1">Active Leads</div>
-          </div>
-
-          <div class="kpi-card-navy" onclick="filterActivityView('OVERDUE'); scrollSection('dashboardActivitiesSection');" title="One tap: Open pending and overdue activities">
-            <div class="kpi-top-row">
-              <span class="kpi-icon-gold">📅</span>
-              <span class="kpi-arrow-chevron">›</span>
-            </div>
-            <div class="kpi-number-v1" id="kpiActiveFollowups">6</div>
-            <div class="kpi-title-v1">Follow-ups Due</div>
-          </div>
-
-          <div class="kpi-card-navy" onclick="navigateTab('leads'); filterLeadsView('CONVERTED');" title="One tap: Open converted closed records">
-            <div class="kpi-top-row">
-              <span class="kpi-icon-gold">✔️</span>
-              <span class="kpi-arrow-chevron">›</span>
-            </div>
-            <div class="kpi-number-v1" id="kpiConvertedDeals">15</div>
-            <div class="kpi-title-v1">Closed Deals</div>
-          </div>
-        </div>
-
-        <!-- D. LEAD PIPELINE (CHEVRON TRACK MATCHING REFERENCE SCREENSHOT) -->
-        <div class="panel-card-reference">
-          <div class="panel-header-reference">
-            <div class="panel-title-reference">
-              <span class="panel-header-icon">📊</span>
-              <span>Lead Pipeline</span>
-            </div>
-            <button class="btn-view-all-gold" onclick="navigateTab('leads'); filterLeadsView('ALL');">View All →</button>
-          </div>
-
-          <div class="lead-pipeline-track-container">
-            <div class="pipeline-chevron-track" id="pipelineChevronTrack">
-              <!-- Dynamically populated: New (5), Contacted (7), Interested (6), Negotiation (4), Site Visit (3), Converted (3) -->
-            </div>
-          </div>
-        </div>
-
-        <!-- E. TODAY'S FOLLOW-UPS (MATCHING REFERENCE SCREENSHOT) -->
-        <div class="panel-card-reference" id="dashboardActivitiesSection">
-          <div class="panel-header-reference">
-            <div class="panel-title-reference">
-              <span class="panel-header-icon">📅</span>
-              <span>Today's Follow-ups</span>
-            </div>
-            <button class="btn-view-all-gold" onclick="filterActivityView('TODAY'); scrollSection('dashboardActivitiesSection');">View All →</button>
-          </div>
-
-          <!-- ADMIN BULK ACTION TOOLBAR (FOLLOW-UPS / ACTIVITIES - HIDDEN BY DEFAULT, 0.7S LONG PRESS) -->
-          <div class="bulk-action-bar" id="activitiesBulkActionBar" style="display: none;">
-            <label class="bulk-select-all-wrap" title="Toggle Select All Visible Follow-ups">
-              <input type="checkbox" id="selectAllActivitiesCb" class="bulk-cb-custom" onchange="toggleSelectAllActivities(this.checked)">
-              <span class="bulk-select-text" id="activitiesSelectedCountText">0 Selected</span>
-            </label>
-            <div class="bulk-btns-wrap">
-              <button class="btn-bulk-delete" id="btnDeleteSelectedActivities" onclick="openBulkDeleteActivitiesModal()" disabled title="Delete selected follow-ups">
-                <span>🗑️</span> Delete Selected
-              </button>
-              <button class="btn-bulk-clear" onclick="clearActivitySelection()" title="Clear selection">Clear</button>
-            </div>
-          </div>
-
-          <div class="reference-followups-list" id="referenceFollowupsList">
-            <!-- Dynamically populated with High/Medium/Low priority, Call, WhatsApp, Done, and tap to open dossier -->
-          </div>
-        </div>
-
-        <!-- F. RECENT LEADS (MATCHING REFERENCE SCREENSHOT) -->
-        <div class="panel-card-reference">
-          <div class="panel-header-reference">
-            <div class="panel-title-reference">
-              <span class="panel-header-icon">👥</span>
-              <span>Recent Leads</span>
-            </div>
-            <button class="btn-view-all-gold" onclick="navigateTab('leads'); filterLeadsView('ALL');">View All →</button>
-          </div>
-
-          <!-- ADMIN BULK ACTION TOOLBAR (DASHBOARD RECENT LEADS - HIDDEN BY DEFAULT, 0.7S LONG PRESS) -->
-          <div class="bulk-action-bar" id="dashRecentLeadsBulkBar" style="display: none;">
-            <label class="bulk-select-all-wrap" title="Toggle Select All Recent Leads">
-              <input type="checkbox" id="selectAllDashLeadsCb" class="bulk-cb-custom" onchange="toggleSelectAllLeads(this.checked)">
-              <span class="bulk-select-text" id="dashLeadsSelectedCountText">0 Selected</span>
-            </label>
-            <div class="bulk-btns-wrap">
-              <button class="btn-bulk-delete" id="btnDeleteSelectedDashLeads" onclick="openBulkDeleteLeadsModal()" disabled title="Delete selected leads">
-                <span>🗑️</span> Delete Selected
-              </button>
-              <button class="btn-bulk-clear" onclick="clearLeadSelection()" title="Clear selection">Clear</button>
-            </div>
-          </div>
-
-          <div class="reference-recent-leads-list" id="referenceRecentLeadsList">
-            <!-- Dynamically populated: property thumbnail, client name, requirement, budget, status pill, chevron -->
-          </div>
-        </div>
-
-        <!-- G. ROLE INTELLIGENCE OVERSIGHT -->
-        <div class="role-intelligence-container" id="roleIntelligenceContainer">
-          <!-- Dynamically customized: Admin vs Manager vs Agent -->
-        </div>
-
+        <div class="role-intelligence-container bnr-dash-intelligence" id="roleIntelligenceContainer"></div>
       </div>
-
 
       <!-- ====================================================================
            VIEW 2: LEADS PIPELINE
@@ -14116,6 +14019,20 @@ Owner Direct"></textarea>
     }
 
     // Render Dashboard Records (Premium V2 & V3)
+ 
+    function renderBNRPremiumDashboard() {
+      const nameEl=document.getElementById('bnrDashUserName');
+      if(nameEl) nameEl.textContent=(typeof currentAgentName!=='undefined'&&currentAgentName)?currentAgentName:'Welcome';
+      const dateEl=document.getElementById('bnrDashDate');
+      if(dateEl) dateEl.textContent=new Intl.DateTimeFormat('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date());
+      const greetingEl=document.getElementById('bnrDashGreeting');
+      if(greetingEl){const hour=Number(new Intl.DateTimeFormat('en-IN',{hour:'2-digit',hour12:false,timeZone:'Asia/Kolkata'}).format(new Date()));greetingEl.textContent=hour<12?'Good Morning':'Good '+(hour<17?'Afternoon':'Evening');}
+      const teamCount=document.getElementById('bnrDashTeamCount');if(teamCount&&typeof STAGING_TEAM!=='undefined')teamCount.textContent=STAGING_TEAM.length;
+      const propCount=document.getElementById('bnrDashPropertyCount');if(propCount&&typeof STAGING_PROPERTIES!=='undefined')propCount.textContent=STAGING_PROPERTIES.length;
+      const negotiations=document.getElementById('bnrDashNegotiationCount');if(negotiations&&typeof STAGING_LEADS!=='undefined')negotiations.textContent=STAGING_LEADS.filter(l=>String(l.status||'').toUpperCase().includes('NEGOTIATION')).length;
+      const bell=document.getElementById('bnrDashNotifCount'),oldBell=document.getElementById('headerNotifBadge');if(bell&&oldBell)bell.textContent=oldBell.textContent;
+    }
+
     function renderAllViews() {
       renderWhosOnlineList();
 
@@ -14125,6 +14042,7 @@ Owner Direct"></textarea>
 
       // Update KPI Cards
       updateKPICards();
+      renderBNRPremiumDashboard();
 
       // Render Activities
       renderDashboardActivities();
