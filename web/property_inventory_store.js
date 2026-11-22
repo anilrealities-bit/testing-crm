@@ -63,4 +63,27 @@ function addProperties(records) {
   return { properties: current.concat(saved), savedProperties: saved, skippedDuplicates: duplicates };
 }
 
-module.exports = { loadProperties, addProperties, INVENTORY_PATH };
+function upsertProperty(record) {
+  if (!record || typeof record !== 'object' || typeof record.id !== 'string' || !record.id.trim()) {
+    throw new TypeError('A property object with a valid ID is required.');
+  }
+  const current = loadProperties();
+  const index = current.findIndex(item => String(item.id) === String(record.id));
+  const next = current.slice();
+  if (index === -1) next.unshift(record);
+  else next[index] = record;
+  store.write(next);
+  return { property: record, count: next.length, created: index === -1 };
+}
+
+function deleteProperty(id) {
+  const propertyId = String(id || '').trim();
+  if (!propertyId) throw new TypeError('A property ID is required.');
+  const current = loadProperties();
+  const next = current.filter(item => String(item.id) !== propertyId);
+  if (next.length === current.length) return { deleted: false, count: current.length };
+  store.write(next);
+  return { deleted: true, count: next.length };
+}
+
+module.exports = { loadProperties, addProperties, upsertProperty, deleteProperty, INVENTORY_PATH };
