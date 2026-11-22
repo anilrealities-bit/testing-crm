@@ -1889,42 +1889,43 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    // BNR Broker Connect: independent contact directory with server-side role enforcement.
+    // BNR Broker Connect: Supabase-backed directory with server-side role enforcement.
+    const brokerStore = require('./broker_connect_supabase_store.js');
     if (pathname === '/api/brokers' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
       try {
-        const directory = require('./broker_connect_store.js').list();
+        const directory = await brokerStore.list();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: true, brokers: directory.brokers, recycleBin: directory.recycleBin, managerCanDelete: directory.managerCanDelete, role: session.role }));
-      } catch (err) { res.writeHead(500, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Broker directory could not be loaded safely.' })); }
+      } catch (err) { console.error('Broker directory read failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: 'Broker directory is temporarily unavailable. Verify Supabase server configuration.' })); }
       return;
     }
     if (pathname === '/api/brokers' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res); if (!session) return;
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
-      req.on('end', () => { try { const broker = require('./broker_connect_store.js').save(JSON.parse(body || '{}')); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker })); } catch (err) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
+      req.on('end', async () => { try { const broker = await brokerStore.save(JSON.parse(body || '{}')); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker })); } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
       return;
     }
     if (pathname === '/api/brokers/settings' && req.method === 'PATCH') {
       const session = await requireAdminSession(req, res); if (!session) return;
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 4096) req.destroy(); });
-      req.on('end', () => { try { const payload = JSON.parse(body || '{}'); const enabled = require('./broker_connect_store.js').setManagerDelete(payload.managerCanDelete === true); res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, managerCanDelete: enabled })); } catch (err) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Permission setting could not be saved.' })); } });
+      req.on('end', async () => { try { const payload = JSON.parse(body || '{}'); const enabled = await brokerStore.setManagerDelete(payload.managerCanDelete === true); res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, managerCanDelete: enabled })); } catch (err) { console.error('Broker permission update failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Permission setting could not be saved.' })); } });
       return;
     }
-    const brokerRestoreMatch = pathname.match(new RegExp('^/api/brokers/([^/]+)/restore$'));
-    const brokerDeleteMatch = pathname.match(new RegExp('^/api/brokers/([^/]+)$'));
+    const brokerRestoreMatch = pathname.match(/^\\/api\\/brokers\\/([^/]+)\\/restore$/);
+    const brokerDeleteMatch = pathname.match(/^\\/api\\/brokers\\/([^/]+)$/);
     if ((brokerRestoreMatch && req.method === 'POST') || (brokerDeleteMatch && req.method === 'DELETE')) {
       const session = await getAuthenticatedSession(req);
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Authentication required.' })); return; }
       const role = String(session.role || '').toUpperCase();
-      const directory = require('./broker_connect_store.js').list();
-      if (!(role === 'ADMIN' || role === 'ROOT_ADMIN' || role === 'ROOT ADMIN' || (role === 'MANAGER' && directory.managerCanDelete))) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Delete/restore permission is not enabled for your role.' })); return; }
       try {
+        const directory = await brokerStore.list();
+        if (!(role === 'ADMIN' || role === 'ROOT_ADMIN' || role === 'ROOT ADMIN' || (role === 'MANAGER' && directory.managerCanDelete))) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Delete/restore permission is not enabled for your role.' })); return; }
         const id = decodeURIComponent((brokerRestoreMatch || brokerDeleteMatch)[1]);
-        const broker = brokerRestoreMatch ? require('./broker_connect_store.js').restore(id) : require('./broker_connect_store.js').remove(id);
-        res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: true, broker }));
-      } catch (err) { res.writeHead(400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: err.message })); }
+        const broker = brokerRestoreMatch ? await brokerStore.restore(id) : await brokerStore.remove(id);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
+      } catch (err) { console.error('Broker delete/restore failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Broker operation failed. Check Supabase connectivity.' })); }
       return;
     }
     if (pathname === '/api/properties' && req.method === 'GET') {
