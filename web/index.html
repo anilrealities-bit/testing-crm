@@ -6836,6 +6836,10 @@
         <span class="m-icon">👥</span>
         <span>Team</span>
       </button>
+      <button class="mobile-nav-btn" id="mNavBroker" onclick="navigateTab('brokerConnect')">
+        <span class="m-icon">📇</span>
+        <span>Brokers</span>
+      </button>
       <button class="mobile-nav-btn" id="mNavSettings" onclick="navigateTab('settings')">
         <span class="m-icon">⚙️</span>
         <span>Settings</span>
@@ -10358,6 +10362,7 @@ Owner Direct"></textarea>
       if (tabId === 'leads') document.getElementById('mNavLeads')?.classList.add('active');
       if (tabId === 'inventory') document.getElementById('mNavProps')?.classList.add('active');
       if (tabId === 'team') document.getElementById('mNavTeam')?.classList.add('active');
+      if (tabId === 'brokerConnect') document.getElementById('mNavBroker')?.classList.add('active');
       if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
