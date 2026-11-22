@@ -1936,6 +1936,40 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/properties/bulk-import' && req.method === 'POST') {
+      const userSess = requireAuthenticatedSession(req, res);
+      if (!userSess) return;
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 5 * 1024 * 1024) req.destroy();
+      });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const records = payload && payload.properties;
+          if (!Array.isArray(records) || records.length === 0 || records.length > 500) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'Provide between 1 and 500 property records.' }));
+            return;
+          }
+          const result = propertyInventoryStore.addProperties(records);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({
+            ok: true,
+            savedCount: result.savedProperties.length,
+            skippedDuplicatesCount: result.skippedDuplicates.length,
+            savedProperties: result.savedProperties,
+            count: result.properties.length
+          }));
+        } catch (err) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: err.message || 'Bulk import failed safely.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/properties' && req.method === 'POST') {
       const userSess = requireAuthenticatedSession(req, res);
       if (!userSess) return;
