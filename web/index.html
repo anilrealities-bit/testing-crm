@@ -5036,6 +5036,7 @@
       border: 1.5px solid #F87171;
       color: #FCA5A5;
     }
+  <link rel="stylesheet" href="/broker_connect.css">
   </style>
 </head>
 <body>
@@ -5298,6 +5299,11 @@
         <li>
           <a class="sidebar-nav-item" onclick="navigateTab('attendance')">
             <span class="nav-icon">🕒</span> Daily Attendance
+          </a>
+        </li>
+        <li>
+          <a class="sidebar-nav-item" onclick="navigateTab('brokerConnect')">
+            <span class="nav-icon">📇</span> Broker Connect
           </a>
         </li>
         <li>
@@ -6388,6 +6394,10 @@
       <!-- ====================================================================
            VIEW 9: SETTINGS & ACCOUNT PREFERENCES (SIGN OUT IS AT ABSOLUTE BOTTOM)
            ==================================================================== -->
+      <div class="dashboard-content-scroll" id="viewBrokerConnect" style="display: none;">
+        <div id="brokerConnectRoot"></div>
+      </div>
+
       <div class="dashboard-content-scroll" id="viewSettings" style="display: none;">
         <div class="view-header-row">
           <button class="btn-back-nav" onclick="navigateTab('dashboard')">← Back to Dashboard</button>
@@ -10023,7 +10033,7 @@ Owner Direct"></textarea>
         if (idInput) idInput.value = '';
         if (passInput) passInput.value = '';
 
-        const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'connect', 'studio', 'admin', 'settings'];
+        const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'connect', 'brokerConnect', 'studio', 'admin', 'settings'];
         views.forEach(v => {
           const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
           if (el) el.style.display = (v === 'dashboard') ? 'flex' : 'none';
@@ -10101,6 +10111,8 @@ Owner Direct"></textarea>
         renderTeamModule();
       } else if (tabId === 'attendance') {
         renderAttendanceModule();
+      } else if (tabId === 'brokerConnect') {
+        if (window.renderBrokerConnect) window.renderBrokerConnect();
       }
 
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -17227,6 +17239,7 @@ Contact: +91 98200 18559 Direct Owner`;
       <div class="logout-toast-progress-bar"></div>
     </div>
   </div>
+  <script src="/broker_connect.js"></script>
   <script src="login_intro.js"></script>
 </body>
 </html>
