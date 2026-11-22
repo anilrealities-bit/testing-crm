@@ -552,6 +552,19 @@ function getPendingResetRequests(adminRole) {
   };
 }
 
+// Backward-compatible guards for legacy Admin reset panel/API routes.
+// The active reset workflow is OTP-only; legacy approval actions are disabled.
+function requestPasswordReset() {
+  return { success: false, error: 'Password reset now uses the Admin-mailbox OTP flow.' };
+}
+function reviewResetRequest() {
+  return { success: false, error: 'Legacy approval reset is disabled. Use the OTP reset flow.' };
+}
+function getPendingResetRequests(adminRole) {
+  if (adminRole !== 'admin' && adminRole !== 'ADMIN') return { success: false, error: 'Unauthorized.' };
+  return { success: true, requests: [] };
+}
+
 function getAdminEmailInbox(adminRole) {
   if (adminRole !== 'admin' && adminRole !== 'ADMIN') {
     return { success: false, error: 'Unauthorized.' };
