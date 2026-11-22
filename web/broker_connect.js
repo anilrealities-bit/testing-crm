@@ -6,7 +6,22 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const api=async(path,method='GET',body)=>{const r=await fetch(path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d;};
 function canDelete(){return ['ADMIN','ROOT_ADMIN','ROOT ADMIN'].includes(state.role)||(['MANAGER'].includes(state.role)&&state.managerCanDelete);}
 function initials(n){return String(n||'?').trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();}
-async function load(){const d=await api('/api/brokers');state.brokers=d.brokers||[];state.recycleBin=d.recycleBin||[];state.managerCanDelete=!!d.managerCanDelete;state.role=String(d.role||'').toUpperCase();render();}
+async function load(){
+ root.innerHTML='<div class="bc-state"><div class="bc-state-mark">⌁</div><h2>Connecting to BNR Network…</h2><p>Loading your broker directory securely.</p><div class="bc-loader"></div></div>';
+ try{
+  const d=await api('/api/brokers');
+  if(!d||d.ok===false)throw new Error(d?.error||'Broker directory could not be loaded.');
+  state.brokers=Array.isArray(d.brokers)?d.brokers:[];
+  state.recycleBin=Array.isArray(d.recycleBin)?d.recycleBin:[];
+  state.managerCanDelete=!!d.managerCanDelete;
+  state.role=String(d.role||'').toUpperCase();
+  render();
+ }catch(err){
+  console.error('[BNR Broker Connect] Load failed:',err);
+  root.innerHTML='<div class="bc-state bc-state-error"><div class="bc-state-mark">!</div><h2>Broker Connect is temporarily unavailable</h2><p>'+esc(err.message||'Unable to connect to the broker directory.')+'</p><button class="bc-add" id="bcRetry">↻ Retry Connection</button><small>Your existing CRM data and other modules are unaffected.</small></div>';
+  root.querySelector('#bcRetry')?.addEventListener('click',load);
+ }
+}
 function render(){
  const q=state.search.toLowerCase();
  let rows=state.brokers.filter(b=>[b.name,b.phone,b.firm,b.location,b.areas].join(' ').toLowerCase().includes(q));
