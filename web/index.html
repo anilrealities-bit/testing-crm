@@ -6617,46 +6617,49 @@
     </div>
   </div>
 
-  <!-- MODAL B: REQUEST PASSWORD RESET (PHASE 5) -->
+  <!-- MODAL B: ADMIN-MAILBOX OTP PASSWORD RESET -->
   <div class="modal-overlay" id="modalForgotPassword" style="z-index: 99990;">
     <div class="modal-box" style="max-width: 480px; background: #071F43; border: 1.5px solid #D9A441; border-radius: 22px; padding: 24px; color: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.85); position: relative;">
       <button class="modal-close-danger-btn" onclick="closeModal('modalForgotPassword')" style="position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: #94A3B8; font-size: 20px; cursor: pointer;">✕</button>
-      
       <div style="text-align: center; margin-bottom: 18px;">
         <div style="font-size: 36px; margin-bottom: 8px;">🔑</div>
-        <h3 style="font-size: 20px; font-weight: 800; color: #F3C66A; margin: 0 0 6px 0;">Request Password Reset</h3>
-        <p style="font-size: 13px; color: #CBD5E1; margin: 0; line-height: 1.4;">
-          Password resets are strictly authorized by Root Admin (Anil Patil). A formal reset alert will be dispatched to <strong>admin@bombaynestrealities.com</strong> for approval.
-        </p>
+        <h3 style="font-size: 20px; font-weight: 800; color: #F3C66A; margin: 0 0 6px 0;">Reset Password</h3>
+        <p style="font-size: 13px; color: #CBD5E1; margin: 0; line-height: 1.4;">A 6-digit OTP will be sent to the Admin mailbox <strong>admin@bombaynestrealities.com</strong>. The Admin can share it with you to authorize the reset.</p>
       </div>
-
       <div id="forgotPassFormWrap">
         <form onsubmit="event.preventDefault(); submitForgotPasswordRequest();">
           <div class="input-field-group" style="margin-bottom: 16px;">
-            <label class="input-label" style="color: #CBD5E1;">Your User ID, Registered Email, or Mobile Number</label>
-            <input type="text" id="forgotIdentInput" class="text-input" style="background: #0B2553; border-color: #D9A441; color: #FFFFFF;" placeholder="e.g. BNR-MGR-002, manager.dummy@example.com, or +91 9820011002" required>
+            <label class="input-label" style="color: #CBD5E1;">Registered User ID, Email, or Mobile Number</label>
+            <input type="text" id="forgotIdentInput" class="text-input" style="background: #0B2553; border-color: #D9A441; color: #FFFFFF;" placeholder="Enter your registered details" required>
           </div>
-          
-          <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.3); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 12px; color: #7DD3FC; line-height: 1.4;">
-            ℹ️ Neither Managers nor Associates can independently reset their password. Upon Admin review and approval, a 72-hour temporary password will be dispatched to Admin.
-          </div>
-
-          <button type="submit" id="btnSubmitForgotReq" class="btn-gold" style="width: 100%; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer;">
-            Submit Request to Admin
-          </button>
+          <button type="submit" id="btnSubmitForgotReq" class="btn-gold" style="width: 100%; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer;">Send 6-Digit OTP to Admin</button>
         </form>
       </div>
-
-      <div id="forgotPassResultWrap" style="display: none; text-align: center; padding: 10px 0;">
-        <div style="font-size: 32px; margin-bottom: 10px;">✅</div>
-        <h4 style="color: #4ADE80; font-size: 16px; margin: 0 0 8px 0;" id="forgotSuccessTitle">Request Submitted Successfully</h4>
-        <p style="font-size: 13px; color: #CBD5E1; line-height: 1.5; margin: 0 0 16px 0;" id="forgotSuccessMessage">
-          Your password reset request has been logged and forwarded to Admin (admin@bombaynestrealities.com).
-        </p>
-        <button type="button" class="btn-outline-gold" onclick="closeModal('modalForgotPassword')" style="padding: 10px 24px; border-radius: 10px; border: 1px solid #D9A441; color: #F3C66A; background: transparent; cursor: pointer; font-weight: 700;">
-          Return to Login
-        </button>
+      <div id="forgotOtpWrap" style="display:none;">
+        <p id="forgotOtpMessage" style="font-size:13px;color:#CBD5E1;line-height:1.5;">OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.</p>
+        <form onsubmit="event.preventDefault(); verifyForgotPasswordOtp();">
+          <div class="input-field-group" style="margin-bottom:12px;">
+            <label class="input-label" style="color:#CBD5E1;">6-Digit OTP</label>
+            <input type="text" id="forgotOtpInput" class="text-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          </div>
+          <div class="input-field-group" style="margin-bottom:12px;">
+            <label class="input-label" style="color:#CBD5E1;">New Password (minimum 8 characters)</label>
+            <input type="password" id="forgotNewPassword" class="text-input" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="input-field-group" style="margin-bottom:16px;">
+            <label class="input-label" style="color:#CBD5E1;">Confirm New Password</label>
+            <input type="password" id="forgotConfirmPassword" class="text-input" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button type="submit" id="btnVerifyForgotOtp" class="btn-gold" style="width:100%;padding:13px;font-weight:800;border-radius:10px;cursor:pointer;">Verify OTP & Set New Password</button>
+        </form>
       </div>
+      <div id="forgotPassResultWrap" style="display:none;text-align:center;padding:10px 0;">
+        <div style="font-size:32px;margin-bottom:10px;">✅</div>
+        <h4 style="color:#4ADE80;font-size:16px;margin:0 0 8px 0;" id="forgotSuccessTitle">Password Reset Successful</h4>
+        <p style="font-size:13px;color:#CBD5E1;line-height:1.5;margin:0 0 16px 0;" id="forgotSuccessMessage">You can now sign in with your new password.</p>
+        <button type="button" class="btn-outline-gold" onclick="closeModal('modalForgotPassword')" style="padding:10px 24px;border-radius:10px;border:1px solid #D9A441;color:#F3C66A;background:transparent;cursor:pointer;font-weight:700;">Return to Login</button>
+      </div>
+      <p style="font-size:11px;color:#94A3B8;line-height:1.4;margin-top:14px;">OTP expires in 10 minutes and allows up to 5 attempts. Your password changes only after OTP verification.</p>
     </div>
   </div>
 
@@ -9463,71 +9466,65 @@ Owner Direct"></textarea>
       });
     }
 
-    // ========================================================================
-    // PHASE 5: ADMIN-CONTROLLED FORGOT PASSWORD REQUEST FLOW
-    // ========================================================================
+    // ADMIN-MAILBOX OTP PASSWORD RESET FLOW
     function openForgotPasswordModal() {
       const formWrap = document.getElementById('forgotPassFormWrap');
+      const otpWrap = document.getElementById('forgotOtpWrap');
       const resultWrap = document.getElementById('forgotPassResultWrap');
-      const input = document.getElementById('forgotIdentInput');
-
       if (formWrap) formWrap.style.display = 'block';
+      if (otpWrap) otpWrap.style.display = 'none';
       if (resultWrap) resultWrap.style.display = 'none';
-      if (input) {
-        input.value = document.getElementById('employeeIdentInput')?.value.trim() || '';
-      }
-
+      const input = document.getElementById('forgotIdentInput');
+      if (input) input.value = document.getElementById('employeeIdentInput')?.value.trim() || '';
       const modal = document.getElementById('modalForgotPassword');
       if (modal) modal.classList.add('active');
     }
 
     function submitForgotPasswordRequest() {
-      const input = document.getElementById('forgotIdentInput');
-      const ident = input ? input.value.trim() : '';
-
-      if (!ident) {
-        showToast("Please enter your User ID, registered email, or mobile number.", "error");
-        return;
-      }
-
+      const ident = document.getElementById('forgotIdentInput')?.value.trim() || '';
+      if (!ident) { showToast('Enter your registered User ID, email, or mobile number.', 'error'); return; }
       const btn = document.getElementById('btnSubmitForgotReq');
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Dispatching Alert to Admin...";
-      }
-
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending OTP to Admin...'; }
       apiFetch('/api/auth/forgot-password-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: ident })
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Submit Request to Admin";
-        }
+      }).then(res => res.json()).then(data => {
+        if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
+        if (!data.ok) { showToast(data.error || 'Could not send OTP.', 'error'); return; }
+        document.getElementById('forgotPassFormWrap').style.display = 'none';
+        document.getElementById('forgotOtpWrap').style.display = 'block';
+        document.getElementById('forgotOtpMessage').textContent = data.message || 'OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.';
+        showToast('6-digit OTP sent to Admin mailbox.', 'success');
+      }).catch(() => {
+        if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
+        showToast('Network error sending OTP. Please retry.', 'error');
+      });
+    }
 
-        if (!data.ok) {
-          showToast(data.error || "Could not submit reset request.", "error");
-          return;
-        }
-
-        const formWrap = document.getElementById('forgotPassFormWrap');
-        const resultWrap = document.getElementById('forgotPassResultWrap');
-        const msgEl = document.getElementById('forgotSuccessMessage');
-
-        if (formWrap) formWrap.style.display = 'none';
-        if (resultWrap) resultWrap.style.display = 'block';
-        if (msgEl) msgEl.textContent = data.message;
-        showToast("Reset request recorded in the CRM Admin Inbox.", "success");
-      })
-      .catch(err => {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Submit Request to Admin";
-        }
-        showToast("Network error submitting request. Please try again.", "error");
+    function verifyForgotPasswordOtp() {
+      const ident = document.getElementById('forgotIdentInput')?.value.trim() || '';
+      const otp = document.getElementById('forgotOtpInput')?.value.trim() || '';
+      const password = document.getElementById('forgotNewPassword')?.value || '';
+      const confirmPassword = document.getElementById('forgotConfirmPassword')?.value || '';
+      if (password.length < 8) { showToast('New password must be at least 8 characters.', 'error'); return; }
+      if (password !== confirmPassword) { showToast('New passwords do not match.', 'error'); return; }
+      const btn = document.getElementById('btnVerifyForgotOtp');
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifying OTP...'; }
+      apiFetch('/api/auth/verify-password-reset-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ identifier: ident, otp, newPassword: password })
+      }).then(res => res.json()).then(data => {
+        if (btn) { btn.disabled = false; btn.textContent = 'Verify OTP & Set New Password'; }
+        if (!data.ok) { showToast(data.error || 'OTP verification failed.', 'error'); return; }
+        document.getElementById('forgotOtpWrap').style.display = 'none';
+        document.getElementById('forgotPassResultWrap').style.display = 'block';
+        document.getElementById('forgotSuccessMessage').textContent = data.message || 'Password reset successful. Sign in with your new password.';
+        showToast('Password reset successful. You can now sign in.', 'success');
+      }).catch(() => {
+        if (btn) { btn.disabled = false; btn.textContent = 'Verify OTP & Set New Password'; }
+        showToast('Network error verifying OTP. Please retry.', 'error');
       });
     }
 
