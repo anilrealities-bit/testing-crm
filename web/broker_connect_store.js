@@ -11,16 +11,16 @@ function write(data) {
   fs.writeFileSync(tmp,JSON.stringify(data,null,2),{mode:0o600});
   fs.renameSync(tmp,FILE);
 }
-function clean(v) {
+function clean(v, existing) {
   const s=x=>String(x||'').trim();
-  const name=s(v.name), phone=s(v.phone).replace(/[\\s()-]/g,'');
+  const name=s(v.name), phone=s(v.phone).replace(/[\s()-]/g,'');
   if(!name) throw new Error('Broker name is required.');
-  if(!/^\\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
-  return {id:s(v.id)||'BRK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),name,phone,alternatePhone:s(v.alternatePhone),firm:s(v.firm),location:s(v.location),areas:s(v.areas),specialization:s(v.specialization),notes:s(v.notes),favourite:!!v.favourite,createdAt:s(v.createdAt)||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(!/^\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
+  return {...(existing||{}),id:s(v.id)||existing?.id||'BRK-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),name,phone,alternatePhone:s(v.alternatePhone),firm:s(v.firm),location:s(v.location),areas:s(v.areas),specialization:s(v.specialization),notes:s(v.notes),favourite:!!v.favourite,createdAt:existing?.createdAt||s(v.createdAt)||new Date().toISOString(),updatedAt:new Date().toISOString()};
 }
 function list(){return read();}
 function save(input){
- const d=read(), b=clean(input);
+ const d=read(); const existing=d.brokers.find(x=>x.id===String(input.id||'')); const b=clean(input,existing);
  if(d.brokers.some(x=>x.phone===b.phone && x.id!==b.id)) throw new Error('This mobile number is already saved.');
  const i=d.brokers.findIndex(x=>x.id===b.id);
  if(i>=0)d.brokers[i]=b; else d.brokers.unshift(b);
