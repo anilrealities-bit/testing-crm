@@ -72,7 +72,14 @@ async function save(input) {
   });
   return broker;
 }
-async function setPermissions(values = {}) {\n  const entries = Object.entries({ managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true });\n  for (const [setting_key, enabled] of entries) {\n    await request('/broker_connect_settings?on_conflict=setting_key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ setting_key, setting_value: { enabled }, updated_at: new Date().toISOString() }) });\n  }\n  return { managerCanDelete: values.managerCanDelete === true, managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true };\n}\nasync function setManagerDelete(enabled) {
+async function setPermissions(values = {}) {
+  const entries = Object.entries({ managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true });
+  for (const [setting_key, enabled] of entries) {
+    await request('/broker_connect_settings?on_conflict=setting_key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ setting_key, setting_value: { enabled }, updated_at: new Date().toISOString() }) });
+  }
+  return { managerCanDelete: values.managerCanDelete === true, managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true };
+}
+async function setManagerDelete(enabled) {
   await request('/broker_connect_settings?on_conflict=setting_key', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
