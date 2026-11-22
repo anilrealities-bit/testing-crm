@@ -50,7 +50,10 @@ async function list() {
     if (row.deleted_at) recycleBin.push({ ...item, deletedAt: row.deleted_at });
     else brokers.push(item);
   }
-  const setting = key => (settings || []).find(x => x.setting_key === key)?.setting_value?.enabled === true;\n  const managerEdit = (settings || []).find(x => x.setting_key === 'managerCanEdit')?.setting_value?.enabled;\n  const associateEdit = (settings || []).find(x => x.setting_key === 'associateCanEdit')?.setting_value?.enabled;\n  return { brokers, recycleBin, managerCanDelete: setting('managerCanDelete'), managerCanEdit: managerEdit !== false, associateCanEdit: associateEdit === true };
+  const setting = key => (settings || []).find(x => x.setting_key === key)?.setting_value?.enabled === true;
+  const managerEdit = (settings || []).find(x => x.setting_key === 'managerCanEdit')?.setting_value?.enabled;
+  const associateEdit = (settings || []).find(x => x.setting_key === 'associateCanEdit')?.setting_value?.enabled;
+  return { brokers, recycleBin, managerCanDelete: setting('managerCanDelete'), managerCanEdit: managerEdit !== false, associateCanEdit: associateEdit === true };
 }
 async function save(input) {
   const id = String(input.id || '').trim();
