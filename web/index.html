@@ -77,15 +77,22 @@
     }
 
     body.dark-mode {
-      --bg-page: #040F22;
-      --surface-white: #071F43;
-      --surface-card: #0A254F;
-      --surface-subtle: #0C2B5C;
-      --border-subtle: rgba(217, 164, 65, 0.2);
-      --border-card: rgba(217, 164, 65, 0.25);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --text-light: #64748B;
+      /* Midnight Estate — deep ink navy, layered slate-blue, champagne gold */
+      --bg-page: #050B18;
+      --surface-white: #0A1427;
+      --surface-card: #0D1B33;
+      --surface-subtle: #122541;
+      --border-subtle: rgba(198, 166, 104, 0.16);
+      --border-card: rgba(198, 166, 104, 0.22);
+      --text-main: #F5F2EA;
+      --text-muted: #B8C4D5;
+      --text-light: #8FA0B8;
+      --gold-600: #C6A668;
+      --gold-500: #D8B979;
+      --gold-400: #E8CC91;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.20);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.26);
+      --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.34);
     }
 
     * {
@@ -1022,22 +1029,51 @@
       color: #FFFFFF;
     }
 
-    /* Dark-mode contrast fixes for Settings inline navy text */
-    body.dark-mode #viewSettings [style*="color: var(--navy-900)"],
-    body.dark-mode #viewSettings [style*="color:var(--navy-900)"],
-    body.dark-mode #viewSettings [style*="color: #071F43"],
-    body.dark-mode #viewSettings [style*="color:#071F43"] {
-      color: var(--text-main) !important;
-    }
-
-    body.dark-mode #viewSettings .settings-item-val,
-    body.dark-mode #viewSettings .settings-sec-title {
-      color: #F8FAFC;
+    /* Midnight Estate premium treatment — Settings only */
+    body.dark-mode #viewSettings .panel-card-v2 {
+      background: linear-gradient(145deg, #0D1B33 0%, #0A162B 100%);
+      border: 1px solid rgba(198, 166, 104, 0.20);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.025);
     }
 
     body.dark-mode #viewSettings .settings-item-box,
     body.dark-mode #viewSettings [style*="background: var(--surface-subtle)"] {
-      color: var(--text-main);
+      background: linear-gradient(145deg, #142947 0%, #10223D 100%) !important;
+      border: 1px solid rgba(198, 166, 104, 0.12);
+      color: #F5F2EA;
+    }
+
+    body.dark-mode #viewSettings [style*="color: var(--navy-900)"],
+    body.dark-mode #viewSettings [style*="color:var(--navy-900)"],
+    body.dark-mode #viewSettings [style*="color: #071F43"],
+    body.dark-mode #viewSettings [style*="color:#071F43"],
+    body.dark-mode #viewSettings #settingsRoleSummary code {
+      color: #F5F2EA !important;
+    }
+
+    body.dark-mode #viewSettings .settings-item-val,
+    body.dark-mode #viewSettings .settings-sec-title,
+    body.dark-mode #viewSettings [style*="font-weight: 700"],
+    body.dark-mode #viewSettings [style*="font-weight: 800"] {
+      color: #F5F2EA;
+    }
+
+    body.dark-mode #viewSettings .settings-item-lbl,
+    body.dark-mode #viewSettings [style*="color: var(--text-muted)"] {
+      color: #B8C4D5 !important;
+    }
+
+    body.dark-mode #viewSettings .settings-sec-title {
+      letter-spacing: 0.8px;
+      text-shadow: 0 1px 14px rgba(198, 166, 104, 0.10);
+    }
+
+    body.dark-mode #viewSettings .panel-card-v2 + .panel-card-v2 {
+      margin-top: 14px;
+    }
+
+    body.dark-mode #viewSettings .settings-logout-row-luxury {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .settings-grid-row {
