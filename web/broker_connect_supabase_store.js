@@ -27,6 +27,7 @@ async function request(path, options = {}) {
 function clean(v, existing) {
   const s = x => String(x || '').trim();
   const name = s(v.name), phone = s(v.phone).replace(/[\s()-]/g, '');
+  if (!name) throw new Error('Broker name is required.');
   if (!s(v.location || v.areas)) throw new Error('Operating location is required.');
   if (!/^\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
   return {
