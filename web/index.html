@@ -9255,6 +9255,17 @@ Owner Direct"></textarea>
       });
     }
 
+    async function persistPropertyToServer(property) {
+      const response = await apiFetch('/api/properties/' + encodeURIComponent(property.id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ property })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm property persistence.');
+      return result;
+    }
+
     async function loadSecurePropertyBaseline() {
       // Prefer the authenticated server inventory so imports persist across devices.
       try {
@@ -16390,10 +16401,11 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     // Inline Status Fast Updater
-    function handleDossierStatusUpdate(newStatus) {
+    async function handleDossierStatusUpdate(newStatus) {
       if (!activeDossierPropId) return;
       const prop = STAGING_PROPERTIES.find(p => p.id === activeDossierPropId);
       if (!prop) return;
+      const originalProp = JSON.parse(JSON.stringify(prop));
 
       prop.status = newStatus;
       prop.updatedAt = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -16405,6 +16417,14 @@ Contact: +91 98200 18559 Direct Owner`;
         time: new Date().toLocaleString()
       });
 
+      try {
+        await persistPropertyToServer(prop);
+      } catch (error) {
+        Object.assign(prop, originalProp);
+        showToast('Status update failed to save on the server. Previous status restored.', 'error');
+        console.error('Property status persistence failed:', error);
+        return;
+      }
       persistAllData();
 
       // Update badge in modal
