@@ -910,6 +910,35 @@ async function requireAdminSession(req, res) {
   return session;
 }
 
+// In-memory OTP request throttling for the development service. The counters
+// are intentionally separate from account data and contain no OTP or password.
+const passwordResetRequestLimits = new Map();
+function allowPasswordResetRequest(req, identifier) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  for (const [key, value] of passwordResetRequestLimits) {
+    if (now - value.startedAt >= windowMs) passwordResetRequestLimits.delete(key);
+  }
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
+  const normalizedIdentifier = String(identifier || '').trim().toLowerCase();
+  const keys = [
+    'ip:' + crypto.createHash('sha256').update(ip).digest('hex'),
+    'account:' + crypto.createHash('sha256').update(normalizedIdentifier).digest('hex')
+  ];
+  const limits = [5, 3];
+  for (let i = 0; i < keys.length; i++) {
+    const entry = passwordResetRequestLimits.get(keys[i]);
+    if (entry && entry.count >= limits[i]) return false;
+  }
+  for (let i = 0; i < keys.length; i++) {
+    const entry = passwordResetRequestLimits.get(keys[i]) || { startedAt: now, count: 0 };
+    entry.count += 1;
+    passwordResetRequestLimits.set(keys[i], entry);
+  }
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = url.parse(req.url || '/', true);
@@ -1447,35 +1476,6 @@ verifyButton.addEventListener('click',async()=>{
       });
       return;
     }
-
-// In-memory OTP request throttling for the development service. The counters
-// are intentionally separate from account data and contain no OTP or password.
-const passwordResetRequestLimits = new Map();
-function allowPasswordResetRequest(req, identifier) {
-  const now = Date.now();
-  const windowMs = 15 * 60 * 1000;
-  for (const [key, value] of passwordResetRequestLimits) {
-    if (now - value.startedAt >= windowMs) passwordResetRequestLimits.delete(key);
-  }
-  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
-  const normalizedIdentifier = String(identifier || '').trim().toLowerCase();
-  const keys = [
-    'ip:' + crypto.createHash('sha256').update(ip).digest('hex'),
-    'account:' + crypto.createHash('sha256').update(normalizedIdentifier).digest('hex')
-  ];
-  const limits = [5, 3];
-  for (let i = 0; i < keys.length; i++) {
-    const entry = passwordResetRequestLimits.get(keys[i]);
-    if (entry && entry.count >= limits[i]) return false;
-  }
-  for (let i = 0; i < keys.length; i++) {
-    const entry = passwordResetRequestLimits.get(keys[i]) || { startedAt: now, count: 0 };
-    entry.count += 1;
-    passwordResetRequestLimits.set(keys[i], entry);
-  }
-  return true;
-}
 
     if (pathname === '/api/auth/forgot-password-request' && req.method === 'POST') {
       let body = '';
