@@ -486,7 +486,7 @@ function cancelPasswordResetOtp(userId) {
 
 function verifyPasswordResetOtp(identifier, otp, newPassword) {
   if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
-  if (!/^\\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
+  if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
 
   const accounts = loadAccounts();
