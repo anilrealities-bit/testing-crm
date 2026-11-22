@@ -1889,7 +1889,7 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    // BNR Broker Connect: Supabase-backed directory with server-side role enforcement.
+    // BNR Broker Connect: CRM file-storage-backed directory with server-side role enforcement.
     const brokerStore = require('./broker_connect_supabase_store.js');
     if (pathname === '/api/brokers' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
@@ -1898,7 +1898,7 @@ verifyButton.addEventListener('click',async()=>{
         const directory = await brokerStore.list();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: true, brokers: directory.brokers, recycleBin: directory.recycleBin, managerCanDelete: directory.managerCanDelete, managerCanEdit: directory.managerCanEdit, associateCanEdit: directory.associateCanEdit, role: session.role }));
-      } catch (err) { console.error('Broker directory read failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: 'Broker directory is temporarily unavailable. Verify Supabase server configuration.' })); }
+      } catch (err) { console.error('Broker directory read failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: 'Broker directory is temporarily unavailable. Check the CRM broker storage file.' })); }
       return;
     }
     if (pathname === '/api/brokers' && req.method === 'POST') {
@@ -1938,7 +1938,7 @@ verifyButton.addEventListener('click',async()=>{
         const id = decodeURIComponent((brokerRestoreMatch || brokerDeleteMatch)[1]);
         const broker = brokerRestoreMatch ? await brokerStore.restore(id) : await brokerStore.remove(id);
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
-      } catch (err) { console.error('Broker delete/restore failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Broker operation failed. Check Supabase connectivity.' })); }
+      } catch (err) { console.error('Broker delete/restore failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Broker operation failed. Check the CRM broker storage file.' })); }
       return;
     }
     if (pathname === '/api/properties' && req.method === 'GET') {
