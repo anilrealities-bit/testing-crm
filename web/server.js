@@ -11,6 +11,7 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const brevoEmailService = require('./brevo_email_service.js');
+const propertyInventoryStore = require('./property_inventory_store.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1897,6 +1898,21 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/properties' && req.method === 'GET') {
+      const userSess = requireAuthenticatedSession(req, res);
+      if (!userSess) return;
+      try {
+        const properties = propertyInventoryStore.loadProperties();
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, count: properties.length, properties }));
+      } catch (err) {
+        console.error('Property inventory read failed:', err.message);
+        res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Property inventory could not be safely loaded.' }));
+      }
+      return;
+    }
+
     if (pathname === '/api/ai/extract-property' && req.method === 'POST') {
       const userSess = requireAuthenticatedSession(req, res);
       if (!userSess) return;
@@ -2008,18 +2024,22 @@ verifyButton.addEventListener('click',async()=>{
             }
           });
 
-          res.writeHead(200, { 'Content-Type': 'application/json' });
+          const inventoryResult = propertyInventoryStore.addProperties(savedList);
+          const persistedProperties = inventoryResult.savedProperties;
+          const duplicateRecords = inventoryResult.skippedDuplicates;
+
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({
             ok: true,
             totalExtracted: totalExtractedCount,
             totalSelected: rawProperties.length,
-            savedCount: savedList.length,
-            skippedDuplicatesCount: skippedDuplicates.length,
+            savedCount: persistedProperties.length,
+            skippedDuplicatesCount: skippedDuplicates.length + duplicateRecords.length,
             failedCount: failedList.length,
-            savedProperties: savedList,
-            savedIds: savedList.map(p => p.id),
+            savedProperties: persistedProperties,
+            savedIds: persistedProperties.map(p => p.id),
             failedProperties: failedList,
-            skippedDuplicates: skippedDuplicates
+            skippedDuplicates: skippedDuplicates.concat(duplicateRecords)
           }));
         } catch (err) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -2200,7 +2220,7 @@ verifyButton.addEventListener('click',async()=>{
       const relativeRequestPath = pathname.replace(/^\/+/, '');
       const directFile = path.resolve(WEB_DIR, relativeRequestPath);
       const webRoot = path.resolve(WEB_DIR) + path.sep;
-      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
+      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|property_inventory_store)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
       if (!directFile.startsWith(webRoot) || blockedPrivateFile) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); res.end('Not Found'); return; }
       if (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
         const ext = path.extname(directFile).toLowerCase();
