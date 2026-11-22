@@ -88,7 +88,7 @@ test('single and bulk deletion report exact removed counts', () => {
 test('refuses an invalid baseline and preserves malformed existing inventory', () => {
   const ctx = makeStore();
   try {
-    fs.writeFileSync(ctx.baselinePath, 'window.BNR_INITIAL_104_PROPERTIES = [];\n', 'utf8');
+    fs.writeFileSync(path.join(ctx.dir, 'data_properties.js'), 'window.BNR_INITIAL_104_PROPERTIES = [];\n', 'utf8');
     assert.throws(() => ctx.store.loadProperties(), /baseline failed validation/);
     fs.writeFileSync(path.join(ctx.dir, 'inventory.json'), '{bad json', 'utf8');
     assert.throws(() => ctx.store.loadProperties(), SyntaxError);
