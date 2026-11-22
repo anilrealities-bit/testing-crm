@@ -691,27 +691,35 @@ function createInitialAttendanceStore() {
   return { sessions, activities, presence };
 }
 
+const attendanceFileStore = require('./persistence_adapter.js').createJsonFileStore({
+  filePath: STORE_PATH,
+  validate: value => Boolean(
+    value &&
+    typeof value === 'object' &&
+    Array.isArray(value.sessions) &&
+    Array.isArray(value.activities) &&
+    value.presence &&
+    typeof value.presence === 'object'
+  )
+});
+
 function loadAttendanceStore() {
-  try {
-    if (fs.existsSync(STORE_PATH)) {
-      const parsed = JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
-      if (parsed && Array.isArray(parsed.sessions) && Array.isArray(parsed.activities) && parsed.presence) {
-        return parsed;
-      }
-    }
-  } catch (e) {
-    console.warn('Attendance store load notice:', e.message);
-  }
+  // Missing file: initialize once. Malformed or invalid existing data throws
+  // instead of silently replacing employee attendance with demo records.
+  const existing = attendanceFileStore.read(null);
+  if (existing !== null) return existing;
+
   const initial = createInitialAttendanceStore();
-  saveAttendanceStore(initial);
+  attendanceFileStore.write(initial);
   return initial;
 }
 
 function saveAttendanceStore(store) {
   try {
-    fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf8');
+    return attendanceFileStore.write(store);
   } catch (e) {
-    console.warn('Attendance store write notice:', e.message);
+    console.error('Attendance store write failed:', e.message);
+    return false;
   }
 }
 
