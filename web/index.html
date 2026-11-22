@@ -14347,15 +14347,32 @@ Owner Direct"></textarea>
       document.getElementById('modalBulkDeleteProps')?.classList.add('active');
     }
 
-    function executeBulkDeletePropsConfirmed() {
+    async function executeBulkDeletePropsConfirmed() {
       const idsToDelete = new Set(selectedPropIds);
-      if (!authorizeDatabaseBulkDelete('properties', Array.from(idsToDelete))) {
+      if (!canUserBulkDelete(currentRole)) {
+        showToast('Bulk deletion is restricted to Root Admin / Admin accounts.', 'error');
         closeModal('modalBulkDeleteProps');
         return;
       }
       const count = idsToDelete.size;
       if (count === 0) {
         closeModal('modalBulkDeleteProps');
+        return;
+      }
+
+      try {
+        const response = await apiFetch('/api/properties/bulk-delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: Array.from(idsToDelete) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok || result.deletedCount !== count) {
+          throw new Error(result.error || 'Server did not confirm deletion of every selected property.');
+        }
+      } catch (error) {
+        showToast('Bulk delete failed. Inventory was not changed locally.', 'error');
+        console.error('Property bulk delete persistence failed:', error);
         return;
       }
 
