@@ -5561,6 +5561,71 @@
     body.dark-mode #appShell a:not(.sidebar-nav-item):not(.bc-actions a) {
       color: #E8CC91;
     }
+
+    /* BNR Premium Glass UI — layered frosted navy, restrained gold highlights */
+    :root{--bnr-glass:rgba(17,43,78,.58);--bnr-glass-edge:rgba(207,226,255,.28);--bnr-glass-gold:rgba(232,190,103,.72)}
+    body.dark-mode .desktop-sidebar{
+      background:linear-gradient(155deg,rgba(12,35,68,.88),rgba(3,13,29,.92))!important;
+      border-right:1px solid rgba(223,190,124,.34);
+      box-shadow:12px 0 38px rgba(0,0,0,.28),inset -1px 0 0 rgba(255,255,255,.08);
+      -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);
+    }
+    body.dark-mode .sidebar-header{background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(255,255,255,.015));border-bottom:1px solid rgba(255,255,255,.12)}
+    body.dark-mode .sidebar-nav-item{
+      position:relative;margin:2px 0;border:1px solid rgba(211,226,255,.09);
+      background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px rgba(0,0,0,.10);
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+      transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+    }
+    body.dark-mode .sidebar-nav-item.active{
+      background:linear-gradient(135deg,rgba(244,202,119,.30),rgba(177,127,45,.16));
+      border:1px solid rgba(245,207,128,.78);color:#ffe0a0;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 0 18px rgba(224,177,83,.20),0 7px 18px rgba(0,0,0,.20);
+    }
+    body.dark-mode .sidebar-nav-item:active{transform:translateY(1px) scale(.99)}
+    body.dark-mode .header-brand-col{
+      background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+      border:1px solid rgba(220,232,255,.18);border-radius:16px;padding:7px 10px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.16);
+      -webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+    }
+    body.dark-mode .header-profile-capsule{
+      background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045));
+      border:1px solid rgba(231,209,164,.36);border-radius:14px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 16px rgba(0,0,0,.18);
+      -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    }
+    body.dark-mode .btn-header-icon{
+      background:linear-gradient(145deg,rgba(230,240,255,.19),rgba(45,77,119,.22));
+      border:1px solid rgba(225,235,255,.28);border-radius:12px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 5px rgba(0,0,0,.18),0 5px 14px rgba(0,0,0,.20);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    }
+    body.dark-mode .btn-header-icon:hover{background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(61,99,147,.30));border-color:rgba(245,207,128,.7);box-shadow:0 0 16px rgba(224,177,83,.18)}
+    body.dark-mode .emp-subtabs-bar{
+      background:linear-gradient(135deg,rgba(21,48,82,.72),rgba(5,19,39,.76));
+      border:1px solid rgba(220,232,255,.20);padding:6px;border-radius:19px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.16);
+      -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+    }
+    body.dark-mode .emp-subtab-btn{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    body.dark-mode .emp-subtab-btn.active{
+      background:linear-gradient(135deg,rgba(255,220,145,.36),rgba(180,125,40,.20));
+      border:1px solid rgba(255,218,145,.86);color:#ffe3a8;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 17px rgba(239,190,94,.23),0 5px 14px rgba(0,0,0,.18);
+    }
+    body.dark-mode .panel-header-v2,body.dark-mode .view-header-row{
+      background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
+      border:1px solid rgba(220,232,255,.12);border-radius:16px;padding:12px 14px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 18px rgba(0,0,0,.12);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    }
+    @media(max-width:992px){
+      body.dark-mode .desktop-sidebar{background:linear-gradient(155deg,rgba(10,34,67,.94),rgba(3,13,29,.97))!important}
+      body.dark-mode .sidebar-nav-item{min-height:46px}
+    }
+    @media(prefers-reduced-motion:reduce){body.dark-mode .sidebar-nav-item,body.dark-mode .btn-header-icon{transition:none!important}}
   </style>
 
   <div id="loginScreen" style="display: none;">
