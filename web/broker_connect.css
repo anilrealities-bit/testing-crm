@@ -20,3 +20,52 @@
 .bc-modal{background:#071a36;color:#fff;border-color:#bd9141}.bc-modal-head h2{color:#f1ca70}.bc-modal-head p{color:#c0ccdc;font-size:12px;margin:5px 0 0}.bc-form-grid label{color:#e0b85f}.bc-form-grid input{background:#0c2444;color:#fff;border-color:#3c5b7f}.bc-form-grid input::placeholder{color:#899db6}.bc-cancel{color:#fff;border-color:#506a8b}
 @media(max-width:600px){.bc-shell{padding:10px 10px 24px}.bc-premium-hero{padding:15px 14px 18px;border-radius:19px}.bc-brand-mark{font-size:31px}.bc-brand-name{font-size:14px}.bc-brand-name small{font-size:9px}.bc-brand-actions{font-size:7px;letter-spacing:.7px}.bc-hero-title{padding-top:16px;gap:10px}.bc-handshake{width:53px;height:53px;font-size:26px}.bc-hero-title h1{font-size:25px}.bc-hero-title p{font-size:10px}.bc-search-wrap{margin:13px 54px 11px 0}.bc-search{min-height:52px;padding:0 12px}.bc-search input{font-size:12px}.bc-search-filter{height:52px;width:45px;transform:translateX(calc(100% + 8px))}.bc-results-bar{padding:10px 11px;margin:10px 0 12px}.bc-results-count{font-size:11px;gap:6px}.bc-results-count strong{font-size:15px}.bc-add{min-height:37px;padding:0 10px;font-size:11px}.bc-import{min-height:37px;font-size:10px}.bc-card{padding:10px;gap:8px;border-radius:15px}.bc-card-main{gap:9px}.bc-avatar{width:53px;height:53px;flex-basis:53px;font-size:16px}.bc-card h3{font-size:13px}.bc-firm{font-size:10px}.bc-meta{font-size:10px}.bc-card-actions{min-width:94px;padding-left:8px;gap:6px}.bc-card-actions a{min-height:33px;font-size:10px;padding:0 6px}.bc-card-actions .bc-more,.bc-card-actions .bc-delete{min-height:25px}.bc-permission-grid{grid-template-columns:1fr}.bc-modal{padding:16px}}
 @media(min-width:700px){.bc-card{padding:14px 18px}.bc-card-actions{min-width:132px}.bc-avatar{width:68px;height:68px;flex-basis:68px}.bc-card h3{font-size:17px}.bc-firm{font-size:13px}.bc-meta{font-size:12px}}
+
+
+/* BNR Broker Connect — compact approved phonebook layout */
+.bc-shell{max-width:900px;padding:12px 14px 28px}
+.bc-premium-hero{padding:12px 16px 14px;border-radius:17px;box-shadow:0 7px 18px rgba(0,0,0,.18)}
+.bc-brandline{padding-bottom:8px;gap:8px}
+.bc-brand-mark{font-size:26px}
+.bc-brand-name{font-size:14px}
+.bc-brand-name small{font-size:9px}
+.bc-brand-actions{font-size:8px;letter-spacing:.8px}
+.bc-hero-title{padding:9px 0 0}
+.bc-hero-title h1{font-size:23px;margin:0}
+.bc-hero-title p{font-size:11px;margin-top:2px}
+.bc-premium-hero:after{display:none}
+.bc-search-wrap{margin:12px 0 9px;margin-right:0}
+.bc-search{min-height:49px;border-radius:13px;padding:0 12px}
+.bc-search input{font-size:13px}
+.bc-search-filter{display:none}
+.bc-results-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:linear-gradient(110deg,#071a36,#0b2b52);border:1px solid rgba(220,176,84,.42);color:#fff}
+.bc-results-count{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.bc-results-count strong{color:#edc56e;font-size:17px}
+.bc-results-actions{display:flex;align-items:center;gap:7px}
+.bc-results-actions .bc-add,.bc-results-actions .bc-import{min-height:37px;padding:0 12px;border-radius:10px;font-size:11px}
+.bc-permissions{margin:0 0 12px;background:#081c39;border-color:rgba(220,176,84,.3);color:#f6f7fb}
+.bc-permissions summary{color:#f2cf83}
+.bc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bc-card{padding:13px;border-radius:14px;background:linear-gradient(145deg,#0a2142,#07172f);border:1px solid rgba(220,176,84,.32);color:#fff;box-shadow:0 5px 14px rgba(0,0,0,.14)}
+.bc-card h3{color:#fff;font-size:14px;margin:0 0 3px}
+.bc-card-main{display:flex;align-items:center;gap:10px}
+.bc-card-info{min-width:0}
+.bc-firm{color:#d8c18f;font-size:11px;min-height:0}
+.bc-meta{margin:7px 0 0;color:#c6d2e4;font-size:10px}
+.bc-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:12px;font-size:14px}
+.bc-card-actions{display:flex;gap:7px;margin-top:10px}
+.bc-card-actions a{min-height:34px;padding:7px 10px;border-radius:9px;font-size:11px}
+.bc-empty{padding:32px 16px;border-radius:16px;background:linear-gradient(145deg,#081d3a,#06152b);border:1px dashed rgba(220,176,84,.5);color:#fff}
+.bc-empty h3{color:#f0c66d;font-size:19px}
+.bc-empty p{color:#c5d1e1;font-size:12px}
+.bc-suggestions{background:#071a36}
+.bc-inline-loading{display:flex;align-items:center;justify-content:center;gap:10px;min-height:70px;color:#d8bd7c;font-size:12px}
+.bc-inline-loading .bc-loader{width:17px;height:17px;margin:0;border-width:2px}
+@media(max-width:600px){
+ .bc-shell{padding:10px 10px 24px}
+ .bc-grid{grid-template-columns:1fr;gap:9px}
+ .bc-card{padding:12px}
+ .bc-results-bar{gap:6px;padding:9px}
+ .bc-results-actions .bc-add,.bc-results-actions .bc-import{padding:0 9px;font-size:10px}
+ .bc-brand-actions{font-size:7px}
+}
