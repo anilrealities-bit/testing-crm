@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
+const supabaseSessionStore = require('./supabase_session_store.js');
 
 const STORE_PATH = path.resolve(__dirname, 'employee_accounts_store.json');
 const RESETS_PATH = path.resolve(__dirname, 'password_reset_requests.json');
@@ -28,7 +29,7 @@ function persistSessions() {
 }
 loadPersistedSessions();
 
-function createSessionToken(user, device = 'Web Portal') {
+async function createSessionToken(user, device = 'Web Portal') {
   const token = crypto.randomBytes(32).toString('hex');
   const expiresAt = Date.now() + (24 * 60 * 60 * 1000); // 24 Hours validity
   const sessionData = {
@@ -47,13 +48,37 @@ function createSessionToken(user, device = 'Web Portal') {
     loginAtMs: Date.now(),
     expiresAt
   };
+
+  // When configured, Supabase is the durable source of truth. Never silently
+  // fall back to an ephemeral local session if the remote write fails.
+  if (supabaseSessionStore.isConfigured()) {
+    await supabaseSessionStore.saveSession(sessionData);
+  } else if (!persistSessionsWithSession(sessionData)) {
+    throw new Error('Session could not be persisted securely. Please retry login.');
+  }
   activeSessionsMap.set(token, sessionData);
-  if (!persistSessions()) { activeSessionsMap.delete(token); throw new Error('Session could not be persisted securely. Please retry login.'); }
   return sessionData;
 }
 
-function getSession(token) {
+function persistSessionsWithSession(sessionData) {
+  activeSessionsMap.set(sessionData.token, sessionData);
+  if (persistSessions()) return true;
+  activeSessionsMap.delete(sessionData.token);
+  return false;
+}
+
+async function getSession(token) {
   if (!token) return null;
+  if (supabaseSessionStore.isConfigured()) {
+    // Remote lookup checks expiry and revocation on every authenticated request.
+    const session = await supabaseSessionStore.findSession(token);
+    if (!session) {
+      activeSessionsMap.delete(token);
+      return null;
+    }
+    activeSessionsMap.set(token, session);
+    return session;
+  }
   const session = activeSessionsMap.get(token);
   if (!session) return null;
   if (Date.now() > session.expiresAt) {
@@ -64,8 +89,11 @@ function getSession(token) {
   return session;
 }
 
-function destroySessionToken(token) {
-  if (token) { activeSessionsMap.delete(token); persistSessions(); }
+async function destroySessionToken(token) {
+  if (!token) return;
+  if (supabaseSessionStore.isConfigured()) await supabaseSessionStore.revokeSession(token);
+  activeSessionsMap.delete(token);
+  persistSessions();
 }
 
 // Argon2id / bcrypt standard password hashing (8 salt rounds for optimal speed & security)
