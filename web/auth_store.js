@@ -448,199 +448,98 @@ function changePassword(userId, currentPassword, newPassword) {
   };
 }
 
-// Phase 5: Admin-Controlled Forgot Password Requests
-function requestPasswordReset(identifier) {
-  if (!identifier || !identifier.trim()) {
-    return { success: false, error: 'Please enter your registered User ID, Email, or Mobile Number.' };
-  }
+// Phase 5: Admin-mailbox OTP password reset (no manual approval queue).
+const passwordResetOtps = new Map();
 
+function issuePasswordResetOtp(identifier) {
+  if (!identifier || !String(identifier).trim()) return { success: false, error: 'Enter your registered User ID, email, or mobile number.' };
   const accounts = loadAccounts();
-  const identClean = identifier.trim().toLowerCase();
-  const phoneClean = normalizePhone(identifier);
-
-  const user = accounts.find(acc => {
-    if (acc.id.toLowerCase() === identClean) return true;
-    if (acc.email.toLowerCase() === identClean) return true;
-    if (phoneClean.length >= 8 && normalizePhone(acc.phone).includes(phoneClean.slice(-10))) return true;
-    return false;
+  const clean = String(identifier).trim().toLowerCase();
+  const digits = normalizePhone(identifier);
+  const user = accounts.find(acc =>
+    String(acc.id || '').toLowerCase() === clean ||
+    String(acc.email || '').toLowerCase() === clean ||
+    (digits.length >= 8 && normalizePhone(acc.phone).includes(digits.slice(-10)))
+  );
+  if (!user || user.status !== 'ACTIVE') {
+    return { success: false, error: 'No active account matches those details. Check your User ID, email, or mobile number.' };
+  }
+  const otp = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  const key = user.id;
+  passwordResetOtps.set(key, {
+    otpHash: crypto.createHash('sha256').update(otp).digest('hex'),
+    expiresAt: Date.now() + 10 * 60 * 1000,
+    attempts: 0,
+    issuedAt: Date.now()
   });
-
-  if (!user) {
-    return { success: false, error: 'No employee account matches the provided User ID, Email, or Mobile Number.' };
-  }
-
-  if (user.status !== 'ACTIVE') {
-    return { success: false, error: 'Account is inactive or suspended. Cannot request password reset.' };
-  }
-
-  const requests = loadResetRequests();
-
-  // Prevent spam/duplicate requests within 10 minutes
-  const existingPending = requests.find(r => r.userId === user.id && r.status === 'PENDING');
-  if (existingPending) {
-    return {
-      success: true,
-      pending: true,
-      message: `A password reset request for ${user.name} (${user.id}) is already pending Admin approval. An alert is recorded in the CRM Admin Inbox.`
-    };
-  }
-
-  const newRequest = {
-    requestId: `PR-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-    userId: user.id,
-    userName: user.name,
-    userRole: user.role,
-    userEmail: user.email,
-    userPhone: user.phone,
-    requestedAt: new Date().toISOString(),
-    status: 'PENDING',
-    adminNotes: ''
-  };
-
-  requests.unshift(newRequest);
-  if (!saveResetRequests(requests)) {
-    return { success: false, error: 'Reset request could not be saved. Please retry.' };
-  }
-
-  // Notify Admin
-  recordAdminEmailNotification({
-    type: 'PASSWORD_RESET_REQUESTED',
-    subject: `[Action Required] Password Reset Request: ${user.name} (${user.id})`,
-    body: `
-Employee ${user.name} (${user.id}, ${user.role}) has requested a password reset.
-• Email: ${user.email}
-• Mobile: ${user.phone}
-• Request ID: ${newRequest.requestId}
-
-Please review this request in the CRM Admin Panel to Approve or Reject.
-No password has been reset yet. A temporary password will only be generated upon your explicit approval.
-    `.trim(),
-    requestId: newRequest.requestId,
-    employeeId: user.id
-  });
-
   return {
     success: true,
-    message: `Password reset request submitted for ${user.name}. An alert is recorded in the CRM Admin Inbox. A new temporary password will only be issued upon Admin approval.`
+    user: { id: user.id, name: user.name, role: user.role },
+    otp,
+    message: 'A 6-digit verification code has been sent to the Admin mailbox.'
   };
 }
 
-function reviewResetRequest(adminRole, requestId, action) {
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') {
-    return { success: false, error: 'Access Denied: Only Root Admin can approve or reject password reset requests.' };
-  }
+function cancelPasswordResetOtp(userId) {
+  if (userId) passwordResetOtps.delete(String(userId));
+}
 
-  if (action !== 'APPROVE' && action !== 'REJECT') {
-    return { success: false, error: 'Action must be APPROVE or REJECT.' };
-  }
-
-  const requests = loadResetRequests();
-  const req = requests.find(r => r.requestId === requestId);
-  if (!req) {
-    return { success: false, error: 'Reset request not found.' };
-  }
-
-  if (req.status !== 'PENDING') {
-    return { success: false, error: `This request has already been ${req.status}.` };
-  }
+function verifyPasswordResetOtp(identifier, otp, newPassword) {
+  if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
+  if (!/^\\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
+  if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
 
   const accounts = loadAccounts();
-  const user = accounts.find(a => a.id === req.userId);
-  if (!user) {
-    return { success: false, error: 'Employee account not found.' };
+  const clean = String(identifier).trim().toLowerCase();
+  const digits = normalizePhone(identifier);
+  const user = accounts.find(acc =>
+    String(acc.id || '').toLowerCase() === clean ||
+    String(acc.email || '').toLowerCase() === clean ||
+    (digits.length >= 8 && normalizePhone(acc.phone).includes(digits.slice(-10)))
+  );
+  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
+
+  const record = passwordResetOtps.get(user.id);
+  if (!record) return { success: false, error: 'No active OTP found. Request a new code.' };
+  if (Date.now() > record.expiresAt) {
+    passwordResetOtps.delete(user.id);
+    return { success: false, error: 'OTP expired. Request a new code.' };
+  }
+  record.attempts += 1;
+  if (record.attempts > 5) {
+    passwordResetOtps.delete(user.id);
+    return { success: false, error: 'Too many incorrect attempts. Request a new OTP.' };
+  }
+  const suppliedHash = crypto.createHash('sha256').update(String(otp)).digest('hex');
+  if (!crypto.timingSafeEqual(Buffer.from(record.otpHash, 'hex'), Buffer.from(suppliedHash, 'hex'))) {
+    return { success: false, error: 'Incorrect OTP. Please check the Admin mailbox and try again.' };
   }
 
-  if (action === 'REJECT') {
-    req.status = 'REJECTED';
-    req.reviewedAt = new Date().toISOString();
-    if (!saveResetRequests(requests)) {
-      return { success: false, error: 'Rejection could not be saved. The request remains pending; please retry.' };
-    }
-
-    recordAdminEmailNotification({
-      type: 'PASSWORD_RESET_REJECTED',
-      subject: `[Rejected] Password Reset Request for ${user.name} (${user.id})`,
-      body: `Admin has rejected password reset request ${requestId}. Employee password remains unchanged.`
-    });
-
-    return {
-      success: true,
-      action: 'REJECTED',
-      message: `Password reset request for ${user.name} has been rejected. Existing password remains unchanged.`
-    };
-  }
-
-  // ACTION === 'APPROVE'
-  const newTempPassword = generateTemporaryPassword();
-  const expiresAt = Date.now() + 72 * 60 * 60 * 1000;
-
-  const previousUserState = {
+  const previous = {
+    passwordHash: user.passwordHash,
     temporaryPasswordHash: user.temporaryPasswordHash,
     tempPasswordExpiresAt: user.tempPasswordExpiresAt,
     mustChangePassword: user.mustChangePassword,
     updatedAt: user.updatedAt
   };
-  user.temporaryPasswordHash = hashPassword(newTempPassword);
-  user.tempPasswordExpiresAt = expiresAt;
-  user.mustChangePassword = true;
+  user.passwordHash = hashPassword(newPassword);
+  user.temporaryPasswordHash = null;
+  user.tempPasswordExpiresAt = null;
+  user.mustChangePassword = false;
   user.updatedAt = new Date().toISOString();
   if (!saveAccounts(accounts)) {
-    return { success: false, error: 'Temporary password could not be saved. The reset request remains pending.' };
+    Object.assign(user, previous);
+    passwordResetOtps.delete(user.id);
+    return { success: false, error: 'Password could not be saved securely. Please request a new OTP and retry.' };
   }
-
-  req.status = 'APPROVED';
-  req.reviewedAt = new Date().toISOString();
-  req.temporaryPasswordIssued = true;
-  if (!saveResetRequests(requests)) {
-    Object.assign(user, previousUserState);
-    if (!saveAccounts(accounts)) {
-      return { success: false, error: 'Critical save error: reset approval could not be recorded and account rollback failed. Stop and contact system administrator.' };
-    }
-    return { success: false, error: 'Reset approval could not be recorded. The account was rolled back and the request remains pending.' };
-  }
-
-  // Email exclusively to Admin
-  const emailPayload = {
-    type: 'NEW_TEMPORARY_PASSWORD_APPROVED',
-    subject: `[CONFIDENTIAL] Approved Temporary Password for ${user.name} (${user.id})`,
-    body: `
-Dear Admin (Anil Patil),
-
-You have APPROVED the password reset request for:
-• Employee Name: ${user.name}
-• User ID: ${user.id}
-• Role: ${user.role}
-• New Temporary Password: ${newTempPassword}
-• Validity: 72 Hours (Mandatory password change on next login)
-
-Please securely share this temporary password with the employee.
-
-Regards,
-Bombay Nest Realities Security System
-    `.trim(),
+  passwordResetOtps.delete(user.id);
+  recordAdminEmailNotification({
+    type: 'PASSWORD_RESET_COMPLETED',
+    subject: `[Security Notice] Password Reset Completed for ${user.name} (${user.id})`,
+    body: `Password reset was completed for ${user.name} (${user.id}). No password or OTP is stored in this notification.`,
     employeeId: user.id
-  };
-
-  recordAdminEmailNotification(emailPayload);
-
-  return {
-    success: true,
-    action: 'APPROVED',
-    employee: {
-      id: user.id,
-      name: user.name,
-      role: user.role,
-      email: user.email,
-      phone: user.phone
-    },
-    temporaryPassword: newTempPassword,
-    expiresAt: expiresAt,
-    emailNotification: {
-      sentTo: ADMIN_EMAIL,
-      subject: emailPayload.subject
-    },
-    message: `Reset request approved. New temporary password generated. The notification is recorded in the CRM Admin Inbox; no email dispatch is confirmed by this workflow.`
-  };
+  });
+  return { success: true, message: 'Password reset successful. You can now sign in with your new password.' };
 }
 
 function getPendingResetRequests(adminRole) {
@@ -674,6 +573,9 @@ module.exports = {
   createEmployeeAccount,
   rollbackNewEmployeeAccount,
   changePassword,
+  issuePasswordResetOtp,
+  cancelPasswordResetOtp,
+  verifyPasswordResetOtp,
   requestPasswordReset,
   reviewResetRequest,
   getPendingResetRequests,
