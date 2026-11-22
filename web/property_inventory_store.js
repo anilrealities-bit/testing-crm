@@ -63,17 +63,30 @@ function addProperties(records) {
   return { properties: current.concat(saved), savedProperties: saved, skippedDuplicates: duplicates };
 }
 
-function upsertProperty(record) {
+function createProperty(record) {
+  if (!record || typeof record !== 'object' || typeof record.id !== 'string' || !record.id.trim()) {
+    throw new TypeError('A property object with a valid ID is required.');
+  }
+  const current = loadProperties();
+  if (current.some(item => String(item.id) === String(record.id))) {
+    throw new Error('A property with this ID already exists.');
+  }
+  const next = [record, ...current];
+  store.write(next);
+  return { property: record, count: next.length, created: true };
+}
+
+function updateProperty(record) {
   if (!record || typeof record !== 'object' || typeof record.id !== 'string' || !record.id.trim()) {
     throw new TypeError('A property object with a valid ID is required.');
   }
   const current = loadProperties();
   const index = current.findIndex(item => String(item.id) === String(record.id));
+  if (index === -1) throw new Error('Property not found.');
   const next = current.slice();
-  if (index === -1) next.unshift(record);
-  else next[index] = record;
+  next[index] = record;
   store.write(next);
-  return { property: record, count: next.length, created: index === -1 };
+  return { property: record, count: next.length, created: false };
 }
 
 function deleteProperty(id) {
@@ -86,4 +99,4 @@ function deleteProperty(id) {
   return { deleted: true, count: next.length };
 }
 
-module.exports = { loadProperties, addProperties, upsertProperty, deleteProperty, INVENTORY_PATH };
+module.exports = { loadProperties, addProperties, createProperty, updateProperty, deleteProperty, INVENTORY_PATH };
