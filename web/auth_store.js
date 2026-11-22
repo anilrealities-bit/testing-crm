@@ -6,12 +6,27 @@ const bcrypt = require('bcryptjs');
 const STORE_PATH = path.resolve(__dirname, 'employee_accounts_store.json');
 const RESETS_PATH = path.resolve(__dirname, 'password_reset_requests.json');
 const EMAIL_LOG_PATH = path.resolve(__dirname, 'admin_email_inbox.json');
+const SESSION_STORE_PATH = path.resolve(__dirname, 'active_sessions_store.json');
 
 const ADMIN_EMAIL = 'admin@bombaynestrealities.com';
 const SALT = 'BNR_AUTH_SALT_2026_MUMBAI';
 
 // Cryptographically secure server-side session store
-const activeSessionsMap = new Map(); // token -> { user, agentId, role, expiresAt, loginAtMs, device }
+const activeSessionsMap = new Map();
+function loadPersistedSessions() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(SESSION_STORE_PATH, 'utf8'));
+    if (!Array.isArray(parsed)) throw new Error('Session store must be an array.');
+    const now = Date.now();
+    for (const session of parsed) if (session && typeof session.token === 'string' && session.expiresAt > now) activeSessionsMap.set(session.token, session);
+  } catch (error) { if (error && error.code !== 'ENOENT') console.error('Unable to load persistent sessions:', error.message); }
+}
+function persistSessions() {
+  const now = Date.now();
+  for (const [token, session] of activeSessionsMap) if (!session || session.expiresAt <= now) activeSessionsMap.delete(token);
+  return writeJsonAtomically(SESSION_STORE_PATH, Array.from(activeSessionsMap.values()), 'active_sessions_store.json');
+}
+loadPersistedSessions();
 
 function createSessionToken(user, device = 'Web Portal') {
   const token = crypto.randomBytes(32).toString('hex');
@@ -33,6 +48,7 @@ function createSessionToken(user, device = 'Web Portal') {
     expiresAt
   };
   activeSessionsMap.set(token, sessionData);
+  if (!persistSessions()) { activeSessionsMap.delete(token); throw new Error('Session could not be persisted securely. Please retry login.'); }
   return sessionData;
 }
 
@@ -42,13 +58,14 @@ function getSession(token) {
   if (!session) return null;
   if (Date.now() > session.expiresAt) {
     activeSessionsMap.delete(token);
+    persistSessions();
     return null;
   }
   return session;
 }
 
 function destroySessionToken(token) {
-  if (token) activeSessionsMap.delete(token);
+  if (token) { activeSessionsMap.delete(token); persistSessions(); }
 }
 
 // Argon2id / bcrypt standard password hashing (8 salt rounds for optimal speed & security)
@@ -342,7 +359,7 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }) {
     emailNotification: {
       sentTo: ADMIN_EMAIL,
       status: 'QUEUED_IN_CRM_ADMIN_INBOX',
-      subject: emailPayload.subject
+      subject: `[Bombay Nest Realities] New Employee Credentials: ${newAccount.name} (${newAccount.id})`
     }
   };
 }
