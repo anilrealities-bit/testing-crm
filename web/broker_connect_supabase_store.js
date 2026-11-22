@@ -12,9 +12,9 @@ function read() { const value = file.read(null); if (value !== null) return valu
 function write(value) { file.write(value); return value; }
 function clean(input, existing) {
   const value = input && typeof input === 'object' ? input : {};
-  const phone = String(value.phone || '').replace(/[\\s()-]/g, '');
+  const phone = String(value.phone || '').replace(/[\s()-]/g, '');
   const location = String(value.location || value.areas || '').trim();
-  if (!phone || !/^\\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
+  if (!phone || !/^\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
   if (!location) throw new Error('Operating location is required.');
   return { ...(existing || {}), id: String(value.id || existing?.id || ('BRK-' + crypto.randomUUID())).trim(), name: String(value.name || '').trim(), firm: String(value.firm || '').trim(), phone, location, areas: String(value.areas || '').trim(), alternatePhone: String(value.alternatePhone || '').trim(), createdAt: existing?.createdAt || value.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
 }
