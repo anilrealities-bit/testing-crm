@@ -5642,9 +5642,9 @@
             <span class="nav-icon">⚙️</span> Settings & Preferences
           </a>
         </li>
-        <li id="sidebarAdminItem">
+        <li id="sidebarAdminItem" style="display:none;">
           <a class="sidebar-nav-item" onclick="navigateTab('admin')">
-            <span class="nav-icon">🛡️</span> Admin Security Panel
+            <span class="nav-icon">🛡️</span> Admin Panel
           </a>
         </li>
       </ul>
@@ -6554,15 +6554,62 @@
         <div class="view-header-row">
           <button class="btn-back-nav" onclick="navigateTab('dashboard')">← Back to Dashboard</button>
         </div>
+        <div style="max-width:920px;margin:0 auto;width:100%;padding:12px 4px 28px;">
+          <div style="margin-bottom:18px;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--gold-600);">BOMBAY NEST REALITIES</div>
+            <h2 style="font-size:25px;font-weight:800;color:var(--navy-900);margin-top:5px;">Admin Panel</h2>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:5px;">Your private CRM control center</p>
+          </div>
+          <button type="button" onclick="navigateTab('adminManage')" style="width:100%;text-align:left;border:1px solid rgba(196,155,75,.35);border-radius:16px;background:var(--surface-white);padding:19px;margin-bottom:12px;box-shadow:var(--shadow-sm);cursor:pointer;color:var(--text-main);">
+            <span style="display:flex;align-items:center;gap:12px;">
+              <span style="width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(196,155,75,.13);font-size:22px;">⚙️</span>
+              <span style="flex:1;min-width:0;">
+                <strong style="display:block;font-size:15px;color:var(--navy-900);">Manage CRM</strong>
+                <small style="display:block;font-size:11px;color:var(--text-muted);margin-top:4px;">Team, permissions, CRM settings and change requests</small>
+              </span>
+              <span style="font-size:22px;color:var(--gold-600);">›</span>
+            </span>
+          </button>
+          <button type="button" onclick="navigateTab('adminBackup')" style="width:100%;text-align:left;border:1px solid rgba(196,155,75,.35);border-radius:16px;background:var(--surface-white);padding:19px;box-shadow:var(--shadow-sm);cursor:pointer;color:var(--text-main);">
+            <span style="display:flex;align-items:center;gap:12px;">
+              <span style="width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:rgba(196,155,75,.13);font-size:22px;">🛡️</span>
+              <span style="flex:1;min-width:0;">
+                <strong style="display:block;font-size:15px;color:var(--navy-900);">Backup & Recovery</strong>
+                <small style="display:block;font-size:11px;color:var(--text-muted);margin-top:4px;">Automatic backup status and last-working-version recovery</small>
+              </span>
+              <span style="font-size:22px;color:var(--gold-600);">›</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-content-scroll" id="viewAdminManage" style="display:none;">
+        <div class="view-header-row">
+          <button class="btn-back-nav" onclick="navigateTab('admin')">← Back to Admin Panel</button>
+        </div>
         <div class="panel-card-v2">
-          <div class="panel-header-v2">
-            <div class="panel-title-v2">🛡️ Staging Root Administration & Security Matrix</div>
+          <div class="panel-header-v2"><div class="panel-title-v2">⚙️ Manage CRM</div></div>
+          <div style="display:grid;gap:10px;">
+            <button class="btn-header-action" onclick="navigateTab('team')" style="justify-content:flex-start;padding:14px;">👥 Team & Permissions <span style="margin-left:auto;">›</span></button>
+            <button class="btn-header-action" onclick="navigateTab('settings')" style="justify-content:flex-start;padding:14px;">⚙️ CRM Settings <span style="margin-left:auto;">›</span></button>
+            <div style="padding:12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--surface-subtle);font-size:12px;color:var(--text-muted);">New feature, design and bug-fix requests will follow the Development → Testing → Root Admin approval → Live release workflow.</div>
           </div>
-          <div style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">
-            <p><strong>Root Authority:</strong> Bound solely to <code style="color:var(--navy-900); font-weight:700;">/system_admins/{uid}</code>.</p>
-            <p><strong>Contact Vault Protection:</strong> Phone numbers are separated into <code style="color:var(--navy-900);">/property_contacts/</code> and <code style="color:var(--navy-900);">/lead_contacts/</code>. Evaluated against <code style="color:var(--gold-600); font-weight:700;">canViewUnmaskedContacts</code>.</p>
-            <p><strong>Database:</strong> Staging Cloud Firestore on Spark Plan (No-cost tier, ₹0 total expenditure).</p>
+        </div>
+      </div>
+
+      <div class="dashboard-content-scroll" id="viewAdminBackup" style="display:none;">
+        <div class="view-header-row">
+          <button class="btn-back-nav" onclick="navigateTab('admin')">← Back to Admin Panel</button>
+        </div>
+        <div class="panel-card-v2">
+          <div class="panel-header-v2"><div class="panel-title-v2">🛡️ Backup & Recovery</div></div>
+          <div style="padding:16px;border-radius:13px;background:var(--surface-subtle);">
+            <div style="font-size:10px;font-weight:800;letter-spacing:1px;color:var(--gold-600);">AUTOMATIC DAILY BACKUP</div>
+            <div style="font-size:30px;font-weight:800;color:var(--navy-900);margin-top:5px;">12:01 AM</div>
+            <div style="font-size:11px;color:var(--text-muted);">Every day • India Standard Time</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:12px;">Backup scheduling and verification are not active yet. This panel will show a verified status only after the automatic backup service is implemented and tested.</div>
           </div>
+          <button class="btn-gold" style="margin-top:14px;" disabled aria-disabled="true">ROLLBACK — NOT YET AVAILABLE</button>
         </div>
       </div>
 
@@ -10022,7 +10069,7 @@ Owner Direct"></textarea>
         if (sideRole) sideRole.innerText = 'Root Admin';
         if (sideAvatar) sideAvatar.innerText = 'AP';
         const sAdmin = document.getElementById('sidebarAdminItem');
-        if (sAdmin) sAdmin.style.display = 'block';
+        if (sAdmin) sAdmin.style.display = (isRootAdminUser()) ? 'block' : 'none';
       } else if (role === 'manager') {
         if (badge) {
           badge.innerText = 'Manager';
@@ -10243,9 +10290,19 @@ Owner Direct"></textarea>
       }
     });
 
+    // Admin Control Center is restricted to the designated Root Admin account.
+    function isRootAdminUser() {
+      return String(currentRole || '').toLowerCase() === 'admin'
+        && String(currentAgentId || '') === 'BNR-ADM-001';
+    }
+
     // Navigation Tabs Engine
     function navigateTab(tabId) {
-      const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'brokerConnect', 'connect', 'studio', 'admin', 'settings'];
+      if (['admin', 'adminManage', 'adminBackup'].includes(tabId) && !isRootAdminUser()) {
+        showToast('🔒 Root Admin access only.', 'error');
+        tabId = 'dashboard';
+      }
+      const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'brokerConnect', 'connect', 'studio', 'admin', 'adminManage', 'adminBackup', 'settings'];
       views.forEach(v => {
         const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
         if (el) el.style.display = (v === tabId) ? 'flex' : 'none';
