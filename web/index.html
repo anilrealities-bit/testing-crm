@@ -5144,6 +5144,11 @@
     .bnr-dash-panel-head button span{font-size:18px;color:var(--gold-600);margin-left:4px}
     .bnr-dash-recent-list .recent-lead-row{padding:11px 4px;border-bottom:1px solid var(--border-subtle);min-height:72px}
     .bnr-dash-recent-list .recent-lead-row:last-child{border-bottom:0}
+    .bnr-lead-action{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #e2e8f0;border-radius:50%;background:#f8fafc;text-decoration:none;font-size:17px;flex-shrink:0}
+    .bnr-call-action{color:#334155}.bnr-wa-action{color:#16a34a}
+    .bnr-dash-recent-list .recent-lead-right{gap:8px}
+    @media(max-width:600px){.bnr-dash-recent-list .recent-lead-stage-pill{font-size:9px;padding:4px 7px}.bnr-lead-action{width:30px;height:30px;font-size:14px}.bnr-dash-recent-list .recent-lead-right{gap:5px}}
+    @media(max-width:768px){.desktop-sidebar.bnr-mobile-open{display:block!important;position:fixed!important;inset:0 auto 0 0;width:min(290px,84vw);z-index:5000;overflow:auto;box-shadow:18px 0 45px rgba(0,0,0,.35)}}
     .bnr-dash-intelligence{display:grid;grid-template-columns:1fr;gap:16px;margin:0}
     .bnr-dash-intelligence .role-intel-grid{display:grid;grid-template-columns:1fr;gap:16px}
     .bnr-dash-intelligence .role-intel-card{margin:0 18px;padding:17px 18px;border-radius:21px}
@@ -11021,6 +11026,8 @@ Owner Direct"></textarea>
           refContainer.innerHTML = recentList.map(lead => {
             const stageLabel = lead.status.charAt(0) + lead.status.slice(1).toLowerCase().replace('_', ' ');
             const thumbUrl = lead.image || BRAND_CARD_DIRECT_OWNER;
+            const leadPhone = String(lead.phone || lead.mobile || lead.clientPhone || lead.contact || '').replace(/[^0-9+]/g,'');
+            const leadWhatsApp = leadPhone.replace(/[^0-9]/g,'');
             const isSelected = showLeadCbs && selectedLeadIds.has(lead.id);
 
             return `
@@ -11051,6 +11058,8 @@ Owner Direct"></textarea>
                 </div>
                 <div class="recent-lead-right">
                   <span class="recent-lead-stage-pill">${stageLabel}</span>
+                  ${leadPhone ? `<a class="bnr-lead-action bnr-call-action" href="tel:${leadPhone}" onclick="event.stopPropagation()" aria-label="Call ${lead.clientName}">☎</a>` : ''}
+                  ${leadWhatsApp ? `<a class="bnr-lead-action bnr-wa-action" href="https://wa.me/${leadWhatsApp}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp ${lead.clientName}">◉</a>` : ''}
                   <span class="recent-lead-chevron">›</span>
                 </div>
               </div>
