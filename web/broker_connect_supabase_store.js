@@ -1,27 +1,112 @@
 'use strict';
 
-const path = require('path');
+// Server-only Supabase adapter for BNR Broker Connect.
+// Uses the service-role key only on the server; never expose it to browser code.
 const crypto = require('crypto');
-const { createJsonFileStore } = require('./persistence_adapter');
-
-const FILE = path.resolve(__dirname, 'broker_connect_store.json');
-const valid = value => Boolean(value && typeof value === 'object' && Array.isArray(value.brokers) && Array.isArray(value.recycleBin) && value.permissions && typeof value.permissions === 'object');
-const file = createJsonFileStore({ filePath: FILE, validate: valid });
-const defaults = () => ({ brokers: [], recycleBin: [], permissions: { managerCanEdit: true, associateCanEdit: false, managerCanDelete: false } });
-function read() { const value = file.read(null); if (value !== null) return value; const initial = defaults(); file.write(initial); return initial; }
-function write(value) { file.write(value); return value; }
-function clean(input, existing) {
-  const value = input && typeof input === 'object' ? input : {};
-  const phone = String(value.phone || '').replace(/[\s()-]/g, '');
-  const location = String(value.location || value.areas || '').trim();
-  if (!phone || !/^\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
-  if (!location) throw new Error('Operating location is required.');
-  return { ...(existing || {}), id: String(value.id || existing?.id || ('BRK-' + crypto.randomUUID())).trim(), name: String(value.name || '').trim(), firm: String(value.firm || '').trim(), phone, location, areas: String(value.areas || '').trim(), alternatePhone: String(value.alternatePhone || '').trim(), createdAt: existing?.createdAt || value.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
+const BASE = '/rest/v1';
+function config() {
+  const url = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+  const key = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!url || !key) throw new Error('Supabase is not configured on this server.');
+  return { url, key };
 }
-function list() { const s=read(); return { brokers:s.brokers, recycleBin:s.recycleBin, ...s.permissions }; }
-function save(input) { const s=read(), id=String(input?.id || '').trim(), index=s.brokers.findIndex(x=>x.id===id), existing=index>=0?s.brokers[index]:null, broker=clean(input,existing); if(s.brokers.some(x=>x.phone===broker.phone && x.id!==broker.id)) throw new Error('This mobile number is already saved.'); if(index>=0)s.brokers[index]=broker; else s.brokers.unshift(broker); write(s); return broker; }
-function setPermissions(values={}) { const s=read(); s.permissions.managerCanEdit=values.managerCanEdit!==false; s.permissions.associateCanEdit=values.associateCanEdit===true; if(typeof values.managerCanDelete==='boolean')s.permissions.managerCanDelete=values.managerCanDelete; write(s); return s.permissions; }
-function setManagerDelete(enabled) { const s=read(); s.permissions.managerCanDelete=enabled===true; write(s); return s.permissions.managerCanDelete; }
-function remove(id) { const s=read(), i=s.brokers.findIndex(x=>x.id===String(id)); if(i<0)throw new Error('Broker not found.'); const [b]=s.brokers.splice(i,1); s.recycleBin.unshift({...b,deletedAt:new Date().toISOString()}); write(s); return b; }
-function restore(id) { const s=read(), i=s.recycleBin.findIndex(x=>x.id===String(id)); if(i<0)throw new Error('Deleted broker not found.'); const b=s.recycleBin[i]; if(s.brokers.some(x=>x.phone===b.phone))throw new Error('A broker with this mobile number already exists.'); s.recycleBin.splice(i,1); const {deletedAt,...rest}=b; s.brokers.unshift(rest); write(s); return rest; }
-module.exports={list,save,remove,restore,setManagerDelete,setPermissions,FILE};
+async function request(path, options = {}) {
+  const c = config();
+  const response = await fetch(c.url + BASE + path, {
+    ...options,
+    headers: {
+      apikey: c.key, Authorization: 'Bearer ' + c.key,
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  const body = await response.text();
+  if (!response.ok) throw new Error('Supabase Broker Connect request failed (' + response.status + '): ' + body.slice(0, 240));
+  return body ? JSON.parse(body) : null;
+}
+function clean(v, existing) {
+  const s = x => String(x || '').trim();
+  const name = s(v.name), phone = s(v.phone).replace(/[\s()-]/g, '');
+  if (!s(v.location || v.areas)) throw new Error('Operating location is required.');
+  if (!/^\+?[0-9]{10,15}$/.test(phone)) throw new Error('Enter a valid mobile number (10–15 digits).');
+  return {
+    ...(existing || {}),
+    id: s(v.id) || existing?.id || 'BRK-' + crypto.randomUUID(),
+    name, phone, alternatePhone: s(v.alternatePhone), firm: s(v.firm),
+    location: s(v.location), areas: s(v.areas), specialization: s(v.specialization),
+    notes: s(v.notes), favourite: !!v.favourite,
+    createdAt: existing?.createdAt || s(v.createdAt) || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+}
+async function list() {
+  const [rows, settings] = await Promise.all([
+    request('/broker_contacts?select=id,phone,data,deleted_at&order=updated_at.desc'),
+    request('/broker_connect_settings?select=setting_key,setting_value&setting_key=in.(managerCanDelete,managerCanEdit,associateCanEdit)')
+  ]);
+  const brokers = [], recycleBin = [];
+  for (const row of rows || []) {
+    const item = row.data && typeof row.data === 'object' ? row.data : {};
+    if (row.deleted_at) recycleBin.push({ ...item, deletedAt: row.deleted_at });
+    else brokers.push(item);
+  }
+  const setting = key => (settings || []).find(x => x.setting_key === key)?.setting_value?.enabled === true;
+  const managerEdit = (settings || []).find(x => x.setting_key === 'managerCanEdit')?.setting_value?.enabled;
+  const associateEdit = (settings || []).find(x => x.setting_key === 'associateCanEdit')?.setting_value?.enabled;
+  return { brokers, recycleBin, managerCanDelete: setting('managerCanDelete'), managerCanEdit: managerEdit !== false, associateCanEdit: associateEdit === true };
+}
+async function save(input) {
+  const id = String(input.id || '').trim();
+  let existing = null;
+  if (id) {
+    const found = await request('/broker_contacts?select=id,data,deleted_at&id=eq.' + encodeURIComponent(id) + '&limit=1');
+    if (found?.[0] && !found[0].deleted_at) existing = found[0].data;
+  }
+  const broker = clean(input, existing);
+  const duplicates = await request('/broker_contacts?select=id&phone=eq.' + encodeURIComponent(broker.phone) + '&deleted_at=is.null&limit=2');
+  if ((duplicates || []).some(x => x.id !== broker.id)) throw new Error('This mobile number is already saved.');
+  await request('/broker_contacts?on_conflict=id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ id: broker.id, phone: broker.phone, data: broker, deleted_at: null, updated_at: new Date().toISOString() })
+  });
+  return broker;
+}
+async function setPermissions(values = {}) {
+  const entries = Object.entries({ managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true });
+  for (const [setting_key, enabled] of entries) {
+    await request('/broker_connect_settings?on_conflict=setting_key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ setting_key, setting_value: { enabled }, updated_at: new Date().toISOString() }) });
+  }
+  return { managerCanDelete: values.managerCanDelete === true, managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true };
+}
+async function setManagerDelete(enabled) {
+  await request('/broker_connect_settings?on_conflict=setting_key', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ setting_key: 'managerCanDelete', setting_value: { enabled: enabled === true }, updated_at: new Date().toISOString() })
+  });
+  return enabled === true;
+}
+async function remove(id) {
+  const found = await request('/broker_contacts?select=id,data,deleted_at&id=eq.' + encodeURIComponent(String(id)) + '&deleted_at=is.null&limit=1');
+  if (!found?.[0]) throw new Error('Broker not found.');
+  const now = new Date().toISOString();
+  await request('/broker_contacts?id=eq.' + encodeURIComponent(String(id)), {
+    method: 'PATCH', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({ deleted_at: now, updated_at: now })
+  });
+  return { ...found[0].data, deletedAt: now };
+}
+async function restore(id) {
+  const found = await request('/broker_contacts?select=id,data,deleted_at&id=eq.' + encodeURIComponent(String(id)) + '&deleted_at=not.is.null&limit=1');
+  if (!found?.[0]) throw new Error('Deleted broker not found.');
+  const phone = found[0].data?.phone;
+  const dup = await request('/broker_contacts?select=id&phone=eq.' + encodeURIComponent(phone) + '&deleted_at=is.null&limit=1');
+  if (dup?.length) throw new Error('A broker with this mobile number already exists.');
+  await request('/broker_contacts?id=eq.' + encodeURIComponent(String(id)), {
+    method: 'PATCH', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({ deleted_at: null, updated_at: new Date().toISOString() })
+  });
+  return found[0].data;
+}
+module.exports = { list, save, remove, restore, setManagerDelete, setPermissions };
