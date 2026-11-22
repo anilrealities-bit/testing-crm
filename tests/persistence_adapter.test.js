@@ -50,3 +50,10 @@ test('surfaces malformed JSON rather than silently resetting records', () => {
 test('fails closed when AWS adapter is requested before approval/configuration', () => {
   assert.throws(() => createAwsPersistenceAdapter(), /AWS persistence is not enabled/);
 });
+
+test('rejects relative file paths instead of silently resolving them', () => {
+  assert.throws(
+    () => createJsonFileStore({ filePath: 'web/private.json', validate: Array.isArray }),
+    /absolute filePath/
+  );
+});
