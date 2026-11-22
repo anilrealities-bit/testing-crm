@@ -5,7 +5,7 @@
     "role": "ADMIN",
     "email": "admin@bombaynestrealities.com",
     "phone": "+91 98200 11001",
-    "passwordHash": "077dc9e45f388fe8718bf523debc74f440391ea2670d07bcf7209c8803129e33",
+    "passwordHash": "5a6ea28c1a577fa2fe27966ca18b052128c99dcd4fd878d2bc6114a1e33f467f",
     "mustChangePassword": false,
     "status": "ACTIVE",
     "avatar": "AP",
@@ -13,7 +13,7 @@
     "createdBy": "SYSTEM",
     "temporaryPasswordHash": null,
     "tempPasswordExpiresAt": null,
-    "updatedAt": "2026-11-22T19:08:46.373Z"
+    "updatedAt": "2026-11-22T20:09:53.764Z"
   },
   {
     "id": "BNR-MGR-002",
