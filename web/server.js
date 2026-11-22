@@ -1913,6 +1913,83 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/properties' && req.method === 'POST') {
+      const userSess = requireAuthenticatedSession(req, res);
+      if (!userSess) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const property = payload && payload.property;
+          if (!property || typeof property !== 'object' || !property.id) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'A valid property record is required.' }));
+            return;
+          }
+          const result = propertyInventoryStore.upsertProperty(property);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, property: result.property, count: result.count, created: result.created }));
+        } catch (err) {
+          console.error('Property create failed:', err.message);
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Property could not be saved safely.' }));
+        }
+      });
+      return;
+    }
+
+    const propertyMutationMatch = pathname.match(/^\\/api\\/properties\\/([^/]+)$/);
+    if (propertyMutationMatch && (req.method === 'PUT' || req.method === 'DELETE')) {
+      const userSess = requireAuthenticatedSession(req, res);
+      if (!userSess) return;
+      const propertyId = propertyMutationMatch[1];
+      const role = String(userSess.role || '').toUpperCase().replace(/[ -]/g, '_');
+      if (req.method === 'DELETE' && !['ADMIN', 'ROOT_ADMIN'].includes(role) && role !== 'MANAGER') {
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: 'Only Admin or Manager can delete an individual property.' }));
+        return;
+      }
+      if (req.method === 'DELETE') {
+        try {
+          const result = propertyInventoryStore.deleteProperty(propertyId);
+          if (!result.deleted) {
+            res.writeHead(404, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Property not found.' }));
+            return;
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, deleted: true, count: result.count }));
+        } catch (err) {
+          console.error('Property delete failed:', err.message);
+          res.writeHead(500, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Property could not be deleted safely.' }));
+        }
+        return;
+      }
+      let body = '';
+      req.on('data', chunk => { body += chunk; });
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const property = payload && payload.property;
+          if (!property || typeof property !== 'object' || String(property.id) !== String(propertyId)) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Property ID mismatch or invalid record.' }));
+            return;
+          }
+          const result = propertyInventoryStore.upsertProperty(property);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, property: result.property, count: result.count }));
+        } catch (err) {
+          console.error('Property update failed:', err.message);
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Property could not be updated safely.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/ai/extract-property' && req.method === 'POST') {
       const userSess = requireAuthenticatedSession(req, res);
       if (!userSess) return;
