@@ -1022,6 +1022,24 @@
       color: #FFFFFF;
     }
 
+    /* Dark-mode contrast fixes for Settings inline navy text */
+    body.dark-mode #viewSettings [style*="color: var(--navy-900)"],
+    body.dark-mode #viewSettings [style*="color:var(--navy-900)"],
+    body.dark-mode #viewSettings [style*="color: #071F43"],
+    body.dark-mode #viewSettings [style*="color:#071F43"] {
+      color: var(--text-main) !important;
+    }
+
+    body.dark-mode #viewSettings .settings-item-val,
+    body.dark-mode #viewSettings .settings-sec-title {
+      color: #F8FAFC;
+    }
+
+    body.dark-mode #viewSettings .settings-item-box,
+    body.dark-mode #viewSettings [style*="background: var(--surface-subtle)"] {
+      color: var(--text-main);
+    }
+
     .settings-grid-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
