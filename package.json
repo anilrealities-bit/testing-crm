@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Bombay Nest Realities CRM - Responsive Safari Web Preview",
   "scripts": {
-    "start": "node web/server.js"
+    "start": "node web/server.js",
+    "test:persistence": "node --test tests/persistence_adapter.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3"
