@@ -42,7 +42,7 @@ function clean(v, existing) {
 async function list() {
   const [rows, settings] = await Promise.all([
     request('/broker_contacts?select=id,phone,data,deleted_at&order=updated_at.desc'),
-    request('/broker_connect_settings?select=setting_value&setting_key=eq.managerCanDelete&limit=1')
+    request('/broker_connect_settings?select=setting_key,setting_value&setting_key=in.(managerCanDelete,managerCanEdit,associateCanEdit)')
   ]);
   const brokers = [], recycleBin = [];
   for (const row of rows || []) {
@@ -50,7 +50,7 @@ async function list() {
     if (row.deleted_at) recycleBin.push({ ...item, deletedAt: row.deleted_at });
     else brokers.push(item);
   }
-  return { brokers, recycleBin, managerCanDelete: settings?.[0]?.setting_value?.enabled === true };
+  const setting = key => (settings || []).find(x => x.setting_key === key)?.setting_value?.enabled === true;\n  const managerEdit = (settings || []).find(x => x.setting_key === 'managerCanEdit')?.setting_value?.enabled;\n  const associateEdit = (settings || []).find(x => x.setting_key === 'associateCanEdit')?.setting_value?.enabled;\n  return { brokers, recycleBin, managerCanDelete: setting('managerCanDelete'), managerCanEdit: managerEdit !== false, associateCanEdit: associateEdit === true };
 }
 async function save(input) {
   const id = String(input.id || '').trim();
@@ -69,7 +69,7 @@ async function save(input) {
   });
   return broker;
 }
-async function setManagerDelete(enabled) {
+async function setPermissions(values = {}) {\n  const entries = Object.entries({ managerCanDelete: values.managerCanDelete === true, managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true });\n  for (const [setting_key, enabled] of entries) {\n    await request('/broker_connect_settings?on_conflict=setting_key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ setting_key, setting_value: { enabled }, updated_at: new Date().toISOString() }) });\n  }\n  return { managerCanDelete: values.managerCanDelete === true, managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true };\n}\nasync function setManagerDelete(enabled) {
   await request('/broker_connect_settings?on_conflict=setting_key', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
@@ -99,4 +99,4 @@ async function restore(id) {
   });
   return found[0].data;
 }
-module.exports = { list, save, remove, restore, setManagerDelete };
+module.exports = { list, save, remove, restore, setManagerDelete, setPermissions };
