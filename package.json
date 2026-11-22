@@ -4,7 +4,7 @@
   "description": "Bombay Nest Realities CRM - Responsive Safari Web Preview",
   "scripts": {
     "start": "node web/server.js",
-    "test:persistence": "node --test tests/persistence_adapter.test.js tests/property_inventory_store.test.js"
+    "test:persistence": "node --test tests/persistence_adapter.test.js tests/property_inventory_store.test.js tests/supabase_session_store.test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3"
