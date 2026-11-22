@@ -879,13 +879,13 @@ function getAuthTokenFromReq(req) {
   return null;
 }
 
-function getAuthenticatedSession(req) {
+async function getAuthenticatedSession(req) {
   const token = getAuthTokenFromReq(req);
-  return authStore.getSession(token);
+  return await authStore.getSession(token);
 }
 
-function requireAuthenticatedSession(req, res) {
-  const session = getAuthenticatedSession(req);
+async function requireAuthenticatedSession(req, res) {
+  const session = await getAuthenticatedSession(req);
   if (!session) {
     res.writeHead(401, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: false, error: 'Authentication required. Please log in.' }));
@@ -894,8 +894,8 @@ function requireAuthenticatedSession(req, res) {
   return session;
 }
 
-function requireAdminSession(req, res) {
-  const session = getAuthenticatedSession(req);
+async function requireAdminSession(req, res) {
+  const session = await getAuthenticatedSession(req);
   if (!session) {
     res.writeHead(401, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ ok: false, error: 'Authentication required. Please log in.' }));
@@ -910,7 +910,7 @@ function requireAdminSession(req, res) {
   return session;
 }
 
-const server = http.createServer((req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = url.parse(req.url || '/', true);
     let pathname = '/';
@@ -1246,7 +1246,7 @@ verifyButton.addEventListener('click',async()=>{
     // BREVO HTTPS API STATUS & CONTROLLED TEST EMAIL (ROOT ADMIN ONLY)
     // ========================================================================
     if (pathname === '/api/admin/brevo-email/status' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ ok: true, ...brevoEmailService.getStatus() }));
@@ -1254,7 +1254,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/brevo-email/test-send' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
       brevoEmailService.sendTestEmail()
         .then(result => {
@@ -1279,7 +1279,7 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/auth/login' && req.method === 'POST') {
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const identifier = String(payload.identifier || '').trim();
@@ -1294,7 +1294,7 @@ verifyButton.addEventListener('click',async()=>{
           }
 
           const user = authRes.user;
-          const sessionData = authStore.createSessionToken(user, device);
+          const sessionData = await authStore.createSessionToken(user, device);
 
           // Issue HttpOnly cookie for browser security
           const isHttps = req.headers['x-forwarded-proto'] === 'https';
@@ -1358,7 +1358,7 @@ verifyButton.addEventListener('click',async()=>{
 
     if (pathname === '/api/auth/logout' && req.method === 'POST') {
       const token = getAuthTokenFromReq(req);
-      if (token) authStore.destroySessionToken(token);
+      if (token) await authStore.destroySessionToken(token);
       res.writeHead(200, {
         'Content-Type': 'application/json',
         'Set-Cookie': 'bnr_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0'
@@ -1369,7 +1369,7 @@ verifyButton.addEventListener('click',async()=>{
 
     // Both legacy employee-creation URLs use one identical, Admin-only credential flow.
     if ((pathname === '/api/auth/register-employee' || pathname === '/api/admin/create-employee') && req.method === 'POST') {
-      const adminSession = requireAdminSession(req, res);
+      const adminSession = await requireAdminSession(req, res);
       if (!adminSession) return;
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
@@ -1412,7 +1412,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/auth/change-password' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -1488,7 +1488,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/reset-requests' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
 
       const result = authStore.getPendingResetRequests(adminSess.role);
@@ -1503,7 +1503,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/review-reset-request' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
 
       let body = '';
@@ -1546,7 +1546,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/email-inbox' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
 
       const result = authStore.getAdminEmailInbox(adminSess.role);
@@ -1561,7 +1561,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/employees' && req.method === 'GET') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
 
       const accounts = authStore.loadAccounts().map(a => ({
@@ -1584,7 +1584,7 @@ verifyButton.addEventListener('click',async()=>{
     // TEAM ATTENDANCE, SESSION HEARTBEAT & ACTIVITY API ENDPOINTS
     // ========================================================================
     if (pathname === '/api/team/session/login' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -1681,7 +1681,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/team/session/heartbeat' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -1716,7 +1716,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/team/session/logout' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -1795,7 +1795,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/team/activity/log' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -1839,7 +1839,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/properties' && req.method === 'GET') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
       try {
         const properties = propertyInventoryStore.loadProperties();
@@ -1854,7 +1854,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/properties/bulk-delete' && req.method === 'POST') {
-      const adminSess = requireAdminSession(req, res);
+      const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
       let body = '';
       req.on('data', chunk => {
@@ -1877,7 +1877,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/properties/bulk-import' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
       let body = '';
       req.on('data', chunk => {
@@ -1911,7 +1911,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/properties' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
       let body = '';
       req.on('data', chunk => { body += chunk; });
@@ -1938,7 +1938,7 @@ verifyButton.addEventListener('click',async()=>{
 
     const propertyMutationMatch = pathname.match(/^\\/api\\/properties\\/([^/]+)$/);
     if (propertyMutationMatch && (req.method === 'PUT' || req.method === 'DELETE')) {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
       const propertyId = propertyMutationMatch[1];
       const role = String(userSess.role || '').toUpperCase().replace(/[ -]/g, '_');
@@ -1988,7 +1988,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/ai/extract-property' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -2018,7 +2018,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/ai/bulk-save-properties' && req.method === 'POST') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       let body = '';
@@ -2124,7 +2124,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/team/employee-profile' && req.method === 'GET') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       const q = parsedUrl.query || {};
@@ -2178,7 +2178,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/team/overview' && req.method === 'GET') {
-      const userSess = requireAuthenticatedSession(req, res);
+      const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
 
       const nowMs = Date.now();
@@ -2281,7 +2281,7 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/data_properties.js' && req.method === 'GET') {
-      const propertySession = requireAuthenticatedSession(req, res);
+      const propertySession = await requireAuthenticatedSession(req, res);
       if (!propertySession) return;
       const propertyPath = path.join(WEB_DIR, 'data_properties.js');
       if (!fs.existsSync(propertyPath)) { res.writeHead(404); res.end('Not Found'); return; }
