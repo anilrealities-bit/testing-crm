@@ -1076,6 +1076,24 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
+    /* Replace bright yellow/amber text with the BNR champagne-gold tone in dark mode */
+    body.dark-mode [style*="color: #FBBF24"],
+    body.dark-mode [style*="color:#FBBF24"],
+    body.dark-mode [style*="color: #F3C66A"],
+    body.dark-mode [style*="color:#F3C66A"],
+    body.dark-mode [style*="color: #F59E0B"],
+    body.dark-mode [style*="color:#F59E0B"],
+    body.dark-mode [style*="color: #D97706"],
+    body.dark-mode [style*="color:#D97706"],
+    body.dark-mode .tag-badge-status-on-hold {
+      color: #D8B979 !important;
+    }
+
+    body.dark-mode .tag-badge-status-on-hold {
+      background: rgba(198, 166, 104, 0.14);
+      border-color: rgba(198, 166, 104, 0.32);
+    }
+
     .settings-grid-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
