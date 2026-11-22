@@ -3,7 +3,7 @@
 const root=document.getElementById('brokerConnectRoot');if(!root)return;
 const state={brokers:[],recycleBin:[],role:'',managerCanEdit:true,associateCanEdit:false,search:'',area:'all',filter:'all'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const api=async(p,m='GET',b)=>{const r=await fetch(p,{method:m,credentials:'same-origin',headers:{'Content-Type':'application/json'},...(b!==undefined?{body:JSON.stringify(b)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||'Request failed');return d;};
+const api=async(p,m='GET',b)=>{const headers={'Content-Type':'application/json'};const token=sessionStorage.getItem('bnr_session_token');if(token)headers.Authorization='Bearer '+token;const r=await fetch(p,{method:m,credentials:'same-origin',headers,...(b!==undefined?{body:JSON.stringify(b)}:{})});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok===false)throw new Error(d.error||'Request failed');return d;};
 const admin=()=>['ADMIN','ROOT_ADMIN','ROOT ADMIN'].includes(state.role);
 const edit=()=>admin()||(state.role==='MANAGER'&&state.managerCanEdit)||(state.role==='ASSOCIATE'&&state.associateCanEdit);
 const digits=v=>String(v||'').replace(/\D/g,'');
