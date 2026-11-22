@@ -270,14 +270,31 @@ function authenticateUser(identifier, password) {
 
   if (user.passwordHash && verifyPassword(password, user.passwordHash)) {
     matched = true;
-    // Transparently upgrade legacy hash to bcrypt if needed
+    // A valid permanent password is never subject to temporary-password expiry.
+    // Finalize any stale first-login state so an old temporary credential cannot
+    // keep forcing password-change prompts on every subsequent sign-in.
+    const previousCredentialState = {
+      passwordHash: user.passwordHash,
+      temporaryPasswordHash: user.temporaryPasswordHash,
+      tempPasswordExpiresAt: user.tempPasswordExpiresAt,
+      mustChangePassword: user.mustChangePassword,
+      updatedAt: user.updatedAt
+    };
     if (!String(user.passwordHash).startsWith('$2')) {
-      const previousHash = user.passwordHash;
       user.passwordHash = hashPassword(password);
-      if (!saveAccounts(accounts)) {
-        user.passwordHash = previousHash;
-        return { success: false, error: 'Password verified, but secure credential migration could not be saved. Please retry; your existing password remains unchanged.' };
-      }
+    }
+    const staleFirstLoginState = user.mustChangePassword ||
+      Boolean(user.temporaryPasswordHash) ||
+      Boolean(user.tempPasswordExpiresAt);
+    if (staleFirstLoginState) {
+      user.temporaryPasswordHash = null;
+      user.tempPasswordExpiresAt = null;
+      user.mustChangePassword = false;
+      user.updatedAt = new Date().toISOString();
+    }
+    if ((staleFirstLoginState || user.passwordHash !== previousCredentialState.passwordHash) && !saveAccounts(accounts)) {
+      Object.assign(user, previousCredentialState);
+      return { success: false, error: 'Password verified, but the permanent credential state could not be saved. Please retry; your existing password remains unchanged.' };
     }
   } else if (user.temporaryPasswordHash && verifyPassword(password, user.temporaryPasswordHash)) {
     // Backend enforcement of 72-hour temporary password expiry
