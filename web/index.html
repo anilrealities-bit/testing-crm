@@ -5114,6 +5114,15 @@
     .bnr-dash-hero{padding:22px 26px 24px;color:#fff;background:linear-gradient(180deg,rgba(4,15,34,.76) 0%,rgba(7,31,67,.50) 54%,rgba(4,15,34,.86) 100%),url('https://commons.wikimedia.org/wiki/Special:FilePath/Mumbai,_Gateway_of_India.jpg?width=1920') center 48%/cover no-repeat,#071f43;position:relative;overflow:hidden;border-bottom:2px solid var(--gold-500)}
     .bnr-dash-hero:after{content:"";position:absolute;inset:auto 0 0;height:56px;opacity:.26;background:linear-gradient(180deg,transparent,rgba(217,164,65,.28));clip-path:polygon(0 80%,8% 58%,13% 68%,20% 30%,27% 62%,34% 18%,42% 65%,50% 28%,58% 60%,66% 12%,74% 55%,82% 25%,90% 65%,100% 20%,100% 100%,0 100%)}
     .bnr-dash-brand{display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:1;min-height:66px}
+    .bnr-dash-menu{position:absolute;left:0;top:10px;border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+    .bnr-dash-actions{position:absolute;right:0;top:5px;display:flex;align-items:center;gap:12px}
+    .bnr-dash-profile{width:42px;height:42px;border:2px solid #e6b85c;border-radius:50%;background:#102f60;color:#fff;font-weight:800}
+    .bnr-dash-view-link{margin-left:auto;border:0;background:transparent;color:var(--text-main);font-weight:700;font-size:12px;cursor:pointer}
+    .bnr-inventory-status-layout{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:stretch}
+    .bnr-inventory-status-image{width:100%;height:100%;min-height:180px;max-height:250px;object-fit:cover;border-radius:14px}
+    .bnr-inventory-status-card .role-intel-title{display:flex;align-items:center;gap:8px}
+    .bnr-dash-intelligence .role-intel-row{justify-content:space-between}
+    .bnr-dash-intelligence .role-intel-row>span:first-child{flex:1}
     .bnr-dash-brand img{width:54px;height:54px;object-fit:cover;border:1px solid var(--gold-500);border-radius:15px}
     .bnr-dash-brand-name{font:700 19px 'Cinzel',serif;color:#fff;letter-spacing:.3px}
     .bnr-dash-brand-sub{font-size:9px;letter-spacing:2px;color:#e6b85c;text-align:center;margin-top:3px}
@@ -5146,7 +5155,9 @@
     @media(max-width:600px){
       .bnr-premium-dashboard{padding:0 0 22px;gap:13px}
       .bnr-dash-hero{padding:18px 16px 22px}
-      .bnr-dash-brand img{width:45px;height:45px}.bnr-dash-brand-name{font-size:16px}
+      .bnr-dash-brand img{width:45px;height:45px}.bnr-dash-brand-name{font-size:16px}.bnr-dash-menu{left:0;top:8px;font-size:22px}.bnr-dash-actions{gap:6px}.bnr-dash-profile{width:34px;height:34px;font-size:11px}.bnr-dash-bell{position:relative;right:auto;top:auto;width:36px;height:36px}
+      .bnr-inventory-status-layout{grid-template-columns:92px 1fr;gap:9px}.bnr-inventory-status-image{min-height:170px}
+      .bnr-dash-brand{padding:0 58px}.bnr-dash-brand-name{font-size:14px}
       .bnr-dash-welcome{align-items:flex-start;margin-top:16px}.bnr-dash-welcome h1{font-size:18px}
       .bnr-dash-date{font-size:9px}.bnr-dash-date small{font-size:9px}
       .bnr-dash-kpis{padding:0 12px;gap:8px}
@@ -5707,9 +5718,10 @@
       <div class="dashboard-content-scroll bnr-premium-dashboard" id="viewDashboard">
         <section class="bnr-dash-hero">
           <div class="bnr-dash-brand">
+            <button class="bnr-dash-menu" onclick="document.querySelector('.desktop-sidebar')?.classList.toggle('bnr-mobile-open')" aria-label="Open navigation">☰</button>
             <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" />
-            <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">LUXURY REAL ESTATE CRM</div></div>
-            <button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button>
+            <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">CRM</div></div>
+            <div class="bnr-dash-actions"><button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button><button class="bnr-dash-profile" onclick="navigateTab('settings')" aria-label="Profile">AP</button></div>
           </div>
           <div class="bnr-dash-welcome">
             <div><h1>Namaste, <span id="bnrDashUserName">Welcome</span> 👋</h1><p id="bnrDashGreeting">Your South Mumbai business at a glance</p></div>
@@ -13924,11 +13936,12 @@ Owner Direct"></textarea>
               </div>
             </div>
 
-            <div class="role-intel-card">
+            <div class="role-intel-card bnr-inventory-status-card">
               <div class="role-intel-title">
                 <span>🏛️</span> South Mumbai Luxury Inventory Status
+                <button class="bnr-dash-view-link" onclick="navigateTab('inventory')">View Inventory →</button>
               </div>
-              <div class="role-intel-list">
+              <div class="bnr-inventory-status-layout"><img class="bnr-inventory-status-image" src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest property portfolio"><div class="role-intel-list">
                 <div class="role-intel-row">
                   <span>Available Prime Mandates</span>
                   <strong style="color:#16A34A;">${availableProps} Properties</strong>
@@ -13945,7 +13958,7 @@ Owner Direct"></textarea>
                   <span>Commercial & Corporate Leasing</span>
                   <strong>2 Properties (BKC, Lower Parel)</strong>
                 </div>
-              </div>
+              </div></div>
             </div>
           </div>
         `;
