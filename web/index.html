@@ -16848,57 +16848,85 @@ Contact: +91 98200 18559 Direct Owner`;
       }
     }
 
-    function executeBulkImport() {
+    async function executeBulkImport() {
       if (!stagedBulkRows || stagedBulkRows.length === 0) {
         showToast('No valid records to import', 'error');
         return;
       }
 
-      const count = stagedBulkRows.length;
-      stagedBulkRows.forEach((row) => {
-        const prefix = row.category === 'COMMERCIAL' ? (row.transactionType === 'LEASE' ? 'CL' : 'CO') : (row.transactionType === 'LEASE' ? 'RL' : 'RO');
-        const uniqueId = `BNR-${prefix}-${Math.floor(100 + Math.random() * 899)}`;
-        const defaultCard = getDefaultBrandingCard(row.source || 'Direct Owner');
+      const pendingProperties = [];
+      const reservedIds = new Set(STAGING_PROPERTIES.map(property => String(property.id)));
+      try {
+        stagedBulkRows.forEach((row) => {
+          const prefix = row.category === 'COMMERCIAL' ? (row.transactionType === 'LEASE' ? 'CL' : 'CO') : (row.transactionType === 'LEASE' ? 'RL' : 'RO');
+          let uniqueId = '';
+          for (let attempt = 0; attempt < 1000; attempt++) {
+            const candidate = `BNR-${prefix}-${Math.floor(100 + Math.random() * 899)}`;
+            if (!reservedIds.has(candidate)) {
+              uniqueId = candidate;
+              reservedIds.add(candidate);
+              break;
+            }
+          }
+          if (!uniqueId) throw new Error('Could not generate a unique property ID. Please retry the import.');
 
-        const newProp = normalizePropertyRecord({
-          id: uniqueId,
-          title: row.title,
-          location: row.location,
-          building: row.building || row.title,
-          area: row.area,
-          price: row.price,
-          category: row.category,
-          transactionType: row.transactionType,
-          status: row.status,
-          furnishing: row.furnishing,
-          floor: row.floor,
-          carParks: row.carParks,
-          source: row.source || 'Direct Owner',
-          ownerName: row.ownerName,
-          ownerPhone: row.ownerPhone,
-          agentId: currentAgentId,
-          agentName: currentAgentName,
-          agentRole: 'Executive',
-          images: [defaultCard],
-          image: defaultCard,
-          remarks: row.remarks,
-          createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-          createdBy: currentAgentName,
-          updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-          updatedBy: currentAgentName,
-          activityHistory: [
-            { action: `Bulk imported by ${currentAgentName}`, user: currentAgentName, time: new Date().toLocaleString() }
-          ]
+          const defaultCard = getDefaultBrandingCard(row.source || 'Direct Owner');
+          const newProp = normalizePropertyRecord({
+            id: uniqueId,
+            title: row.title,
+            location: row.location,
+            building: row.building || row.title,
+            area: row.area,
+            price: row.price,
+            category: row.category,
+            transactionType: row.transactionType,
+            status: row.status,
+            furnishing: row.furnishing,
+            floor: row.floor,
+            carParks: row.carParks,
+            source: row.source || 'Direct Owner',
+            ownerName: row.ownerName,
+            ownerPhone: row.ownerPhone,
+            agentId: currentAgentId,
+            agentName: currentAgentName,
+            agentRole: 'Executive',
+            images: [defaultCard],
+            image: defaultCard,
+            remarks: row.remarks,
+            createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            createdBy: currentAgentName,
+            updatedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            updatedBy: currentAgentName,
+            activityHistory: [
+              { action: `Bulk imported by ${currentAgentName}`, user: currentAgentName, time: new Date().toLocaleString() }
+            ]
+          });
+          pendingProperties.push(newProp);
         });
 
-        STAGING_PROPERTIES.unshift(newProp);
-      });
+        const response = await apiFetch('/api/properties/bulk-import', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ properties: pendingProperties })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm bulk import.');
+        const savedProperties = Array.isArray(result.savedProperties) ? result.savedProperties : [];
+        savedProperties.forEach(property => {
+          if (!STAGING_PROPERTIES.some(existing => String(existing.id) === String(property.id))) {
+            STAGING_PROPERTIES.unshift(normalizePropertyRecord(property));
+          }
+        });
 
-      persistAllData();
-      closeModal('modalBulkUploadProp');
-      renderAllViews();
-      showToast(`Successfully imported ${count} luxury properties into Bombay Nest database!`, 'success');
-      stagedBulkRows = [];
+        persistAllData();
+        closeModal('modalBulkUploadProp');
+        renderAllViews();
+        showToast(`Imported ${result.savedCount} properties; skipped ${result.skippedDuplicatesCount} duplicates.`, result.savedCount ? 'success' : 'info');
+        stagedBulkRows = [];
+      } catch (error) {
+        showToast('Bulk import was not confirmed by the server. Inventory was not changed locally.', 'error');
+        console.error('CSV bulk import persistence failed:', error);
+      }
     }
 
     // 8. CSV Export for Inventory Compartment
