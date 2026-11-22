@@ -9255,10 +9255,24 @@ Owner Direct"></textarea>
       });
     }
 
-    function loadSecurePropertyBaseline() {
+    async function loadSecurePropertyBaseline() {
+      // Prefer the authenticated server inventory so imports persist across devices.
+      try {
+        const response = await apiFetch('/api/properties', { method: 'GET' });
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.ok && Array.isArray(data.properties) && data.properties.length >= 100) {
+            STAGING_PROPERTIES = JSON.parse(JSON.stringify(data.properties)).map(normalizePropertyRecord);
+            return true;
+          }
+        }
+      } catch (error) {
+        console.warn('Server property inventory unavailable; using verified baseline fallback:', error.message);
+      }
+
       if (Array.isArray(window.BNR_INITIAL_104_PROPERTIES) && window.BNR_INITIAL_104_PROPERTIES.length >= 100) {
         STAGING_PROPERTIES = JSON.parse(JSON.stringify(window.BNR_INITIAL_104_PROPERTIES)).map(normalizePropertyRecord);
-        return Promise.resolve(true);
+        return true;
       }
       return new Promise((resolve, reject) => {
         const script = document.createElement('script');
@@ -15342,6 +15356,20 @@ Contact: +91 98200 18559 Direct Owner`;
 
       listToSave.forEach((card) => {
         try {
+          if (serverResult) {
+            const persistedRecord = (serverResult.savedProperties || []).find(record =>
+              record.title === card.title &&
+              record.building === card.building &&
+              record.location === card.location &&
+              record.area === card.area &&
+              record.price === card.price
+            );
+            if (persistedRecord) {
+              STAGING_PROPERTIES.unshift(persistedRecord);
+              savedRecords.push(persistedRecord);
+            }
+            return;
+          }
           if (checkPropertyDuplicate(card)) {
             skippedDuplicates.push(card);
           }
