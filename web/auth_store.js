@@ -91,17 +91,17 @@ function normalizePhone(rawPhone) {
 
 function loadAccounts() {
   try {
-    if (fs.existsSync(STORE_PATH)) {
-      const raw = fs.readFileSync(STORE_PATH, 'utf8');
-      const data = JSON.parse(raw);
-      if (Array.isArray(data) && data.length > 0) {
-        return data;
-      }
+    const raw = fs.readFileSync(STORE_PATH, 'utf8');
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) {
+      throw new Error('Employee account store must contain a JSON array.');
     }
+    return data;
   } catch (e) {
+    if (e && e.code === 'ENOENT') return [];
     console.error('Error reading employee_accounts_store.json:', e.message);
+    throw e;
   }
-  return [];
 }
 
 function writeJsonAtomically(filePath, data, label) {
@@ -146,15 +146,17 @@ function rollbackNewEmployeeAccount(employeeId, employeeEmail) {
 
 function loadResetRequests() {
   try {
-    if (fs.existsSync(RESETS_PATH)) {
-      const raw = fs.readFileSync(RESETS_PATH, 'utf8');
-      const data = JSON.parse(raw);
-      if (Array.isArray(data)) return data;
+    const raw = fs.readFileSync(RESETS_PATH, 'utf8');
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) {
+      throw new Error('Password reset store must contain a JSON array.');
     }
+    return data;
   } catch (e) {
-    console.warn('Error reading password_reset_requests.json:', e.message);
+    if (e && e.code === 'ENOENT') return [];
+    console.error('Error reading password_reset_requests.json:', e.message);
+    throw e;
   }
-  return [];
 }
 
 function saveResetRequests(requests) {
@@ -163,12 +165,17 @@ function saveResetRequests(requests) {
 }
 
 function recordAdminEmailNotification(emailData) {
-  let list = [];
+  let list;
   try {
-    if (fs.existsSync(EMAIL_LOG_PATH)) {
-      list = JSON.parse(fs.readFileSync(EMAIL_LOG_PATH, 'utf8'));
+    list = JSON.parse(fs.readFileSync(EMAIL_LOG_PATH, 'utf8'));
+    if (!Array.isArray(list)) throw new Error('Admin email log must contain a JSON array.');
+  } catch (e) {
+    if (e && e.code === 'ENOENT') list = [];
+    else {
+      console.error('Refusing to overwrite unreadable admin email log:', e.message);
+      return false;
     }
-  } catch (e) {}
+  }
   list.unshift({
     id: `email_${Date.now()}_${Math.floor(Math.random()*1000)}`,
     sentTo: ADMIN_EMAIL,
@@ -176,9 +183,7 @@ function recordAdminEmailNotification(emailData) {
     ...emailData
   });
   if (list.length > 100) list = list.slice(0, 100);
-  try {
-    fs.writeFileSync(EMAIL_LOG_PATH, JSON.stringify(list, null, 2), 'utf8');
-  } catch (e) {}
+  return writeJsonAtomically(EMAIL_LOG_PATH, list, 'admin_email_inbox.json');
 }
 
 // Phase 6: Authenticate by User ID, Registered Email, or Registered Mobile Number
