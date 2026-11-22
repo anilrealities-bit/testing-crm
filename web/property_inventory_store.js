@@ -1,0 +1,66 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { createJsonFileStore } = require('./persistence_adapter');
+
+const INVENTORY_PATH = path.resolve(__dirname, 'property_inventory_store.json');
+const BASELINE_PATH = path.resolve(__dirname, 'data_properties.js');
+
+function isPropertyList(value) {
+  return Array.isArray(value) && value.every(item =>
+    item && typeof item === 'object' && typeof item.id === 'string' && item.id.trim()
+  );
+}
+
+const store = createJsonFileStore({
+  filePath: INVENTORY_PATH,
+  validate: isPropertyList
+});
+
+function loadBaseline() {
+  const source = fs.readFileSync(BASELINE_PATH, 'utf8');
+  const match = source.match(/window\.BNR_INITIAL_104_PROPERTIES\s*=\s*(\[[\s\S]*?\]);\s*\n/);
+  if (!match) throw new Error('Could not safely locate the verified property baseline.');
+  const records = JSON.parse(match[1]);
+  if (!isPropertyList(records) || records.length < 100) {
+    throw new Error('Verified property baseline failed validation; refusing to initialize inventory.');
+  }
+  return records;
+}
+
+function loadProperties() {
+  const existing = store.read(null);
+  if (existing !== null) return existing;
+  const baseline = loadBaseline();
+  store.write(baseline);
+  return baseline;
+}
+
+function addProperties(records) {
+  if (!Array.isArray(records) || !records.every(record => record && typeof record === 'object' && typeof record.id === 'string' && record.id.trim())) {
+    throw new TypeError('Property records must be an array of objects with IDs.');
+  }
+  const current = loadProperties();
+  const ids = new Set(current.map(record => String(record.id)));
+  const signatures = new Set(current.map(record =>
+    [record.title, record.building, record.location, record.area, record.price].map(value => String(value || '').trim().toLowerCase()).join('|')
+  ));
+  const saved = [];
+  const duplicates = [];
+  for (const record of records) {
+    const signature = [record.title, record.building, record.location, record.area, record.price]
+      .map(value => String(value || '').trim().toLowerCase()).join('|');
+    if (ids.has(String(record.id)) || signatures.has(signature)) {
+      duplicates.push(record);
+      continue;
+    }
+    ids.add(String(record.id));
+    signatures.add(signature);
+    saved.push(record);
+  }
+  if (saved.length) store.write(current.concat(saved));
+  return { properties: current.concat(saved), savedProperties: saved, skippedDuplicates: duplicates };
+}
+
+module.exports = { loadProperties, addProperties, INVENTORY_PATH };
