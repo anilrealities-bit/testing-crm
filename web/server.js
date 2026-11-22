@@ -1927,7 +1927,7 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: 'A valid property record is required.' }));
             return;
           }
-          const result = propertyInventoryStore.upsertProperty(property);
+          const result = propertyInventoryStore.createProperty(property);
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: true, property: result.property, count: result.count, created: result.created }));
         } catch (err) {
@@ -1978,7 +1978,7 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: 'Property ID mismatch or invalid record.' }));
             return;
           }
-          const result = propertyInventoryStore.upsertProperty(property);
+          const result = propertyInventoryStore.updateProperty(property);
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: true, property: result.property, count: result.count }));
         } catch (err) {
