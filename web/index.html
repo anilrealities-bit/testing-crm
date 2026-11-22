@@ -15965,7 +15965,7 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     // Single Property Submission
-    function submitNewProperty() {
+    async function submitNewProperty() {
       const title = document.getElementById('newPropTitle')?.value.trim();
       const loc = document.getElementById('newPropLocation')?.value || 'Worli Sea Face';
       const building = document.getElementById('newPropBuilding')?.value.trim() || title;
@@ -16027,6 +16027,20 @@ Contact: +91 98200 18559 Direct Owner`;
         ]
       });
 
+      try {
+        const response = await apiFetch('/api/properties', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ property: newProp })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm property save.');
+      } catch (error) {
+        showToast('Property was not saved to the server. Please retry; local inventory was not changed.', 'error');
+        console.error('Property create persistence failed:', error);
+        return;
+      }
+
       STAGING_PROPERTIES.unshift(newProp);
       persistAllData();
       closeModal('modalProp');
@@ -16087,7 +16101,7 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     // Save Edited Property (In-place update moves compartment automatically without duplicate creation)
-    function saveEditedProperty() {
+    async function saveEditedProperty() {
       const propId = document.getElementById('editPropId').value;
       const prop = STAGING_PROPERTIES.find(p => p.id === propId);
       if (!prop) {
@@ -16095,6 +16109,7 @@ Contact: +91 98200 18559 Direct Owner`;
         return;
       }
 
+      const originalProp = JSON.parse(JSON.stringify(prop));
       const oldComp = getPropertyCompartment(prop);
 
       prop.category = document.getElementById('editPropCategory').value;
@@ -16137,6 +16152,21 @@ Contact: +91 98200 18559 Direct Owner`;
         user: currentAgentName,
         time: new Date().toLocaleString()
       });
+
+      try {
+        const response = await apiFetch('/api/properties/' + encodeURIComponent(prop.id), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ property: prop })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm property update.');
+      } catch (error) {
+        Object.assign(prop, originalProp);
+        showToast('Property update failed on the server. Your previous record has been restored.', 'error');
+        console.error('Property update persistence failed:', error);
+        return;
+      }
 
       persistAllData();
 
@@ -16285,6 +16315,7 @@ Contact: +91 98200 18559 Direct Owner`;
       }
 
       // 2. Update Availability Selector
+      const originalProp = JSON.parse(JSON.stringify(prop));
       const quickSel = document.getElementById('dossierQuickStatusSelect');
       if (quickSel) {
         quickSel.value = prop.status || 'Available';
@@ -16388,7 +16419,7 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     // 9. Working Save Option in Property Details Popup (Persists to localStorage & Firestore)
-    function savePropertyFromDossier() {
+    async function savePropertyFromDossier() {
       if (!activeDossierPropId) return;
       const prop = STAGING_PROPERTIES.find(p => p.id === activeDossierPropId);
       if (!prop) {
@@ -16412,7 +16443,22 @@ Contact: +91 98200 18559 Direct Owner`;
         time: new Date().toLocaleString()
       });
 
-      // Persist immediately to localStorage
+      try {
+        const response = await apiFetch('/api/properties/' + encodeURIComponent(prop.id), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ property: prop })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm property save.');
+      } catch (error) {
+        Object.assign(prop, originalProp);
+        showToast('Property save failed on the server. Your previous record has been restored.', 'error');
+        console.error('Property dossier persistence failed:', error);
+        return;
+      }
+
+      // Persist locally after server confirmation
       persistAllData();
 
       // Update status badge in modal
@@ -16474,11 +16520,23 @@ Contact: +91 98200 18559 Direct Owner`;
       document.getElementById('modalDeleteConfirmProp')?.classList.add('active');
     }
 
-    function executeDeletePropertyConfirmed() {
+    async function executeDeletePropertyConfirmed() {
       if (!pendingDeletePropId) return;
 
-      markPropertyIdsDeleted([pendingDeletePropId]);
-      const idx = STAGING_PROPERTIES.findIndex(p => p.id === pendingDeletePropId);
+      const deletingId = pendingDeletePropId;
+      try {
+        const response = await apiFetch('/api/properties/' + encodeURIComponent(deletingId), { method: 'DELETE' });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'Server did not confirm deletion.');
+      } catch (error) {
+        showToast('Property was not deleted. Server storage did not confirm the request.', 'error');
+        console.error('Property delete persistence failed:', error);
+        pendingDeletePropId = null;
+        return;
+      }
+
+      markPropertyIdsDeleted([deletingId]);
+      const idx = STAGING_PROPERTIES.findIndex(p => p.id === deletingId);
       if (idx !== -1) {
         const removed = STAGING_PROPERTIES.splice(idx, 1)[0];
         if (typeof selectedPropIds !== 'undefined') selectedPropIds.delete(pendingDeletePropId);
