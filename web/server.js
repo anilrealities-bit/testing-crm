@@ -1936,7 +1936,7 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    const propertyMutationMatch = pathname.match(/^\\/api\\/properties\\/([^/]+)$/);
+    const propertyMutationMatch = pathname.match(/^\/api\/properties\/([^/]+)$/);
     if (propertyMutationMatch && (req.method === 'PUT' || req.method === 'DELETE')) {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
