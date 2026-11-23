@@ -993,29 +993,44 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
     }
 
-    // Backend permission enforcement for bulk delete operations
+    // Backend permission enforcement for bulk-delete authorization/audit.
+    // The authenticated server-side session is authoritative; never trust payload.role.
+    // This endpoint does not delete records. The existing client workflow handles its
+    // current local selection/deletion behavior separately.
     if (pathname === '/api/bulk-delete' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+
+      const role = String(session.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+      const isAllowed = role === 'ADMIN' || role === 'ROOT_ADMIN';
+      if (!isAllowed) {
+        res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({
+          ok: false,
+          error: 'FORBIDDEN: Bulk deletion is restricted to Root Admin and Admin accounts. Manager and Associate permissions remain disabled.'
+        }));
+        return;
+      }
+
       let body = '';
-      req.on('data', chunk => { body += chunk; });
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 1024 * 1024) {
+          res.writeHead(413, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: 'Request payload too large' }));
+          req.destroy();
+        }
+      });
       req.on('end', () => {
+        if (res.writableEnded) return;
         try {
           const payload = JSON.parse(body || '{}');
-          const role = String(payload.role || '').toLowerCase().trim();
-          const managerBulkEnabled = false; // Manager bulk-delete disabled by default
-          const isAllowed = (role === 'root_admin' || role === 'admin' || (role === 'manager' && managerBulkEnabled));
-          if (!isAllowed) {
-            res.writeHead(403, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({
-              ok: false,
-              error: 'FORBIDDEN: Bulk deletion is restricted to Root Admin and Admin accounts. Manager and Associate bulk-delete permissions are disabled.'
-            }));
-            return;
-          }
-          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({
             ok: true,
-            module: payload.module || 'unknown',
-            deletedCount: Array.isArray(payload.ids) ? payload.ids.length : 0
+            module: String(payload.module || 'unknown').slice(0, 80),
+            requestedCount: Array.isArray(payload.ids) ? payload.ids.length : 0,
+            authorization: 'approved'
           }));
         } catch (err) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
