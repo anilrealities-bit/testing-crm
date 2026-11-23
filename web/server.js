@@ -955,13 +955,22 @@ const server = http.createServer(async (req, res) => {
     res.setHeader('X-XSS-Protection', '1; mode=block');
 
     const origin = req.headers.origin || '';
-    if (origin && (origin.includes('bombaynestrealities.com') || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('run.app'))) {
+    const allowedOrigins = new Set([
+      'https://bombaynestrealities.com',
+      'https://www.bombaynestrealities.com',
+      'https://crm.bombaynestrealities.com',
+      'https://bnr-crm-development-preview.onrender.com'
+    ]);
+    if (process.env.NODE_ENV !== 'production') {
+      allowedOrigins.add('http://localhost:3000');
+      allowedOrigins.add('http://127.0.0.1:3000');
+    }
+    if (origin && allowedOrigins.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Credentials', 'true');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Token, X-Admin-Role');
-    } else {
-      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE, PATCH');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Token');
     }
 
     if (req.method === 'OPTIONS') {
@@ -978,7 +987,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/auth/session' && req.method === 'GET') {
-      const session = getAuthenticatedSession(req);
+      const session = await getAuthenticatedSession(req);
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false })); return; }
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
@@ -2397,7 +2406,7 @@ verifyButton.addEventListener('click',async()=>{
       const relativeRequestPath = pathname.replace(/^\/+/, '');
       const directFile = path.resolve(WEB_DIR, relativeRequestPath);
       const webRoot = path.resolve(WEB_DIR) + path.sep;
-      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|property_inventory_store)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
+      const blockedPrivateFile = /(^|\/)(?:employee_accounts_store|team_attendance_store|password_reset_requests|admin_email_inbox|active_sessions_store|broker_contacts_store|property_inventory_store|auth_store|supabase_session_store|broker_connect_supabase_store|persistence_adapter|brevo_email_service|test_bulk_ai_scraper)(?:\.[^/]*)?$|\.(?:bak|backup|jks|keystore|pem|key)$/i.test(relativeRequestPath) || /(?:^|\/)(?:backup|backups|staging)(?:\/|$)/i.test(relativeRequestPath);
       if (!directFile.startsWith(webRoot) || blockedPrivateFile) { res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }); res.end('Not Found'); return; }
       if (fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
         const ext = path.extname(directFile).toLowerCase();
