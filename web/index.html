@@ -5998,6 +5998,26 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       body.dark-mode .dashboard-content-scroll button{transition:none!important}
     }
   
+/* iPhone Safari: native momentum for intentionally horizontal data/table strips */
+@media(max-width:600px){
+  .table-responsive,
+  .inventory-table-wrap,
+  .lead-table-container,
+  #aiPropUploadedThumbnails,
+  #previewThumbnailsRow,
+  #dossierThumbsRow,
+  [id^="extImagesTray_"]{
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    max-width:100%;
+  }
+  .table-responsive table,
+  .inventory-table-wrap table,
+  .lead-table-container table{
+    max-width:none;
+  }
+}
 /* Ensure the premium headset is visibly sized in the fixed mobile bottom bar */
 .mobile-bottom-nav #mNavBroker .m-icon{height:30px;width:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
 .mobile-bottom-nav #mNavBroker .m-icon img.m-nav-contact-icon{display:block!important;width:27px!important;height:27px!important;min-width:27px;min-height:27px;max-width:none;object-fit:contain;visibility:visible;opacity:1;flex:0 0 27px}
