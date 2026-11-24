@@ -2788,15 +2788,17 @@
       font-weight: 700;
     }
 
-    /* Mobile Bottom Navigation (Deep Navy with Gold Accents) */
+    /* Mobile Bottom Navigation — one authoritative iPhone safe-area layout */
     .mobile-bottom-nav {
       background: #071F43 !important;
       border-top: 1px solid rgba(217, 164, 65, 0.35) !important;
       display: flex !important;
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      height: calc(56px + env(safe-area-inset-bottom, 12px));
-      padding-bottom: env(safe-area-inset-bottom, 12px);
+      height: calc(56px + env(safe-area-inset-bottom, 0px));
+      min-height: 56px;
+      padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+      box-sizing: border-box;
       z-index: 1000;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.35);
     }
