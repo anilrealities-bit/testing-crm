@@ -1388,7 +1388,7 @@ verifyButton.addEventListener('click',async()=>{
             attendanceStore.sessions.push(activeSess);
           }
 
-          saveAttendanceStore();
+          saveAttendanceStore(attendanceStore);
 
           res.writeHead(200, {
             'Content-Type': 'application/json',
