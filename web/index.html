@@ -5162,6 +5162,23 @@
     .bnr-dash-recent-list .recent-lead-right{gap:8px}
     @media(max-width:600px){.bnr-dash-recent-list .recent-lead-stage-pill{font-size:9px;padding:4px 7px}.bnr-lead-action{width:30px;height:30px;font-size:14px}.bnr-dash-recent-list .recent-lead-right{gap:5px}}
     @media(max-width:992px){.desktop-sidebar{display:flex!important;position:fixed!important;inset:0 auto 0 0;width:min(310px,86vw);height:100dvh;max-height:100dvh;z-index:6002;overflow-y:auto;overscroll-behavior:contain;transform:translate3d(-105%,0,0);visibility:hidden;pointer-events:none;transition:transform .38s cubic-bezier(.22,1,.36,1),visibility .38s;box-shadow:24px 0 60px rgba(0,0,0,.32);will-change:transform}.desktop-sidebar.bnr-mobile-open{transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}.bnr-mobile-nav-backdrop{display:block;position:fixed;inset:0;z-index:6001;background:rgba(2,8,23,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s}.bnr-mobile-nav-backdrop.is-visible{opacity:1;visibility:visible;pointer-events:auto}body.bnr-nav-locked{overflow:hidden;touch-action:none}.bnr-dash-menu{z-index:6003;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}}@media(prefers-reduced-motion:reduce){.desktop-sidebar,.bnr-mobile-nav-backdrop{transition:none!important}}
+    /* iPhone Safari: keep focused controls clear of the software keyboard */
+    @media(max-width:600px){
+      html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+      .modal-overlay,.modal-box,.dashboard-content-scroll{
+        scroll-padding-top:max(16px,env(safe-area-inset-top,0px));
+        scroll-padding-bottom:32vh;
+      }
+      #appShell input,#appShell select,#appShell textarea,
+      #loginScreen input,.modal-overlay input,.modal-overlay select,.modal-overlay textarea{
+        scroll-margin-top:18px;
+        scroll-margin-bottom:32vh;
+        -webkit-tap-highlight-color:transparent;
+      }
+      .modal-box,.dashboard-content-scroll{
+        overscroll-behavior-y:contain;
+      }
+    }
     /* iPhone Safari: prevent automatic page zoom when form controls receive focus */
     @media(max-width:600px){
       #appShell input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
