@@ -5943,7 +5943,12 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     @media(prefers-reduced-motion:reduce){
       body.dark-mode .dashboard-content-scroll button{transition:none!important}
     }
-  </style>
+  
+/* Ensure the premium headset is visibly sized in the fixed mobile bottom bar */
+.mobile-bottom-nav #mNavBroker .m-icon{height:30px;width:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
+.mobile-bottom-nav #mNavBroker .m-icon img.m-nav-contact-icon{display:block!important;width:27px!important;height:27px!important;min-width:27px;min-height:27px;max-width:none;object-fit:contain;visibility:visible;opacity:1;flex:0 0 27px}
+
+</style>
 
   <div id="loginScreen" style="display: none;">
     <div class="login-container">
