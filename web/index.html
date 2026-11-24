@@ -6467,49 +6467,6 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       <div class="dashboard-content-scroll" id="viewTeam" style="display: none;">
         <div class="team-lux-shell">
 
-          <!-- TOP LUXURY HEADER BAR (MATCHING REFERENCE SCREENSHOT) -->
-          <div class="team-lux-topbar">
-            <div class="team-lux-topbar-left">
-              <button class="team-lux-back-btn" id="teamTopBackBtn" onclick="handleTeamTopBackClick()">
-                ← <span id="teamTopBackText">Dashboard</span>
-              </button>
-              <div class="team-lux-brand-mini">
-                <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities">
-                <div class="team-lux-brand-text">BOMBAY NEST<br>REALITIES</div>
-              </div>
-            </div>
-            <div class="team-lux-screen-title" id="teamLuxHeaderTitle">Team Workload &amp; Distribution (<span id="teamDirectoryCount">4</span>)</div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button class="team-lux-chart-btn" id="teamAdminAddEmpBtn" onclick="openCreateAccountModal()" title="Admin: Create Employee Account">➕ Add</button>
-              <button class="team-lux-chart-btn" id="teamAdminResetReqBtn" onclick="openAdminResetRequestsModal()" title="Admin: Password Reset Requests">🔔 Resets</button>
-              <button class="team-lux-chart-btn" id="teamAdminInboxBtn" onclick="openAdminInboxModal()" title="Admin: Security Email Audit Inbox">📬 Mail</button>
-              <button class="team-lux-chart-btn" onclick="switchTeamSubScreen('performance')" title="Team Performance Analytics">📊</button>
-              <button class="team-lux-chart-btn" onclick="switchTeamSubScreen('attendance')" title="Team Attendance Calendar">📅</button>
-            </div>
-          </div>
-
-          <!-- 6-CONCEPT NAVIGATION SWITCHER BAR -->
-          <div class="team-lux-mode-nav" id="teamModeNavBar">
-            <button class="team-mode-pill active" id="teamModeBtnWorkload" onclick="switchTeamSubScreen('workload')">
-              👥 Team Workload
-            </button>
-            <button class="team-mode-pill" id="teamModeBtnProfile" onclick="openTeamMemberModal(activeTeamProfileId || currentAgentId || 'BNR-ADM-001')">
-              👤 Employee Profile
-            </button>
-            <button class="team-mode-pill" id="teamModeBtnAttendance" onclick="switchTeamSubScreen('attendance')">
-              📅 Team Attendance
-            </button>
-            <button class="team-mode-pill" id="teamModeBtnPerformance" onclick="switchTeamSubScreen('performance')">
-              🏆 Team Performance
-            </button>
-            <button class="team-mode-pill" id="teamModeBtnCompact" onclick="switchTeamSubScreen('compact')">
-              📋 Compact View
-            </button>
-            <button class="team-mode-pill" id="teamModeBtnTimeline" onclick="switchTeamSubScreen('timeline')">
-              🕒 Activity Timeline
-            </button>
-          </div>
-
           <!-- ADMIN BULK ACTION TOOLBAR (TEAM - STRICTLY ROOT ADMIN / ADMIN ONLY, HIDDEN BY DEFAULT, 700MS HOLD) -->
           <div class="bulk-action-bar" id="teamBulkActionBar" style="display: none;">
             <label class="bulk-select-all-wrap" title="Toggle Select All Visible Team Members">
