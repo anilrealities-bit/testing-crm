@@ -2828,6 +2828,24 @@
       background: #D9A441;
       border-radius: 2px;
     }
+    /* iPhone touch navigation: predictable tap response and visible keyboard focus */
+    @media(max-width:600px){
+      .mobile-nav-btn{
+        min-height:54px!important;
+        min-width:44px;
+        touch-action:manipulation;
+        -webkit-tap-highlight-color:rgba(217,164,65,.18);
+        user-select:none;
+        -webkit-user-select:none;
+      }
+      .mobile-nav-btn:focus-visible{
+        outline:2px solid #D9A441;
+        outline-offset:-3px;
+        border-radius:8px;
+      }
+      .mobile-nav-btn .m-icon{min-height:22px}
+    }
+
 
     /* ==========================================================================
        LUXURY INVENTORY MODULE (5 COMPARTMENTS & DASHBOARD STYLES)
