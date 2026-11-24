@@ -4600,6 +4600,32 @@
       }
     }
 
+    /* Employee profile: keep all four summary metrics in one compact row on phones.
+       Scoped to the profile's own KPI strip so other four-column KPI groups retain
+       their existing responsive layout and behavior. */
+    @media (max-width: 640px) {
+      #teamSubScreenProfile > .team-kpi-row-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #teamSubScreenProfile > .team-kpi-row-4 > .team-kpi-box {
+        min-width: 0;
+        padding: 9px 3px;
+        gap: 3px !important;
+        overflow: hidden;
+      }
+      #teamSubScreenProfile > .team-kpi-row-4 > .team-kpi-box .team-kpi-num {
+        font-size: clamp(14px, 4vw, 19px);
+        white-space: nowrap;
+      }
+      #teamSubScreenProfile > .team-kpi-row-4 > .team-kpi-box .team-kpi-lbl {
+        font-size: 9px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        text-align: center;
+      }
+    }
+
     .team-kpi-box {
       background: linear-gradient(145deg, #10274E 0%, #0A1B38 100%);
       border: 1px solid rgba(243, 198, 106, 0.28);
