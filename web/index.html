@@ -977,6 +977,8 @@
     }
 
     /* Back Navigation Button */
+    .bnr-context-back-row{display:flex;align-items:center;min-height:30px;margin:0 0 8px 0}
+    .bnr-mini-back{min-height:30px!important;padding:5px 11px!important;font-size:11px!important;border-radius:16px!important;line-height:1.2}
     .btn-back-nav {
       background: var(--surface-subtle);
       border: 1px solid var(--border-subtle);
@@ -6466,6 +6468,9 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
            ==================================================================== -->
       <div class="dashboard-content-scroll" id="viewTeam" style="display: none;">
         <div class="team-lux-shell">
+          <div class="bnr-context-back-row" id="teamContextBackRow" style="display:none;">
+            <button type="button" class="btn-back-nav bnr-mini-back" onclick="handleTeamTopBackClick()" aria-label="Back">← Back</button>
+          </div>
 
           <!-- ADMIN BULK ACTION TOOLBAR (TEAM - STRICTLY ROOT ADMIN / ADMIN ONLY, HIDDEN BY DEFAULT, 700MS HOLD) -->
           <div class="bulk-action-bar" id="teamBulkActionBar" style="display: none;">
@@ -7056,6 +7061,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
            VIEW 9: SETTINGS & ACCOUNT PREFERENCES (SIGN OUT IS AT ABSOLUTE BOTTOM)
            ==================================================================== -->
       <div class="dashboard-content-scroll" id="viewBrokerConnect" style="display: none;">
+        <div class="bnr-context-back-row"><button type="button" class="btn-back-nav bnr-mini-back" onclick="navigateTab('dashboard')" aria-label="Back to Dashboard">← Back</button></div>
         <div id="brokerConnectRoot"></div>
       </div>
 
@@ -12932,6 +12938,8 @@ Owner Direct"></textarea>
       }
 
       currentTeamSubScreen = screenKey || 'workload';
+      const teamBackRow = document.getElementById('teamContextBackRow');
+      if (teamBackRow) teamBackRow.style.display = currentTeamSubScreen === 'workload' ? 'none' : 'flex';
       const screenMap = {
         workload: 'teamSubScreenWorkload',
         profile: 'teamSubScreenProfile',
