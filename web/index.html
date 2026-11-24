@@ -5216,6 +5216,213 @@
     #btnDossierCallOwner .bnr-contact-action-icon,#btnDossierWaOwner .bnr-contact-action-icon{width:20px;height:20px}
     @media(max-width:600px){.bnr-lead-action .bnr-contact-action-icon{width:18px;height:18px}}
 </style>
+<style id="bnr-solid-design-refresh">
+
+/* BNR SOLID PREMIUM DESIGN SYSTEM — remove frosted/glass surfaces CRM-wide */
+*,*::before,*::after{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body.dark-mode{
+  background:#06152b!important;
+  background-image:none!important;
+}
+body.dark-mode .desktop-sidebar{
+  background:#071a34!important;
+  border-right:1px solid #243d5d!important;
+  box-shadow:4px 0 14px rgba(0,0,0,.18)!important;
+}
+body.dark-mode .sidebar-header,
+body.dark-mode .header-brand-col,
+body.dark-mode .header-profile-capsule,
+body.dark-mode .btn-header-icon{
+  background:#0b2342!important;
+  border-color:#2c4768!important;
+  box-shadow:none!important;
+}
+body.dark-mode .sidebar-nav-item{
+  background:#0b2342!important;
+  border:1px solid #203b5d!important;
+  box-shadow:none!important;
+}
+body.dark-mode .sidebar-nav-item.active{
+  background:#173452!important;
+  border:1px solid #d9a441!important;
+  color:#ffe1a0!important;
+  box-shadow:none!important;
+}
+body.dark-mode .emp-subtabs-bar,
+body.dark-mode .panel-header-v2,
+body.dark-mode .view-header-row{
+  background:#0b2342!important;
+  border:1px solid #2a4667!important;
+  box-shadow:none!important;
+}
+body.dark-mode .dashboard-content-scroll .card,
+body.dark-mode .dashboard-content-scroll .stat-card,
+body.dark-mode .dashboard-content-scroll .panel,
+body.dark-mode .dashboard-content-scroll .content-card,
+body.dark-mode .dashboard-content-scroll .role-intel-card,
+body.dark-mode .dashboard-content-scroll .total-hours-highlight-box,
+body.dark-mode .dashboard-content-scroll .lead-table-container,
+body.dark-mode .dashboard-content-scroll .team-lux-mode-nav,
+body.dark-mode .dashboard-content-scroll .data-table{
+  background:#0b2342!important;
+  border:1px solid #294665!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.16)!important;
+}
+body.dark-mode .dashboard-content-scroll input:not([type=checkbox]):not([type=radio]),
+body.dark-mode .dashboard-content-scroll select,
+body.dark-mode .dashboard-content-scroll textarea{
+  background:#061a34!important;
+  border:1px solid #355171!important;
+  box-shadow:none!important;
+}
+body.dark-mode .dashboard-content-scroll .modal,
+body.dark-mode .dashboard-content-scroll .modal-content,
+body.dark-mode .dashboard-content-scroll .modal-dialog,
+#loginScreen .login-card{
+  background:#0b2342!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.25)!important;
+}
+
+/* Broker Connect — solid, compact, high-contrast phonebook */
+.bc-shell{
+  width:100%!important;max-width:1120px!important;margin:0 auto!important;
+  padding:12px 12px 26px!important;background:#f3f5f8!important;
+  color:#10243f!important;border-radius:0!important;
+}
+.bc-page-heading{
+  display:flex!important;align-items:center!important;gap:13px!important;
+  padding:14px 15px!important;margin:0 0 13px!important;
+  border:1px solid #c99b43!important;border-radius:16px!important;
+  background:#0a2141!important;color:#fff!important;
+}
+.bc-page-heading .bc-handshake{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  border-radius:14px!important;background:#102d50!important;
+  border:1px solid #d7ad59!important;box-shadow:none!important;
+}
+.bc-page-heading h1{font-size:24px!important;color:#fff!important;margin:0!important}
+.bc-page-heading h1 span{color:#edc66f!important}
+.bc-page-heading p{font-size:11px!important;color:#d5dfec!important;margin:3px 0 0!important}
+.bc-page-heading .bc-kicker{color:#edc66f!important}
+.bc-search-wrap{margin:10px 0 13px!important}
+.bc-search{
+  min-height:48px!important;border:1px solid #c8d0db!important;border-radius:12px!important;
+  background:#fff!important;box-shadow:none!important;padding:0 13px!important;
+}
+.bc-search>span{color:#a77a2b!important}
+.bc-search input{color:#10243f!important;font-size:13px!important}
+.bc-search input::placeholder{color:#77869a!important}
+.bc-search-filter{background:#102b4d!important;border:1px solid #c99b43!important;box-shadow:none!important}
+.bc-results-bar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:9px!important;margin:0 0 12px!important;padding:4px 0 10px!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.bc-results-count{color:#172d49!important;font-size:13px!important}
+.bc-results-count strong{color:#bd8b2e!important;font-size:22px!important}
+.bc-results-count>span:first-child{font-size:19px!important}
+.bc-results-actions{gap:7px!important}
+.bc-results-actions .bc-add,.bc-results-actions .bc-import{
+  min-height:40px!important;padding:0 12px!important;border-radius:10px!important;
+  font-size:11px!important;box-shadow:none!important;
+}
+.bc-add{background:#e8b94f!important;border:1px solid #c99735!important;color:#101d30!important}
+.bc-import{background:#102b4d!important;border:1px solid #294b70!important;color:#fff!important}
+.bc-overflow{color:#9b742f!important}
+.bc-permissions{
+  margin:0 0 12px!important;padding:12px 14px!important;border:1px solid #d4b36d!important;
+  border-radius:12px!important;background:#102b4d!important;color:#fff!important;
+  box-shadow:none!important;
+}
+.bc-permissions summary{color:#f1cf83!important}
+.bc-permissions summary span{color:#f1cf83!important}
+.bc-permissions p,.bc-permission-grid b{color:#e1e9f3!important}
+.bc-permission-grid label{background:#0b2140!important;border-color:#355171!important}
+.bc-permission-grid small{color:#b9c7d8!important}
+.bc-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px!important}
+.bc-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;min-height:112px!important;padding:11px 12px!important;
+  border:1px solid #c79b49!important;border-radius:15px!important;
+  background:#102b4d!important;color:#fff!important;box-shadow:0 3px 9px rgba(10,28,51,.12)!important;
+}
+.bc-card-main{display:flex!important;align-items:center!important;gap:10px!important;flex:1!important;min-width:0!important}
+.bc-avatar-wrap{width:66px!important;flex:0 0 66px!important;gap:4px!important}
+.bc-avatar{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  border:2px solid #e2b95f!important;background:#0a1f3a!important;
+  color:#f1ce7c!important;box-shadow:none!important;font-size:17px!important;
+}
+.bc-kind{
+  min-width:58px!important;padding:3px 6px!important;border-radius:7px!important;
+  background:#e8b94f!important;color:#13243a!important;font-size:9px!important;
+  box-shadow:none!important;
+}
+.bc-card-info{min-width:0!important;flex:1!important;border-left:2px solid #e2b95f!important;padding-left:9px!important}
+.bc-card h3{font-size:14px!important;line-height:1.25!important;margin:0 0 4px!important;color:#fff!important}
+.bc-firm{font-size:10px!important;color:#e7c77f!important;margin:2px 0!important}
+.bc-meta{font-size:10px!important;color:#d5e0ed!important;margin:4px 0 0!important}
+.bc-card-actions{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:center!important;gap:6px!important;min-width:94px!important;
+  padding:0 0 0 9px!important;margin:0!important;border:0!important;
+}
+.bc-card-actions a{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  min-height:34px!important;padding:0 7px!important;border-radius:9px!important;
+  font-size:10px!important;font-weight:800!important;box-shadow:none!important;
+}
+.bc-call{background:#0a2141!important;border:1px solid #d6ad5d!important;color:#f4d58d!important}
+.bc-wa{background:#0b9b50!important;border:1px solid #38d878!important;color:#fff!important}
+.bc-contact-icon{width:20px!important;height:20px!important;filter:none!important}
+.bc-card-actions .bc-more,.bc-card-actions .bc-delete{
+  min-height:24px!important;width:23px!important;min-width:23px!important;height:24px!important;
+  background:transparent!important;box-shadow:none!important;color:#f0ca75!important;
+}
+.bc-empty{background:#fff!important;color:#10243f!important;border:1px dashed #c9a14f!important;box-shadow:none!important}
+.bc-empty h3{color:#102b4d!important}.bc-empty p{color:#63748a!important}
+.bc-selected-location{background:#fff!important;border:1px solid #d4b36d!important;color:#102b4d!important}
+.bc-modal-backdrop{background:rgba(2,10,24,.72)!important}
+.bc-modal{background:#fff!important;color:#10243f!important;box-shadow:0 12px 34px rgba(0,0,0,.25)!important}
+.bc-modal-head h2{color:#102b4d!important}
+.bc-form-grid label{color:#344a64!important}
+.bc-form-grid input{background:#f4f6f9!important;color:#10243f!important;border-color:#cbd3de!important}
+.bc-cancel{color:#10243f!important}
+.bc-recycle-shell .bc-back-directory{background:#102b4d!important;border:1px solid #c99b43!important;box-shadow:none!important}
+@media(max-width:700px){
+  .bc-shell{padding:9px 9px 20px!important}
+  .bc-page-heading{padding:11px 12px!important}
+  .bc-page-heading h1{font-size:21px!important}
+  .bc-page-heading .bc-handshake{width:50px!important;height:50px!important;flex-basis:50px!important}
+  .bc-results-bar{flex-wrap:wrap!important}
+  .bc-results-count{font-size:12px!important}
+  .bc-results-count strong{font-size:20px!important}
+  .bc-results-actions .bc-add,.bc-results-actions .bc-import{min-height:37px!important;padding:0 9px!important;font-size:10px!important}
+  .bc-card{min-height:100px!important;padding:9px 8px!important;gap:6px!important;border-radius:13px!important}
+  .bc-card-main{gap:7px!important}
+  .bc-avatar-wrap{width:58px!important;flex-basis:58px!important}
+  .bc-avatar{width:51px!important;height:51px!important;flex-basis:51px!important;font-size:15px!important}
+  .bc-kind{min-width:53px!important;font-size:8px!important;padding:3px 4px!important}
+  .bc-card-info{padding-left:7px!important}
+  .bc-card h3{font-size:12px!important}
+  .bc-firm,.bc-meta{font-size:9px!important}
+  .bc-card-actions{min-width:86px!important;padding-left:6px!important;gap:5px!important}
+  .bc-card-actions a{min-height:31px!important;padding:0 5px!important;font-size:9px!important}
+  .bc-contact-icon{width:18px!important;height:18px!important}
+}
+@media(max-width:360px){
+  .bc-card{padding:8px 6px!important}
+  .bc-card-main{gap:5px!important}
+  .bc-avatar-wrap{width:52px!important;flex-basis:52px!important}
+  .bc-avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+  .bc-card-actions{min-width:78px!important}
+  .bc-card-actions a{font-size:8px!important}
+}
+
+</style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
