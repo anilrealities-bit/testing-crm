@@ -3,9 +3,11 @@ name: BNR Persistence Tests
 on:
   push:
     branches:
-      - aws-testing-integration
+      - master
     paths:
       - 'web/persistence_adapter.js'
+      - 'web/server.js'
+      - 'web/auth_store.js'
       - 'web/property_inventory_store.js'
       - 'tests/**'
       - 'package.json'
