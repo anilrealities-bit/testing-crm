@@ -7332,7 +7332,7 @@
           ✏️ Manual Add Property
         </button>
         <button type="button" id="tabAiWhatsappImport" onclick="switchAddPropTab('ai')" style="flex: 1; padding: 11px 12px; border-radius: 10px; border: none; font-weight: 800; font-size: 13px; cursor: pointer; background: linear-gradient(135deg, #D9A441, #C49033); color: #040F22; transition: all 0.25s ease; display: flex; align-items: center; justify-content: center; gap: 6px; position: relative; box-shadow: 0 2px 8px rgba(217, 164, 65, 0.3);">
-          💬 AI WhatsApp Import <span style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 10px; letter-spacing: 0.5px;">✦ New</span>
+          ${wa} AI WhatsApp Import <span style="background: linear-gradient(135deg, #FFD700, #FFA500); color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 10px; letter-spacing: 0.5px;">✦ New</span>
         </button>
       </div>
 
@@ -7344,7 +7344,7 @@
           
           <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #071F43, #040F22); border: 2px solid #D9A441; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(217, 164, 65, 0.4); position: relative;">
             <span style="font-size: 32px;">🏠</span>
-            <span style="position: absolute; right: -4px; bottom: -4px; font-size: 16px; background: #25D366; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; border: 2px solid #071F43;">💬</span>
+            <span style="position: absolute; right: -4px; bottom: -4px; font-size: 16px; background: #25D366; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; border: 2px solid #071F43;">${wa}</span>
           </div>
 
           <h4 style="font-size: 18px; font-weight: 800; color: #FFFFFF; font-family: 'Cinzel', serif; margin-bottom: 6px;">Import Property from WhatsApp</h4>
@@ -7360,7 +7360,7 @@
         <!-- Paste Textarea Box (Top Middle Screen Reference) -->
         <div style="background: rgba(4, 15, 34, 0.8); border: 1px solid rgba(217, 164, 65, 0.35); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-            <span style="font-size: 18px;">💬</span>
+            <span>${wa}</span>
             <label style="font-size: 13px; font-weight: 800; color: #FFD700;">Paste WhatsApp Details</label>
           </div>
           <p style="font-size: 11px; color: #94A3B8; margin-bottom: 8px;">Copy and paste property details from WhatsApp message below...</p>
@@ -7797,7 +7797,7 @@ Owner Direct"></textarea>
           👁️ View Property
         </button>
         <button onclick="shareCreatedPropertyFromSuccess()" style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(37, 211, 102, 0.15); border: 1px solid #25D366; color: #25D366; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          💬 Share Branded Property Card
+          ${wa} Share Branded Property Card
         </button>
         <button onclick="addAnotherPropertyFromSuccess()" style="width: 100%; padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #FFFFFF; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
           ➕ Add Another Property
@@ -7862,7 +7862,7 @@ Owner Direct"></textarea>
       <!-- Action Buttons -->
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button onclick="executeWhatsAppShare()" style="width: 100%; padding: 14px; border-radius: 12px; background: #25D366; color: #FFFFFF; border: none; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(37,211,102,0.4);">
-          💬 Share on WhatsApp →
+          ${wa} Share on WhatsApp →
         </button>
         <div style="display: flex; gap: 10px;">
           <button onclick="copyPropertyShareLink()" style="flex: 1; padding: 10px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #FFFFFF; font-weight: 700; font-size: 12px; cursor: pointer;">📋 Copy Link</button>
@@ -11081,7 +11081,7 @@ Owner Direct"></textarea>
         else if (currentActivityFilter === 'SITE_VISIT') filtered = userActivities.filter(a => a.type === 'SITE_VISIT');
 
         const iconTypeMap = {
-          'CALL': { icon: '📞', cls: 'type-call' },
+          'CALL': { icon: '<img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true">', cls: 'type-call' },
           'SITE_VISIT': { icon: '🚗', cls: 'type-visit' },
           'RESPONSE': { icon: '⏳', cls: 'type-response' },
           'NEGOTIATION': { icon: '🤝', cls: 'type-negotiation' }
