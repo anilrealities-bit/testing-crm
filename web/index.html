@@ -6575,30 +6575,6 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
               <!-- Populated dynamically via renderTeamModule() -->
             </div>
 
-            <!-- Synced Data Table (Accessible for Desktop Audit & Bulk Selection) -->
-            <div class="lead-table-container" style="margin-top:6px; border-top:1px solid rgba(243,198,106,0.18); padding-top:10px;">
-              <div style="font-size:11px; font-weight:700; color:#F3C66A; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">
-                📋 Detailed Directory &amp; Role Access Matrix
-              </div>
-              <table class="data-table">
-                <thead>
-                  <tr id="teamTableHeadRow">
-                    <th id="teamTableSelectAllTh" style="width:36px; display:none;">
-                      <input type="checkbox" id="selectAllTeamTableCb" class="bulk-cb-custom" onchange="toggleSelectAllTeam(this.checked)">
-                    </th>
-                    <th>Employee ID</th>
-                    <th>Name</th>
-                    <th>Role</th>
-                    <th>Assigned Leads</th>
-                    <th>Live Status</th>
-                    <th>Session / Last Login (IST)</th>
-                    <th>Unmasked Vault</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody id="teamTableBody"></tbody>
-              </table>
-            </div>
           </div>
 
           <!-- ================================================================
@@ -13380,6 +13356,10 @@ Owner Direct"></textarea>
                   <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <div style="font-size:14px; font-weight:800; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(t.name)}</div>
                     ${getRoleIconAndBadgeHtml(t.role)}
+                    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:3px;">
+                      <span style="font-size:10px;color:#CBD5E1;font-weight:700;">ID: ${escapeHtml(t.id)}</span>
+                      <span style="font-size:9px;font-weight:800;color:${t.status === 'ACTIVE' ? '#86EFAC' : '#FCA5A5'};background:${t.status === 'ACTIVE' ? 'rgba(34,197,94,.12)' : 'rgba(220,38,38,.12)'};border:1px solid ${t.status === 'ACTIVE' ? 'rgba(34,197,94,.35)' : 'rgba(220,38,38,.35)'};border-radius:10px;padding:2px 6px;">${escapeHtml(t.status || 'UNKNOWN')}</span>
+                    </div>
                   </div>
                 </div>
                 <div class="team-leads-col">
@@ -13398,51 +13378,6 @@ Owner Direct"></textarea>
             `;
           }).join('');
         }
-      }
-
-      // Also render Desktop Directory Table with Real Leads, Presence & Working Hours
-      const teamBody = document.getElementById('teamTableBody');
-      if (teamBody) {
-        teamBody.innerHTML = visible.map(t => {
-          const isSelected = showCheckboxes && selectedTeamIds.has(t.id);
-          const empLeadsCount = STAGING_LEADS.filter(l => l.agentId === t.id).length;
-          const pres = getEmployeePresenceMeta(t);
-          const canInspect = canAccessEmployeePrivateRecords(t.id);
-          const dayStats = canInspect ? getEmployeeDayAttendance(t.id) : null;
-          return `
-            <tr class="${isSelected ? 'row-selected' : ''}" data-team-id="${t.id}"
-                onclick="handleTeamCardClick('${t.id}', event)"
-                ontouchstart="handleTeamCardPressStart('${t.id}', event)"
-                ontouchmove="handleTeamCardPressMove(event)"
-                ontouchend="handleTeamCardPressEnd(event)"
-                ontouchcancel="handleTeamCardPressEnd(event)"
-                onmousedown="handleTeamCardPressStart('${t.id}', event)"
-                onmousemove="handleTeamCardPressMove(event)"
-                onmouseup="handleTeamCardPressEnd(event)"
-                onmouseleave="handleTeamCardPressEnd(event)"
-                oncontextmenu="if(canUserBulkDelete()){ event.preventDefault(); }"
-                style="cursor:pointer;"
-                title="Tap to open Employee Profile (Hold 0.7s for bulk selection)">
-              ${canUserBulkDelete() ? `
-                <td class="team-table-cb-td" style="width:36px; display:${showCheckboxes ? 'table-cell' : 'none'};" onclick="event.stopPropagation();">
-                  <input type="checkbox" class="bulk-cb-custom team-item-cb" data-id="${t.id}"
-                         ${isSelected ? 'checked' : ''} onchange="toggleTeamSelection('${t.id}', this.checked)">
-                </td>
-              ` : ''}
-              <td><strong>${escapeHtml(t.id)}</strong></td>
-              <td><strong>${escapeHtml(t.name)}</strong></td>
-              <td><span class="role-badge-pill">${escapeHtml(t.role)}</span></td>
-              <td><strong style="color:var(--gold-500);">${empLeadsCount} Leads</strong></td>
-              <td>
-                <span style="color:${pres.isOnline ? '#22C55E' : '#94A3B8'}; font-weight:700;">
-                  ${pres.isOnline ? `🟢 Online (Since ${t.sessionStartTime || '11:45 AM'})` : `⚪ Offline (${t.lastLoginLabel || 'Yesterday'})`}
-                </span>
-              </td>
-              <td>${canInspect ? `<strong style="color:#4ADE80;">${dayStats.formattedTotal}</strong>` : '🔒 Private'}</td>
-              <td><span style="color:${t.status === 'ACTIVE' ? '#16A34A' : '#DC2626'}; font-weight:700;">${escapeHtml(t.status)}</span></td>
-            </tr>
-          `;
-        }).join('');
       }
 
       // Keep active sub-screen synced if viewing another sub-screen
