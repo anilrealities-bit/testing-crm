@@ -370,3 +370,17 @@
  #viewBrokerConnect .bc-card-actions a{width:94px;font-size:9px}
  #viewBrokerConnect .bc-card-actions .bc-more,#viewBrokerConnect .bc-card-actions .bc-delete{width:18px;min-width:18px}
 }
+
+
+/* Mobile card action alignment correction: keep Call/WhatsApp stacked, edit/menu beside them */
+@media(max-width:700px){
+ #viewBrokerConnect .bc-card-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important;padding:0!important;border:0!important}
+ #viewBrokerConnect .bc-contact-stack{display:flex!important;flex:0 1 auto;flex-direction:column!important;align-items:stretch!important;gap:6px!important;min-width:0}
+ #viewBrokerConnect .bc-card-actions .bc-more,#viewBrokerConnect .bc-card-actions .bc-delete{display:flex!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;height:32px!important;min-height:32px!important;align-items:center!important;justify-content:center!important;border:0!important;border-left:1px solid rgba(220,190,120,.25)!important;background:transparent!important;color:#b7c2d2!important;font-size:19px!important}
+ #viewBrokerConnect .bc-card-actions a{flex:0 0 auto!important;width:96px!important;min-height:36px!important;font-size:10px!important}
+ #viewBrokerConnect .bc-card{min-height:112px!important}
+}
+@media(max-width:390px){
+ #viewBrokerConnect .bc-card-actions a{width:88px!important}
+ #viewBrokerConnect .bc-card-actions{gap:3px!important}
+}
