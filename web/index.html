@@ -5198,6 +5198,16 @@
     }
 </style>
   <link rel="stylesheet" href="/broker_connect.css">
+<style id="bnr-premium-contact-icons">
+
+    /* BNR premium contact icon refresh — presentation only; action handlers remain unchanged */
+    .bnr-contact-action-icon{width:20px;height:20px;object-fit:contain;display:inline-block;flex:0 0 auto;vertical-align:middle;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
+    .btn-circle-action .bnr-contact-action-icon{width:23px;height:23px}
+    .btn-act-chip .bnr-contact-action-icon{width:18px;height:18px}
+    .bnr-lead-action .bnr-contact-action-icon{width:20px;height:20px}
+    #btnDossierCallOwner .bnr-contact-action-icon,#btnDossierWaOwner .bnr-contact-action-icon{width:20px;height:20px}
+    @media(max-width:600px){.bnr-lead-action .bnr-contact-action-icon{width:18px;height:18px}}
+</style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -6707,7 +6717,7 @@
           <button class="btn-back-nav" onclick="navigateTab('dashboard')">← Back to Dashboard</button>
           <div style="display: flex; gap: 8px;">
             <button class="btn-header-action" onclick="copyStudioPresentation()">📋 Copy WhatsApp Text</button>
-            <button class="btn-header-action" style="background:#25D366; color:#FFF; border:none;" onclick="openWhatsAppHandoff()">📲 Open WhatsApp</button>
+            <button class="btn-header-action" style="background:#25D366; color:#FFF; border:none;" onclick="openWhatsAppHandoff()"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> Open WhatsApp</button>
           </div>
         </div>
         <div class="panel-card-v2">
@@ -8085,10 +8095,10 @@ Owner Direct"></textarea>
         </div>
         <div id="dossierOwnerActionBtns" style="display: flex; flex-direction: column; gap: 6px; min-width: 148px;">
           <button type="button" id="btnDossierCallOwner" style="background: #071F43; color: #FFFFFF; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <span>📞</span> Call
+            <span><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"></span> Call
           </button>
           <button type="button" id="btnDossierWaOwner" style="background: #1B633E; color: #FFFFFF; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <span>💬</span> WhatsApp
+            <span><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"></span> WhatsApp
           </button>
         </div>
       </div>
@@ -8574,8 +8584,8 @@ Owner Direct"></textarea>
           </div>
         </div>
         <div style="display:flex; gap:6px;">
-          <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp">💬 WhatsApp</button>
-          <button class="btn-act-chip" id="dossierBtnCall">📞 Call</button>
+          <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button>
+          <button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button>
         </div>
       </div>
 
@@ -11049,14 +11059,10 @@ Owner Direct"></textarea>
                 <div class="followup-right-col">
                   <span class="priority-tag-pill ${pKey}">${a.priority || 'Medium'}</span>
                   <button class="btn-circle-action btn-call-circle" onclick="event.stopPropagation(); initiatePhoneCall('${a.phone}', '${safeName}')" title="Call ${a.clientName}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
+                    <img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true">
                   </button>
                   <button class="btn-circle-action btn-wa-circle" onclick="event.stopPropagation(); initiateWhatsAppChat('${a.phone}', '${safeName}', '${safeReq}')" title="WhatsApp ${a.clientName}">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                    </svg>
+                    <img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true">
                   </button>
                   <button class="btn-pill-done ${isDone ? 'done-completed' : ''}" onclick="event.stopPropagation(); toggleActivityStatus('${a.id}')" title="${isDone ? 'Mark Pending' : 'Mark Done'}">
                     ${isDone ? '✓ Done' : 'Done'}
@@ -11130,10 +11136,10 @@ Owner Direct"></textarea>
                   📅 Reschedule
                 </button>
                 <button class="btn-act-chip btn-call-action" onclick="event.stopPropagation(); initiatePhoneCall('${a.phone}', '${safeName}')">
-                  📞 Call
+                  <img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call
                 </button>
                 <button class="btn-act-chip btn-wa-action" onclick="event.stopPropagation(); initiateWhatsAppChat('${a.phone}', '${safeName}', '${safeReq}')">
-                  💬 WhatsApp
+                  <img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp
                 </button>
               </div>
             </div>
@@ -11247,8 +11253,8 @@ Owner Direct"></textarea>
                 </div>
                 <div class="recent-lead-right">
                   <span class="recent-lead-stage-pill">${stageLabel}</span>
-                  ${leadPhone ? `<a class="bnr-lead-action bnr-call-action" href="tel:${leadPhone}" onclick="event.stopPropagation()" aria-label="Call ${lead.clientName}">☎</a>` : ''}
-                  ${leadWhatsApp ? `<a class="bnr-lead-action bnr-wa-action" href="https://wa.me/${leadWhatsApp}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp ${lead.clientName}">◉</a>` : ''}
+                  ${leadPhone ? `<a class="bnr-lead-action bnr-call-action" href="tel:${leadPhone}" onclick="event.stopPropagation()" aria-label="Call ${lead.clientName}"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"></a>` : ''}
+                  ${leadWhatsApp ? `<a class="bnr-lead-action bnr-wa-action" href="https://wa.me/${leadWhatsApp}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="WhatsApp ${lead.clientName}"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"></a>` : ''}
                   <span class="recent-lead-chevron">›</span>
                 </div>
               </div>
