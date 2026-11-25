@@ -5318,6 +5318,95 @@
     #loginScreen .bnr-signin-3d:hover{transform:translateY(-2px);filter:brightness(1.06)}
     #loginScreen .bnr-signin-3d:active{transform:translateY(3px)}
     @media(max-width:480px){#loginScreen{padding:16px 12px}#loginScreen .login-brand-title{font-size:23px}#loginScreen .login-tagline{font-size:11px}#loginScreen .login-card{padding:22px 17px}}
+  
+    
+    /* BNR Dashboard — simplified iPhone-first luxury glass refinement.
+       Presentation-only overrides: existing data, actions and navigation remain intact. */
+    .bnr-premium-dashboard{gap:14px!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+    .bnr-dash-hero{
+      min-height:0!important;padding:17px 22px 20px!important;border:1px solid rgba(225,190,112,.38)!important;
+      border-radius:0 0 24px 24px!important;border-bottom:1px solid rgba(225,190,112,.65)!important;
+      background-image:linear-gradient(90deg,rgba(3,13,29,.9),rgba(4,17,36,.62) 56%,rgba(4,17,36,.35)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Mumbai,_Gateway_of_India.jpg?width=1920')!important;
+      background-position:center 52%!important;background-size:cover!important;
+      box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1)!important
+    }
+    .bnr-dash-brand{min-height:58px!important;justify-content:flex-start!important;padding:0 92px 0 0!important}
+    .bnr-dash-brand img{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;border:1px solid rgba(226,190,112,.55)!important;background:rgba(255,255,255,.06)!important}
+    .bnr-dash-brand-name{font-size:clamp(14px,2vw,20px)!important;line-height:1.15!important}
+    .bnr-dash-brand-sub{letter-spacing:3px!important}
+    .bnr-dash-actions{right:0!important;top:7px!important;gap:8px!important}
+    .bnr-dash-bell,.bnr-dash-profile{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;background:rgba(8,25,49,.72)!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+    .bnr-dash-welcome{margin-top:22px!important;align-items:flex-end!important}
+    .bnr-dash-welcome h1{font-family:'Cinzel',serif!important;font-size:clamp(20px,3vw,28px)!important;letter-spacing:.1px!important}
+    .bnr-dash-welcome p{font-size:12px!important;color:#e2e8f0!important}
+    .bnr-dash-date{padding:8px 11px!important;border:1px solid rgba(220,231,244,.18)!important;border-radius:13px!important;background:rgba(5,18,38,.5)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+    .bnr-dash-kpis{padding:0 16px!important;gap:9px!important}
+    .bnr-dash-kpi{
+      min-height:94px!important;border:1px solid rgba(224,190,117,.58)!important;border-radius:17px!important;
+      background:linear-gradient(145deg,rgba(24,48,78,.9),rgba(5,20,41,.94))!important;
+      box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12)!important
+    }
+    .bnr-dash-kpi>span{font-size:22px!important;color:#f0cd83!important}
+    .bnr-dash-kpi strong{font-size:24px!important;font-variant-numeric:tabular-nums!important}
+    .bnr-dash-kpi small{font-size:10px!important;color:#cbd5e1!important}
+    .bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{
+      background:linear-gradient(145deg,rgba(18,39,66,.94),rgba(5,19,38,.97))!important;
+      border:1px solid rgba(202,218,237,.24)!important;border-radius:19px!important;
+      box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.09)!important
+    }
+    .bnr-dash-panel-head{border-bottom-color:rgba(203,216,232,.14)!important}
+    .bnr-dash-panel-head h2,.bnr-dash-intelligence .role-intel-title{color:#f8fafc!important}
+    .bnr-dash-panel-head button{color:#e8c477!important}
+    .bnr-dash-recent-list .recent-lead-row{border-bottom-color:rgba(203,216,232,.12)!important}
+    .bnr-dash-intelligence{gap:12px!important}
+    .bnr-dash-intelligence .role-intel-grid{gap:12px!important}
+    .bnr-dash-intelligence .role-intel-card{margin:0 16px!important;padding:15px 16px!important}
+    .bnr-dash-intelligence .role-intel-row{background:rgba(255,255,255,.045)!important;border:1px solid rgba(210,225,242,.1)!important;color:#e5edf7!important}
+    @media(min-width:900px){
+      .bnr-premium-dashboard{gap:16px!important}
+      .bnr-dash-kpis{padding:0 22px!important}
+      .bnr-dash-panel{margin-left:22px!important;margin-right:22px!important}
+      .bnr-dash-intelligence .role-intel-card{margin-left:22px!important;margin-right:22px!important}
+    }
+    @media(max-width:600px){
+      .bnr-premium-dashboard{padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))!important;gap:11px!important}
+      .bnr-dash-hero{padding:13px 13px 16px!important;border-radius:0 0 20px 20px!important}
+      .bnr-dash-brand{min-height:48px!important;padding:0 82px 0 0!important;gap:8px!important}
+      .bnr-dash-brand img{width:38px!important;height:38px!important;flex-basis:38px!important}
+      .bnr-dash-brand-name{font-size:13px!important;letter-spacing:0!important}
+      .bnr-dash-brand-sub{font-size:8px!important;margin-top:1px!important}
+      .bnr-dash-menu{display:none!important}
+      .bnr-dash-actions{top:4px!important;gap:5px!important}
+      .bnr-dash-bell,.bnr-dash-profile{width:32px!important;height:32px!important;min-width:32px!important;font-size:14px!important}
+      .bnr-dash-bell span{font-size:9px!important}
+      .bnr-dash-welcome{margin-top:16px!important;gap:8px!important;align-items:flex-end!important}
+      .bnr-dash-welcome h1{font-size:18px!important;line-height:1.25!important}
+      .bnr-dash-welcome p{font-size:10px!important;margin-top:4px!important}
+      .bnr-dash-date{font-size:9px!important;padding:6px 7px!important;white-space:normal!important;max-width:46%!important}
+      .bnr-dash-date small{font-size:9px!important;margin-top:3px!important}
+      .bnr-dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:0 10px!important;gap:6px!important}
+      .bnr-dash-kpi{min-height:82px!important;padding:7px 3px!important;border-radius:13px!important;gap:2px!important}
+      .bnr-dash-kpi>span{font-size:18px!important}
+      .bnr-dash-kpi strong{font-size:20px!important}
+      .bnr-dash-kpi small{font-size:8px!important;line-height:1.2!important;text-align:center!important}
+      .bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{margin-left:10px!important;margin-right:10px!important;padding:12px!important;border-radius:16px!important}
+      .bnr-dash-panel-head{padding-bottom:8px!important}
+      .bnr-dash-panel-head h2,.bnr-dash-intelligence .role-intel-title{font-size:14px!important}
+      .bnr-dash-recent-list .recent-lead-row{min-height:62px!important;padding:9px 2px!important}
+      .bnr-dash-intelligence{gap:10px!important}
+      .bnr-dash-intelligence .role-intel-grid{gap:10px!important}
+      .bnr-dash-intelligence .role-intel-card{padding:12px!important}
+      .bnr-dash-intelligence .role-intel-title{margin-bottom:9px!important}
+      .bnr-dash-intelligence .role-intel-row{min-height:43px!important;padding:8px!important;font-size:10px!important}
+      .bnr-dash-intelligence .role-intel-row>strong{font-size:11px!important}
+    }
+    @media(max-width:380px){
+      .bnr-dash-brand-name{font-size:11px!important}
+      .bnr-dash-welcome h1{font-size:16px!important}
+      .bnr-dash-date{font-size:8px!important}
+      .bnr-dash-kpi small{font-size:7px!important}
+    }
+
   </style>
 
   <div id="loginScreen" style="display: none;">
