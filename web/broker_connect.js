@@ -39,14 +39,41 @@ function render(){
  root.querySelector('#bcSortFilter')?.addEventListener('change',e=>{state.sort=e.target.value;render();});
  root.querySelector('#bcAdd')?.addEventListener('click',()=>modal());
  root.querySelector('#bcOverflow')?.addEventListener('click',()=>{state.filter='deleted';render();});
- root.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{const x=state.brokers.find(v=>v.id===b.dataset.edit);if(x)modal(x);}));
- root.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>del(b.dataset.delete)));
+ attachBrokerLongPress();
  root.querySelectorAll('[data-restore]').forEach(b=>b.addEventListener('click',()=>restore(b.dataset.restore)));
  root.querySelector('#bcImport')?.addEventListener('click',()=>root.querySelector('#bcFile').click());root.querySelector('#bcFile')?.addEventListener('change',e=>importFile(e.target.files?.[0]));
  root.querySelector('#bcManagerEdit')?.addEventListener('change',savePermissions);root.querySelector('#bcAssociateEdit')?.addEventListener('change',savePermissions);
 }
+
+let brokerPressTimer=null,brokerLongPressTriggered=false;
+function closeBrokerActionSheet(){document.getElementById('bcLongPressSheet')?.remove();}
+function openBrokerActionSheet(id){
+ const broker=state.brokers.find(x=>String(x.id)===String(id));if(!broker)return;
+ closeBrokerActionSheet();
+ const actions=(edit()?'<button type="button" class="bc-sheet-action" data-sheet-edit>✎ <span>Edit</span></button>':'')+(admin()?'<button type="button" class="bc-sheet-action bc-sheet-action-delete" data-sheet-delete>▤ <span>Delete</span></button>':'');
+ if(!actions)return;
+ const backdrop=document.createElement('div');backdrop.id='bcLongPressSheet';backdrop.className='bc-longpress-backdrop';
+ backdrop.innerHTML='<div class="bc-longpress-sheet" role="dialog" aria-modal="true" aria-label="Broker actions"><div class="bc-sheet-handle"></div><div class="bc-sheet-title">'+esc(displayName(broker.name))+'</div><div class="bc-sheet-actions">'+actions+'</div><button type="button" class="bc-sheet-cancel">Cancel</button></div>';
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop||e.target.closest('.bc-sheet-cancel'))closeBrokerActionSheet();});
+ backdrop.querySelector('[data-sheet-edit]')?.addEventListener('click',()=>{closeBrokerActionSheet();modal(broker);});
+ backdrop.querySelector('[data-sheet-delete]')?.addEventListener('click',()=>{closeBrokerActionSheet();del(broker.id);});
+ document.body.appendChild(backdrop);
+}
+function attachBrokerLongPress(){
+ root.querySelectorAll('.bc-card[data-broker-id]').forEach(card=>{
+  card.addEventListener('pointerdown',e=>{
+   if(e.target.closest('a,button,input,select,textarea'))return;
+   if(brokerPressTimer)clearTimeout(brokerPressTimer);
+   brokerPressTimer=setTimeout(()=>{brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId);},520);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(type=>card.addEventListener(type,()=>{if(brokerPressTimer)clearTimeout(brokerPressTimer);brokerPressTimer=null;}));
+  card.addEventListener('contextmenu',e=>{e.preventDefault();brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId);});
+ });
+}
+root.addEventListener('click',e=>{if(!brokerLongPressTriggered)return;brokerLongPressTriggered=false;e.preventDefault();e.stopPropagation();},{capture:true});
+
 function displayName(value){const raw=String(value||'').trim().replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s+/g,' ');const parts=raw.split(' ').filter(Boolean);if(parts.length<=2)return raw;return parts[0]+' '+parts[parts.length-1];}
-function card(b){const title=displayName(b.name),firm=String(b.firm||'').trim(),loc=String(b.location||b.areas||'').trim(),contact=digits(b.phone),wa=contact.length===10?'91'+contact:contact,photo=String(b.photo||b.profilePhoto||b.avatarUrl||b.image||'').trim(),kind=String(b.type||b.contactType||'Broker').trim();return '<article class="bc-card"><div class="bc-card-main"><div class="bc-avatar-wrap"><div class="bc-avatar-frame"><span class="bc-wreath bc-wreath-left">❧</span><div class="bc-avatar">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy">':esc(initials(title||'BNR')) )+'</div><span class="bc-wreath bc-wreath-right">❧</span></div><span class="bc-kind">'+esc(kind)+'</span></div><div class="bc-card-info"><h3>'+esc(title)+'</h3>'+(firm?'<div class="bc-firm"><span>▦</span> '+esc(firm)+'</div>':'')+'<div class="bc-meta"><span class="bc-location-pin">📍</span><span>'+esc(loc||'Location not added')+'</span></div></div></div><div class="bc-card-actions">'+(contact?'<div class="bc-contact-stack"><a class="bc-call" href="tel:'+esc(contact)+'"><img class="bc-contact-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"><span>Call</span></a><a class="bc-wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'"><img class="bc-contact-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"><span>WhatsApp</span></a></div>':'<span class="bc-no-contact">Contact unavailable</span>')+(edit()?'<button class="bc-more" data-edit="'+esc(b.id)+'" aria-label="Edit broker">✎</button>':'')+(admin()?'<button class="bc-delete" data-delete="'+esc(b.id)+'" aria-label="Delete broker">⋮</button>':'')+'</div></article>';}
+function card(b){const title=displayName(b.name),firm=String(b.firm||'').trim(),loc=String(b.location||b.areas||'').trim(),contact=digits(b.phone),wa=contact.length===10?'91'+contact:contact,photo=String(b.photo||b.profilePhoto||b.avatarUrl||b.image||'').trim(),kind=String(b.type||b.contactType||'Broker').trim();return '<article class="bc-card" data-broker-id="'+esc(b.id)+'"><div class="bc-card-main"><div class="bc-avatar-wrap"><div class="bc-avatar-frame"><div class="bc-avatar">'+(photo?'<img src="'+esc(photo)+'" alt="" loading="lazy">':esc(initials(title||'BNR')) )+'</div></div><span class="bc-kind">'+esc(kind)+'</span></div><div class="bc-card-info"><h3>'+esc(title)+'</h3>'+(firm?'<div class="bc-firm"><span>▦</span> '+esc(firm)+'</div>':'')+'<div class="bc-meta"><span class="bc-location-pin">📍</span><span>'+esc(loc||'Location not added')+'</span></div></div></div><div class="bc-card-actions">'+(contact?'<div class="bc-contact-stack"><a class="bc-call" href="tel:'+esc(contact)+'"><img class="bc-contact-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"><span>Call</span></a><a class="bc-wa" target="_blank" rel="noopener" href="https://wa.me/'+esc(wa)+'"><img class="bc-contact-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"><span>WhatsApp</span></a></div>':'<span class="bc-no-contact">Contact unavailable</span>')+'</div></article>';}
 function deleted(){return state.recycleBin.length?'<div class="bc-grid">'+state.recycleBin.map(b=>'<article class="bc-card"><h3>'+esc(b.name)+'</h3><div class="bc-firm">'+esc(b.firm)+'</div><div class="bc-meta">'+esc(b.location)+'</div><button class="bc-more" data-restore="'+esc(b.id)+'">Restore</button></article>').join('')+'</div>':'<div class="bc-empty"><h3>Recycle bin is empty</h3></div>';}
 async function savePermissions(){const p={managerCanEdit:!!root.querySelector('#bcManagerEdit')?.checked,associateCanEdit:!!root.querySelector('#bcAssociateEdit')?.checked};try{await api('/api/brokers/permissions','PATCH',p);state.managerCanEdit=p.managerCanEdit;state.associateCanEdit=p.associateCanEdit;render();}catch(e){alert(e.message);load();}}
 async function star(id){const b=state.brokers.find(x=>x.id===id);if(!b)return;try{await api('/api/brokers','POST',{...b,favourite:!b.favourite});await load();}catch(e){alert(e.message);}}
