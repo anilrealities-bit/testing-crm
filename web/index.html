@@ -6355,6 +6355,41 @@ html body #viewTeam .team-search-box input:focus,
 html body .bc-search input:focus {
   border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
 }
+
+/* Broker Connect exact search field: the outer .bc-search is the only visible frame. */
+html body #viewBrokerConnect label.bc-search > #bcSearch,
+html body #viewBrokerConnect #bcSearch {
+  display:block !important;
+  flex:1 1 auto !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:100% !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-width:0 !important;
+  border-style:none !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  color:#f4f7fc !important;
+  font:inherit !important;
+}
+html body #viewBrokerConnect label.bc-search > #bcSearch:focus,
+html body #viewBrokerConnect #bcSearch:focus,
+html body #viewBrokerConnect #bcSearch:focus-visible {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+html body #viewBrokerConnect label.bc-search {
+  overflow:hidden !important;
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
