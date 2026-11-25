@@ -13,6 +13,7 @@ function brokerLocations(b){return [...new Set([...String(b.location||'').split(
 function locationMatches(b,selected){const norm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ');return brokerLocations(b).some(x=>norm(x)===norm(selected));}
 function locationSuggestions(q){const norm=x=>String(x||'').trim().toLowerCase();const all=[...new Set(state.brokers.flatMap(brokerLocations))].sort((a,b)=>a.localeCompare(b));return all.filter(x=>norm(x).includes(norm(q))).slice(0,8);}
 function render(){
+ if(state.editingBrokerId){const editing=state.brokers.find(x=>String(x.id)===String(state.editingBrokerId));if(editing){renderEditPage(editing);return;}state.editingBrokerId='';}
  const q=state.search.trim(),suggestions=q&&!state.selectedLocation?locationSuggestions(q):[];
  const locations=[...new Set(state.brokers.flatMap(brokerLocations))].sort((a,b)=>a.localeCompare(b));
  const types=[...new Set(state.brokers.map(b=>String(b.type||b.contactType||'Broker').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -47,15 +48,19 @@ function render(){
 
 let brokerPressTimer=null,brokerLongPressTriggered=false;
 function closeBrokerActionSheet(){document.getElementById('bcLongPressSheet')?.remove();}
-function openBrokerActionSheet(id){
- const broker=state.brokers.find(x=>String(x.id)===String(id));if(!broker)return;
+function openBrokerActionSheet(id,card){
+ const broker=state.brokers.find(x=>String(x.id)===String(id));if(!broker||!card)return;
  closeBrokerActionSheet();
  const actions=(edit()?'<button type="button" class="bc-sheet-action" data-sheet-edit>✎ <span>Edit</span></button>':'')+(admin()?'<button type="button" class="bc-sheet-action bc-sheet-action-delete" data-sheet-delete>▤ <span>Delete</span></button>':'');
  if(!actions)return;
+ const rect=card.getBoundingClientRect(),width=Math.min(258,window.innerWidth-28),estimatedHeight=actions.includes('data-sheet-edit')&&actions.includes('data-sheet-delete')?126:82;
+ const left=Math.max(14,Math.min(window.innerWidth-width-14,rect.left+(rect.width-width)/2));
+ const top=rect.bottom+estimatedHeight+12<window.innerHeight?rect.bottom+8:Math.max(12,rect.top-estimatedHeight-8);
  const backdrop=document.createElement('div');backdrop.id='bcLongPressSheet';backdrop.className='bc-longpress-backdrop';
- backdrop.innerHTML='<div class="bc-longpress-sheet" role="dialog" aria-modal="true" aria-label="Broker actions"><div class="bc-sheet-handle"></div><div class="bc-sheet-title">'+esc(displayName(broker.name))+'</div><div class="bc-sheet-actions">'+actions+'</div><button type="button" class="bc-sheet-cancel">Cancel</button></div>';
+ backdrop.innerHTML='<div class="bc-longpress-sheet" role="dialog" aria-modal="true" aria-label="Broker actions"><div class="bc-sheet-title">'+esc(displayName(broker.name))+'</div><div class="bc-sheet-actions">'+actions+'</div><button type="button" class="bc-sheet-cancel">Cancel</button></div>';
+ backdrop.querySelector('.bc-longpress-sheet').style.cssText='position:fixed;left:'+left+'px;top:'+top+'px;width:'+width+'px';
  backdrop.addEventListener('click',e=>{if(e.target===backdrop||e.target.closest('.bc-sheet-cancel'))closeBrokerActionSheet();});
- backdrop.querySelector('[data-sheet-edit]')?.addEventListener('click',()=>{closeBrokerActionSheet();modal(broker);});
+ backdrop.querySelector('[data-sheet-edit]')?.addEventListener('click',()=>{closeBrokerActionSheet();openEditPage(broker);});
  backdrop.querySelector('[data-sheet-delete]')?.addEventListener('click',()=>{closeBrokerActionSheet();del(broker.id);});
  document.body.appendChild(backdrop);
 }
@@ -64,10 +69,10 @@ function attachBrokerLongPress(){
   card.addEventListener('pointerdown',e=>{
    if(e.target.closest('a,button,input,select,textarea'))return;
    if(brokerPressTimer)clearTimeout(brokerPressTimer);
-   brokerPressTimer=setTimeout(()=>{brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId);},520);
+   brokerPressTimer=setTimeout(()=>{brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId,card);},520);
   });
   ['pointerup','pointerleave','pointercancel'].forEach(type=>card.addEventListener(type,()=>{if(brokerPressTimer)clearTimeout(brokerPressTimer);brokerPressTimer=null;}));
-  card.addEventListener('contextmenu',e=>{e.preventDefault();brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId);});
+  card.addEventListener('contextmenu',e=>{e.preventDefault();brokerLongPressTriggered=true;openBrokerActionSheet(card.dataset.brokerId,card);});
  });
 }
 root.addEventListener('click',e=>{if(!brokerLongPressTriggered)return;brokerLongPressTriggered=false;e.preventDefault();e.stopPropagation();},{capture:true});
@@ -79,7 +84,36 @@ async function savePermissions(){const p={managerCanEdit:!!root.querySelector('#
 async function star(id){const b=state.brokers.find(x=>x.id===id);if(!b)return;try{await api('/api/brokers','POST',{...b,favourite:!b.favourite});await load();}catch(e){alert(e.message);}}
 async function del(id){if(!admin()||!confirm('Move this broker to the Recycle Bin?'))return;try{await api('/api/brokers/'+encodeURIComponent(id),'DELETE');await load();}catch(e){alert(e.message);}}
 async function restore(id){try{await api('/api/brokers/'+encodeURIComponent(id)+'/restore','POST',{});await load();}catch(e){alert(e.message);}}
-function modal(b){if(!edit())return;document.getElementById('bcModal')?.remove();const m=document.createElement('div');m.id='bcModal';m.className='bc-modal-backdrop';m.innerHTML='<form class="bc-modal"><div class="bc-modal-head"><div><div class="bc-kicker">BOMBAY NEST REALITIES</div><h2>'+(b?'Edit broker':'Add broker')+'</h2><p>Save only essential phonebook details.</p></div><button type="button" class="bc-close">×</button></div><div class="bc-form-grid"><label>Broker name *<input name="name" required value="'+esc(b?.name)+'" placeholder="Enter broker name"></label><label>Firm name<input name="firm" value="'+esc(b?.firm)+'" placeholder="Firm / company (optional)"></label><label>Mobile number *<input name="phone" required inputmode="tel" value="'+esc(b?.phone)+'" placeholder="+91 98XXXXXXXX"></label><label>Operating location *<input name="location" required value="'+esc(b?.location||b?.areas)+'" placeholder="e.g. Bandra West"></label></div><div class="bc-modal-actions"><button type="button" class="bc-cancel">Cancel</button><button class="bc-save" type="submit">Save Broker</button></div></form>';m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.bc-close')||e.target.closest('.bc-cancel'))m.remove();});m.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),p=Object.fromEntries(f.entries());if(b)p.id=b.id;const btn=m.querySelector('.bc-save');btn.disabled=true;btn.textContent='Saving…';try{await api('/api/brokers','POST',p);m.remove();state.selectedLocation='';state.search='';await load();}catch(err){alert(err.message);btn.disabled=false;btn.textContent='Save Broker';}});document.body.appendChild(m);m.querySelector('[name=phone]').focus();}
+
+function openEditPage(b){
+ if(!edit()||!b)return;
+ state.editingBrokerId=String(b.id);
+ renderEditPage(b);
+}
+function renderEditPage(b){
+ root.innerHTML='<div class="bc-shell bc-edit-page"><div class="bc-edit-top"><button type="button" class="bc-back-directory" id="bcEditBack">← Back to Broker Directory</button><div class="bc-kicker">BOMBAY NEST REALITIES</div><h1>Edit Broker</h1><p>Update broker contact details</p></div><form class="bc-edit-form" id="bcEditForm"><label>Broker name *<input name="name" required value="'+esc(b.name)+'" placeholder="Enter broker name"></label><label>Firm name<input name="firm" value="'+esc(b.firm)+'" placeholder="Firm / company (optional)"></label><label>Mobile number *<input name="phone" required inputmode="tel" value="'+esc(b.phone)+'" placeholder="+91 98XXXXXXXX"></label><label>Operating location *<input name="location" required value="'+esc(b.location||b.areas)+'" placeholder="e.g. Bandra West"></label><div class="bc-edit-actions"><button type="button" class="bc-cancel" id="bcEditCancel">Cancel</button><button class="bc-save" type="submit">Save Changes</button></div></form></div>';
+ const back=()=>{state.editingBrokerId='';render();};
+ root.querySelector('#bcEditBack')?.addEventListener('click',back);
+ root.querySelector('#bcEditCancel')?.addEventListener('click',back);
+ root.querySelector('#bcEditForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget),p=Object.fromEntries(f.entries());p.id=b.id;
+  const btn=root.querySelector('.bc-save');btn.disabled=true;btn.textContent='Saving…';
+  try{await api('/api/brokers','POST',p);state.editingBrokerId='';state.selectedLocation='';state.search='';await load();}
+  catch(err){alert(err.message);btn.disabled=false;btn.textContent='Save Changes';}
+ });
+ root.querySelector('[name=name]')?.focus();
+}
+function modal(b){
+ if(b){openEditPage(b);return;}
+ if(!edit())return;
+ document.getElementById('bcModal')?.remove();
+ const m=document.createElement('div');m.id='bcModal';m.className='bc-modal-backdrop';
+ m.innerHTML='<form class="bc-modal"><div class="bc-modal-head"><div><div class="bc-kicker">BOMBAY NEST REALITIES</div><h2>Add broker</h2><p>Save only essential phonebook details.</p></div><button type="button" class="bc-close">×</button></div><div class="bc-form-grid"><label>Broker name *<input name="name" required placeholder="Enter broker name"></label><label>Firm name<input name="firm" placeholder="Firm / company (optional)"></label><label>Mobile number *<input name="phone" required inputmode="tel" placeholder="+91 98XXXXXXXX"></label><label>Operating location *<input name="location" required placeholder="e.g. Bandra West"></label></div><div class="bc-modal-actions"><button type="button" class="bc-cancel">Cancel</button><button class="bc-save" type="submit">Save Broker</button></div></form>';
+ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.bc-close')||e.target.closest('.bc-cancel'))m.remove();});
+ m.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const p=Object.fromEntries(new FormData(e.currentTarget).entries());const btn=m.querySelector('.bc-save');btn.disabled=true;btn.textContent='Saving…';try{await api('/api/brokers','POST',p);m.remove();state.selectedLocation='';state.search='';await load();}catch(err){alert(err.message);btn.disabled=false;btn.textContent='Save Broker';}});
+ document.body.appendChild(m);m.querySelector('[name=phone]').focus();
+}
+
 async function importFile(file){if(!file||!admin())return;if(!window.XLSX){alert('Excel reader unavailable. Refresh and try again.');return;}try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});if(!rows.length)throw new Error('No rows found in this file.');const pick=(r,keys)=>{const k=Object.keys(r).find(x=>keys.includes(x.toLowerCase().replace(/[^a-z]/g,'')));return k?r[k]:'';};const data=rows.map(r=>({name:String(pick(r,['name','fullname','brokername','brokercompanyname','contactname'])||'').trim(),phone:String(pick(r,['phone','mobile','mobileno','phonenumber','contactnumber'])||'').trim(),firm:String(pick(r,['firm','company','agency','companyname'])||''),location:String(pick(r,['location','area','primaryarea','city'])||''),areas:String(pick(r,['areas','areasofoperation','operatingareas','localities'])||''),alternatePhone:String(pick(r,['alternatephone','alternatemobile','secondaryphone'])||''),specialization:String(pick(r,['specialization','category','segment'])||'General'),notes:String(pick(r,['notes','remarks','comment'])||'')})).filter(x=>x.name&&digits(x.phone).length>=10);if(!data.length)throw new Error('No valid contacts. Include Name and Phone/Mobile columns.');if(!confirm('Import '+data.length+' valid broker contacts? Duplicate mobile numbers will be skipped.'))return;let saved=0,failed=0;for(const row of data){try{await api('/api/brokers','POST',row);saved++;}catch(e){failed++;}}alert('Import complete. Saved: '+saved+'. Skipped/failed: '+failed+'.');await load();}catch(e){alert('Import failed: '+e.message);}}
 window.renderBrokerConnect=load;
 })();
