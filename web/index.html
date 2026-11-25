@@ -6390,6 +6390,42 @@ html body #viewBrokerConnect #bcSearch:focus-visible {
 html body #viewBrokerConnect label.bc-search {
   overflow:hidden !important;
 }
+
+/* BNR Settings Control Centre — tabbed, responsive */
+#viewSettings .view-header-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#viewSettings .view-title-main{margin:0;font-size:clamp(22px,4vw,30px);color:#f7f9fc}
+.bnr-settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 16px;padding:8px;border:1px solid rgba(220,184,105,.42);border-radius:19px;background:linear-gradient(145deg,rgba(29,57,91,.72),rgba(5,19,39,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bnr-settings-tab{min-height:44px;padding:9px 8px;border:1px solid rgba(182,204,229,.16);border-radius:12px;background:rgba(10,30,55,.58);color:#dbe5f2;font-size:12px;font-weight:750;line-height:1.2;cursor:pointer}
+.bnr-settings-tab.active{border-color:#e4b85d;background:linear-gradient(135deg,rgba(224,180,85,.24),rgba(18,48,78,.9));color:#ffda8b;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 14px rgba(226,181,86,.12)}
+#viewSettings .bnr-settings-panel{display:none!important;margin:0 0 16px!important;animation:bnrSettingsIn .18s ease-out}
+#viewSettings .bnr-settings-panel.active{display:block!important}
+#viewSettings .settings-logout-row-luxury.bnr-settings-panel.active{display:flex!important}
+@keyframes bnrSettingsIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#viewSettings .settings-sec-title{color:#f4d18a!important}
+#viewSettings .settings-item-box{border:1px solid rgba(222,190,126,.42)!important;background:linear-gradient(145deg,rgba(26,55,88,.84),rgba(6,22,43,.94))!important;border-radius:16px!important}
+.bnr-report-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:4px 2px}
+.bnr-report-kicker{font-size:9px;letter-spacing:2px;color:#d8b66d;font-weight:800}
+.bnr-report-heading h3{font-size:23px;color:#fff;margin:4px 0}
+.bnr-report-heading p{font-size:11px;color:#c2d0e1;margin:0}
+.bnr-report-refresh{border:1px solid #c89d4c;border-radius:12px;padding:9px 12px;background:#102c4e;color:#f4d18a;font-weight:800}
+.bnr-report-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.bnr-report-kpi{padding:13px;border:1px solid rgba(220,184,105,.48);border-radius:16px;background:linear-gradient(145deg,rgba(28,58,92,.9),rgba(6,22,43,.96));min-width:0}
+.bnr-report-kpi span{display:block;color:#c5d2e3;font-size:10px;font-weight:700}
+.bnr-report-kpi strong{display:block;color:#f4cb75;font-size:25px;margin-top:4px}
+.bnr-report-card{padding:14px;margin:0 0 12px;border:1px solid rgba(220,184,105,.42);border-radius:17px;background:linear-gradient(145deg,rgba(22,49,80,.9),rgba(5,20,40,.96))}
+.bnr-report-card h4{margin:0 0 12px;color:#f4d18a;font-size:14px}
+.bnr-report-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(190,210,232,.12);color:#e5edf7;font-size:11px}
+.bnr-report-row:last-child{border-bottom:0}
+.bnr-report-row strong{color:#fff;font-size:12px}
+.bnr-report-bar{height:7px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+.bnr-report-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b98232,#f4d17b)}
+.bnr-report-table-wrap{overflow-x:auto}
+.bnr-report-table{width:100%;border-collapse:collapse;min-width:460px;font-size:10px;color:#e4edf7}
+.bnr-report-table th,.bnr-report-table td{text-align:left;padding:9px 7px;border-bottom:1px solid rgba(190,210,232,.14)}
+.bnr-report-table th{color:#f3cf83;font-size:9px;letter-spacing:.4px}
+.bnr-report-note{font-size:10px;color:#9fb1c8;line-height:1.5;margin-top:10px}
+.bnr-report-empty{padding:20px;text-align:center;color:#cbd7e6}
+@media(max-width:520px){.bnr-settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}.bnr-settings-tab{min-height:42px;font-size:11px;padding:8px 5px}.bnr-report-heading h3{font-size:20px}.bnr-report-kpi strong{font-size:23px}}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -7423,8 +7459,19 @@ html body #viewBrokerConnect label.bc-search {
           <h2 class="view-title-main">⚙️ Settings & Account</h2>
         </div>
 
+
+        <div class="bnr-settings-tabs" role="tablist" aria-label="Settings sections">
+          <button type="button" class="bnr-settings-tab active" role="tab" aria-selected="true" data-settings-tab="profile" onclick="switchSettingsTab('profile')">👤 My Profile</button>
+          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="account" onclick="switchSettingsTab('account')">🏢 Account Information</button>
+          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="notifications" onclick="switchSettingsTab('notifications')">🔔 Notifications</button>
+          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="security" onclick="switchSettingsTab('security')">🛡️ Security</button>
+          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="preferences" onclick="switchSettingsTab('preferences')">📱 App Preferences</button>
+          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="roles" onclick="switchSettingsTab('roles')">⚖️ Role & Access</button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="reports" onclick="switchSettingsTab('reports')">📊 Reports & Analysis</button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="logout" onclick="switchSettingsTab('logout')">🚪 Sign Out</button>
+        </div>
         <!-- 1. MY PROFILE -->
-        <div class="panel-card-v2">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="profile">
           <div class="settings-sec-title">👤 My Profile</div>
           <div class="settings-grid-row">
             <div class="settings-item-box">
@@ -7455,7 +7502,7 @@ html body #viewBrokerConnect label.bc-search {
         </div>
 
         <!-- 2. ACCOUNT INFORMATION -->
-        <div class="panel-card-v2">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="account">
           <div class="settings-sec-title">🏢 Account Information</div>
           <div class="settings-grid-row">
             <div class="settings-item-box">
@@ -7478,7 +7525,7 @@ html body #viewBrokerConnect label.bc-search {
         </div>
 
         <!-- 3. NOTIFICATION PREFERENCES -->
-        <div class="panel-card-v2">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="notifications">
           <div class="settings-sec-title">🔔 Notification Preferences</div>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
@@ -7506,7 +7553,7 @@ html body #viewBrokerConnect label.bc-search {
         </div>
 
         <!-- 4. ACCOUNT SECURITY -->
-        <div class="panel-card-v2">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="security">
           <div class="settings-sec-title">🛡️ Account Security</div>
           <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
             For password recovery, use <strong style="color:var(--navy-900);">Forgot Password</strong> on the CRM login screen. A one-time verification code is sent to the registered Admin mailbox.
@@ -7514,7 +7561,7 @@ html body #viewBrokerConnect label.bc-search {
         </div>
 
         <!-- 6. APP PREFERENCES -->
-        <div class="panel-card-v2">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="preferences">
           <div class="settings-sec-title">📱 App Preferences</div>
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
@@ -7535,15 +7582,20 @@ html body #viewBrokerConnect label.bc-search {
         </div>
 
         <!-- 6. ROLE PRIVILEGES ACCORDING TO ROLE -->
-        <div class="panel-card-v2" id="settingsRoleCard">
+        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="roles" id="settingsRoleCard">
           <div class="settings-sec-title">⚖️ Role Privileges & Policies</div>
           <div id="settingsRoleSummary" style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
             <!-- Populated dynamically based on currentRole -->
           </div>
         </div>
 
+
+        <section class="bnr-settings-panel" data-settings-panel="reports" id="settingsReportsPanel">
+          <div class="bnr-report-heading"><div><div class="bnr-report-kicker">BOMBAY NEST REALITIES</div><h3>📊 Reports & Analysis</h3><p>Live insights calculated from CRM records</p></div><button type="button" class="bnr-report-refresh" onclick="renderSettingsReports()">↻ Refresh</button></div>
+          <div id="settingsReportContent"><div class="bnr-report-empty">Preparing CRM analytics…</div></div>
+        </section>
         <!-- 7. SETTINGS — DEDICATED LUXURY LOGOUT (EXACT REFERENCE DESIGN) -->
-        <div class="settings-logout-row-luxury" onclick="executeConfirmedLogout()" title="Sign out from your account" id="settingsLogoutBtn">
+        <div class="settings-logout-row-luxury bnr-settings-panel" data-settings-panel="logout" onclick="executeConfirmedLogout()" title="Sign out from your account" id="settingsLogoutBtn">
           <div class="settings-logout-left">
             <div class="settings-logout-icon-gold">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3C66A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -11146,8 +11198,97 @@ Owner Direct"></textarea>
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+
+    let activeSettingsTab = 'profile';
+    function switchSettingsTab(tab) {
+      const allowed = ['profile','account','notifications','security','preferences','roles','reports','logout'];
+      if (!allowed.includes(tab)) return;
+      activeSettingsTab = tab;
+      document.querySelectorAll('#viewSettings [data-settings-panel]').forEach(el => el.classList.toggle('active', el.getAttribute('data-settings-panel') === tab));
+      document.querySelectorAll('#viewSettings [data-settings-tab]').forEach(btn => {
+        const active = btn.getAttribute('data-settings-tab') === tab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (tab === 'reports') renderSettingsReports();
+      const scroller = document.getElementById('viewSettings');
+      if (scroller) scroller.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function renderSettingsReports() {
+      const host = document.getElementById('settingsReportContent');
+      if (!host) return;
+      const allLeads = Array.isArray(STAGING_LEADS) ? STAGING_LEADS : [];
+      const allActivities = Array.isArray(STAGING_ACTIVITIES) ? STAGING_ACTIVITIES : [];
+      const allProperties = Array.isArray(STAGING_PROPERTIES) ? STAGING_PROPERTIES : [];
+      const allTeam = Array.isArray(STAGING_TEAM) ? STAGING_TEAM : [];
+      const allAttendance = Array.isArray(STAGING_ATTENDANCE) ? STAGING_ATTENDANCE : [];
+      const isWide = ['admin','manager'].includes(String(currentRole||'').toLowerCase());
+      const team = isWide ? allTeam : allTeam.filter(m => m.id === currentAgentId);
+      const ids = new Set(team.map(m => m.id));
+      const leads = isWide ? allLeads : allLeads.filter(x => x.agentId === currentAgentId);
+      const activities = isWide ? allActivities : allActivities.filter(x => x.agentId === currentAgentId);
+      const properties = isWide ? allProperties : allProperties.filter(x => x.agentId === currentAgentId || x.createdById === currentAgentId);
+      const attendance = isWide ? allAttendance : allAttendance.filter(x => x.agentId === currentAgentId);
+      const escHtml = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const countStatus = key => leads.filter(x => String(x.status||'').toUpperCase() === key).length;
+      const completed = activities.filter(x => String(x.status||'').toUpperCase() === 'COMPLETED').length;
+      const pending = activities.filter(x => String(x.status||'').toUpperCase() === 'PENDING').length;
+      const overdue = activities.filter(x => String(x.dueCategory||'').toUpperCase() === 'OVERDUE' && String(x.status||'').toUpperCase() !== 'COMPLETED').length;
+      const visits = activities.filter(x => /SITE.?VISIT/i.test(String(x.type||''))).length;
+      const pct = (n,d) => d ? Math.round(n*100/d) : 0;
+      const statusKeys = [...new Set(allLeads.map(x=>String(x.status||'UNSPECIFIED').toUpperCase()))].sort();
+      const statusRows = statusKeys.map(k => ({key:k,count:leads.filter(x=>String(x.status||'UNSPECIFIED').toUpperCase()===k).length})).filter(x=>x.count);
+      const perf = team.map(m => {
+        const ml=leads.filter(x=>x.agentId===m.id);
+        const ma=activities.filter(x=>x.agentId===m.id);
+        const done=ma.filter(x=>String(x.status||'').toUpperCase()==='COMPLETED').length;
+        const overdueCount=ma.filter(x=>String(x.dueCategory||'').toUpperCase()==='OVERDUE'&&String(x.status||'').toUpperCase()!=='COMPLETED').length;
+        const att=attendance.filter(x=>x.agentId===m.id);
+        return {name:m.name||m.id,role:m.role||'—',leads:ml.length,activities:ma.length,done,overdue:overdueCount,attendance:att.length,rate:pct(done,ma.length)};
+      }).sort((a,b)=>b.leads-a.leads||b.done-a.done);
+      const maxLead=Math.max(1,...statusRows.map(x=>x.count));
+      const moneyNote='Values reflect records currently available in this CRM view; no revenue/commission is inferred where deal values are not structured.';
+      host.innerHTML = `
+        <div class="bnr-report-kpis">
+          <div class="bnr-report-kpi"><span>🎯 ${isWide?'Total Leads':'My Leads'}</span><strong>${leads.length}</strong></div>
+          <div class="bnr-report-kpi"><span>🏛️ Inventory Records</span><strong>${properties.length}</strong></div>
+          <div class="bnr-report-kpi"><span>✅ Activities Completed</span><strong>${completed}</strong></div>
+          <div class="bnr-report-kpi"><span>⚠️ Pending Overdue</span><strong>${overdue}</strong></div>
+        </div>
+        <div class="bnr-report-card"><h4>📈 Lead Pipeline</h4>
+          ${statusRows.length ? statusRows.map(x=>`<div class="bnr-report-row"><div style="flex:1"><div>${escHtml(x.key.replace(/_/g,' '))}</div><div class="bnr-report-bar"><i style="width:${Math.round(x.count/maxLead*100)}%"></i></div></div><strong>${x.count}</strong></div>`).join('') : '<div class="bnr-report-empty">No lead records available for this report.</div>'}
+        </div>
+        <div class="bnr-report-card"><h4>⏱️ Follow-up & Activity Health</h4>
+          <div class="bnr-report-row"><span>Completed activities</span><strong>${completed}</strong></div>
+          <div class="bnr-report-row"><span>Pending activities</span><strong>${pending}</strong></div>
+          <div class="bnr-report-row"><span>Overdue pending activities</span><strong>${overdue}</strong></div>
+          <div class="bnr-report-row"><span>Site visit activities</span><strong>${visits}</strong></div>
+          <div class="bnr-report-row"><span>Completion rate</span><strong>${pct(completed,activities.length)}%</strong></div>
+        </div>
+        <div class="bnr-report-card"><h4>👥 ${isWide?'Team Performance':'My Performance'}</h4>
+          <div class="bnr-report-table-wrap"><table class="bnr-report-table"><thead><tr><th>User</th><th>Leads</th><th>Activities</th><th>Done</th><th>Overdue</th><th>Attendance</th></tr></thead><tbody>
+          ${perf.map(p=>`<tr><td><strong>${escHtml(p.name)}</strong><br>${escHtml(p.role)}</td><td>${p.leads}</td><td>${p.activities}</td><td>${p.done} (${p.rate}%)</td><td>${p.overdue}</td><td>${p.attendance}</td></tr>`).join('') || '<tr><td colspan="6">No user performance records available.</td></tr>'}
+          </tbody></table></div>
+        </div>
+        <div class="bnr-report-card"><h4>🕒 Attendance Summary</h4>
+          <div class="bnr-report-row"><span>Attendance records</span><strong>${attendance.length}</strong></div>
+          <div class="bnr-report-row"><span>Late login records</span><strong>${attendance.filter(x=>/LATE/i.test(String(x.status||''))).length}</strong></div>
+          <div class="bnr-report-row"><span>Completed sessions</span><strong>${attendance.filter(x=>String(x.status||'').toUpperCase()==='COMPLETED').length}</strong></div>
+          <p class="bnr-report-note">Attendance is counted from records available in the current CRM dataset. Missing records are not treated as absences.</p>
+        </div>
+        <div class="bnr-report-card"><h4>📦 Inventory Overview</h4>
+          <div class="bnr-report-row"><span>Total visible properties</span><strong>${properties.length}</strong></div>
+          <div class="bnr-report-row"><span>Lead-to-activity coverage</span><strong>${pct(activities.length,leads.length)}%</strong></div>
+          <p class="bnr-report-note">${moneyNote}</p>
+        </div>
+        <p class="bnr-report-note">Scope: ${isWide?'Team-wide view (Admin / Manager)':'Your own assigned records only'}. Reports update when this tab is opened or Refresh is tapped. Historical trends require dated event history and are not fabricated.</p>
+      `;
+    }
+
     // Render Settings View
     function renderSettingsView() {
+      switchSettingsTab(activeSettingsTab || 'profile');
       const member = STAGING_TEAM.find(m => m.id === currentAgentId) || STAGING_TEAM[0];
       const pName = document.getElementById('setProfileName');
       const pId = document.getElementById('setProfileId');
