@@ -5311,10 +5311,7 @@
 <style id="bnr-solid-design-refresh">
 
 /* BNR SOLID PREMIUM DESIGN SYSTEM — remove frosted/glass surfaces CRM-wide */
-*,*::before,*::after{
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
+/* Global backdrop filtering is enabled by the app-wide frosted-glass design system below. */
 body.dark-mode{
   background:#06152b!important;
   background-image:none!important;
@@ -6081,6 +6078,157 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 .mobile-bottom-nav #mNavBroker .m-icon{height:30px;width:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
 .mobile-bottom-nav #mNavBroker .m-icon img.m-nav-contact-icon{display:block!important;width:27px!important;height:27px!important;min-width:27px;min-height:27px;max-width:none;object-fit:contain;visibility:visible;opacity:1;flex:0 0 27px}
 
+
+/* BNR GLOBAL FROSTED GLASS SYSTEM — Option 1, authenticated CRM-wide.
+   Preserve existing component geometry, actions, content, data, and navigation. */
+:root{
+  --bnr-frost-surface:rgba(20,46,79,.56);
+  --bnr-frost-surface-deep:rgba(5,20,41,.68);
+  --bnr-frost-edge:rgba(219,232,250,.25);
+  --bnr-frost-gold:rgba(235,194,111,.48);
+  --bnr-frost-highlight:rgba(255,255,255,.18);
+  --bnr-frost-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.16);
+}
+body.dark-mode #appShell .dashboard-content-scroll .card,
+body.dark-mode #appShell .dashboard-content-scroll .stat-card,
+body.dark-mode #appShell .dashboard-content-scroll .panel,
+body.dark-mode #appShell .dashboard-content-scroll .content-card,
+body.dark-mode #appShell .dashboard-content-scroll .role-intel-card,
+body.dark-mode #appShell .dashboard-content-scroll .total-hours-highlight-box,
+body.dark-mode #appShell .dashboard-content-scroll .lead-table-container,
+body.dark-mode #appShell .dashboard-content-scroll .team-lux-mode-nav,
+body.dark-mode #appShell .dashboard-content-scroll .data-table,
+body.dark-mode #appShell .dashboard-content-scroll .panel-card-v2,
+body.dark-mode #appShell .dashboard-content-scroll .panel-card-reference,
+body.dark-mode #appShell .dashboard-content-scroll .panel-card,
+body.dark-mode #appShell .dashboard-content-scroll .settings-item-box,
+body.dark-mode #appShell .dashboard-content-scroll .metric-card,
+body.dark-mode #appShell .dashboard-content-scroll .kpi-card,
+body.dark-mode #appShell .dashboard-content-scroll .list-item-card,
+body.dark-mode #appShell .dashboard-content-scroll .lead-card,
+body.dark-mode #appShell .dashboard-content-scroll .property-card,
+body.dark-mode #appShell .dashboard-content-scroll .team-card,
+body.dark-mode #appShell .dashboard-content-scroll .team-workload-card,
+body.dark-mode #appShell .dashboard-content-scroll .team-lux-frame,
+body.dark-mode #appShell #viewBrokerConnect .bc-shell,
+body.dark-mode #appShell #viewBrokerConnect .bc-hero,
+body.dark-mode #appShell #viewBrokerConnect .bc-card,
+body.dark-mode #appShell #viewBrokerConnect .bc-search,
+body.dark-mode #appShell #viewBrokerConnect .bc-permissions,
+body.dark-mode #appShell #viewBrokerConnect .bc-state,
+body.dark-mode #appShell #viewBrokerConnect .bc-empty,
+body.dark-mode #appShell #viewBrokerConnect .bc-count,
+body.dark-mode #appShell #viewBrokerConnect .bc-suggestions,
+body.dark-mode #appShell #viewBrokerConnect .bc-modal,
+body.dark-mode #appShell #viewBrokerConnect .bc-results-bar,
+body.dark-mode #appShell .modal-box,
+body.dark-mode #appShell .modal-content,
+body.dark-mode #appShell .modal-dialog{
+  background:linear-gradient(135deg,rgba(35,65,101,.58),rgba(5,20,41,.72))!important;
+  border-color:var(--bnr-frost-gold)!important;
+  box-shadow:var(--bnr-frost-shadow)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(155%)!important;
+  backdrop-filter:blur(18px) saturate(155%)!important;
+}
+body.dark-mode #appShell .dashboard-content-scroll input:not([type=checkbox]):not([type=radio]),
+body.dark-mode #appShell .dashboard-content-scroll select,
+body.dark-mode #appShell .dashboard-content-scroll textarea,
+body.dark-mode #appShell #viewBrokerConnect .bc-search input,
+body.dark-mode #appShell #viewBrokerConnect .bc-form-grid input,
+body.dark-mode #appShell #viewBrokerConnect .bc-form-grid select,
+body.dark-mode #appShell #viewBrokerConnect .bc-form-grid textarea{
+  background:linear-gradient(135deg,rgba(31,58,91,.52),rgba(4,18,37,.66))!important;
+  border-color:rgba(220,233,250,.30)!important;
+  color:#f7f8fc!important;
+  -webkit-backdrop-filter:blur(16px) saturate(150%)!important;
+  backdrop-filter:blur(16px) saturate(150%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 2px 8px rgba(0,0,0,.14)!important;
+}
+body.dark-mode #appShell .dashboard-content-scroll input::placeholder,
+body.dark-mode #appShell .dashboard-content-scroll textarea::placeholder,
+body.dark-mode #appShell #viewBrokerConnect .bc-search input::placeholder{
+  color:rgba(222,232,246,.66)!important;opacity:1!important;
+}
+body.dark-mode #appShell .emp-subtabs-bar,
+body.dark-mode #appShell .team-lux-mode-nav,
+body.dark-mode #appShell .panel-header-v2,
+body.dark-mode #appShell .view-header-row,
+body.dark-mode #appShell .bc-filters,
+body.dark-mode #appShell #viewBrokerConnect .bc-filter-chip,
+body.dark-mode #appShell #viewBrokerConnect .bc-permissions summary{
+  background:linear-gradient(135deg,rgba(38,68,105,.50),rgba(6,22,43,.62))!important;
+  border-color:rgba(220,233,250,.23)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.16)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;
+}
+body.dark-mode #appShell .emp-subtab-btn,
+body.dark-mode #appShell .sidebar-nav-item,
+body.dark-mode #appShell .btn-secondary,
+body.dark-mode #appShell .btn-outline,
+body.dark-mode #appShell .btn-header-action,
+body.dark-mode #appShell .btn-back-nav,
+body.dark-mode #appShell #viewBrokerConnect .bc-filters button,
+body.dark-mode #appShell #viewBrokerConnect .bc-area-select,
+body.dark-mode #appShell #viewBrokerConnect .bc-import,
+body.dark-mode #appShell #viewBrokerConnect .bc-more{
+  background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(15,39,68,.48))!important;
+  border-color:rgba(222,234,250,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 14px rgba(0,0,0,.14)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+  backdrop-filter:blur(14px) saturate(145%)!important;
+}
+body.dark-mode #appShell .emp-subtab-btn.active,
+body.dark-mode #appShell .sidebar-nav-item.active,
+body.dark-mode #appShell #viewBrokerConnect .bc-filters button.active{
+  background:linear-gradient(135deg,rgba(244,204,128,.36),rgba(166,116,42,.22))!important;
+  border-color:rgba(255,220,153,.78)!important;
+  color:#ffe4ae!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 0 18px rgba(229,180,91,.18),0 6px 16px rgba(0,0,0,.18)!important;
+}
+body.dark-mode #appShell .mobile-bottom-nav,
+body.dark-mode #appShell .top-app-bar,
+body.dark-mode #appShell .header-brand-col,
+body.dark-mode #appShell .header-profile-capsule,
+body.dark-mode #appShell .btn-header-icon{
+  background:linear-gradient(145deg,rgba(22,48,81,.78),rgba(3,16,34,.82))!important;
+  border-color:rgba(226,195,132,.34)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%)!important;
+  backdrop-filter:blur(22px) saturate(160%)!important;
+}
+body.dark-mode #appShell #viewBrokerConnect .bc-hero{
+  background:linear-gradient(135deg,rgba(24,55,91,.66),rgba(3,17,37,.76))!important;
+}
+body.dark-mode #appShell #viewBrokerConnect .bc-card{
+  background:linear-gradient(145deg,rgba(30,59,93,.64),rgba(6,22,43,.74))!important;
+  border:1px solid rgba(235,194,111,.52)!important;
+}
+body.dark-mode #appShell #viewBrokerConnect .bc-search{
+  background:linear-gradient(135deg,rgba(45,72,105,.58),rgba(5,20,41,.72))!important;
+  border:1px solid rgba(220,233,250,.34)!important;
+  border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -8px 18px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.18)!important;
+}
+body.dark-mode #appShell #viewBrokerConnect .bc-search>span{color:#f2ca79!important;text-shadow:0 0 12px rgba(235,194,111,.24)}
+body.dark-mode #appShell #viewBrokerConnect .bc-modal{
+  background:linear-gradient(145deg,rgba(28,54,86,.88),rgba(4,17,36,.94))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;
+}
+body.dark-mode #loginScreen .login-card,
+body.dark-mode #loginScreen .text-input{
+  -webkit-backdrop-filter:blur(18px) saturate(150%)!important;
+  backdrop-filter:blur(18px) saturate(150%)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+  body.dark-mode #appShell .dashboard-content-scroll .card,
+  body.dark-mode #appShell .dashboard-content-scroll .panel,
+  body.dark-mode #appShell .dashboard-content-scroll .content-card,
+  body.dark-mode #appShell #viewBrokerConnect .bc-card,
+  body.dark-mode #appShell #viewBrokerConnect .bc-search{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
