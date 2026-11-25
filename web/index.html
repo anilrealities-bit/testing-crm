@@ -6490,6 +6490,15 @@ html body #viewBrokerConnect label.bc-search {
   padding:13px 16px!important;
   border-radius:15px!important;
 }
+
+/* Settings category opens as a dedicated page, not an inline section */
+#viewSettings .bnr-settings-subpage-head{display:flex;align-items:center;gap:14px;padding:12px 4px 16px;margin:0 0 10px;border-bottom:1px solid rgba(222,190,126,.25)}
+#viewSettings .bnr-settings-subpage-head h2{margin:0;color:#f4d18a;font-size:clamp(19px,4vw,25px);line-height:1.2}
+#viewSettings .bnr-settings-subpage-head .btn-back-nav{flex:0 0 auto;white-space:nowrap}
+#viewSettings [data-settings-panel].active{width:100%;max-width:100%;box-sizing:border-box;margin:0!important}
+#viewSettings [data-settings-panel].active .settings-grid-row{display:grid;grid-template-columns:1fr;gap:10px}
+#viewSettings [data-settings-panel].active .settings-item-box{min-width:0}
+#viewSettings [data-settings-panel].active .bnr-report-card{width:100%;box-sizing:border-box}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -7535,7 +7544,12 @@ html body #viewBrokerConnect label.bc-search {
           <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="logout" onclick="switchSettingsTab('logout')">🚪 Sign Out</button>
         </div>
         <!-- 1. MY PROFILE -->
-        <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="profile">
+        
+        <div class="bnr-settings-subpage-head" id="settingsSubpageHead" style="display:none">
+          <button type="button" class="btn-back-nav" onclick="backToSettingsTabs()">← Back to Settings</button>
+          <h2 id="settingsSubpageTitle">My Profile</h2>
+        </div>
+<div class="panel-card-v2 bnr-settings-panel" data-settings-panel="profile">
           <div class="settings-sec-title">👤 My Profile</div>
           <div class="settings-grid-row">
             <div class="settings-item-box">
@@ -11268,6 +11282,17 @@ Owner Direct"></textarea>
       const allowed = ['profile','account','notifications','security','preferences','roles','reports','logout'];
       if (!allowed.includes(tab)) return;
       activeSettingsTab = tab;
+      const titles = {profile:'👤 My Profile',account:'🏢 Account Information',notifications:'🔔 Notifications',security:'🛡️ Account Security',preferences:'📱 App Preferences',roles:'⚖️ Role & Access',reports:'📊 Reports & Analysis',logout:'🚪 Sign Out'};
+      const tabs = document.querySelector('#viewSettings .bnr-settings-tabs');
+      const mainHead = document.querySelector('#viewSettings > .view-header-row');
+      const subHead = document.getElementById('settingsSubpageHead');
+      if (tabs) tabs.style.display = 'none';
+      if (mainHead) mainHead.style.display = 'none';
+      if (subHead) {
+        subHead.style.display = 'flex';
+        const title = document.getElementById('settingsSubpageTitle');
+        if (title) title.textContent = titles[tab] || 'Settings';
+      }
       document.querySelectorAll('#viewSettings [data-settings-panel]').forEach(el => el.classList.toggle('active', el.getAttribute('data-settings-panel') === tab));
       document.querySelectorAll('#viewSettings [data-settings-tab]').forEach(btn => {
         const active = btn.getAttribute('data-settings-tab') === tab;
@@ -11276,7 +11301,20 @@ Owner Direct"></textarea>
       });
       if (tab === 'reports') renderSettingsReports();
       const scroller = document.getElementById('viewSettings');
-      if (scroller) scroller.scrollTo({top:0,behavior:'smooth'});
+      if (scroller) scroller.scrollTo({top:0,behavior:'instant'});
+    }
+
+    function backToSettingsTabs() {
+      activeSettingsTab = '';
+      document.querySelectorAll('#viewSettings [data-settings-panel]').forEach(el => el.classList.remove('active'));
+      const tabs = document.querySelector('#viewSettings .bnr-settings-tabs');
+      const mainHead = document.querySelector('#viewSettings > .view-header-row');
+      const subHead = document.getElementById('settingsSubpageHead');
+      if (tabs) tabs.style.display = 'flex';
+      if (mainHead) mainHead.style.display = 'flex';
+      if (subHead) subHead.style.display = 'none';
+      const scroller = document.getElementById('viewSettings');
+      if (scroller) scroller.scrollTo({top:0,behavior:'instant'});
     }
 
     function renderSettingsReports() {
@@ -11352,7 +11390,7 @@ Owner Direct"></textarea>
 
     // Render Settings View
     function renderSettingsView() {
-      switchSettingsTab(activeSettingsTab || 'profile');
+      if (activeSettingsTab) switchSettingsTab(activeSettingsTab); else backToSettingsTabs();
       const member = STAGING_TEAM.find(m => m.id === currentAgentId) || STAGING_TEAM[0];
       const pName = document.getElementById('setProfileName');
       const pId = document.getElementById('setProfileId');
