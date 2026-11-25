@@ -603,3 +603,35 @@
  #viewBrokerConnect .bc-edit-fields{gap:12px!important}
  #viewBrokerConnect .bc-edit-field input{height:46px!important;min-height:46px!important}
 }
+
+
+/* Broker Connect — clean editorial header; remove the boxed counter treatment */
+#viewBrokerConnect .bc-page-heading{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:8px 2px 16px!important;margin:0 0 10px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;min-height:0!important;
+}
+#viewBrokerConnect .bc-page-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+#viewBrokerConnect .bc-page-brand>img{width:54px!important;height:54px!important;flex:0 0 54px!important}
+#viewBrokerConnect .bc-page-heading h1{font-size:clamp(22px,5vw,29px)!important;line-height:1.08!important;letter-spacing:-.4px!important}
+#viewBrokerConnect .bc-page-heading p{margin-top:5px!important;font-size:12px!important;color:#c4d2e3!important}
+#viewBrokerConnect .bc-count-pill{
+  display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 auto!important;
+  padding:5px 0 5px 10px!important;border:0!important;border-left:1px solid rgba(225,190,112,.42)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:#dce7f5!important;
+}
+#viewBrokerConnect .bc-count-pill>span{font-size:18px!important}
+#viewBrokerConnect .bc-count-pill strong{font-size:22px!important;color:#f3c66a!important}
+#viewBrokerConnect .bc-count-pill small{font-size:10px!important;color:#c4d2e3!important}
+#viewBrokerConnect .bc-search-filter{display:none!important}
+#viewBrokerConnect .bc-search-line{display:block!important;margin:8px 0 14px!important}
+#viewBrokerConnect .bc-search-wrap{width:100%!important}
+@media(max-width:390px){
+ #viewBrokerConnect .bc-page-heading{gap:7px!important;padding:5px 0 13px!important}
+ #viewBrokerConnect .bc-page-brand>img{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #viewBrokerConnect .bc-page-heading h1{font-size:21px!important}
+ #viewBrokerConnect .bc-count-pill{gap:4px!important;padding-left:7px!important}
+ #viewBrokerConnect .bc-count-pill strong{font-size:19px!important}
+}
