@@ -6260,24 +6260,6 @@ body.dark-mode #loginScreen .text-input{
 #viewTeam .team-directory-empty{padding:28px 14px;text-align:center;color:#b8c4d5;font-size:13px;border:1px dashed rgba(243,198,106,.3);border-radius:14px}
 @media(max-width:640px){#viewTeam .team-presence-directory{min-height:calc(100dvh - 240px);padding:12px!important;gap:11px!important}#viewTeam .team-presence-directory-list{max-height:calc(100dvh - 230px);gap:8px}#viewTeam .team-presence-member-card{gap:8px;padding:10px 8px}#viewTeam .team-presence-member-card .team-avatar-gold{width:39px;height:39px;min-width:39px;flex-basis:39px}#viewTeam .team-presence-member-main strong{font-size:12px}#viewTeam .team-presence-member-meta{max-width:43%}#viewTeam .team-presence-member-meta .bnr-team-time-line{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){#viewTeam .team-kpi-action,#viewTeam .team-presence-member-card{transition:none!important}}
-
-    /* Approved BNR luxury hero artwork — master */
-    .bnr-dash-hero-image{position:relative!important;display:block!important;padding:0!important;min-height:0!important;height:auto!important;overflow:hidden!important;background:none!important;border:0!important;border-radius:0 0 20px 20px!important;box-shadow:0 12px 28px rgba(0,0,0,.24)!important}
-    .bnr-dash-hero-image:after{display:none!important}
-    .bnr-dash-hero-art{display:block!important;width:100%!important;height:auto!important;aspect-ratio:360/158!important;object-fit:cover!important;object-position:center!important}
-    .bnr-hero-hotspot{position:absolute!important;top:0!important;height:34%!important;border:0!important;background:transparent!important;padding:0!important;min-width:0!important;z-index:4!important;cursor:pointer!important}
-    .bnr-hero-menu{left:2%!important;width:13%!important}
-    .bnr-hero-bell{left:79%!important;width:9%!important}
-    .bnr-hero-profile{left:90%!important;width:9%!important}
-    .bnr-premium-dashboard{gap:13px!important;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
-    .bnr-dash-kpis{padding:0 14px!important;gap:8px!important}
-    .bnr-dash-kpi{min-height:92px!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(24,48,78,.96),rgba(5,20,41,.98))!important;box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12)!important}
-    .bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{background:linear-gradient(145deg,rgba(18,39,66,.96),rgba(5,19,38,.98))!important;border:1px solid rgba(202,218,237,.25)!important;border-radius:18px!important;box-shadow:0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.09)!important}
-    .bnr-dash-panel-head h2,.bnr-dash-intelligence .role-intel-title{color:#f8fafc!important}
-    .bnr-dash-panel-head{border-bottom-color:rgba(203,216,232,.14)!important}
-    .bnr-dash-panel-head button{color:#e8c477!important}
-    @media(max-width:600px){.bnr-dash-hero-image{border-radius:0 0 18px 18px!important}.bnr-dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:0 9px!important;gap:6px!important}.bnr-dash-kpi{min-height:78px!important;padding:6px 2px!important;border-radius:12px!important}.bnr-dash-kpi>span{font-size:18px!important}.bnr-dash-kpi strong{font-size:20px!important}.bnr-dash-kpi small{font-size:8px!important}.bnr-dash-panel,.bnr-dash-intelligence .role-intel-card{margin-left:9px!important;margin-right:9px!important;padding:12px!important;border-radius:15px!important}}
-
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -6464,12 +6446,17 @@ body.dark-mode #loginScreen .text-input{
            VIEW 1: REFERENCE V1 LUXURY DASHBOARD
            ==================================================================== -->
       <div class="dashboard-content-scroll bnr-premium-dashboard" id="viewDashboard">
-        <section class="bnr-dash-hero bnr-dash-hero-image" aria-label="Bombay Nest Realities luxury property banner">
-          <img class="bnr-dash-hero-art" src="/assets/bnr-dashboard-hero.jpg" alt="Bombay Nest Realities — Mumbai's Luxury Property Consulting Partner" />
-          <button class="bnr-hero-hotspot bnr-hero-menu" id="bnrDashMenuButton" onclick="toggleBnrMobileNav()" aria-label="Open navigation"></button>
-          <button class="bnr-hero-hotspot bnr-hero-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Open notifications"><span id="bnrDashNotifCount" class="sr-only">3</span></button>
-          <button class="bnr-hero-hotspot bnr-hero-profile" onclick="navigateTab('settings')" aria-label="Open profile"></button>
-          <span id="bnrDashUserName" class="sr-only">Welcome</span><span id="bnrDashGreeting" class="sr-only"></span><span id="bnrDashDate" class="sr-only"></span>
+        <section class="bnr-dash-hero">
+          <div class="bnr-dash-brand">
+            <button class="bnr-dash-menu" id="bnrDashMenuButton" onclick="toggleBnrMobileNav()" aria-label="Open navigation" aria-expanded="false" aria-controls="bnrMainSidebar">☰</button>
+            <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" />
+            <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">CRM</div></div>
+            <div class="bnr-dash-actions"><button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button><button class="bnr-dash-profile" onclick="navigateTab('settings')" aria-label="Profile">AP</button></div>
+          </div>
+          <div class="bnr-dash-welcome">
+            <div><h1>Namaste, <span id="bnrDashUserName">Welcome</span> 👋</h1><p id="bnrDashGreeting">Your South Mumbai business at a glance</p></div>
+            <div class="bnr-dash-date"><span>📅</span><span id="bnrDashDate"></span><small>📍 Mumbai, Maharashtra</small></div>
+          </div>
         </section>
 
         <section class="bnr-dash-kpis" aria-label="Business overview">
