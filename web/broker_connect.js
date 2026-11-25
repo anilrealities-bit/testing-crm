@@ -13,6 +13,7 @@ function brokerLocations(b){return [...new Set([...String(b.location||'').split(
 function locationMatches(b,selected){const norm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ');return brokerLocations(b).some(x=>norm(x)===norm(selected));}
 function locationSuggestions(q){const norm=x=>String(x||'').trim().toLowerCase();const all=[...new Set(state.brokers.flatMap(brokerLocations))].sort((a,b)=>a.localeCompare(b));return all.filter(x=>norm(x).includes(norm(q))).slice(0,8);}
 function render(){
+ const outerBack=document.querySelector('#viewBrokerConnect .bnr-context-back-row');if(outerBack)outerBack.style.removeProperty('display');
  if(state.editingBrokerId){const editing=state.brokers.find(x=>String(x.id)===String(state.editingBrokerId));if(editing){renderEditPage(editing);return;}state.editingBrokerId='';}
  const q=state.search.trim(),suggestions=q&&!state.selectedLocation?locationSuggestions(q):[];
  const locations=[...new Set(state.brokers.flatMap(brokerLocations))].sort((a,b)=>a.localeCompare(b));
@@ -91,6 +92,7 @@ function openEditPage(b){
  renderEditPage(b);
 }
 function renderEditPage(b){
+ const outerBack=document.querySelector('#viewBrokerConnect .bnr-context-back-row');if(outerBack)outerBack.style.setProperty('display','none','important');
  root.innerHTML='<div class="bc-shell bc-edit-page"><div class="bc-edit-top"><button type="button" class="bc-back-directory" id="bcEditBack">← Back to Broker Directory</button><div class="bc-kicker">BOMBAY NEST REALITIES</div><h1>Edit Broker</h1><p>Update broker contact details</p></div><form class="bc-edit-form" id="bcEditForm"><label>Broker name *<input name="name" required value="'+esc(b.name)+'" placeholder="Enter broker name"></label><label>Firm name<input name="firm" value="'+esc(b.firm)+'" placeholder="Firm / company (optional)"></label><label>Mobile number *<input name="phone" required inputmode="tel" value="'+esc(b.phone)+'" placeholder="+91 98XXXXXXXX"></label><label>Operating location *<input name="location" required value="'+esc(b.location||b.areas)+'" placeholder="e.g. Bandra West"></label><div class="bc-edit-actions"><button type="button" class="bc-cancel" id="bcEditCancel">Cancel</button><button class="bc-save" type="submit">Save Changes</button></div></form></div>';
  const back=()=>{state.editingBrokerId='';render();};
  root.querySelector('#bcEditBack')?.addEventListener('click',back);
