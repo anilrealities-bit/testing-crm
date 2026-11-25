@@ -530,3 +530,24 @@
 .bc-sheet-cancel{display:block;width:100%;margin-top:9px;min-height:42px;border:0;background:transparent;color:#dce7f5;font-weight:700}
 @media(max-width:700px){#viewBrokerConnect .bc-shell{padding:12px 11px 22px!important;border-radius:21px!important}#viewBrokerConnect .bc-page-heading{padding:7px 2px 12px!important}#viewBrokerConnect .bc-page-brand>img{width:54px!important;height:54px!important;flex-basis:54px!important}#viewBrokerConnect .bc-page-heading h1{font-size:22px!important}#viewBrokerConnect .bc-count-pill{padding:7px 8px!important}#viewBrokerConnect .bc-results-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 42px!important;gap:7px!important}#viewBrokerConnect .bc-results-actions .bc-add,#viewBrokerConnect .bc-results-actions .bc-import{min-width:0!important;padding:0 7px!important}#viewBrokerConnect .bc-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))!important;display:grid!important}#viewBrokerConnect .bc-card{min-height:98px!important;padding:9px 8px!important;border-radius:17px!important;gap:7px!important}#viewBrokerConnect .bc-avatar-wrap{width:58px!important;flex-basis:58px!important}#viewBrokerConnect .bc-avatar-frame{width:54px!important;height:54px!important}#viewBrokerConnect .bc-avatar{width:46px!important;height:46px!important;flex-basis:46px!important}#viewBrokerConnect .bc-card h3{font-size:13px!important}#viewBrokerConnect .bc-card-actions a{width:78px!important;min-height:31px!important;height:31px!important;font-size:9px!important}#viewBrokerConnect .bc-contact-icon{width:17px!important;height:17px!important;flex-basis:17px!important}}
 @media(max-width:390px){#viewBrokerConnect .bc-card-actions a{width:70px!important}#viewBrokerConnect .bc-card{padding:8px 7px!important}}
+
+
+/* Compact card-anchored action menu and full-page broker editor */
+.bc-longpress-backdrop{position:fixed!important;inset:0!important;z-index:100050!important;display:block!important;padding:0!important;background:rgba(2,9,22,.12)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bc-longpress-sheet{position:fixed!important;width:258px;max-width:calc(100vw - 28px);padding:11px!important;border:1px solid rgba(220,232,246,.42)!important;border-radius:17px!important;background:linear-gradient(145deg,rgba(49,78,111,.98),rgba(7,25,48,.99))!important;box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18)!important}
+.bc-sheet-title{font-size:12px!important;margin:0 0 9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-sheet-actions{grid-template-columns:1fr 1fr!important;gap:7px!important}
+.bc-sheet-action{min-height:40px!important;border-radius:11px!important;font-size:12px!important}
+.bc-sheet-cancel{min-height:30px!important;margin-top:4px!important;font-size:11px!important}
+.bc-edit-page{min-height:calc(100vh - 30px);box-sizing:border-box}
+.bc-edit-top{padding:6px 2px 18px}
+.bc-edit-top .bc-kicker{margin-top:18px}
+.bc-edit-top h1{font:700 27px Georgia,serif;color:#fff;margin:7px 0 3px}
+.bc-edit-top p{color:#c7d5e8;font-size:12px;margin:0}
+.bc-edit-form{display:grid;grid-template-columns:1fr;gap:14px;padding:17px;border:1px solid rgba(220,190,120,.35);border-radius:19px;background:linear-gradient(140deg,rgba(55,83,114,.48),rgba(6,24,47,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 9px 24px rgba(0,0,0,.2)}
+.bc-edit-form label{display:flex;flex-direction:column;gap:7px;color:#edc878;font-size:12px;font-weight:800}
+.bc-edit-form input{width:100%;min-height:48px;box-sizing:border-box;padding:0 13px;border:1px solid rgba(189,214,240,.35);border-radius:12px;background:rgba(6,24,47,.78);color:#fff;font:inherit;font-size:14px;outline-color:#e0b65d}
+.bc-edit-form input::placeholder{color:#8ea4bf}
+.bc-edit-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:7px}
+.bc-edit-actions .bc-cancel,.bc-edit-actions .bc-save{min-height:44px;border-radius:12px;padding:0 18px;font-size:12px}
+@media(min-width:650px){.bc-edit-form{grid-template-columns:1fr 1fr}.bc-edit-actions{grid-column:1/-1}}
