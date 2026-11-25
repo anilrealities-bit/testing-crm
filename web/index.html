@@ -6316,6 +6316,25 @@ body.dark-mode #loginScreen .text-input{
 #viewTeam .team-directory-empty{padding:28px 14px;text-align:center;color:#b8c4d5;font-size:13px;border:1px dashed rgba(243,198,106,.3);border-radius:14px}
 @media(max-width:640px){#viewTeam .team-presence-directory{min-height:calc(100dvh - 240px);padding:12px!important;gap:11px!important}#viewTeam .team-presence-directory-list{max-height:calc(100dvh - 230px);gap:8px}#viewTeam .team-presence-member-card{gap:8px;padding:10px 8px}#viewTeam .team-presence-member-card .team-avatar-gold{width:39px;height:39px;min-width:39px;flex-basis:39px}#viewTeam .team-presence-member-main strong{font-size:12px}#viewTeam .team-presence-member-meta{max-width:43%}#viewTeam .team-presence-member-meta .bnr-team-time-line{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){#viewTeam .team-kpi-action,#viewTeam .team-presence-member-card{transition:none!important}}
+
+
+/* BNR global search field cleanup: keep one outer glass frame, remove nested input frame */
+input[placeholder*="Search" i], input[aria-label*="Search" i] {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+input[placeholder*="Search" i]:focus, input[aria-label*="Search" i]:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+/* Search text remains visible and inherits the surrounding field styling. */
+input[placeholder*="Search" i]::placeholder { opacity: 1; }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
