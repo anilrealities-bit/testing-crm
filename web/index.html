@@ -17915,61 +17915,6 @@ Contact: +91 98200 18559 Direct Owner`;
       <div class="logout-toast-progress-bar"></div>
     </div>
   </div>
-  <script>
-    // Require a deliberate double tap for explicit Back navigation controls.
-    (function installBnrDoubleTapBackGuard(){
-      if (window.__bnrDoubleTapBackGuardInstalled) return;
-      window.__bnrDoubleTapBackGuardInstalled = true;
-      let pendingButton = null;
-      let pendingTimer = null;
-      let hintTimer = null;
-      let hintNode = null;
-
-      function showHint(){
-        if (!hintNode) {
-          hintNode = document.createElement('div');
-          hintNode.id = 'bnr-double-tap-back-hint';
-          hintNode.textContent = 'Tap back again to return';
-          hintNode.style.cssText = 'position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10020;background:#071F43;color:#F3C66A;border:1px solid #D9A441;border-radius:20px;padding:10px 16px;font:600 13px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;';
-          document.body.appendChild(hintNode);
-        }
-        hintNode.style.display = 'block';
-        clearTimeout(hintTimer);
-        hintTimer = setTimeout(function(){ if(hintNode) hintNode.style.display='none'; }, 1050);
-      }
-
-      document.addEventListener('click', function(event){
-        const button = event.target && event.target.closest
-          ? event.target.closest('button.btn-back-nav, button.btn-dash-back')
-          : null;
-        if (!button || button.id === 'btnLoadMoreProps') return;
-        const label = (button.innerText || button.getAttribute('aria-label') || '').trim().toLowerCase();
-        if (!/(back|dashboard)/.test(label)) return;
-
-        const now = Date.now();
-        if (pendingButton === button && pendingTimer && now - button.__bnrBackTapAt <= 950) {
-          clearTimeout(pendingTimer);
-          pendingTimer = null;
-          pendingButton = null;
-          button.__bnrBackTapAt = 0;
-          if (hintNode) hintNode.style.display = 'none';
-          return;
-        }
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        pendingButton = button;
-        button.__bnrBackTapAt = now;
-        clearTimeout(pendingTimer);
-        pendingTimer = setTimeout(function(){
-          pendingButton = null;
-          pendingTimer = null;
-          if (hintNode) hintNode.style.display = 'none';
-        }, 950);
-        showHint();
-      }, true);
-    })();
-  </script>
   <script src="/broker_connect.js"></script>
   <script src="login_intro.js"></script>
 </body>
