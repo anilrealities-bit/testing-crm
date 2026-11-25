@@ -13235,7 +13235,7 @@ Owner Direct"></textarea>
       list.innerHTML = members.map(member => {
         const presence = getEmployeePresenceMeta(member);
         const leadCount = STAGING_LEADS.filter(lead => lead.agentId === member.id).length;
-        const initials = escapeHtml(member.avatar || String(member.name || 'BN').split(/\\s+/).map(part => part[0] || '').join('').slice(0, 2));
+        const initials = escapeHtml(member.avatar || String(member.name || 'BN').split(/\s+/).map(part => part[0] || '').join('').slice(0, 2));
         const safeId = String(member.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `
           <button type="button" class="team-presence-member-card" onclick="openTeamPresenceMemberProfile('${safeId}')">
