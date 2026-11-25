@@ -524,7 +524,7 @@
 #viewBrokerConnect .bc-sheet-handle{width:48px;height:5px;border-radius:9px;background:rgba(226,236,248,.42);margin:0 auto 12px}
 #viewBrokerConnect .bc-sheet-title{font-size:15px;font-weight:800;color:#fff;text-align:center;margin:0 0 15px}
 #viewBrokerConnect .bc-sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#viewBrokerConnect .bc-sheet-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:15px;border:1px solid rgba(190,216,244,.38);background:linear-gradient(145deg,#254e79,#102b4b);color:#fff;font:800 14px inherit}
+#viewBrokerConnect .bc-sheet-action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:15px;border:1px solid rgba(190,216,244,.38);background:linear-gradient(145deg,#254e79,#102b4b);color:#fff;font-family:inherit;font-size:14px;font-weight:800}
 #viewBrokerConnect .bc-sheet-action:active{transform:scale(.98)}
 #viewBrokerConnect .bc-sheet-action-delete{background:linear-gradient(145deg,#c84b58,#8f2435);border-color:#ed7180}
 #viewBrokerConnect .bc-sheet-cancel{display:block;width:100%;margin-top:9px;min-height:42px;border:0;background:transparent;color:#dce7f5;font-weight:700}
