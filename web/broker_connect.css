@@ -635,3 +635,8 @@
  #viewBrokerConnect .bc-count-pill{gap:4px!important;padding-left:7px!important}
  #viewBrokerConnect .bc-count-pill strong{font-size:19px!important}
 }
+
+/* final force styling for Broker Connect header */
+#viewBrokerConnect .bc-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:8px 2px 16px!important;margin:0 0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#viewBrokerConnect .bc-count-pill{border:0!important;border-left:1px solid rgba(225,190,112,.42)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 0 4px 10px!important}
+#viewBrokerConnect .bc-search-filter{display:none!important}
