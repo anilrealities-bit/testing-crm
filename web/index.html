@@ -6229,6 +6229,37 @@ body.dark-mode #loginScreen .text-input{
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
 }
+
+/* Team KPI drill-down tiles and scrollable presence directory */
+#viewTeam .team-kpi-action{width:100%;min-width:0;position:relative;appearance:none;-webkit-appearance:none;font:inherit;text-align:left;cursor:pointer;isolation:isolate;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+#viewTeam .team-kpi-action:hover,#viewTeam .team-kpi-action:focus-visible{border-color:rgba(255,211,125,.9)!important;box-shadow:0 0 18px rgba(235,194,111,.25),inset 0 1px 0 rgba(255,255,255,.2)!important;outline:none;transform:translateY(-1px)}
+#viewTeam .team-kpi-action:active{transform:scale(.985)}
+#viewTeam .team-kpi-arrow{font-size:27px;line-height:1;color:#f3c66a;flex:0 0 auto;text-shadow:0 0 10px rgba(243,198,106,.25)}
+#viewTeam .team-presence-directory{min-height:calc(100dvh - 250px);max-height:none;overflow:hidden}
+#viewTeam .team-presence-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#viewTeam .team-presence-directory-title{display:flex;align-items:center;gap:12px;min-width:0}
+#viewTeam .team-presence-directory-title>span{font-size:28px}
+#viewTeam .team-presence-directory-title h2{margin:0;color:#fff;font-size:18px;font-weight:800}
+#viewTeam .team-presence-directory-title p{margin:3px 0 0;color:#aebed3;font-size:11px}
+#viewTeam .team-presence-directory-count{white-space:nowrap;border:1px solid rgba(243,198,106,.45);border-radius:999px;padding:6px 10px;color:#f3c66a;font-size:11px;font-weight:800;background:rgba(243,198,106,.09)}
+#viewTeam .team-presence-directory-search{width:100%;min-width:0}
+#viewTeam .team-presence-directory-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#viewTeam .team-presence-role-filter{min-width:0;padding:9px 5px;border-radius:12px;border:1px solid rgba(205,222,246,.22);background:rgba(255,255,255,.055);color:#cbd5e1;font-size:11px;font-weight:800;white-space:nowrap}
+#viewTeam .team-presence-role-filter.active{background:linear-gradient(135deg,rgba(244,204,128,.30),rgba(166,116,42,.20));border-color:#f3c66a;color:#ffe3a1;box-shadow:0 0 12px rgba(229,180,91,.16)}
+#viewTeam .team-presence-directory-list{display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;min-height:140px;max-height:calc(100dvh - 440px);padding:2px 3px 8px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#viewTeam .team-presence-member-card{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:12px 10px;border-radius:15px;border:1px solid rgba(243,198,106,.38);background:linear-gradient(135deg,rgba(35,65,101,.58),rgba(5,20,41,.72));color:#f7f8fc;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);cursor:pointer}
+#viewTeam .team-presence-member-card:active{transform:scale(.99)}
+#viewTeam .team-presence-member-card .team-avatar-gold{flex:0 0 43px;width:43px;height:43px;min-width:43px;font-size:13px}
+#viewTeam .team-presence-member-main{display:flex;flex:1 1 90px;min-width:0;flex-direction:column;gap:4px}
+#viewTeam .team-presence-member-main strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#viewTeam .team-presence-member-role{display:block;min-width:0}
+#viewTeam .team-presence-member-meta{display:flex;flex:0 1 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:3px}
+#viewTeam .team-presence-member-leads{font-size:10px;font-weight:800;color:#f3c66a}
+#viewTeam .team-presence-member-meta .bnr-team-status-line{font-size:10px}
+#viewTeam .team-presence-member-meta .bnr-team-time-line{font-size:9px;line-height:1.25}
+#viewTeam .team-directory-empty{padding:28px 14px;text-align:center;color:#b8c4d5;font-size:13px;border:1px dashed rgba(243,198,106,.3);border-radius:14px}
+@media(max-width:640px){#viewTeam .team-presence-directory{min-height:calc(100dvh - 240px);padding:12px!important;gap:11px!important}#viewTeam .team-presence-directory-list{max-height:calc(100dvh - 405px);gap:8px}#viewTeam .team-presence-member-card{gap:8px;padding:10px 8px}#viewTeam .team-presence-member-card .team-avatar-gold{width:39px;height:39px;min-width:39px;flex-basis:39px}#viewTeam .team-presence-member-main strong{font-size:12px}#viewTeam .team-presence-member-meta{max-width:43%}#viewTeam .team-presence-member-meta .bnr-team-time-line{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){#viewTeam .team-kpi-action,#viewTeam .team-presence-member-card{transition:none!important}}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -6694,27 +6725,30 @@ body.dark-mode #loginScreen .text-input{
 
             <!-- 4 Summary KPI Cards (Total Team, Online, Offline, Total Leads) -->
             <div class="team-kpi-row-4">
-              <div class="team-kpi-box">
+              <button type="button" class="team-kpi-box team-kpi-action" onclick="openTeamPresenceDirectory('ALL')" aria-label="Open all team members, online and offline">
                 <span class="team-kpi-icon">👥</span>
                 <div class="team-kpi-text-col">
-                  <div class="team-kpi-num" id="teamKpiTotal">4</div>
+                  <div class="team-kpi-num" id="teamKpiTotalTeam">4</div>
                   <div class="team-kpi-lbl">Total Team</div>
                 </div>
-              </div>
-              <div class="team-kpi-box">
+                <span class="team-kpi-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="team-kpi-box team-kpi-action" onclick="openTeamPresenceDirectory('ONLINE')" aria-label="Open online team members">
                 <span class="status-dot-online" style="width:14px; height:14px;"></span>
                 <div class="team-kpi-text-col">
                   <div class="team-kpi-num" id="teamKpiOnline">2</div>
                   <div class="team-kpi-lbl">Online</div>
                 </div>
-              </div>
-              <div class="team-kpi-box">
+                <span class="team-kpi-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" class="team-kpi-box team-kpi-action" onclick="openTeamPresenceDirectory('OFFLINE')" aria-label="Open offline team members">
                 <span class="status-dot-offline" style="width:14px; height:14px;"></span>
                 <div class="team-kpi-text-col">
                   <div class="team-kpi-num" id="teamKpiOffline">2</div>
                   <div class="team-kpi-lbl">Offline</div>
                 </div>
-              </div>
+                <span class="team-kpi-arrow" aria-hidden="true">›</span>
+              </button>
             </div>
 
             <!-- Premium Navy + Gold Employee Workload Cards (Mobile & Desktop Unified) -->
@@ -6722,6 +6756,28 @@ body.dark-mode #loginScreen .text-input{
               <!-- Populated dynamically via renderTeamModule() -->
             </div>
 
+          </div>
+
+          <!-- Presence directory: opened by Total / Online / Offline KPI cards -->
+          <div class="team-lux-frame team-presence-directory" id="teamSubScreenPresence" style="display:none;">
+            <div class="team-presence-directory-head">
+              <div class="team-presence-directory-title">
+                <span id="teamPresenceDirectoryIcon">👥</span>
+                <div><h2 id="teamPresenceDirectoryTitle">All Team Members</h2><p id="teamPresenceDirectorySubtitle">Online + Offline users</p></div>
+              </div>
+              <span class="team-presence-directory-count" id="teamPresenceDirectoryCount">0 Users</span>
+            </div>
+            <div class="team-search-box team-presence-directory-search">
+              <span style="color:#F3C66A;font-size:14px;">🔍</span>
+              <input type="search" id="teamPresenceDirectorySearch" placeholder="Search team members..." oninput="handleTeamPresenceDirectorySearch(this.value)">
+            </div>
+            <div class="team-presence-directory-filters" role="group" aria-label="Filter team members by role">
+              <button type="button" class="team-presence-role-filter active" data-role="ALL" onclick="filterTeamPresenceDirectoryRole('ALL')">All</button>
+              <button type="button" class="team-presence-role-filter" data-role="ADMIN" onclick="filterTeamPresenceDirectoryRole('ADMIN')">Admin</button>
+              <button type="button" class="team-presence-role-filter" data-role="MANAGER" onclick="filterTeamPresenceDirectoryRole('MANAGER')">Manager</button>
+              <button type="button" class="team-presence-role-filter" data-role="ASSOCIATE" onclick="filterTeamPresenceDirectoryRole('ASSOCIATE')">Associates</button>
+            </div>
+            <div class="team-presence-directory-list" id="teamPresenceDirectoryList" aria-live="polite"><div class="team-directory-empty">Loading team members...</div></div>
           </div>
 
           <!-- ================================================================
@@ -12242,6 +12298,10 @@ Owner Direct"></textarea>
     let currentTeamSubScreen = 'workload'; // 'workload' | 'profile' | 'attendance' | 'performance' | 'compact' | 'timeline'
     let currentTeamPresenceFilter = 'ALL'; // 'ALL' | 'ONLINE' | 'OFFLINE'
     let currentTeamSearchQuery = '';
+    let teamPresenceDirectoryMode = 'ALL';
+    let teamPresenceDirectoryRole = 'ALL';
+    let teamPresenceDirectorySearch = '';
+    let teamPresenceReturnScreen = 'workload';
     let selectedEmployeeProfileId = 'BNR-ADM-001';
     let currentProfileInnerTab = 'attendance'; // 'attendance' | 'performance' | 'activity'
     let selectedProfileDateKey = null;
@@ -13106,11 +13166,98 @@ Owner Direct"></textarea>
     }
 
     function handleTeamTopBackClick() {
+      if (currentTeamSubScreen === 'profile' && teamPresenceReturnScreen === 'presence') {
+        switchTeamSubScreen('presence');
+        return;
+      }
       if (currentTeamSubScreen && currentTeamSubScreen !== 'workload') {
         switchTeamSubScreen('workload');
       } else {
         navigateTab('dashboard');
       }
+    }
+
+    function openTeamPresenceDirectory(mode) {
+      sweepExpiredTeamSessions();
+      teamPresenceDirectoryMode = ['ONLINE', 'OFFLINE'].includes(mode) ? mode : 'ALL';
+      teamPresenceDirectoryRole = 'ALL';
+      teamPresenceDirectorySearch = '';
+      teamPresenceReturnScreen = 'presence';
+      const search = document.getElementById('teamPresenceDirectorySearch');
+      if (search) search.value = '';
+      switchTeamSubScreen('presence');
+    }
+
+    function handleTeamPresenceDirectorySearch(value) {
+      teamPresenceDirectorySearch = String(value || '');
+      renderTeamPresenceDirectory();
+    }
+
+    function filterTeamPresenceDirectoryRole(role) {
+      teamPresenceDirectoryRole = role || 'ALL';
+      document.querySelectorAll('#teamSubScreenPresence .team-presence-role-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === teamPresenceDirectoryRole);
+      });
+      renderTeamPresenceDirectory();
+    }
+
+    function renderTeamPresenceDirectory() {
+      sweepExpiredTeamSessions();
+      let members = getActiveTeamMembersBase().slice();
+      if (teamPresenceDirectoryMode === 'ONLINE') members = members.filter(member => !!member.online);
+      if (teamPresenceDirectoryMode === 'OFFLINE') members = members.filter(member => !member.online);
+      if (teamPresenceDirectoryRole === 'ADMIN') members = members.filter(member => member.role === 'ADMIN');
+      else if (teamPresenceDirectoryRole === 'MANAGER') members = members.filter(member => member.role === 'MANAGER');
+      else if (teamPresenceDirectoryRole === 'ASSOCIATE') members = members.filter(member => ['STAFF', 'SALES_AGENT', 'ASSOCIATE'].includes(String(member.role || '').toUpperCase()));
+      const q = teamPresenceDirectorySearch.toLowerCase().trim();
+      if (q) members = members.filter(member => [member.name, member.role, member.id, member.email].some(value => String(value || '').toLowerCase().includes(q)));
+
+      const titleMeta = {
+        ALL: { title: 'All Team Members', subtitle: 'Online + Offline users', icon: '👥' },
+        ONLINE: { title: 'Online Members', subtitle: 'Currently online users', icon: '🟢' },
+        OFFLINE: { title: 'Offline Members', subtitle: 'Currently offline users', icon: '⚪' }
+      };
+      const meta = titleMeta[teamPresenceDirectoryMode] || titleMeta.ALL;
+      const title = document.getElementById('teamPresenceDirectoryTitle');
+      const subtitle = document.getElementById('teamPresenceDirectorySubtitle');
+      const icon = document.getElementById('teamPresenceDirectoryIcon');
+      const count = document.getElementById('teamPresenceDirectoryCount');
+      const list = document.getElementById('teamPresenceDirectoryList');
+      if (title) title.textContent = meta.title;
+      if (subtitle) subtitle.textContent = meta.subtitle;
+      if (icon) icon.textContent = meta.icon;
+      if (count) count.textContent = members.length + (members.length === 1 ? ' User' : ' Users');
+      if (!list) return;
+      if (!members.length) {
+        list.innerHTML = '<div class="team-directory-empty">No team members match this filter.</div>';
+        return;
+      }
+      list.innerHTML = members.map(member => {
+        const presence = getEmployeePresenceMeta(member);
+        const leadCount = STAGING_LEADS.filter(lead => lead.agentId === member.id).length;
+        const initials = escapeHtml(member.avatar || String(member.name || 'BN').split(/\\s+/).map(part => part[0] || '').join('').slice(0, 2));
+        const safeId = String(member.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <button type="button" class="team-presence-member-card" onclick="openTeamPresenceMemberProfile('${safeId}')">
+            <span class="team-avatar-gold">${initials}</span>
+            <span class="team-presence-member-main">
+              <strong>${escapeHtml(member.name || 'Team Member')}</strong>
+              <span class="team-presence-member-role">${getRoleIconAndBadgeHtml(member.role)}</span>
+            </span>
+            <span class="team-presence-member-meta">
+              <span class="team-presence-member-leads">🤝 ${leadCount} Leads</span>
+              ${presence.statusHtml}
+              ${presence.timeHtml}
+            </span>
+            <span class="team-kpi-arrow" aria-hidden="true">›</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openTeamPresenceMemberProfile(memberId) {
+      teamPresenceReturnScreen = 'presence';
+      openTeamMemberModal(memberId);
     }
 
     function switchTeamSubScreen(screenKey) {
@@ -13125,6 +13272,7 @@ Owner Direct"></textarea>
       if (teamBackRow) teamBackRow.style.display = currentTeamSubScreen === 'workload' ? 'none' : 'flex';
       const screenMap = {
         workload: 'teamSubScreenWorkload',
+        presence: 'teamSubScreenPresence',
         profile: 'teamSubScreenProfile',
         attendance: 'teamSubScreenAttendance',
         performance: 'teamSubScreenPerformance',
@@ -13165,6 +13313,7 @@ Owner Direct"></textarea>
         const teamCount = (typeof getActiveTeamMembersBase === 'function') ? getActiveTeamMembersBase().length : 4;
         const titles = {
           workload: 'Team Workload & Distribution (' + teamCount + ')',
+          presence: teamPresenceDirectoryMode === 'ONLINE' ? 'Online Members' : (teamPresenceDirectoryMode === 'OFFLINE' ? 'Offline Members' : 'All Team Members'),
           profile: 'Employee Profile',
           attendance: 'Team Attendance',
           performance: 'Team Performance',
@@ -13175,6 +13324,7 @@ Owner Direct"></textarea>
       }
 
       if (currentTeamSubScreen === 'workload') renderTeamModule();
+      else if (currentTeamSubScreen === 'presence') renderTeamPresenceDirectory();
       else if (currentTeamSubScreen === 'profile') renderEmployeeProfileScreen(selectedEmployeeProfileId || currentAgentId);
       else if (currentTeamSubScreen === 'attendance') renderTeamAttendanceCalendar();
       else if (currentTeamSubScreen === 'performance') renderTeamPerformanceDashboard();
@@ -13530,6 +13680,7 @@ Owner Direct"></textarea>
 
       // Keep active sub-screen synced if viewing another sub-screen
       if (currentTeamSubScreen === 'profile') renderEmployeeProfileScreen(selectedEmployeeProfileId);
+      else if (currentTeamSubScreen === 'presence') renderTeamPresenceDirectory();
       else if (currentTeamSubScreen === 'attendance') renderTeamAttendanceCalendar();
       else if (currentTeamSubScreen === 'performance') renderTeamPerformanceDashboard();
       else if (currentTeamSubScreen === 'compact') renderTeamCompactView();
