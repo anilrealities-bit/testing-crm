@@ -6235,7 +6235,7 @@ body.dark-mode #loginScreen .text-input{
 #viewTeam .team-kpi-action:hover,#viewTeam .team-kpi-action:focus-visible{border-color:rgba(255,211,125,.9)!important;box-shadow:0 0 18px rgba(235,194,111,.25),inset 0 1px 0 rgba(255,255,255,.2)!important;outline:none;transform:translateY(-1px)}
 #viewTeam .team-kpi-action:active{transform:scale(.985)}
 #viewTeam .team-kpi-arrow{font-size:27px;line-height:1;color:#f3c66a;flex:0 0 auto;text-shadow:0 0 10px rgba(243,198,106,.25)}
-#viewTeam .team-presence-directory{min-height:calc(100dvh - 250px);max-height:none;overflow:hidden}
+#viewTeam .team-presence-directory{min-height:0;max-height:none;overflow:visible;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;gap:0!important}
 #viewTeam .team-presence-directory-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 #viewTeam .team-presence-directory-title{display:flex;align-items:center;gap:12px;min-width:0}
 #viewTeam .team-presence-directory-title>span{font-size:28px}
@@ -6246,7 +6246,7 @@ body.dark-mode #loginScreen .text-input{
 #viewTeam .team-presence-directory-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #viewTeam .team-presence-role-filter{min-width:0;padding:9px 5px;border-radius:12px;border:1px solid rgba(205,222,246,.22);background:rgba(255,255,255,.055);color:#cbd5e1;font-size:11px;font-weight:800;white-space:nowrap}
 #viewTeam .team-presence-role-filter.active{background:linear-gradient(135deg,rgba(244,204,128,.30),rgba(166,116,42,.20));border-color:#f3c66a;color:#ffe3a1;box-shadow:0 0 12px rgba(229,180,91,.16)}
-#viewTeam .team-presence-directory-list{display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;min-height:140px;max-height:calc(100dvh - 440px);padding:2px 3px 8px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#viewTeam .team-presence-directory-list{display:flex;flex-direction:column;gap:9px;overflow-y:auto;overflow-x:hidden;min-height:0;max-height:calc(100dvh - 230px);padding:2px 3px 8px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #viewTeam .team-presence-member-card{display:flex;align-items:center;gap:10px;width:100%;min-width:0;padding:12px 10px;border-radius:15px;border:1px solid rgba(243,198,106,.38);background:linear-gradient(135deg,rgba(35,65,101,.58),rgba(5,20,41,.72));color:#f7f8fc;text-align:left;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);cursor:pointer}
 #viewTeam .team-presence-member-card:active{transform:scale(.99)}
 #viewTeam .team-presence-member-card .team-avatar-gold{flex:0 0 43px;width:43px;height:43px;min-width:43px;font-size:13px}
@@ -6258,7 +6258,7 @@ body.dark-mode #loginScreen .text-input{
 #viewTeam .team-presence-member-meta .bnr-team-status-line{font-size:10px}
 #viewTeam .team-presence-member-meta .bnr-team-time-line{font-size:9px;line-height:1.25}
 #viewTeam .team-directory-empty{padding:28px 14px;text-align:center;color:#b8c4d5;font-size:13px;border:1px dashed rgba(243,198,106,.3);border-radius:14px}
-@media(max-width:640px){#viewTeam .team-presence-directory{min-height:calc(100dvh - 240px);padding:12px!important;gap:11px!important}#viewTeam .team-presence-directory-list{max-height:calc(100dvh - 405px);gap:8px}#viewTeam .team-presence-member-card{gap:8px;padding:10px 8px}#viewTeam .team-presence-member-card .team-avatar-gold{width:39px;height:39px;min-width:39px;flex-basis:39px}#viewTeam .team-presence-member-main strong{font-size:12px}#viewTeam .team-presence-member-meta{max-width:43%}#viewTeam .team-presence-member-meta .bnr-team-time-line{overflow-wrap:anywhere}}
+@media(max-width:640px){#viewTeam .team-presence-directory{min-height:calc(100dvh - 240px);padding:12px!important;gap:11px!important}#viewTeam .team-presence-directory-list{max-height:calc(100dvh - 230px);gap:8px}#viewTeam .team-presence-member-card{gap:8px;padding:10px 8px}#viewTeam .team-presence-member-card .team-avatar-gold{width:39px;height:39px;min-width:39px;flex-basis:39px}#viewTeam .team-presence-member-main strong{font-size:12px}#viewTeam .team-presence-member-meta{max-width:43%}#viewTeam .team-presence-member-meta .bnr-team-time-line{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){#viewTeam .team-kpi-action,#viewTeam .team-presence-member-card{transition:none!important}}
 </style>
 
@@ -6760,24 +6760,7 @@ body.dark-mode #loginScreen .text-input{
 
           <!-- Presence directory: opened by Total / Online / Offline KPI cards -->
           <div class="team-lux-frame team-presence-directory" id="teamSubScreenPresence" style="display:none;">
-            <div class="team-presence-directory-head">
-              <div class="team-presence-directory-title">
-                <span id="teamPresenceDirectoryIcon">👥</span>
-                <div><h2 id="teamPresenceDirectoryTitle">All Team Members</h2><p id="teamPresenceDirectorySubtitle">Online + Offline users</p></div>
-              </div>
-              <span class="team-presence-directory-count" id="teamPresenceDirectoryCount">0 Users</span>
-            </div>
-            <div class="team-search-box team-presence-directory-search">
-              <span style="color:#F3C66A;font-size:14px;">🔍</span>
-              <input type="search" id="teamPresenceDirectorySearch" placeholder="Search team members..." oninput="handleTeamPresenceDirectorySearch(this.value)">
-            </div>
-            <div class="team-presence-directory-filters" role="group" aria-label="Filter team members by role">
-              <button type="button" class="team-presence-role-filter active" data-role="ALL" onclick="filterTeamPresenceDirectoryRole('ALL')">All</button>
-              <button type="button" class="team-presence-role-filter" data-role="ADMIN" onclick="filterTeamPresenceDirectoryRole('ADMIN')">Admin</button>
-              <button type="button" class="team-presence-role-filter" data-role="MANAGER" onclick="filterTeamPresenceDirectoryRole('MANAGER')">Manager</button>
-              <button type="button" class="team-presence-role-filter" data-role="ASSOCIATE" onclick="filterTeamPresenceDirectoryRole('ASSOCIATE')">Associates</button>
-            </div>
-            <div class="team-presence-directory-list" id="teamPresenceDirectoryList" aria-live="polite"><div class="team-directory-empty">Loading team members...</div></div>
+                        <div class="team-presence-directory-list" id="teamPresenceDirectoryList" aria-live="polite"><div class="team-directory-empty">Loading team members...</div></div>
           </div>
 
           <!-- ================================================================
