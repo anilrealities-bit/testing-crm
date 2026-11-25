@@ -6426,6 +6426,40 @@ html body #viewBrokerConnect label.bc-search {
 .bnr-report-note{font-size:10px;color:#9fb1c8;line-height:1.5;margin-top:10px}
 .bnr-report-empty{padding:20px;text-align:center;color:#cbd7e6}
 @media(max-width:520px){.bnr-settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}.bnr-settings-tab{min-height:42px;font-size:11px;padding:8px 5px}.bnr-report-heading h3{font-size:20px}.bnr-report-kpi strong{font-size:23px}}
+
+/* Settings category cards: one horizontal, touch-scrollable rail on every screen */
+#viewSettings .bnr-settings-tabs{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  flex-direction:row!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:9px!important;
+  scroll-snap-type:x mandatory!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;
+  overscroll-behavior-x:contain!important;
+}
+#viewSettings .bnr-settings-tabs::-webkit-scrollbar{display:none!important}
+#viewSettings .bnr-settings-tab{
+  flex:0 0 auto!important;
+  width:max-content!important;
+  min-width:148px!important;
+  max-width:220px!important;
+  min-height:54px!important;
+  white-space:nowrap!important;
+  scroll-snap-align:start!important;
+  padding:12px 16px!important;
+  border-radius:15px!important;
+}
+@media(max-width:520px){
+  #viewSettings .bnr-settings-tabs{gap:8px!important;padding:8px!important}
+  #viewSettings .bnr-settings-tab{min-width:max-content!important;max-width:none!important;min-height:50px!important;padding:11px 15px!important;font-size:12px!important}
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
