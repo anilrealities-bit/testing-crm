@@ -6335,6 +6335,26 @@ input[placeholder*="Search" i]:focus, input[aria-label*="Search" i]:focus {
 /* Search text remains visible and inherits the surrounding field styling. */
 input[placeholder*="Search" i]::placeholder { opacity: 1; }
 
+
+/* Strong override for all CRM search inputs: no nested input outline/box inside search shell. */
+html body input[placeholder*="Search" i],
+html body #viewBrokerConnect .bc-search input,
+html body #viewTeam .team-search-box input,
+html body .bc-search input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+html body input[placeholder*="Search" i]:focus,
+html body #viewBrokerConnect .bc-search input:focus,
+html body #viewTeam .team-search-box input:focus,
+html body .bc-search input:focus {
+  border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
