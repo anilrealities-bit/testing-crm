@@ -6499,7 +6499,122 @@ html body #viewBrokerConnect label.bc-search {
 #viewSettings [data-settings-panel].active .settings-grid-row{display:grid;grid-template-columns:1fr;gap:10px}
 #viewSettings [data-settings-panel].active .settings-item-box{min-width:0}
 #viewSettings [data-settings-panel].active .bnr-report-card{width:100%;box-sizing:border-box}
-</style>
+
+    /* BNR PREMIUM DASHBOARD HEADER — approved visual reference, original brand asset retained */
+    .bnr-dash-hero-premium{
+      position:relative;isolation:isolate;overflow:hidden;
+      margin:18px 18px 0;padding:22px 24px 22px;min-height:286px;
+      border:1.5px solid rgba(230,184,92,.82);border-radius:32px;
+      color:#fff;background:
+        radial-gradient(ellipse at 78% 42%,rgba(21,62,105,.55),transparent 46%),
+        linear-gradient(135deg,#06152b 0%,#09264a 54%,#06172e 100%);
+      box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .bnr-dash-hero-premium:before{
+      content:"";position:absolute;z-index:-1;right:-4%;bottom:-3px;width:65%;height:62px;
+      background:linear-gradient(165deg,#f8d98e 0%,#c18a31 42%,#f5d27c 58%,#8f6428 100%);
+      clip-path:polygon(0 100%,22% 94%,43% 78%,61% 49%,78% 18%,100% 0,100% 58%,81% 66%,63% 86%,42% 100%);
+      opacity:.9;
+    }
+    .bnr-dash-hero-premium:after{
+      content:"";position:absolute;z-index:-1;right:0;bottom:0;width:66%;height:60px;
+      background:linear-gradient(180deg,transparent,rgba(246,207,126,.08));
+      clip-path:polygon(0 100%,22% 94%,43% 78%,61% 49%,78% 18%,100% 0,100% 100%);
+    }
+    .bnr-dash-brand-premium{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:66px;padding:0;position:relative;z-index:3}
+    .bnr-dash-brand-premium .bnr-dash-menu{
+      position:relative;left:auto;top:auto;flex:0 0 46px;width:46px;height:46px;
+      display:flex;align-items:center;justify-content:center;border:1px solid rgba(230,184,92,.8);
+      border-radius:15px;background:rgba(255,255,255,.035);color:#f8e2b2;font-size:24px;
+      box-shadow:inset 0 0 14px rgba(230,184,92,.06)
+    }
+    .bnr-dash-brand-premium>img{
+      flex:0 0 58px;width:58px;height:58px;object-fit:contain;border-radius:17px;
+      border:1px solid rgba(230,184,92,.35);background:#fff;padding:2px
+    }
+    .bnr-dash-brand-copy{min-width:0;max-width:calc(100% - 205px);padding-left:12px;border-left:1px solid rgba(230,184,92,.55)}
+    .bnr-dash-brand-premium .bnr-dash-brand-name{
+      font-family:'Cinzel',serif;font-size:clamp(13px,2.2vw,25px);line-height:1.2;
+      font-weight:700;letter-spacing:.35px;white-space:nowrap;color:#fff
+    }
+    .bnr-dash-brand-premium .bnr-dash-brand-sub{
+      display:flex;align-items:center;justify-content:center;gap:10px;margin-top:7px;
+      color:#f0c56f;font-size:12px;letter-spacing:5px;font-weight:600
+    }
+    .bnr-dash-brand-premium .bnr-dash-brand-sub span{height:1px;width:24px;background:linear-gradient(90deg,transparent,#d9a441)}
+    .bnr-dash-brand-premium .bnr-dash-brand-sub span:last-child{transform:rotate(180deg)}
+    .bnr-dash-actions-premium{position:relative;inset:auto;margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    .bnr-dash-actions-premium .bnr-dash-bell{
+      position:relative;inset:auto;width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(230,184,92,.75);
+      border-radius:15px;background:rgba(255,255,255,.045);font-size:21px;
+      box-shadow:inset 0 0 14px rgba(230,184,92,.06)
+    }
+    .bnr-dash-actions-premium .bnr-dash-bell span{
+      right:-7px;top:-8px;min-width:21px;height:21px;display:flex;align-items:center;justify-content:center;
+      padding:0 5px;border:1px solid #071b35;border-radius:50%;font-size:11px;font-weight:800
+    }
+    .bnr-dash-actions-premium .bnr-dash-profile{
+      width:48px;height:48px;flex:0 0 48px;border:2px solid #e6b85c;border-radius:50%;
+      background:linear-gradient(145deg,#0d315b,#07172e);font-size:16px
+    }
+    .bnr-dash-welcome-premium{
+      margin:25px 0 17px;padding-left:17px;min-height:82px;align-items:center;
+      border-left:4px solid #d9a441
+    }
+    .bnr-dash-welcome-premium .bnr-dash-greeting-copy{position:relative;z-index:2}
+    .bnr-dash-welcome-premium h1{font-size:clamp(24px,4.2vw,42px);line-height:1.15;letter-spacing:-.8px;font-weight:800}
+    .bnr-dash-welcome-premium h1 span{color:#f1c66f}
+    .bnr-dash-welcome-premium p{margin-top:8px;font-size:clamp(14px,2vw,20px);font-weight:400;color:#c4d0df}
+    .bnr-dash-date-premium{
+      position:relative;z-index:3;display:flex;align-items:center;justify-content:flex-start;gap:17px;
+      width:max-content;max-width:100%;min-height:54px;padding:10px 17px;
+      border:1px solid rgba(192,207,226,.48);border-radius:30px;
+      background:linear-gradient(100deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);font-size:clamp(12px,1.6vw,17px);color:#f8fafc
+    }
+    .bnr-dash-date-part{display:flex;align-items:center;gap:10px;white-space:nowrap}
+    .bnr-dash-date-icon{font-size:23px;line-height:1;color:#e9b94f}
+    .bnr-dash-location-icon{font-size:22px;line-height:1;color:#e9b94f}
+    .bnr-dash-date-divider{width:1px;height:30px;background:#d9a441;opacity:.9}
+    .bnr-dash-skyline{
+      position:absolute;right:12px;bottom:78px;width:min(43%,430px);height:auto;
+      color:#d9a441;opacity:.7;pointer-events:none;z-index:1
+    }
+    @media(max-width:600px){
+      .bnr-dash-hero-premium{margin:14px 12px 0;padding:15px 13px 18px;min-height:260px;border-radius:25px}
+      .bnr-dash-brand-premium{gap:8px;min-height:56px}
+      .bnr-dash-brand-premium .bnr-dash-menu{flex-basis:39px;width:39px;height:43px;border-radius:13px;font-size:21px}
+      .bnr-dash-brand-premium>img{flex-basis:47px;width:47px;height:47px;border-radius:14px}
+      .bnr-dash-brand-copy{padding-left:8px;max-width:calc(100% - 160px)}
+      .bnr-dash-brand-premium .bnr-dash-brand-name{font-size:clamp(10px,3.25vw,14px);letter-spacing:0;white-space:normal;line-height:1.15}
+      .bnr-dash-brand-premium .bnr-dash-brand-sub{font-size:9px;letter-spacing:4px;margin-top:5px;gap:7px}
+      .bnr-dash-brand-premium .bnr-dash-brand-sub span{width:15px}
+      .bnr-dash-actions-premium{gap:6px}
+      .bnr-dash-actions-premium .bnr-dash-bell{width:38px;height:40px;flex-basis:38px;border-radius:13px;font-size:18px}
+      .bnr-dash-actions-premium .bnr-dash-profile{width:42px;height:42px;flex-basis:42px;font-size:14px}
+      .bnr-dash-welcome-premium{margin:24px 0 17px;padding-left:12px;min-height:74px;border-left-width:3px;align-items:center}
+      .bnr-dash-welcome-premium h1{font-size:clamp(22px,6.1vw,29px);letter-spacing:-.55px}
+      .bnr-dash-welcome-premium p{font-size:15px;margin-top:6px}
+      .bnr-dash-date-premium{gap:10px;min-height:47px;padding:8px 11px;font-size:clamp(10px,2.9vw,12px);border-radius:25px}
+      .bnr-dash-date-part{gap:6px}
+      .bnr-dash-date-icon,.bnr-dash-location-icon{font-size:18px}
+      .bnr-dash-date-divider{height:24px}
+      .bnr-dash-skyline{width:53%;right:4px;bottom:73px;opacity:.34}
+      .bnr-dash-hero-premium:before{width:74%;height:46px}
+    }
+    @media(max-width:370px){
+      .bnr-dash-hero-premium{padding-left:10px;padding-right:10px}
+      .bnr-dash-brand-premium{gap:6px}
+      .bnr-dash-brand-premium .bnr-dash-menu{flex-basis:35px;width:35px}
+      .bnr-dash-brand-premium>img{flex-basis:42px;width:42px;height:42px}
+      .bnr-dash-brand-copy{padding-left:6px;max-width:calc(100% - 145px)}
+      .bnr-dash-actions-premium{gap:4px}
+      .bnr-dash-actions-premium .bnr-dash-bell{width:34px;flex-basis:34px}
+      .bnr-dash-actions-premium .bnr-dash-profile{width:38px;height:38px;flex-basis:38px}
+      .bnr-dash-date-premium{gap:7px;padding:8px 9px;font-size:10px}
+    }
+
+  </style>
 
   <div id="loginScreen" style="display: none;">
     <div class="login-container">
@@ -6685,17 +6800,39 @@ html body #viewBrokerConnect label.bc-search {
            VIEW 1: REFERENCE V1 LUXURY DASHBOARD
            ==================================================================== -->
       <div class="dashboard-content-scroll bnr-premium-dashboard" id="viewDashboard">
-        <section class="bnr-dash-hero">
-          <div class="bnr-dash-brand">
+        <section class="bnr-dash-hero bnr-dash-hero-premium">
+          <div class="bnr-dash-brand bnr-dash-brand-premium">
             <button class="bnr-dash-menu" id="bnrDashMenuButton" onclick="toggleBnrMobileNav()" aria-label="Open navigation" aria-expanded="false" aria-controls="bnrMainSidebar">☰</button>
-            <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities" />
-            <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">CRM</div></div>
-            <div class="bnr-dash-actions"><button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button><button class="bnr-dash-profile" onclick="navigateTab('settings')" aria-label="Profile">AP</button></div>
+            <img src="/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg" alt="Bombay Nest Realities original logo" />
+            <div class="bnr-dash-brand-copy">
+              <div class="bnr-dash-brand-name">Bombay Nest Realities</div>
+              <div class="bnr-dash-brand-sub"><span></span>CRM<span></span></div>
+            </div>
+            <div class="bnr-dash-actions bnr-dash-actions-premium">
+              <button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button>
+              <button class="bnr-dash-profile" onclick="navigateTab('settings')" aria-label="Profile">AP</button>
+            </div>
           </div>
-          <div class="bnr-dash-welcome">
-            <div><h1>Namaste, <span id="bnrDashUserName">Welcome</span> 👋</h1><p id="bnrDashGreeting">Your South Mumbai business at a glance</p></div>
-            <div class="bnr-dash-date"><span>📅</span><span id="bnrDashDate"></span><small>📍 Mumbai, Maharashtra</small></div>
+          <div class="bnr-dash-welcome bnr-dash-welcome-premium">
+            <div class="bnr-dash-greeting-copy">
+              <h1>Namaste, <span id="bnrDashUserName">Welcome</span> 👋</h1>
+              <p id="bnrDashGreeting">Your South Mumbai business at a glance</p>
+            </div>
           </div>
+          <div class="bnr-dash-date bnr-dash-date-premium">
+            <div class="bnr-dash-date-part"><span class="bnr-dash-date-icon">▦</span><span id="bnrDashDate"></span></div>
+            <span class="bnr-dash-date-divider"></span>
+            <div class="bnr-dash-date-part"><span class="bnr-dash-location-icon">●</span><span>Mumbai, Maharashtra</span></div>
+          </div>
+          <svg class="bnr-dash-skyline" viewBox="0 0 420 116" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".9">
+              <path d="M4 108V83h15v25M24 108V66h17v42M46 108V88h13v20M66 108V54h18v54M88 108V75h15v33M108 108V42h18v66M132 108V68h16v40M154 108V18h20v90M180 108V54h15v54M201 108V72h18v36M224 108V38h17v70M247 108V60h16v48M268 108V12h20v96M294 108V48h16v60M316 108V70h15v38M337 108V32h18v76M360 108V58h16v50M382 108V78h14v30"/>
+              <path d="M151 108V28l13-12 13 12v80M157 40h14M157 52h14M157 64h14M157 76h14M157 88h14"/>
+              <path d="M214 108V65h82v43M222 65v-9h66v9M231 65v-8m56 8v-8M240 108V82q15-27 30 0v26M244 108V83q11-19 22 0v25"/>
+              <path d="M220 108V78h-10v30m90 0V78h10v30"/>
+              <path d="M0 109H420"/>
+            </g>
+          </svg>
         </section>
 
         <section class="bnr-dash-kpis" aria-label="Business overview">
