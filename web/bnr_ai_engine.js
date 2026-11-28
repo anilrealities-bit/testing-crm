@@ -75,6 +75,16 @@ function normalizeNumber(value) {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
+function normalizePrice(value) {
+  const raw = clean(value).toLowerCase().replace(/,/g, '');
+  const amount = normalizeNumber(raw);
+  if (!amount) return null;
+  if (/\b(?:cr|crore|crores)\b/.test(raw)) return amount * 10000000;
+  if (/\b(?:lakh|lakhs|lac|lacs|l)\b/.test(raw)) return amount * 100000;
+  if (/\b(?:k|thousand)\b/.test(raw)) return amount * 1000;
+  return amount;
+}
+
 function matchProperties(requirement, properties) {
   const req = typeof requirement === 'string' ? parseWhatsAppListing(requirement).fields : (requirement || {});
   const list = Array.isArray(properties) ? properties : [];
