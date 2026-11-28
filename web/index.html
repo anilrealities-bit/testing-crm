@@ -11516,46 +11516,92 @@ Owner Direct"></textarea>
     function renderSettingsReports() {
       const host = document.getElementById('settingsReportContent');
       if (!host) return;
+
+      const role = String(currentRole || '').toLowerCase().trim();
+      const allTeam = Array.isArray(STAGING_TEAM) ? STAGING_TEAM : [];
       const allLeads = Array.isArray(STAGING_LEADS) ? STAGING_LEADS : [];
       const allActivities = Array.isArray(STAGING_ACTIVITIES) ? STAGING_ACTIVITIES : [];
-      const allProperties = Array.isArray(STAGING_PROPERTIES) ? STAGING_PROPERTIES : [];
-      const allTeam = Array.isArray(STAGING_TEAM) ? STAGING_TEAM : [];
       const allAttendance = Array.isArray(STAGING_ATTENDANCE) ? STAGING_ATTENDANCE : [];
-      const isWide = ['admin','manager'].includes(String(currentRole||'').toLowerCase());
-      const team = isWide ? allTeam : allTeam.filter(m => m.id === currentAgentId);
-      const ids = new Set(team.map(m => m.id));
-      const leads = isWide ? allLeads : allLeads.filter(x => x.agentId === currentAgentId);
-      const activities = isWide ? allActivities : allActivities.filter(x => x.agentId === currentAgentId);
-      const properties = isWide ? allProperties : allProperties.filter(x => x.agentId === currentAgentId || x.createdById === currentAgentId);
-      const attendance = isWide ? allAttendance : allAttendance.filter(x => x.agentId === currentAgentId);
+      const me = allTeam.find(m => String(m.id) === String(currentAgentId)) || {
+        id: currentAgentId, name: currentAgentName, role: role.toUpperCase()
+      };
+
+      // Reports are scoped by authenticated CRM identity, never by a broad "manager = all users" rule.
+      const isAdmin = role === 'admin' || role === 'root_admin';
+      const isManager = role === 'manager';
+      const associateRoles = new Set(['SALES_AGENT','AGENT','ASSOCIATE']);
+      const norm = v => String(v ?? '').trim().toLowerCase();
+      const managerRefs = [
+        'managerId','manager_id','reportingManagerId','reportingToId',
+        'supervisorId','teamLeadId','assignedManagerId','managerEmployeeId'
+      ];
+      const managerNameRefs = ['managerName','reportingManager','reportingTo','supervisorName'];
+      const listRefs = ['associateIds','assignedAgentIds','teamMemberIds','directReportIds','reportingEmployeeIds'];
+      const managerName = norm(me.name);
+      const managerEmail = norm(me.email);
+      const linkedAssociates = isManager ? allTeam.filter(member => {
+        if (!associateRoles.has(String(member.role || '').toUpperCase())) return false;
+        const linkedById = managerRefs.some(key => norm(member[key]) === norm(currentAgentId));
+        const linkedByName = managerNameRefs.some(key => {
+          const value = norm(member[key]);
+          return value && (value === managerName || value === managerEmail);
+        });
+        const linkedByManagerList = listRefs.some(key =>
+          Array.isArray(me[key]) && me[key].some(id => norm(id) === norm(member.id))
+        );
+        return linkedById || linkedByName || linkedByManagerList;
+      }) : [];
+
+      const visibleMembers = isAdmin
+        ? allTeam
+        : isManager
+          ? [me, ...linkedAssociates]
+          : [me];
+      const visibleIds = new Set(visibleMembers.map(m => String(m.id)));
+      const inScope = record => visibleIds.has(String(record.agentId || record.employeeId || record.userId || ''));
+      const leads = allLeads.filter(inScope);
+      const activities = allActivities.filter(inScope);
+      const attendance = allAttendance.filter(inScope);
+
       const escHtml = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-      const countStatus = key => leads.filter(x => String(x.status||'').toUpperCase() === key).length;
-      const completed = activities.filter(x => String(x.status||'').toUpperCase() === 'COMPLETED').length;
-      const pending = activities.filter(x => String(x.status||'').toUpperCase() === 'PENDING').length;
-      const overdue = activities.filter(x => String(x.dueCategory||'').toUpperCase() === 'OVERDUE' && String(x.status||'').toUpperCase() !== 'COMPLETED').length;
-      const visits = activities.filter(x => /SITE.?VISIT/i.test(String(x.type||''))).length;
-      const pct = (n,d) => d ? Math.round(n*100/d) : 0;
-      const statusKeys = [...new Set(allLeads.map(x=>String(x.status||'UNSPECIFIED').toUpperCase()))].sort();
-      const statusRows = statusKeys.map(k => ({key:k,count:leads.filter(x=>String(x.status||'UNSPECIFIED').toUpperCase()===k).length})).filter(x=>x.count);
-      const perf = team.map(m => {
-        const ml=leads.filter(x=>x.agentId===m.id);
-        const ma=activities.filter(x=>x.agentId===m.id);
-        const done=ma.filter(x=>String(x.status||'').toUpperCase()==='COMPLETED').length;
-        const overdueCount=ma.filter(x=>String(x.dueCategory||'').toUpperCase()==='OVERDUE'&&String(x.status||'').toUpperCase()!=='COMPLETED').length;
-        const att=attendance.filter(x=>x.agentId===m.id);
-        return {name:m.name||m.id,role:m.role||'—',leads:ml.length,activities:ma.length,done,overdue:overdueCount,attendance:att.length,rate:pct(done,ma.length)};
-      }).sort((a,b)=>b.leads-a.leads||b.done-a.done);
-      const maxLead=Math.max(1,...statusRows.map(x=>x.count));
-      const moneyNote='Values reflect records currently available in this CRM view; no revenue/commission is inferred where deal values are not structured.';
+      const countStatus = key => leads.filter(x => String(x.status || '').toUpperCase() === key).length;
+      const completed = activities.filter(x => String(x.status || '').toUpperCase() === 'COMPLETED').length;
+      const pending = activities.filter(x => String(x.status || '').toUpperCase() === 'PENDING').length;
+      const overdue = activities.filter(x => String(x.dueCategory || '').toUpperCase() === 'OVERDUE' && String(x.status || '').toUpperCase() !== 'COMPLETED').length;
+      const visits = activities.filter(x => /SITE.?VISIT/i.test(String(x.type || ''))).length;
+      const pct = (n,d) => d ? Math.round(n * 100 / d) : 0;
+      const statusKeys = [...new Set(leads.map(x => String(x.status || 'UNSPECIFIED').toUpperCase()))].sort();
+      const statusRows = statusKeys.map(key => ({key, count: countStatus(key)})).filter(x => x.count);
+      const perf = visibleMembers.map(member => {
+        const memberLeads = leads.filter(x => String(x.agentId || x.employeeId || x.userId) === String(member.id));
+        const memberActivities = activities.filter(x => String(x.agentId || x.employeeId || x.userId) === String(member.id));
+        const memberAttendance = attendance.filter(x => String(x.agentId || x.employeeId || x.userId) === String(member.id));
+        const done = memberActivities.filter(x => String(x.status || '').toUpperCase() === 'COMPLETED').length;
+        const late = memberAttendance.filter(x => /LATE/i.test(String(x.status || ''))).length;
+        return {
+          name: member.name || member.id, role: member.role || '—',
+          leads: memberLeads.length, activities: memberActivities.length, done,
+          overdue: memberActivities.filter(x => String(x.dueCategory || '').toUpperCase() === 'OVERDUE' && String(x.status || '').toUpperCase() !== 'COMPLETED').length,
+          attendance: memberAttendance.length, late, rate: pct(done, memberActivities.length)
+        };
+      }).sort((a,b) => b.leads - a.leads || b.done - a.done);
+      const maxLead = Math.max(1, ...statusRows.map(x => x.count));
+      const scopeLabel = isAdmin ? 'All staff, managers and associates' : isManager
+        ? 'Your own records and associates explicitly assigned to you'
+        : 'Your own records only';
+      const title = isAdmin ? 'Organisation Staff & Manager Reports' : isManager
+        ? 'My Team & Associate Reports' : 'My Work Reports';
+
       host.innerHTML = `
+        <div class="bnr-report-heading"><div><div class="bnr-report-kicker">BOMBAY NEST REALITIES</div><h3>📊 ${title}</h3><p>Staff activity, lead follow-ups and attendance only</p></div><button type="button" class="bnr-report-refresh" onclick="renderSettingsReports()">↻ Refresh</button></div>
         <div class="bnr-report-kpis">
-          <div class="bnr-report-kpi"><span>🎯 ${isWide?'Total Leads':'My Leads'}</span><strong>${leads.length}</strong></div>
-          <div class="bnr-report-kpi"><span>🏛️ Inventory Records</span><strong>${properties.length}</strong></div>
+          <div class="bnr-report-kpi"><span>🎯 ${isAdmin ? 'Staff & Manager Leads' : isManager ? 'Team Leads' : 'My Leads'}</span><strong>${leads.length}</strong></div>
+          <div class="bnr-report-kpi"><span>👥 ${isAdmin ? 'Users in Report' : isManager ? 'My Associates' : 'My Profile'}</span><strong>${visibleMembers.length}</strong></div>
           <div class="bnr-report-kpi"><span>✅ Activities Completed</span><strong>${completed}</strong></div>
           <div class="bnr-report-kpi"><span>⚠️ Pending Overdue</span><strong>${overdue}</strong></div>
         </div>
-        <div class="bnr-report-card"><h4>📈 Lead Pipeline</h4>
-          ${statusRows.length ? statusRows.map(x=>`<div class="bnr-report-row"><div style="flex:1"><div>${escHtml(x.key.replace(/_/g,' '))}</div><div class="bnr-report-bar"><i style="width:${Math.round(x.count/maxLead*100)}%"></i></div></div><strong>${x.count}</strong></div>`).join('') : '<div class="bnr-report-empty">No lead records available for this report.</div>'}
+        <div class="bnr-report-card"><h4>📈 Lead Follow-up Pipeline</h4>
+          ${statusRows.length ? statusRows.map(x => `<div class="bnr-report-row"><div style="flex:1"><div>${escHtml(x.key.replace(/_/g,' '))}</div><div class="bnr-report-bar"><i style="width:${Math.round(x.count/maxLead*100)}%"></i></div></div><strong>${x.count}</strong></div>`).join('') : '<div class="bnr-report-empty">No lead records available in your report scope.</div>'}
         </div>
         <div class="bnr-report-card"><h4>⏱️ Follow-up & Activity Health</h4>
           <div class="bnr-report-row"><span>Completed activities</span><strong>${completed}</strong></div>
@@ -11564,23 +11610,18 @@ Owner Direct"></textarea>
           <div class="bnr-report-row"><span>Site visit activities</span><strong>${visits}</strong></div>
           <div class="bnr-report-row"><span>Completion rate</span><strong>${pct(completed,activities.length)}%</strong></div>
         </div>
-        <div class="bnr-report-card"><h4>👥 ${isWide?'Team Performance':'My Performance'}</h4>
+        <div class="bnr-report-card"><h4>👥 ${isAdmin ? 'Staff & Manager Performance' : isManager ? 'My Associates Performance' : 'My Performance'}</h4>
           <div class="bnr-report-table-wrap"><table class="bnr-report-table"><thead><tr><th>User</th><th>Leads</th><th>Activities</th><th>Done</th><th>Overdue</th><th>Attendance</th></tr></thead><tbody>
-          ${perf.map(p=>`<tr><td><strong>${escHtml(p.name)}</strong><br>${escHtml(p.role)}</td><td>${p.leads}</td><td>${p.activities}</td><td>${p.done} (${p.rate}%)</td><td>${p.overdue}</td><td>${p.attendance}</td></tr>`).join('') || '<tr><td colspan="6">No user performance records available.</td></tr>'}
+          ${perf.map(p => `<tr><td><strong>${escHtml(p.name)}</strong><br>${escHtml(p.role)}</td><td>${p.leads}</td><td>${p.activities}</td><td>${p.done} (${p.rate}%)</td><td>${p.overdue}</td><td>${p.attendance}</td></tr>`).join('') || '<tr><td colspan="6">No staff performance records available.</td></tr>'}
           </tbody></table></div>
         </div>
         <div class="bnr-report-card"><h4>🕒 Attendance Summary</h4>
           <div class="bnr-report-row"><span>Attendance records</span><strong>${attendance.length}</strong></div>
-          <div class="bnr-report-row"><span>Late login records</span><strong>${attendance.filter(x=>/LATE/i.test(String(x.status||''))).length}</strong></div>
-          <div class="bnr-report-row"><span>Completed sessions</span><strong>${attendance.filter(x=>String(x.status||'').toUpperCase()==='COMPLETED').length}</strong></div>
-          <p class="bnr-report-note">Attendance is counted from records available in the current CRM dataset. Missing records are not treated as absences.</p>
+          <div class="bnr-report-row"><span>Late login records</span><strong>${attendance.filter(x => /LATE/i.test(String(x.status || ''))).length}</strong></div>
+          <div class="bnr-report-row"><span>Completed sessions</span><strong>${attendance.filter(x => String(x.status || '').toUpperCase() === 'COMPLETED').length}</strong></div>
+          <p class="bnr-report-note">Attendance totals are based only on records in the permitted report scope.</p>
         </div>
-        <div class="bnr-report-card"><h4>📦 Inventory Overview</h4>
-          <div class="bnr-report-row"><span>Total visible properties</span><strong>${properties.length}</strong></div>
-          <div class="bnr-report-row"><span>Lead-to-activity coverage</span><strong>${pct(activities.length,leads.length)}%</strong></div>
-          <p class="bnr-report-note">${moneyNote}</p>
-        </div>
-        <p class="bnr-report-note">Scope: ${isWide?'Team-wide view (Admin / Manager)':'Your own assigned records only'}. Reports update when this tab is opened or Refresh is tapped. Historical trends require dated event history and are not fabricated.</p>
+        <p class="bnr-report-note">Access scope: ${scopeLabel}. Individual users see only their own records. Managers see only their own records and associates linked to their manager ID/name. Admin can view all staff and manager reports.</p>
       `;
     }
 
