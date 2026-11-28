@@ -5533,7 +5533,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 }
 #viewDashboard .bnr-dash-brand img{
   grid-column:2!important;position:static!important;width:44px!important;height:44px!important;
-  flex:0 0 44px!important;object-fit:contain!important;border:1px solid #e6b85c!important;
+  flex:0 0 44px!important;object-fit:cover!important;border:1px solid #e6b85c!important;
   border-radius:12px!important;background:#fff!important;padding:2px!important;
   box-shadow:0 4px 14px rgba(0,0,0,.25)!important;
 }
@@ -5635,6 +5635,17 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
  #viewDashboard .bnr-dash-profile{width:31px!important;height:31px!important;flex-basis:31px!important}
 }
 
+/* Dashboard Recent Leads only: constrain action artwork to its circular controls */
+#viewDashboard .bnr-dash-recent-list .bnr-lead-action{
+  width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+  padding:3px!important;overflow:hidden!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;flex:0 0 30px!important;
+}
+#viewDashboard .bnr-dash-recent-list .bnr-contact-action-icon{
+  display:block!important;width:22px!important;height:22px!important;
+  min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important;
+  object-fit:contain!important;flex:0 0 22px!important;
+}
 /* iPhone status-bar safe area: keep the hero below the clock and battery */
 @supports (padding: max(0px)) {
   #viewDashboard {
