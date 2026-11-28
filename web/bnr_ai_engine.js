@@ -110,8 +110,8 @@ function matchProperties(requirement, properties) {
       if (ratio <= 0.1) { score += 15; reasons.push('Area within 10%'); }
       else if (ratio <= 0.25) { score += 8; reasons.push('Area within 25%'); }
     }
-    const wantedPrice = normalizeNumber(req.price);
-    const actualPrice = normalizeNumber(property.price);
+    const wantedPrice = normalizePrice(req.price);
+    const actualPrice = normalizePrice(property.price);
     if (wantedPrice && actualPrice && actualPrice <= wantedPrice) {
       score += 10; reasons.push('Within stated numeric budget');
     }
