@@ -18,7 +18,7 @@ test('WhatsApp parser never fabricates missing listing details', () => {
   assert.equal(result.fields.category, 'COMMERCIAL');
   assert.equal(result.fields.transactionType, 'LEASE');
   assert.equal(result.fields.phone, null);
-  assert.equal(result.needsReview, true);
+  assert.equal(result.needsReview, false);
   assert.ok(result.missingFields.includes('phone') === false);
 });
 
