@@ -6610,6 +6610,29 @@ html body #viewBrokerConnect label.bc-search {
 #viewDashboard .bnr-notif-panel-foot button{border:0;background:none;color:#E8C982;font-size:12px;font-weight:700;cursor:pointer}
 @keyframes bnrNotifEnter{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){#viewDashboard .bnr-notif-panel{right:-8px;width:calc(100vw - 52px);padding:14px;border-radius:21px;max-height:72vh}#viewDashboard .bnr-notif-card{padding:13px}}
+
+/* Dashboard notification list: vertically scrollable, swipe-to-dismiss */
+#viewDashboard .bnr-notif-panel{max-height:min(78vh,720px);display:flex;flex-direction:column;overflow:hidden}
+#viewDashboard .bnr-notif-panel-head{flex:0 0 auto}
+#viewDashboard .bnr-notif-panel-head h3{display:flex;align-items:center;gap:9px}
+#viewDashboard .bnr-notif-total{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 7px;border-radius:99px;background:rgba(220,175,94,.20);border:1px solid rgba(232,201,130,.4);color:#F3D18A;font-size:12px}
+#viewDashboard .bnr-notif-list{display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:2px 3px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(225,190,125,.5) transparent}
+#viewDashboard .bnr-notif-group{margin:0 0 13px}
+#viewDashboard .bnr-notif-group-title{display:flex;align-items:center;justify-content:space-between;padding:5px 3px 8px;color:#DCC18D;font-size:10px;font-weight:800;letter-spacing:1.2px}
+#viewDashboard .bnr-notif-group-title span{color:#C4CFDF;font-variant-numeric:tabular-nums}
+#viewDashboard .bnr-notif-item{position:relative;margin:0 0 8px;overflow:hidden;border:1px solid rgba(255,255,255,.10);border-radius:15px;background:rgba(100,132,174,.20);transition:opacity .18s ease,transform .18s ease;touch-action:pan-y}
+#viewDashboard .bnr-notif-item.is-urgent{background:rgba(153,105,49,.22);border-color:rgba(222,177,99,.30)}
+#viewDashboard .bnr-notif-item-main{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:11px 12px;border:0;background:transparent;text-align:left;color:#FFF;cursor:pointer}
+#viewDashboard .bnr-notif-item-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:rgba(255,255,255,.09);color:#E7C27D;font-size:18px}
+#viewDashboard .bnr-notif-item-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#viewDashboard .bnr-notif-item-copy strong{color:#FFF;font-size:12px;line-height:1.3}
+#viewDashboard .bnr-notif-item-copy small{overflow:hidden;color:#C7D2E2;font-size:10px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+#viewDashboard .bnr-notif-item-chevron{color:#E8C982;font-size:23px;line-height:1}
+#viewDashboard .bnr-notif-swipe-hint{display:block;padding:0 12px 7px 56px;color:rgba(211,221,235,.55);font-size:9px;letter-spacing:.2px}
+#viewDashboard .bnr-notif-item.is-dismissing{opacity:0;transform:translateX(65px) scale(.96)}
+#viewDashboard .bnr-notif-empty{padding:28px 10px;text-align:center;color:#D2DCEB;font-size:13px}
+#viewDashboard .bnr-notif-panel-foot{flex:0 0 auto}
+@media(max-width:520px){#viewDashboard .bnr-notif-panel{max-height:72vh}#viewDashboard .bnr-notif-item-main{min-height:62px}}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -11586,64 +11609,179 @@ Owner Direct"></textarea>
       renderDashboardActivities();
     }
 
-    // One-Tap Notification Bell & Priority Follow-ups Jumper
-    function openNotificationsOrPriorityActivities() {
-      const dashboard = document.getElementById('viewDashboard');
-      if (!dashboard) return;
-      let panel = document.getElementById('bnrLuxuryNotificationPanel');
-      if (panel) {
-        panel.remove();
-        return;
-      }
+    // Dashboard notification centre: dismissing a notice never changes its source CRM record.
+    const BNR_DISMISSED_NOTIFICATIONS_KEY = 'bnr_dashboard_dismissed_notifications_v1';
 
+    function getBnrDismissedNotifications() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(BNR_DISMISSED_NOTIFICATIONS_KEY) || '[]');
+        return new Set(Array.isArray(stored) ? stored : []);
+      } catch (error) {
+        return new Set();
+      }
+    }
+
+    function getBnrNotificationItems() {
       const userActivities = (currentRole === 'agent')
         ? STAGING_ACTIVITIES.filter(a => a.agentId === currentAgentId)
         : STAGING_ACTIVITIES;
-      const pending = userActivities.filter(a => String(a.status || '').toUpperCase() === 'PENDING');
-      const overdue = pending.filter(a => String(a.dueCategory || '').toUpperCase() === 'OVERDUE');
-      const today = pending.filter(a => String(a.dueCategory || '').toUpperCase() === 'TODAY');
       const visibleLeads = (currentRole === 'agent')
         ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
         : STAGING_LEADS;
-      const newLeads = visibleLeads.filter(l => String(l.status || '').toUpperCase() === 'NEW');
+      const activityItems = userActivities
+        .filter(a => String(a.status || '').toUpperCase() === 'PENDING')
+        .map(a => {
+          const due = String(a.dueCategory || '').toUpperCase();
+          const overdue = due === 'OVERDUE';
+          return {
+            id: 'activity:' + String(a.id),
+            kind: 'activity',
+            priority: overdue ? 0 : (due === 'TODAY' ? 1 : 2),
+            icon: overdue ? '⚠' : (String(a.type || '').toUpperCase() === 'SITE_VISIT' ? '🚗' : '◷'),
+            title: overdue ? 'Overdue follow-up' : (String(a.type || '').toUpperCase() === 'SITE_VISIT' ? 'Site visit scheduled' : 'Pending follow-up'),
+            detail: [a.clientName, a.title || a.req || a.type, a.time].filter(Boolean).join(' • '),
+            action: () => {
+              closeBnrNotificationPanel();
+              navigateTab('dashboard');
+              filterActivityView(overdue ? 'OVERDUE' : (due === 'TODAY' ? 'TODAY' : 'ALL'));
+              scrollSection('dashboardActivitiesSection');
+              const section = document.getElementById('dashboardActivitiesSection');
+              if (section) {
+                section.classList.remove('section-attention-pulse');
+                void section.offsetWidth;
+                section.classList.add('section-attention-pulse');
+              }
+            }
+          };
+        });
+      const leadItems = visibleLeads
+        .filter(l => String(l.status || '').toUpperCase() === 'NEW')
+        .map(l => ({
+          id: 'lead:' + String(l.id),
+          kind: 'lead',
+          priority: 3,
+          icon: '♙',
+          title: 'New lead enquiry',
+          detail: [l.clientName, l.req, l.location].filter(Boolean).join(' • '),
+          action: () => {
+            closeBnrNotificationPanel();
+            navigateTab('leads');
+            filterLeadsView('NEW');
+          }
+        }));
+      return activityItems.concat(leadItems).sort((a,b) => a.priority - b.priority);
+    }
+
+    function updateBnrNotificationBadges() {
+      const dismissed = getBnrDismissedNotifications();
+      const count = getBnrNotificationItems().filter(item => !dismissed.has(item.id)).length;
+      ['headerNotifBadge','bnrDashNotifCount'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = count > 99 ? '99+' : String(count);
+        el.style.display = count ? 'flex' : 'none';
+      });
+      return count;
+    }
+
+    function renderBnrNotificationPanel() {
+      const panel = document.getElementById('bnrLuxuryNotificationPanel');
+      if (!panel) return;
+      const dismissed = getBnrDismissedNotifications();
+      const items = getBnrNotificationItems().filter(item => !dismissed.has(item.id));
       const safe = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-      const card = (icon, title, count, description, action, label, tone) => `
-        <section class="bnr-notif-card ${tone}">
-          <div class="bnr-notif-card-top"><span class="bnr-notif-icon">${icon}</span><strong>${title}</strong><b>${String(count).padStart(2,'0')}</b></div>
-          <p>${description}</p>
-          <button type="button" onclick="${action}">${label} <span aria-hidden="true">→</span></button>
-        </section>`;
-      const urgentAction = overdue.length ? "filterActivityView('OVERDUE');closeBnrNotificationPanel();scrollSection('dashboardActivitiesSection')" : "filterActivityView('TODAY');closeBnrNotificationPanel();scrollSection('dashboardActivitiesSection')";
-      panel = document.createElement('div');
+      const overdueCount = items.filter(item => item.kind === 'activity' && item.priority === 0).length;
+      const sections = [
+        { title: 'URGENT', items: items.filter(item => item.priority === 0) },
+        { title: "TODAY'S FOLLOW-UPS", items: items.filter(item => item.kind === 'activity' && item.priority !== 0) },
+        { title: 'NEW LEADS', items: items.filter(item => item.kind === 'lead') }
+      ];
+      const content = sections.map(section => section.items.length ? `
+        <div class="bnr-notif-group">
+          <div class="bnr-notif-group-title">${section.title}<span>${section.items.length}</span></div>
+          ${section.items.map(item => `
+            <article class="bnr-notif-item ${item.priority === 0 ? 'is-urgent' : ''}" data-notification-id="${safe(item.id)}">
+              <button type="button" class="bnr-notif-item-main" data-notification-open="${safe(item.id)}">
+                <span class="bnr-notif-item-icon">${item.icon}</span>
+                <span class="bnr-notif-item-copy"><strong>${safe(item.title)}</strong><small>${safe(item.detail || 'Open the relevant CRM section')}</small></span>
+                <span class="bnr-notif-item-chevron">›</span>
+              </button>
+              <span class="bnr-notif-swipe-hint">Swipe to dismiss</span>
+            </article>`).join('')}
+        </div>` : '').join('');
+      panel.innerHTML = `
+        <div class="bnr-notif-panel-head">
+          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Swipe a notification left or right to dismiss</p></div>
+          <button type="button" class="bnr-notif-close" aria-label="Close notifications" onclick="closeBnrNotificationPanel()">×</button>
+        </div>
+        <div class="bnr-notif-list" id="bnrNotifScrollableList">
+          ${content || '<div class="bnr-notif-empty">✨ You are all caught up. No pending notifications.</div>'}
+        </div>
+        <div class="bnr-notif-panel-foot"><span>${items.length} active notification${items.length === 1 ? '' : 's'}</span><button type="button" onclick="closeBnrNotificationPanel()">Done</button></div>`;
+      updateBnrNotificationBadges();
+      panel.querySelectorAll('[data-notification-open]').forEach(button => {
+        button.addEventListener('click', () => {
+          const item = items.find(entry => entry.id === button.getAttribute('data-notification-open'));
+          if (item) item.action();
+        });
+      });
+      panel.querySelectorAll('.bnr-notif-item').forEach(row => {
+        let startX = 0, startY = 0, tracking = false;
+        row.addEventListener('pointerdown', event => {
+          if (event.target.closest('button')) return;
+          startX = event.clientX; startY = event.clientY; tracking = true;
+          row.setPointerCapture?.(event.pointerId);
+        });
+        row.addEventListener('pointerup', event => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            dismissBnrNotification(row.getAttribute('data-notification-id'), row);
+          }
+        });
+        row.addEventListener('pointercancel', () => { tracking = false; });
+      });
+    }
+
+    function dismissBnrNotification(notificationId, row) {
+      if (!notificationId) return;
+      const dismissed = getBnrDismissedNotifications();
+      dismissed.add(notificationId);
+      try { localStorage.setItem(BNR_DISMISSED_NOTIFICATIONS_KEY, JSON.stringify(Array.from(dismissed))); } catch (error) {}
+      if (row) {
+        row.classList.add('is-dismissing');
+        window.setTimeout(() => renderBnrNotificationPanel(), 190);
+      } else {
+        renderBnrNotificationPanel();
+      }
+      updateBnrNotificationBadges();
+    }
+
+    function openNotificationsOrPriorityActivities() {
+      const dashboard = document.getElementById('viewDashboard');
+      if (!dashboard) return;
+      const existing = document.getElementById('bnrLuxuryNotificationPanel');
+      if (existing) {
+        existing.remove();
+        return;
+      }
+      const panel = document.createElement('div');
       panel.id = 'bnrLuxuryNotificationPanel';
       panel.className = 'bnr-notif-panel';
       panel.setAttribute('role','dialog');
       panel.setAttribute('aria-label','Notifications and priorities');
-      panel.innerHTML = `
-        <div class="bnr-notif-panel-head">
-          <div><small>BNR • PRIORITY DESK</small><h3>Today's attention</h3><p>Your activity at a glance</p></div>
-          <button type="button" class="bnr-notif-close" aria-label="Close notifications" onclick="closeBnrNotificationPanel()">×</button>
-        </div>
-        <div class="bnr-notif-list">
-          ${card('⚠','Overdue activities',overdue.length,overdue.length ? 'Follow-ups need your attention.' : 'You have no overdue follow-ups.',urgentAction,'View activities','urgent')}
-          ${card('◷','Today’s follow-ups',today.length,today.length ? 'Scheduled activities for today.' : 'No pending follow-ups scheduled for today.',"filterActivityView('TODAY');closeBnrNotificationPanel();scrollSection('dashboardActivitiesSection')",'View activities','')}
-          ${card('♙','New lead updates',newLeads.length,newLeads.length ? 'Recently added client enquiries.' : 'No new leads waiting for attention.',"navigateTab('leads');filterLeadsView('NEW');closeBnrNotificationPanel()",'View leads','')}
-        </div>
-        <div class="bnr-notif-panel-foot"><span>Live from your CRM records</span><button type="button" onclick="closeBnrNotificationPanel()">Close panel</button></div>`;
       const anchor = dashboard.querySelector('.bnr-dash-brand') || dashboard;
       anchor.appendChild(panel);
-      const total = overdue.length + today.length + newLeads.length;
-      ['headerNotifBadge','bnrDashNotifCount'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = total > 99 ? '99+' : String(total);
-      });
+      renderBnrNotificationPanel();
     }
 
     function closeBnrNotificationPanel() {
       document.getElementById('bnrLuxuryNotificationPanel')?.remove();
     }
 
-    // Toggle Activity Status (One-Tap Done / Undo with Immediate Database Persistence)
+        // Toggle Activity Status (One-Tap Done / Undo with Immediate Database Persistence)
     function toggleActivityStatus(actId) {
       const act = STAGING_ACTIVITIES.find(a => a.id === actId);
       if (!act) return;
@@ -11976,11 +12114,7 @@ Owner Direct"></textarea>
       const cVisitsEl = document.getElementById('countActVisits');
       if (cVisitsEl) cVisitsEl.innerText = countVisits;
       
-      const notifBadge = document.getElementById('headerNotifBadge');
-      if (notifBadge) {
-        notifBadge.innerText = countOverdue || 3;
-        notifBadge.style.display = 'flex';
-      }
+      updateBnrNotificationBadges();
 
       // Filter activities for Today's Follow-ups reference card
       let todayActivities = userActivities.filter(a => a.dueCategory === 'TODAY');
