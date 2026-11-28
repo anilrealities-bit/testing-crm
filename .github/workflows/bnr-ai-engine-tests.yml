@@ -1,0 +1,30 @@
+name: BNR Zero-Budget AI Engine Tests
+
+on:
+  push:
+    branches:
+      - "feature/bnr-ai-zero-budget-foundation-*"
+    paths:
+      - "web/bnr_ai_engine.js"
+      - "tests/bnr_ai_engine.test.js"
+      - "package.json"
+      - ".github/workflows/bnr-ai-engine-tests.yml"
+  pull_request:
+    paths:
+      - "web/bnr_ai_engine.js"
+      - "tests/bnr_ai_engine.test.js"
+      - "package.json"
+      - ".github/workflows/bnr-ai-engine-tests.yml"
+
+jobs:
+  test-ai-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run zero-budget AI engine tests
+        run: npm run test:ai
