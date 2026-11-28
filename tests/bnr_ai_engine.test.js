@@ -72,3 +72,12 @@ test('admin overview returns counts without changing source arrays', () => {
   assert.deepEqual(result.staff, { total: 2, active: 1 });
   assert.equal(properties.length, 2);
 });
+
+test('property matching compares lakh and crore budgets on the same scale', () => {
+  const results = matchProperties({ price: '₹ 50 lakh' }, [
+    { id: 'within', price: '₹ 40 lakh' },
+    { id: 'outside', price: '₹ 2 Cr' }
+  ]);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].property.id, 'within');
+});
