@@ -6652,6 +6652,34 @@ body > .bnr-notif-panel .bnr-notif-panel-foot{display:flex;flex:0 0 auto;align-i
 body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;color:#E8C982;font-size:12px;font-weight:700;cursor:pointer}
 @media(max-width:520px){body > .bnr-notif-panel{width:calc(100vw - 34px)!important;max-height:min(76dvh,640px)!important;padding:15px!important;border-radius:23px!important}body > .bnr-notif-panel .bnr-notif-item-main{min-height:62px}}
 @media(max-height:620px){body > .bnr-notif-panel{max-height:70dvh!important}}
+
+    /* BNR iPhone Safari safe-area correction — layout only; preserve all existing UI. */
+    @media (max-width: 600px) {
+      html, body {
+        min-height: 100%;
+        background-color: #071F43;
+      }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .bnr-dashboard-active #appShell.active-session {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      .bnr-dashboard-active #viewDashboard {
+        padding-top: 24px !important;
+      }
+      #appShell.active-session .dashboard-content-scroll {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      #appShell.active-session .mobile-bottom-nav {
+        bottom: 0;
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
 </style>
 
   <div id="loginScreen" style="display: none;">
