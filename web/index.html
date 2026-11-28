@@ -5806,7 +5806,8 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     #loginScreen .login-card a { color:#f0c96e; }
     @media (prefers-reduced-motion: reduce) { #loginScreen .bnr-signin-3d,#loginScreen .bnr-create-employee-3d { transition:none !important; } }
   </style>
-\n  <style id="bnr-approved-login-reference-bg">
+
+  <style id="bnr-approved-login-reference-bg">
     #loginScreen{position:relative;isolation:isolate;overflow:hidden;background:#061a34!important}
     #loginScreen::before{content:"";position:absolute;inset:-20px;z-index:-1;background-image:linear-gradient(rgba(3,13,28,.78),rgba(3,13,28,.78)),url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAEMuMjoyKkM6NjpLR0NPZKZsZFxcZMySmnmm8dT++u3U6eX//////////+Xp////////////////////////////2wBDAUdLS2RXZMRsbMT//+n/////////////////////////////////////////////////////////////////////wAARCACbAHgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAxEAACAgADBgMIAgMBAAAAAAAAAQIREiFRAzFBYZGhEyJTBBQyUmJxgZJCQzM0Y/D/xAAXAQEBAQEAAAAAAAAAAAAAAAAAAQID/8QAGxEBAQEBAQADAAAAAAAAAAAAAAEREgIxYYH/2gAMAwEAAhEDEQA/AONGkVZKQ3OlkKR0Q2kNkreb0Mtv7TPaOrqOiMG23bESeVtADA0yuC+FKKcpaml+T4IXphM0n5akk0sr+5rb+LyYtbIrKa3qUVFpXkQVK7k3JNtcHzJLEAABQCGIgAAANZtO1H4Vx1M3mzbbqMajF3W8xJFoAAKins5rfEThJK2si3tpPhkxxnJxdVSVASoSrOL8uj3FqUmv7N1/FwBznclSbebz5CU5Jp0vLmvs+BFQ18VResmDhJK2uRUVKLlTV7rCU5Yc0qk7yKifDlbVZrfmSW9pJu2uDRCAaE0OxpgQA2swALAcI4pJamkobNZK3zKM1FV8SHhXzIdR0fUVR0fUgK+tBVJ1JB5dO4eXTuA6z+NA19SrcNOHGPcrFsq/x9yKjP51mKrS8yKbhwj3Jbj8vcqCvrDCvmQstO4ZadwHhXzIkeWncMtAEANUwAcHUvwWnmzOO8pXeQGuHy3a6EpNq0kTcv8AzDPTuBWF6xDC6/iR+O4fjuBeD7CUbXAm+XcL5dwKwtaBgf0k3y7hfLuA2qdZCC+XcL5dwATWY75dwbz3UApbwE94FAt5Ud5K3jirkluINLWCsiVVZocopSpT4cRYfrXUB+XR9RPfkgrP411Bp/OuoCChW9WFvVgOgoVvVhb1YDoB4W/59wwv5xopOGCmszOXArC/nXUiWT32AMAYAC3lbPZvaTUV1JRpsZKMnbq0S/Cxt7n/ANF0D3J+ouhak9UUpPU59VrmM/cX6i6CXsdultY39jbE3/JdRRUlK8a48bL3TlC9h/6LoUvYVx2nYfhNvKdZ3vK8J5ed5cx0YzfsK4bTsT7lptF0NXs6b8+++JL2abvGr5Oh0Yj3F+ougvcn6i6G0U1FJSVLmDx6ondOY537G/nXQx2mzezlhfY623qupzbeSlNU7pbzXm21LJGYAwNshACLg0ottJvmBFBS1NfEWkeiHCSlKsMfxFAY0tQpam2LzYcMf1RSxPdCL/CAwVal4dnhvG70o081pOMFfJDWL5IdERXO0tRUtTpufpw/VBcm2sELSv4UBzUtQ/J0W3/CHREytK3GK/CAxoRpjWi6EyppOioTAGAAt5SpppuuZK3jSsClCPqRKUYL+yOfIzpBSJi62w7N1e2WW4ahsvXRjGGJ0kPwndV3Jn2a28PZcNug8GFf7ETF7Np1XcfhS3V3H6NHs4evElwh60e5HhvTuHhu6azKKwx9ZdxOMX/aheE7qu4/CencBOEfUiKWFJJO+LYqjoD5FxCe8B02wASGhLeNAaQfldVd76smbWNUqyzJzW4ACO/j+C6WkuqIReN+Hg4fYApXx6hS+rqgU2lSr9R+JLRfqBNLR9R1Hn1Q/EdVUf1FjfL9QFS59QuP1BKTlvpfZCq2AnXCwGojwlGuxlHZ+aSt1kBjPKVAYvna1KgdrQQGmTyDLmIAHlzHceYhAWnDjZV7Kv5WZATFW3DhYvLzJKRUOloxrZurppHf7Ls4PZYnFNme33mOmscnlXBjjtYwzULfMUt5LNyphOTbbebYCAI//9k=");background-size:cover;background-position:center;filter:blur(10px) brightness(.62);transform:scale(1.05)}
     #loginScreen .login-container{position:relative;z-index:1}
@@ -6669,7 +6670,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         padding-top: env(safe-area-inset-top, 0px);
       }
       .bnr-dashboard-active #viewDashboard {
-        padding-top: 24px !important;
+        padding-top: 0 !important;
       }
       #appShell.active-session .dashboard-content-scroll {
         padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
