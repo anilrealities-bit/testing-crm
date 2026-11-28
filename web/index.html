@@ -11728,7 +11728,6 @@ Owner Direct"></textarea>
       panel.querySelectorAll('.bnr-notif-item').forEach(row => {
         let startX = 0, startY = 0, tracking = false;
         row.addEventListener('pointerdown', event => {
-          if (event.target.closest('button')) return;
           startX = event.clientX; startY = event.clientY; tracking = true;
           row.setPointerCapture?.(event.pointerId);
         });
@@ -11738,9 +11737,17 @@ Owner Direct"></textarea>
           const dx = event.clientX - startX;
           const dy = event.clientY - startY;
           if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            row.dataset.swiped = '1';
             dismissBnrNotification(row.getAttribute('data-notification-id'), row);
+            window.setTimeout(() => { delete row.dataset.swiped; }, 450);
           }
         });
+        row.addEventListener('click', event => {
+          if (row.dataset.swiped === '1') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
         row.addEventListener('pointercancel', () => { tracking = false; });
       });
     }
