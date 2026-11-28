@@ -6611,6 +6611,27 @@ html body #viewBrokerConnect label.bc-search {
 @keyframes bnrNotifEnter{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){#viewDashboard .bnr-notif-panel{right:-8px;width:calc(100vw - 52px);padding:14px;border-radius:21px;max-height:72vh}#viewDashboard .bnr-notif-card{padding:13px}}
 
+
+/* Centered compact notification popup — never pinned to the hero/header */
+#viewDashboard .bnr-notif-panel{
+  position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  width:min(540px,calc(100vw - 36px))!important;max-width:540px!important;
+  max-height:min(78dvh,680px)!important;height:auto!important;
+  transform:translate(-50%,-50%)!important;z-index:12000!important;
+  margin:0!important;padding:18px!important;box-sizing:border-box!important;
+  border-radius:26px!important;background:rgba(7,22,43,.84)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(165%)!important;backdrop-filter:blur(28px) saturate(165%)!important;
+  border:1px solid rgba(231,195,128,.38)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 0 100vmax rgba(1,7,17,.40),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  animation:bnrNotifCenterIn .22s ease-out!important;
+}
+@keyframes bnrNotifCenterIn{from{opacity:0;transform:translate(-50%,-48%) scale(.975)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:520px){
+  #viewDashboard .bnr-notif-panel{width:calc(100vw - 34px)!important;max-height:min(76dvh,640px)!important;padding:15px!important;border-radius:23px!important}
+  #viewDashboard .bnr-notif-panel-head h3{font-size:20px!important}
+}
+@media(max-height:620px){#viewDashboard .bnr-notif-panel{max-height:70dvh!important}}
+
 /* Dashboard notification list: vertically scrollable, swipe-to-dismiss */
 #viewDashboard .bnr-notif-panel{max-height:min(78vh,720px);display:flex;flex-direction:column;overflow:hidden}
 #viewDashboard .bnr-notif-panel-head{flex:0 0 auto}
