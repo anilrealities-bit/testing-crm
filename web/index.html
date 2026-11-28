@@ -6579,6 +6579,16 @@ html body #viewBrokerConnect label.bc-search {
   border-radius:15px!important;
 }
 
+
+/* BNR Settings: enforce true single-panel subpage mode on mobile and desktop.
+   The previous !important flex rule kept the category list visible after selection. */
+#viewSettings.settings-subpage-open .bnr-settings-tabs{display:none!important}
+#viewSettings.settings-subpage-open > .view-header-row{display:none!important}
+#viewSettings.settings-subpage-open .bnr-settings-subpage-head{display:flex!important}
+#viewSettings.settings-subpage-open [data-settings-panel]:not(.active){display:none!important}
+#viewSettings.settings-subpage-open [data-settings-panel].active{display:block!important}
+#viewSettings.settings-subpage-open .settings-logout-row-luxury[data-settings-panel].active{display:flex!important}
+
 /* Settings category opens as a dedicated page, not an inline section */
 #viewSettings .bnr-settings-subpage-head{display:flex;align-items:center;gap:14px;padding:12px 4px 16px;margin:0 0 10px;border-bottom:1px solid rgba(222,190,126,.25)}
 #viewSettings .bnr-settings-subpage-head h2{margin:0;color:#f4d18a;font-size:clamp(19px,4vw,25px);line-height:1.2}
@@ -11468,6 +11478,8 @@ Owner Direct"></textarea>
       const tabs = document.querySelector('#viewSettings .bnr-settings-tabs');
       const mainHead = document.querySelector('#viewSettings > .view-header-row');
       const subHead = document.getElementById('settingsSubpageHead');
+      const settingsView = document.getElementById('viewSettings');
+      if (settingsView) settingsView.classList.add('settings-subpage-open');
       if (tabs) tabs.style.display = 'none';
       if (mainHead) mainHead.style.display = 'none';
       if (subHead) {
@@ -11492,6 +11504,8 @@ Owner Direct"></textarea>
       const tabs = document.querySelector('#viewSettings .bnr-settings-tabs');
       const mainHead = document.querySelector('#viewSettings > .view-header-row');
       const subHead = document.getElementById('settingsSubpageHead');
+      const settingsView = document.getElementById('viewSettings');
+      if (settingsView) settingsView.classList.remove('settings-subpage-open');
       if (tabs) tabs.style.display = 'flex';
       if (mainHead) mainHead.style.display = 'flex';
       if (subHead) subHead.style.display = 'none';
