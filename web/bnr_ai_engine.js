@@ -149,7 +149,7 @@ function buildAdminOverview({ properties, leads, activities, staff } = {}) {
     inventory: { total: propertyRows.length, commercial: propertyRows.filter(p => clean(p.category).toUpperCase() === 'COMMERCIAL').length, residential: propertyRows.filter(p => clean(p.category).toUpperCase() === 'RESIDENTIAL').length },
     leads: { total: leadRows.length, pending: leadRows.filter(l => /pending|new|follow/i.test(clean(l.status))).length },
     activity: { total: activityRows.length, staffWithActivity: new Set(activityRows.map(a => clean(a.agentId || a.staffId || a.agentName)).filter(Boolean)).size },
-    staff: { total: staffRows.length, active: staffRows.filter(s => /active/i.test(clean(s.status))).length }
+    staff: { total: staffRows.length, active: staffRows.filter(s => clean(s.status).toUpperCase() === 'ACTIVE').length }
   };
 }
 
