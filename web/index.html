@@ -9472,7 +9472,7 @@ Owner Direct"></textarea>
             <div style="font-size:12px; font-weight:700; color:var(--navy-900); font-family:monospace;" id="dossierPhone">+91 99999 •••••</div>
           </div>
           <div>
-            <div style="font-size:10px; color:var(--text-muted);">Assigned Sales Agent</div>
+            <div style="font-size:10px; color:var(--text-muted);">Assigned Associate</div>
             <div style="font-size:12px; font-weight:700; color:var(--navy-900);" id="dossierAgent">Rohan Mehta</div>
           </div>
         </div>
@@ -11179,7 +11179,7 @@ Owner Direct"></textarea>
           badge.style.color = '#475569';
         }
         if (sideName) sideName.innerText = currentAgentName;
-        if (sideRole) sideRole.innerText = 'Sales Agent (Worli)';
+        if (sideRole) sideRole.innerText = 'Associate (Worli)';
         if (sideAvatar) sideAvatar.innerText = 'RM';
         const sAdmin = document.getElementById('sidebarAdminItem');
         if (sAdmin) sAdmin.style.display = 'none';
@@ -11591,7 +11591,7 @@ Owner Direct"></textarea>
           `;
         } else {
           roleSum.innerHTML = `
-            <p>🎯 <strong>Sales Agent Privileges (Worli Sector):</strong></p>
+            <p>🎯 <strong>Associate Privileges (Worli Sector):</strong></p>
             <ul style="margin: 6px 0 0 16px; padding: 0; line-height: 1.6;">
               <li>Personalized pipeline: View and manage your assigned leads and active deals.</li>
               <li>Follow-up scheduling, site visit bookings, and WhatsApp studio presentations.</li>
@@ -17922,7 +17922,7 @@ Contact: +91 98200 18559 Direct Owner`;
       if (r === 'MANAGER' || r.includes('BRANCH')) return 'Branch Manager';
       if (r === 'ADMIN' || r.includes('ROOT')) return 'Root Administrator';
       if (r === 'STAFF') return 'Operations Executive';
-      if (r === 'SALES_AGENT' || r === 'AGENT') return 'Senior Luxury Advisor';
+      if (r === 'SALES_AGENT' || r === 'AGENT') return 'Associate';
       return roleStr || 'Branch Manager';
     }
 
