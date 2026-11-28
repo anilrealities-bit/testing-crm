@@ -1,14 +1,14 @@
 [
   {
     "id": "BNR-ADM-001",
-    "name": "Anil Patil",
+    "name": "Admin",
     "role": "ADMIN",
     "email": "admin@bombaynestrealities.com",
     "phone": "+91 98200 11001",
     "passwordHash": "5a6ea28c1a577fa2fe27966ca18b052128c99dcd4fd878d2bc6114a1e33f467f",
     "mustChangePassword": false,
     "status": "ACTIVE",
-    "avatar": "AP",
+    "avatar": "AD",
     "createdAt": "2026-10-01T09:00:00Z",
     "createdBy": "SYSTEM",
     "temporaryPasswordHash": null,
