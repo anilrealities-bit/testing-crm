@@ -185,65 +185,10 @@
    * - Complete cutoff on Skip or intro finish
    * - No duplicate or overlapping audio
    */
+  // The cleaned intro video contains the original soundtrack. Do not play the old separate audio asset.
   function startLuxuryCinematicSoundtrack() {
     stopCinematicAudio();
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      let webAudioStarted = false;
-
-      if (AudioContextClass) {
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new AudioContextClass();
-        }
-        const ctx = sharedAudioCtx;
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(function () {});
-        }
-
-        // If audio buffer is pre-decoded, use Web Audio API for zero-latency playback & exact gain envelope
-        if (preloadedAudioBuffer && ctx.state === 'running') {
-          const now = ctx.currentTime + 0.01;
-          const masterGain = ctx.createGain();
-
-          // Smooth Fade-In (0.00s -> 0.25s)
-          masterGain.gain.setValueAtTime(0.001, now);
-          masterGain.gain.linearRampToValueAtTime(0.95, now + 0.25);
-
-          // Smooth Fade-Out before 8.00s end (7.40s -> 7.95s)
-          masterGain.gain.setValueAtTime(0.95, now + 7.40);
-          masterGain.gain.linearRampToValueAtTime(0.0001, now + 7.95);
-
-          masterGain.connect(ctx.destination);
-          activeAudioNodes.push(masterGain);
-
-          const source = ctx.createBufferSource();
-          source.buffer = preloadedAudioBuffer;
-          source.connect(masterGain);
-
-          // Start at frame 0 and stop naturally at 8.00s
-          source.start(now, 0, 8.00);
-          activeAudioNodes.push(source);
-          webAudioStarted = true;
-        }
-      }
-
-      // Fallback: HTML5 Audio element if Web Audio buffer decoding is not yet complete or suspended
-      if (!webAudioStarted) {
-        if (!activeHtmlAudio) {
-          activeHtmlAudio = new Audio(AUDIO_SRC);
-        }
-        activeHtmlAudio.currentTime = 0;
-        activeHtmlAudio.volume = 0.95;
-        const p = activeHtmlAudio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(function () {});
-        }
-      }
-
-      return true;
-    } catch (e) {
-      return false;
-    }
+    return true;
   }
 
   // Keep overlay dimensions synced to exact visible viewport on iPhone Safari/PWA, Android & desktop
@@ -390,7 +335,6 @@
         <video
           id="bnrLoginIntroVideo"
           src="${VIDEO_SRC}"
-          muted
           playsinline
           webkit-playsinline
           preload="auto"
@@ -483,7 +427,7 @@
         if (audioStartedForCurrentIntro || introCompleted) return;
         audioStartedForCurrentIntro = true;
 
-        // Trigger native haptic feedback (where supported) + play synchronized uploaded audio track
+        // Trigger native haptic feedback (where supported) + play synchronized embedded video audio
         triggerOptionalHapticVibration();
         const audioRunning = startLuxuryCinematicSoundtrack();
 
@@ -512,13 +456,13 @@
         triggerSynchronizedIntroStart();
       };
 
-      // Reset video to 0.00s and ensure original video track is muted so our custom audio replaces it
+      // Reset video to 0.00s and play the original embedded video audio
       const desiredSrc = preloadedBlobUrl || VIDEO_SRC;
       if (video.getAttribute('src') !== desiredSrc && (!video.src || !video.src.endsWith(desiredSrc))) {
         video.src = desiredSrc;
       }
       video.loop = false;
-      video.muted = true;
+      video.muted = false;
       try {
         video.currentTime = 0;
       } catch (e) {}
