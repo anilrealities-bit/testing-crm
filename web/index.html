@@ -5704,6 +5704,13 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
  #viewDashboard .bnr-dash-bell{width:28px!important;flex-basis:28px!important}
  #viewDashboard .bnr-dash-profile{width:31px!important;height:31px!important;flex-basis:31px!important}
 }
+
+/* iPhone status-bar safe area: keep the hero below the clock and battery */
+@supports (padding: max(0px)) {
+  #viewDashboard {
+    padding-top: calc(24px + env(safe-area-inset-top, 0px)) !important;
+  }
+}
 </style>
 
 </head>
