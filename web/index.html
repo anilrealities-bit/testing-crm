@@ -6781,6 +6781,16 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       .mobile-bottom-nav{height:calc(62px + env(safe-area-inset-bottom,12px));padding-bottom:env(safe-area-inset-bottom,12px)}
       #viewDashboard{padding-bottom:calc(88px + env(safe-area-inset-bottom,12px))!important}
     }
+
+/* Simplified mobile/desktop header: firm identity + notifications only */
+.top-app-bar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.top-app-bar .header-brand-col{flex:1 1 auto!important;min-width:0!important;max-width:calc(100% - 58px)!important}
+.top-app-bar .header-brand-info{min-width:0!important}
+.top-app-bar .header-brand-title,.top-app-bar .header-brand-sub-title{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.top-app-bar .header-profile-capsule{display:none!important}
+.top-app-bar .header-action-cluster{flex:0 0 auto!important;margin-left:auto!important}
+.top-app-bar .header-action-cluster .btn-header-icon[title^="Settings"]{display:none!important}
+@media(max-width:640px){.top-app-bar .header-brand-col{gap:9px!important}.top-app-bar .reference-logo-wrap{flex:0 0 48px!important;width:48px!important;height:48px!important}.top-app-bar .reference-header-logo{width:42px!important;height:42px!important;object-fit:contain!important}.top-app-bar .header-brand-title{font-size:15px!important}.top-app-bar .header-brand-sub-title{font-size:18px!important;letter-spacing:2px!important}}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -6939,16 +6949,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           </div>
         </div>
 
-        <!-- Center: Profile Capsule (Root Admin pill + Anil Patil) -->
-        <div class="header-profile-capsule">
-          <span class="role-badge-pill" id="currentRoleBadge">Root Admin</span>
-          <div class="header-profile-user">
-            <span class="user-gold-icon">👤</span>
-            <span id="headerUserName">Admin</span>
-          </div>
-          <span id="headerUserDisplay" style="display:none;">• Admin</span>
-        </div>
-
         <!-- Right: Notifications Bell with Badge + Settings Icon -->
         <div class="header-action-cluster">
           <button class="btn-header-icon" title="Notifications & Priority Reminders" onclick="openNotificationsOrPriorityActivities()">
@@ -6956,9 +6956,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <span class="badge-notif-count" id="headerNotifBadge">3</span>
           </button>
 
-          <button class="btn-header-icon" title="Settings & Preferences" onclick="navigateTab('settings')">
-            <span style="font-size:20px;">⚙️</span>
-          </button>
         </div>
       </header>
 
