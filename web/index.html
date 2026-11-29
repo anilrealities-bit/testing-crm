@@ -11264,7 +11264,13 @@ Owner Direct"></textarea>
 
       if (isFreshLogin === true && typeof window.playBnrLuxuryLoginIntro === 'function') {
         try {
-          window.playBnrLuxuryLoginIntro(currentAgentId);
+          window.playBnrLuxuryLoginIntro(currentAgentId, function () {
+            const sessionName = String(currentAgentName || '').trim();
+            const displayName = (currentAgentId === 'BNR-ADM-001' && (!sessionName || sessionName.toLowerCase() === 'admin'))
+              ? 'Anil'
+              : (sessionName.split(/\\s+/)[0] || 'Welcome');
+            if (typeof window.showBnrPersonalWelcome === 'function') window.showBnrPersonalWelcome(displayName);
+          });
         } catch (introErr) {
           console.warn("Login intro fallback:", introErr);
         }
