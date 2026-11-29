@@ -1094,14 +1094,14 @@ verifyButton.addEventListener('click',async()=>{
 
     if (pathname === '/api/dev/root-admin-recovery/health' && req.method === 'GET') {
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
-      const accounts = authStore.loadAccounts();
-      const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
+      const admin = await authStore.getAccountDurable('BNR-ADM-001');
+      const adminVerified = !!(admin && String(admin.role).toUpperCase() === 'ADMIN' && admin.status === 'ACTIVE' && String(admin.email).toLowerCase() === 'admin@bombaynestrealities.com');
       const brevo = brevoEmailService.getStatus();
       res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
       res.end(JSON.stringify({
         ok: true,
         environment: 'DEVELOPMENT',
-        adminAccountVerified: !!admin,
+        adminAccountVerified: adminVerified,
         adminPasswordHashPresent: !!(admin && admin.passwordHash),
         mailProviders: {
           brevoConfigured: !!brevo.configured,
@@ -1121,7 +1121,7 @@ verifyButton.addEventListener('click',async()=>{
         res.writeHead(429, {'Content-Type':'application/json','Cache-Control':'no-store'});
         res.end(JSON.stringify({ok:false,message:'Please wait 60 seconds before requesting another OTP.'})); return;
       }
-      const accounts = authStore.loadAccounts();
+      const accounts = await authStore.listEmployeeAccountsDurable();
       const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE');
       if (!admin || String(admin.email).toLowerCase() !== 'admin@bombaynestrealities.com') {
         res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
@@ -1156,7 +1156,7 @@ verifyButton.addEventListener('click',async()=>{
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end(JSON.stringify({ok:false})); return; }
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 5000) req.destroy(); });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const otp = String(payload.otp || '').trim();
@@ -1178,24 +1178,11 @@ verifyButton.addEventListener('click',async()=>{
             res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'});
             res.end(JSON.stringify({ok:false,message:'OTP is incorrect. Remaining attempts: ' + Math.max(0, 5-state.attempts)})); return;
           }
-          const accounts = authStore.loadAccounts();
-          const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
-          if (!admin) {
+          const saved = await authStore.setPasswordAfterVerifiedRecoveryDurable('BNR-ADM-001', newPassword);
+          if (!saved.success) {
             global.__bnrRootAdminRecovery = null;
             res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
-            res.end(JSON.stringify({ok:false,message:'Root Admin account verification failed. No change made.'})); return;
-          }
-          const old = {passwordHash:admin.passwordHash,temporaryPasswordHash:admin.temporaryPasswordHash,tempPasswordExpiresAt:admin.tempPasswordExpiresAt,mustChangePassword:admin.mustChangePassword,updatedAt:admin.updatedAt};
-          admin.passwordHash = authStore.hashPassword(newPassword);
-          admin.temporaryPasswordHash = null;
-          admin.tempPasswordExpiresAt = null;
-          admin.mustChangePassword = false;
-          admin.updatedAt = new Date().toISOString();
-          if (!authStore.saveAccounts(accounts)) {
-            Object.assign(admin, old);
-            global.__bnrRootAdminRecovery = null;
-            res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'});
-            res.end(JSON.stringify({ok:false,message:'Password could not be saved. Existing credential remains unchanged.'})); return;
+            res.end(JSON.stringify({ok:false,message:'Root Admin password could not be saved. Existing credential remains unchanged.'})); return;
           }
           global.__bnrRootAdminRecovery = null;
           const confirmationEmail = {
@@ -1340,7 +1327,7 @@ verifyButton.addEventListener('click',async()=>{
           const password = String(payload.password || '').trim();
           const device = String(payload.device || 'Mobile App / Web').trim();
 
-          const authRes = authStore.authenticateUser(identifier, password);
+          const authRes = await authStore.authenticateUserDurable(identifier, password);
           if (!authRes.success) {
             res.writeHead(authRes.suspended ? 403 : 401, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, error: authRes.error, suspended: authRes.suspended || false }));
@@ -1431,7 +1418,7 @@ verifyButton.addEventListener('click',async()=>{
         let result;
         try {
           const payload = JSON.parse(body || '{}');
-          result = authStore.createEmployeeAccount(adminSession.role, {
+          result = await authStore.createEmployeeAccountDurable(adminSession.role, {
             name: String(payload.name || '').trim(),
             role: String(payload.role || '').trim(),
             email: String(payload.email || '').trim(),
@@ -1442,17 +1429,21 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
-          // Preserve the established workflow: temporary password goes to Admin only.
-          await brevoEmailService.sendEmail({
+          // Preserve the established workflow: credentials are sent to the Admin mailbox only.
+          const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
+            result.employee, result.temporaryPassword, new Date()
+          );
+          const dispatch = await brevoEmailService.sendEmail({
             to: authStore.ADMIN_EMAIL,
-            subject: `[Bombay Nest Realities] New Employee Credentials: ${result.employee.name} (${result.employee.id})`,
-            text: `A new employee account has been created for Bombay Nest Realities CRM.\\n\\nEmployee Name: ${result.employee.name}\\nEmployee ID: ${result.employee.id}\\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\\nRegistered Email: ${result.employee.email}\\nMobile: ${result.employee.phone}\\nTemporary Password: ${result.temporaryPassword}\\nValidity: 72 hours. The employee must set a permanent password on first login.\\n\\nPlease securely share the temporary password with the employee.`
+            subject: credentialEmail.subject,
+            text: credentialEmail.text,
+            html: credentialEmail.html
           });
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO' }, message: 'Employee created; temporary credentials accepted by the Admin email provider.' }));
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' }, message: 'Employee created; temporary credentials accepted by Brevo for the Admin mailbox.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
-            const rollback = authStore.rollbackNewEmployeeAccount(result.employee.id, result.employee.email);
+            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
             console.warn('Employee credential email failed; account rollback:', rollback.success ? 'completed' : 'failed');
             res.writeHead(502, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
@@ -1471,7 +1462,7 @@ verifyButton.addEventListener('click',async()=>{
 
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const userId = String(payload.userId || '').trim();
@@ -1485,7 +1476,7 @@ verifyButton.addEventListener('click',async()=>{
             return;
           }
 
-          const result = authStore.changePassword(userId, currentPassword, newPassword);
+          const result = await authStore.changePasswordDurable(userId, currentPassword, newPassword);
           if (!result.success) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, error: result.error }));
@@ -1518,22 +1509,55 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: 'Too many password reset attempts. Please wait 15 minutes before trying again.' }));
             return;
           }
-          issued = authStore.issuePasswordResetOtp(identifier);
+          issued = await authStore.issuePasswordResetOtpDurable(identifier);
           if (!issued.success) {
             // Avoid confirming whether a particular employee ID/email/mobile exists.
             res.writeHead(202, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
             res.end(JSON.stringify({ ok: true, message: 'If the details match an active account, an OTP will be sent to the Admin mailbox.' }));
             return;
           }
-          await brevoEmailService.sendEmail({
+          const safeName = employeeCredentialEmail.escapeHtml(issued.user.name);
+          const safeId = employeeCredentialEmail.escapeHtml(issued.user.id);
+          const safeRole = employeeCredentialEmail.escapeHtml(issued.user.role);
+          const safeOtp = employeeCredentialEmail.escapeHtml(issued.otp);
+          const resetText = [
+            'Dear Admin,',
+            '',
+            `A password reset was requested for ${issued.user.name} (${issued.user.id}, ${issued.user.role}).`,
+            '',
+            `Your 6-digit verification code is: ${issued.otp}`,
+            '',
+            'This code expires in 10 minutes and allows up to 5 attempts. Share this code only with the person whose reset you are authorizing.',
+            '',
+            'If you did not request this, ignore this email. No password has been changed.',
+            '',
+            'Regards,',
+            'Bombay Nest Realities Security Dispatch',
+            'Worli Sea Face, South Mumbai'
+          ].join('\n');
+          const resetHtml = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f3f5f8;font-family:Arial,Helvetica,sans-serif;color:#182230"><div style="max-width:640px;margin:0 auto;background:#fff;border:1px solid #e4e7ec;border-radius:12px;overflow:hidden"><div style="padding:24px 28px;background:#071f43;color:#fff"><div style="font-size:12px;letter-spacing:2px;color:#e5bd69;font-weight:700">BOMBAY NEST REALITIES</div><h2 style="margin:12px 0 0;font-size:21px;line-height:1.35">Password Reset Verification</h2></div><div style="padding:26px 28px"><p>Dear Admin,</p><p>A password reset was requested for <strong>${safeName}</strong>.</p><table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px"><tr><td style="padding:10px 12px;border-bottom:1px solid #e8eaf0;color:#667085;width:38%">Employee ID</td><td style="padding:10px 12px;border-bottom:1px solid #e8eaf0;color:#182230;font-weight:600">${safeId}</td></tr><tr><td style="padding:10px 12px;border-bottom:1px solid #e8eaf0;color:#667085">Role</td><td style="padding:10px 12px;border-bottom:1px solid #e8eaf0;color:#182230;font-weight:600">${safeRole}</td></tr></table><div style="margin:22px 0;padding:22px 16px;text-align:center;background:#fff8e8;border:1px solid #ead39c;border-radius:8px"><div style="font-size:12px;letter-spacing:1.5px;color:#765b20;font-weight:700">YOUR 6-DIGIT VERIFICATION CODE</div><div style="margin-top:10px;font-size:32px;letter-spacing:8px;font-weight:700;color:#071f43">${safeOtp}</div><div style="margin-top:10px;font-size:13px;color:#667085">Expires in 10 minutes · Maximum 5 attempts</div></div><p style="font-size:14px;line-height:1.6">Share this code only with the person whose reset you are authorizing. If you did not request this, ignore this email. <strong>No password has been changed.</strong></p><p style="margin-top:28px">Regards,<br><strong>Bombay Nest Realities Security Dispatch</strong><br>Worli Sea Face, South Mumbai</p></div></div></body></html>`;
+          const dispatch = await brevoEmailService.sendEmail({
             to: authStore.ADMIN_EMAIL,
             subject: '[Bombay Nest Realities] Password Reset OTP',
-            text: `A password reset was requested for ${issued.user.name} (${issued.user.id}, ${issued.user.role}).\\n\\nYour 6-digit verification code is: ${issued.otp}\\nThis code expires in 10 minutes and allows up to 5 attempts. Share this code only with the person whose reset you are authorizing.\\n\\nIf you did not request this, ignore this email. No password has been changed yet.\\nBombay Nest Realities`
+            text: resetText,
+            html: resetHtml
           });
+          // Safe diagnostic only: never log the OTP, employee identifier, or email body.
+          console.info('[BNR_PASSWORD_RESET_EMAIL]', JSON.stringify({
+            status: 'ACCEPTED_BY_BREVO',
+            messageId: dispatch.messageId || null,
+            provider: dispatch.provider || 'Brevo',
+            dispatchedAt: dispatch.dispatchedAt || new Date().toISOString()
+          }));
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, message: 'OTP email accepted by Brevo for the Admin mailbox. Check Inbox and Spam.', adminEmailDispatch: 'ACCEPTED_BY_BREVO' }));
+          res.end(JSON.stringify({
+            ok: true,
+            message: 'Brevo accepted the OTP email request for the Admin mailbox, but inbox delivery is not yet confirmed. Check Inbox, Spam, and Brevo Transactional > Logs.',
+            adminEmailDispatch: 'ACCEPTED_BY_BREVO',
+            providerMessageId: dispatch.messageId || null
+          }));
         } catch (err) {
-          if (issued?.user?.id) authStore.cancelPasswordResetOtp(issued.user.id);
+          if (issued?.user?.id) await authStore.cancelPasswordResetOtpDurable(issued.user.id);
           console.warn('Password reset OTP dispatch failed:', err.message);
           res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: 'Could not send the OTP to the Admin mailbox. No password was changed. Please retry later.' }));
@@ -1545,10 +1569,10 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/auth/verify-password-reset-otp' && req.method === 'POST') {
       let body = '';
       req.on('data', chunk => { body += chunk; });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
-          const result = authStore.verifyPasswordResetOtp(
+          const result = await authStore.verifyPasswordResetOtpDurable(
             String(payload.identifier || '').trim(),
             String(payload.otp || '').trim(),
             String(payload.newPassword || '')
@@ -1640,7 +1664,8 @@ verifyButton.addEventListener('click',async()=>{
       const adminSess = await requireAdminSession(req, res);
       if (!adminSess) return;
 
-      const accounts = authStore.loadAccounts().map(a => ({
+      const accounts = await authStore.listEmployeeAccountsDurable();
+      const safeAccounts = accounts.map(a => ({
         id: a.id,
         name: a.name,
         role: a.role,
@@ -1652,7 +1677,7 @@ verifyButton.addEventListener('click',async()=>{
         createdAt: a.createdAt
       }));
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ ok: true, employees: accounts }));
+      res.end(JSON.stringify({ ok: true, employees: safeAccounts }));
       return;
     }
 
