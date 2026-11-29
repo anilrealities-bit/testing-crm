@@ -6837,6 +6837,14 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
   #viewDashboard .bnr-welcome-float{padding:10px 16px;border-right:5px solid rgba(230,184,92,.9);background:linear-gradient(105deg,rgba(7,24,48,.08),rgba(13,35,64,.4));border-radius:14px 4px 14px 14px;transform:skewX(-3deg)}
   #viewDashboard .bnr-welcome-float h1{transform:skewX(3deg)}
 }
+
+/* Dashboard-only scrolling: pin the branded hero while the business sections scroll beneath it */
+@media(max-width:700px){
+  #viewDashboard.bnr-premium-dashboard{box-sizing:border-box!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;padding:0 0 calc(120px + env(safe-area-inset-bottom,0px))!important;gap:13px!important}
+  #viewDashboard .bnr-dash-hero{position:sticky!important;top:0!important;z-index:40!important;flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important;padding:12px 14px 14px!important;border-radius:0 0 18px 18px!important;box-shadow:0 8px 18px rgba(0,0,0,.24)!important}
+  #viewDashboard .bnr-dash-brand{min-height:54px!important}
+  #viewDashboard .bnr-dash-welcome.bnr-welcome-option3{margin-top:10px!important}
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
