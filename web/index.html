@@ -17199,18 +17199,7 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     function saveAllExtractedProperties() {
-      if (!extractedPropertiesStore || extractedPropertiesStore.length === 0) {
-        showToast('No extracted properties ready to save.', 'info');
-        return;
-      }
-
-      const countToSave = extractedPropertiesStore.length;
-      while (extractedPropertiesStore.length > 0) {
-        saveSingleExtractedProperty(0);
-      }
-
-      showToast(`🎉 Successfully saved all ${countToSave} properties to CRM Inventory!`, 'success');
-      closeNewPropModal();
+      return executeBulkSaveAllProperties();
     }
 
     function removeExtractedCard(idx) {
