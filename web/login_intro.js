@@ -278,6 +278,13 @@
         margin: auto;
         pointer-events: none;
       }
+      /* Fill tall phone screens edge-to-edge while keeping the status-bar safe area clear */
+      @media (max-aspect-ratio: 1/1) {
+        #bnrLoginIntroVideo {
+          object-fit: cover !important;
+          object-position: center center !important;
+        }
+      }
       #bnrLoginIntroSkipBtn {
         position: absolute;
         top: calc(env(safe-area-inset-top, 0px) + 16px);
