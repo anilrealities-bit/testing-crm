@@ -196,13 +196,12 @@
     try {
       const overlay = document.getElementById('bnrLoginIntroOverlay');
       if (!overlay || overlay.style.display === 'none') return;
-      if (window.visualViewport) {
-        overlay.style.width = window.visualViewport.width + 'px';
-        overlay.style.height = window.visualViewport.height + 'px';
-      } else {
-        overlay.style.width = window.innerWidth + 'px';
-        overlay.style.height = window.innerHeight + 'px';
-      }
+      // Use the CSS dynamic viewport instead of visualViewport.height: on iOS Safari
+      // visualViewport can exclude the status/safe-area region and leave dark bands.
+      overlay.style.top = '0';
+      overlay.style.left = '0';
+      overlay.style.width = '100vw';
+      overlay.style.height = '100dvh';
     } catch (e) {}
   }
 
@@ -233,10 +232,8 @@
         max-width: 100vw;
         max-height: 100vh;
         max-height: 100dvh;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-right: env(safe-area-inset-right, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-        padding-left: env(safe-area-inset-left, 0px);
+        /* Full-bleed video canvas; controls retain their own safe-area offsets. */
+        padding: 0;
         box-sizing: border-box;
         background: #04132C;
         z-index: 999999;
