@@ -16838,7 +16838,7 @@ Contact: +91 98200 18559 Direct Owner`;
         let totalExtractedOriginalCount = 0;
 
         if (!rawExtractedList || rawExtractedList.length === 0) {
-          rawExtractedList = parseWhatsappMultiPropertyText(text);
+          throw new Error('Server extraction did not return any properties. Please retry; no fallback or sample property data was generated.');
         }
 
         totalExtractedOriginalCount = rawExtractedList.length;
