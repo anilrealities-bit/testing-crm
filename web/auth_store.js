@@ -791,6 +791,15 @@ async function setPasswordAfterVerifiedRecoveryDurable(userId, newPassword) {
   return { success: true };
 }
 
+
+async function getAccountDurable(identifier) {
+  if (!supabaseEmployeeStore.isConfigured()) {
+    const clean = String(identifier || '').trim().toLowerCase();
+    return loadAccounts().find(a => String(a.id || '').toLowerCase() === clean || String(a.email || '').toLowerCase() === clean) || null;
+  }
+  return supabaseEmployeeStore.findAccount(identifier);
+}
+
 async function listEmployeeAccountsDurable() {
   if (!supabaseEmployeeStore.isConfigured()) return loadAccounts().map(a => ({
     id: a.id, name: a.name, role: a.role, email: a.email, phone: a.phone,
