@@ -726,44 +726,37 @@ async function issuePasswordResetOtpDurable(identifier) {
   const user = await supabaseEmployeeStore.findAccount(identifier);
   if (!user || user.status !== 'ACTIVE') return { success: false, error: 'No active account matches those details.' };
   const otp = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-  passwordResetOtps.set(user.id, {
-    otpHash: crypto.createHash('sha256').update(otp).digest('hex'),
-    expiresAt: Date.now() + 10 * 60 * 1000,
-    attempts: 0,
-    issuedAt: Date.now()
-  });
+  const otpHash = crypto.createHash('sha256').update(otp).digest('hex');
+  const expiresAt = Date.now() + 10 * 60 * 1000;
+  const saved = await supabaseEmployeeStore.issuePasswordReset(user.id, otpHash, String(expiresAt));
+  if (!saved) return { success: false, error: 'Password reset request could not be saved securely. Please retry.' };
   return { success: true, user: { id: user.id, name: user.name, role: user.role }, otp, message: 'A 6-digit verification code has been sent to the Admin mailbox.' };
+}
+
+async function cancelPasswordResetOtpDurable(userId) {
+  if (!supabaseEmployeeStore.isConfigured()) return cancelPasswordResetOtp(userId);
+  if (userId) await supabaseEmployeeStore.cancelPasswordReset(userId);
 }
 
 async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
   if (!supabaseEmployeeStore.isConfigured()) return verifyPasswordResetOtp(identifier, otp, newPassword);
   if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
-  if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
+  if (!/^\\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
   const user = await supabaseEmployeeStore.findAccount(identifier);
   if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
-  const record = passwordResetOtps.get(user.id);
-  if (!record) return { success: false, error: 'No active OTP found. Request a new code.' };
-  if (Date.now() > record.expiresAt) {
-    passwordResetOtps.delete(user.id);
-    return { success: false, error: 'OTP expired. Request a new code.' };
+  const otpHash = crypto.createHash('sha256').update(String(otp)).digest('hex');
+  const status = await supabaseEmployeeStore.completePasswordReset(user.id, otpHash, hashPassword(newPassword));
+  if (status !== 'SUCCESS') {
+    const messages = {
+      NO_OTP: 'No active OTP found. Request a new code.',
+      EXPIRED: 'OTP expired. Request a new code.',
+      INCORRECT: 'Incorrect OTP. Please check the Admin mailbox and try again.',
+      TOO_MANY_ATTEMPTS: 'Too many incorrect attempts. Request a new OTP.',
+      CREDENTIAL_NOT_FOUND: 'This account has no credential record. Contact the Admin to restore account access.'
+    };
+    return { success: false, error: messages[status] || 'Password reset could not be completed. Please request a new OTP.' };
   }
-  record.attempts += 1;
-  if (record.attempts > 5) {
-    passwordResetOtps.delete(user.id);
-    return { success: false, error: 'Too many incorrect attempts. Request a new OTP.' };
-  }
-  const suppliedHash = crypto.createHash('sha256').update(String(otp)).digest('hex');
-  if (!crypto.timingSafeEqual(Buffer.from(record.otpHash, 'hex'), Buffer.from(suppliedHash, 'hex'))) {
-    return { success: false, error: 'Incorrect OTP. Please check the Admin mailbox and try again.' };
-  }
-  await supabaseEmployeeStore.updateCredentials(user.id, {
-    passwordHash: hashPassword(newPassword),
-    temporaryPasswordHash: null,
-    mustChangePassword: false,
-    tempPasswordExpiresAt: null
-  });
-  passwordResetOtps.delete(user.id);
   recordAdminEmailNotification({
     type: 'PASSWORD_RESET_COMPLETED',
     subject: `[Security Notice] Password Reset Completed for ${user.name} (${user.id})`,
@@ -772,7 +765,6 @@ async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
   });
   return { success: true, message: 'Password reset successful. You can now sign in with your new password.' };
 }
-
 
 async function setPasswordAfterVerifiedRecoveryDurable(userId, newPassword) {
   if (!supabaseEmployeeStore.isConfigured()) {
