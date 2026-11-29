@@ -69,6 +69,26 @@ async function updateCredentials(employeeId, values) {
   });
 }
 
+async function issuePasswordReset(userId, otpHash, expiresAt) {
+  return rpc('bnr_auth_issue_password_reset', {
+    p_user_id: String(userId),
+    p_otp_hash: String(otpHash),
+    p_expires_at: String(expiresAt)
+  });
+}
+
+async function completePasswordReset(userId, otpHash, passwordHash) {
+  return rpc('bnr_auth_complete_password_reset', {
+    p_user_id: String(userId),
+    p_otp_hash: String(otpHash),
+    p_password_hash: String(passwordHash)
+  });
+}
+
+async function cancelPasswordReset(userId) {
+  return rpc('bnr_auth_cancel_password_reset', { p_user_id: String(userId) });
+}
+
 async function rollbackEmployee(employeeId, email) {
   return rpc('bnr_auth_rollback_employee', {
     p_employee_id: String(employeeId),
