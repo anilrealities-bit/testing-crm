@@ -233,6 +233,29 @@ function recordAdminEmailNotification(emailData) {
   return writeJsonAtomically(EMAIL_LOG_PATH, list, 'admin_email_inbox.json');
 }
 
+// Resolve a safe name-based login alias across the complete employee directory.
+// A name alias is only an identifier; the existing password verification remains mandatory.
+function resolveNameLogin(accounts, identifier) {
+  const parts = String(identifier || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  if (!Array.isArray(accounts) || !parts.length || parts.length > 2) return { user: null };
+  const named = accounts.filter(acc => {
+    const nameParts = String(acc.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+    if (!nameParts.length || nameParts[0] !== parts[0]) return false;
+    if (parts.length === 1) return true;
+    const surname = nameParts[nameParts.length - 1];
+    return parts[1].length === 1 ? surname.startsWith(parts[1]) : surname === parts[1];
+  });
+  if (named.length === 1) return { user: named[0] };
+  if (named.length > 1) {
+    return { user: null, error: parts.length === 1
+      ? 'More than one employee has this first name. Enter first name and surname initial (e.g. Priya S).'
+      : (parts[1].length === 1
+        ? 'This name is still shared by multiple employees. Enter the full surname (e.g. Priya Sharma).'
+        : 'This name matches multiple employees. Please use your BNR Employee ID, registered email, or mobile number.') };
+  }
+  return { user: null };
+}
+
 // Phase 6: Authenticate by User ID, Registered Email, or Registered Mobile Number
 function authenticateUser(identifier, password) {
   if (!identifier || !password) {
@@ -243,17 +266,23 @@ function authenticateUser(identifier, password) {
   const identClean = String(identifier).trim().toLowerCase();
   const phoneDigits = normalizePhone(identifier);
 
-  const user = accounts.find(acc => {
+  let user = accounts.find(acc => {
     // Simple "Admin" login alias maps only to the existing Root Admin account.
     if (identClean === 'admin' && acc.id === 'BNR-ADM-001' && String(acc.role).toUpperCase() === 'ADMIN') return true;
-    if (acc.id.toLowerCase() === identClean) return true;
-    if (acc.email.toLowerCase() === identClean) return true;
+    if (String(acc.id || '').toLowerCase() === identClean) return true;
+    if (String(acc.email || '').toLowerCase() === identClean) return true;
     if (phoneDigits.length >= 8 && normalizePhone(acc.phone).includes(phoneDigits.slice(-10))) return true;
     return false;
   });
 
+  let nameLoginError = '';
   if (!user) {
-    return { success: false, error: 'Invalid Credentials. User ID, Email, or Mobile Number not recognized.' };
+    const resolved = resolveNameLogin(accounts, identifier);
+    user = resolved.user;
+    nameLoginError = resolved.error || '';
+  }
+  if (!user) {
+    return { success: false, error: nameLoginError || 'Invalid Credentials. Use your BNR Employee ID, registered email, mobile number, or name.' };
   }
 
   if (user.status !== 'ACTIVE') {
@@ -598,9 +627,15 @@ const supabaseEmployeeStore = require('./supabase_employee_store.js');
 async function authenticateUserDurable(identifier, password) {
   if (!supabaseEmployeeStore.isConfigured()) return authenticateUser(identifier, password);
   if (!identifier || !password) return { success: false, error: 'Identifier and password are required.' };
-  const user = await supabaseEmployeeStore.findAccount(identifier);
+  let user = await supabaseEmployeeStore.findAccount(identifier);
+  if (!user) {
+    const employees = await supabaseEmployeeStore.listEmployees();
+    const resolved = resolveNameLogin(employees, identifier);
+    if (resolved.error) return { success: false, error: resolved.error };
+    if (resolved.user && resolved.user.id) user = await supabaseEmployeeStore.findAccount(resolved.user.id);
+  }
   if (!user || user.status !== 'ACTIVE') {
-    return { success: false, error: user ? 'Account is inactive.' : 'Invalid Credentials. User ID, Email, or Mobile Number not recognized.', suspended: Boolean(user) };
+    return { success: false, error: user ? 'Account is inactive.' : 'Invalid Credentials. Use your BNR Employee ID, registered email, mobile number, or name.', suspended: Boolean(user) };
   }
 
   let matched = false;
