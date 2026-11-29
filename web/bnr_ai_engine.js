@@ -70,6 +70,13 @@ function parseWhatsAppListings(rawText) {
   }));
 }
 
+function validatePropertyForSave(property) {
+  const row = property && typeof property === 'object' ? property : {};
+  const required = ['title', 'location', 'area', 'price', 'category', 'transactionType'];
+  const missingFields = required.filter(key => !clean(row[key]));
+  return { valid: missingFields.length === 0, missingFields };
+}
+
 function normalizeNumber(value) {
   const n = Number(String(value == null ? '' : value).replace(/[^\d.]/g, ''));
   return Number.isFinite(n) && n > 0 ? n : null;
@@ -153,4 +160,4 @@ function buildAdminOverview({ properties, leads, activities, staff } = {}) {
   };
 }
 
-module.exports = { parseWhatsAppListing, parseWhatsAppListings, matchProperties, summarizeStaffActivity, buildAdminOverview };
+module.exports = { parseWhatsAppListing, parseWhatsAppListings, validatePropertyForSave, matchProperties, summarizeStaffActivity, buildAdminOverview };
