@@ -280,6 +280,10 @@
         #bnrLoginIntroVideo {
           object-fit: cover !important;
           object-position: center center !important;
+          /* The uploaded portrait clip contains an empty navy strip at its top.
+             Zoom from the center to crop that baked-in padding without editing the asset. */
+          transform: scale(1.22);
+          transform-origin: center center;
         }
       }
       #bnrLoginIntroSkipBtn {
