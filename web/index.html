@@ -11268,7 +11268,7 @@ Owner Direct"></textarea>
             const sessionName = String(currentAgentName || '').trim();
             const displayName = (currentAgentId === 'BNR-ADM-001' && (!sessionName || sessionName.toLowerCase() === 'admin'))
               ? 'Anil'
-              : (sessionName.split(/\\s+/)[0] || 'Welcome');
+              : (sessionName.split(/\s+/)[0] || 'Welcome');
             if (typeof window.showBnrPersonalWelcome === 'function') window.showBnrPersonalWelcome(displayName);
           });
         } catch (introErr) {
