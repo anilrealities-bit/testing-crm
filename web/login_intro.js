@@ -198,10 +198,10 @@
       if (!overlay || overlay.style.display === 'none') return;
       // Use the CSS dynamic viewport instead of visualViewport.height: on iOS Safari
       // visualViewport can exclude the status/safe-area region and leave dark bands.
-      overlay.style.top = '0';
+      overlay.style.top = 'calc(-1 * env(safe-area-inset-top, 0px))';
       overlay.style.left = '0';
       overlay.style.width = '100vw';
-      overlay.style.height = '100dvh';
+      overlay.style.height = 'calc(100dvh + env(safe-area-inset-top, 0px))';
     } catch (e) {}
   }
 
@@ -223,12 +223,12 @@
     styleEl.textContent = `
       #bnrLoginIntroOverlay {
         position: fixed;
-        top: 0;
+        top: calc(-1 * env(safe-area-inset-top, 0px));
         left: 0;
         right: 0;
         bottom: 0;
         width: 100%;
-        height: 100%;
+        height: calc(100% + env(safe-area-inset-top, 0px));
         max-width: 100vw;
         max-height: 100vh;
         max-height: 100dvh;
