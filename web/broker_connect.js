@@ -31,7 +31,7 @@ async
 #viewBrokerConnect .bc-card h3{font-size:14px!important;line-height:1.25!important;color:#fff!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0 0 4px!important}
 #viewBrokerConnect .bc-firm,#viewBrokerConnect .bc-meta{font-size:11px!important;line-height:1.35!important;color:#c4d2e3!important;overflow-wrap:anywhere!important}
 #viewBrokerConnect .bc-hold-hint{display:block!important;margin-top:4px!important;font-size:9px!important;letter-spacing:.15px!important;color:#e6c57f!important;opacity:.76!important}
-#viewBrokerConnect .bc-card-actions{display:none!important}
+@media(max-width:700px){#viewBrokerConnect .bc-card-actions{display:none!important}}
 .bc-longpress-backdrop{position:fixed!important;inset:0!important;z-index:99999!important;background:rgba(2,8,20,.48)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
 .bc-longpress-sheet{position:fixed!important;padding:12px!important;border:1px solid rgba(231,190,105,.78)!important;border-radius:16px!important;background:linear-gradient(145deg,#173657,#07182e)!important;box-shadow:0 16px 40px rgba(0,0,0,.42)!important;color:#fff!important}
 .bc-sheet-title{font-size:13px!important;font-weight:800!important;color:#f5d38c!important;margin-bottom:9px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
@@ -54,7 +54,7 @@ function render(){
  if(state.editingBrokerId){const editing=state.brokers.find(x=>String(x.id)===String(state.editingBrokerId));if(editing){renderEditPage(editing);return;}state.editingBrokerId='';}
  const q=state.search.trim(),suggestions=q&&!state.selectedLocation?locationSuggestions(q):[];
  const locations=[...new Set(state.brokers.flatMap(brokerLocations))].sort((a,b)=>a.localeCompare(b));
- const brokerSegment=b=>String(b.specialization||b.segment||b.category||b.propertyType||'').trim().toLowerCase();
+ const brokerSegment=b=>[b.specialization,b.segment,b.category,b.propertyType,b.businessType,b.type].filter(Boolean).join(' ').trim().toLowerCase();
  let rows=state.brokers.filter(b=>!state.selectedLocation||locationMatches(b,state.selectedLocation));
  if(state.selectedType!=='all')rows=rows.filter(b=>brokerSegment(b).includes(state.selectedType));
  if(q)rows=rows.filter(b=>[b.name,b.firm,b.location,b.areas].join(' ').toLowerCase().includes(q.toLowerCase()));
