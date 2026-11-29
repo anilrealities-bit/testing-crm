@@ -10976,14 +10976,16 @@ Owner Direct"></textarea>
       }).then(res => res.json()).then(data => {
         if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
         if (!data.ok) { showToast(data.error || 'Could not send OTP.', 'error'); return; }
+        if (data.adminEmailDispatch !== 'ACCEPTED_BY_BREVO') {
+          // A generic anti-enumeration response is not proof that an OTP was issued.
+          // Keep the identifier form visible; do not invite entry of a nonexistent OTP.
+          showToast(data.message || 'If the details match an active account, an OTP will be sent to the Admin mailbox.', 'info');
+          return;
+        }
         document.getElementById('forgotPassFormWrap').style.display = 'none';
         document.getElementById('forgotOtpWrap').style.display = 'block';
-        document.getElementById('forgotOtpMessage').textContent = data.message || 'Your request was received. Check the Admin mailbox only after confirming email delivery.';
-        if (data.adminEmailDispatch === 'ACCEPTED_BY_BREVO') {
-          showToast('Brevo accepted the email request; delivery is not confirmed yet.', 'info');
-        } else {
-          showToast(data.message || 'Request received. If the details match an active account, an OTP will be sent to Admin.', 'info');
-        }
+        document.getElementById('forgotOtpMessage').textContent = data.message || 'Brevo accepted the OTP email request for the Admin mailbox. Inbox delivery is not confirmed.';
+        showToast('Brevo accepted the email request; delivery is not confirmed yet.', 'info');
       }).catch(() => {
         if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
         showToast('Network error sending OTP. Please retry.', 'error');
