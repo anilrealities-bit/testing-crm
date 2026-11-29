@@ -12,6 +12,7 @@ const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const brevoEmailService = require('./brevo_email_service.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
+const bnrAiEngine = require('./bnr_ai_engine.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -2164,23 +2165,29 @@ verifyButton.addEventListener('click',async()=>{
 
           rawProperties.forEach((p, idx) => {
             try {
-              if (!p || typeof p !== 'object') {
+              if (!p || typeof p !== 'object' || Array.isArray(p)) {
                 failedList.push({ item: p, error: 'Invalid record format' });
                 return;
               }
 
-              const cardTitle = String(p.title || p.building || `Luxury Property Listing #${idx + 1}`).trim();
-              const cardBuilding = String(p.building || cardTitle).trim();
-              const cardCategory = String(p.category || 'RESIDENTIAL').toUpperCase().includes('COMM') ? 'COMMERCIAL' : 'RESIDENTIAL';
-              const cardTransType = String(p.transactionType || 'OUTRIGHT').toUpperCase().includes('LEASE') ? 'LEASE' : 'OUTRIGHT';
-              const cardLocation = String(p.location || 'Worli Sea Face').trim();
-              const cardArea = String(p.area || '3,200 sq.ft').trim();
-              const cardPrice = String(p.price || '₹ 20.0 Cr').trim();
-              const cardFurnishing = String(p.furnishing || 'Fully Furnished').trim();
-              const cardSource = String(p.source || 'Direct Owner').trim();
-              const cardOwnerName = String(p.ownerName || (cardSource === 'Direct Owner' ? 'Mandate Client' : 'Co-Broker Network')).trim();
-              const cardPhone = String(p.ownerPhone || '+91 98200 17925').trim();
-              const cardRemarks = String(p.remarks || 'Extracted via WhatsApp AI Bulk Scraper').trim();
+              const validation = bnrAiEngine.validatePropertyForSave(p);
+              if (!validation.valid) {
+                failedList.push({ item: p, error: 'Missing required fields: ' + validation.missingFields.join(', '), missingFields: validation.missingFields });
+                return;
+              }
+
+              const cardTitle = String(p.title || p.building || '').trim();
+              const cardBuilding = String(p.building || p.title || '').trim();
+              const cardCategory = String(p.category).toUpperCase().includes('COMM') ? 'COMMERCIAL' : 'RESIDENTIAL';
+              const cardTransType = String(p.transactionType).toUpperCase().includes('LEASE') ? 'LEASE' : 'OUTRIGHT';
+              const cardLocation = String(p.location).trim();
+              const cardArea = String(p.area).trim();
+              const cardPrice = String(p.price).trim();
+              const cardFurnishing = String(p.furnishing || '').trim();
+              const cardSource = String(p.source || '').trim();
+              const cardOwnerName = String(p.ownerName || '').trim();
+              const cardPhone = String(p.ownerPhone || p.phone || '').trim();
+              const cardRemarks = String(p.remarks || '').trim();
               const cardImages = Array.isArray(p.images) ? p.images : [];
 
               let prefix = 'BNR-RO-';
@@ -2189,7 +2196,6 @@ verifyButton.addEventListener('click',async()=>{
               else if (cardCategory === 'RESIDENTIAL' && cardTransType === 'LEASE') prefix = 'BNR-RL-';
 
               const newId = `${prefix}${String(Date.now() % 100000).padStart(3, '0')}_${idx + 1}`;
-
               const newPropRecord = {
                 id: newId,
                 title: cardTitle,
@@ -2201,21 +2207,21 @@ verifyButton.addEventListener('click',async()=>{
                 price: cardPrice,
                 status: 'Available',
                 furnishing: cardFurnishing,
-                floor: p.floor || '10th Floor',
-                carParks: p.carParks || '2 Covered',
+                floor: String(p.floor || '').trim(),
+                carParks: String(p.carParks || p.parking || '').trim(),
                 ownerName: cardOwnerName,
                 ownerPhone: cardPhone,
-                agentId: activeUser.agentId || 'BNR-ADM-001',
-                agentName: activeUser.agentName || 'Anil Patil',
-                agentRole: activeUser.role || 'Root Admin',
+                agentId: userSess.agentId,
+                agentName: userSess.user.name,
+                agentRole: userSess.role,
                 images: cardImages,
                 image: cardImages[0] || '',
                 remarks: cardRemarks,
                 createdAt: nowStr,
-                createdBy: activeUser.agentName || 'Anil Patil',
+                createdBy: userSess.user.name,
                 updatedAt: nowStr,
-                updatedBy: activeUser.agentName || 'Anil Patil',
-                activityHistory: [{ action: 'Bulk Imported via AI WhatsApp Extractor', user: activeUser.agentName || 'Anil Patil', time: nowStr }],
+                updatedBy: userSess.user.name,
+                activityHistory: [{ action: 'Bulk Imported via AI WhatsApp Extractor', user: userSess.user.name, time: nowStr }],
                 source: cardSource
               };
 
@@ -2235,7 +2241,7 @@ verifyButton.addEventListener('click',async()=>{
             totalExtracted: totalExtractedCount,
             totalSelected: rawProperties.length,
             savedCount: persistedProperties.length,
-            skippedDuplicatesCount: skippedDuplicates.length + duplicateRecords.length,
+            skippedDuplicatesCount: duplicateRecords.length,
             failedCount: failedList.length,
             savedProperties: persistedProperties,
             savedIds: persistedProperties.map(p => p.id),
