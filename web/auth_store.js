@@ -626,7 +626,8 @@ async function authenticateUserDurable(identifier, password) {
       user.mustChangePassword = false;
     }
   } else if (user.temporaryPasswordHash && verifyPassword(password, user.temporaryPasswordHash)) {
-    if (user.tempPasswordExpiresAt && Date.now() > Date.parse(user.tempPasswordExpiresAt)) {
+    const tempExpiryMs = /^\\d+$/.test(String(user.tempPasswordExpiresAt || '')) ? Number(user.tempPasswordExpiresAt) : Date.parse(user.tempPasswordExpiresAt || '');
+    if (user.tempPasswordExpiresAt && Number.isFinite(tempExpiryMs) && Date.now() > tempExpiryMs) {
       return { success: false, error: 'Temporary password has expired. Please submit a Forgot Password request to Admin.' };
     }
     matched = true;
@@ -770,6 +771,32 @@ async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
     employeeId: user.id
   });
   return { success: true, message: 'Password reset successful. You can now sign in with your new password.' };
+}
+
+
+async function setPasswordAfterVerifiedRecoveryDurable(userId, newPassword) {
+  if (!supabaseEmployeeStore.isConfigured()) {
+    const accounts = loadAccounts();
+    const admin = accounts.find(a => a.id === userId && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === ADMIN_EMAIL);
+    if (!admin) return { success: false, error: 'Root Admin account verification failed.' };
+    admin.passwordHash = hashPassword(newPassword);
+    admin.temporaryPasswordHash = null;
+    admin.tempPasswordExpiresAt = null;
+    admin.mustChangePassword = false;
+    admin.updatedAt = new Date().toISOString();
+    return saveAccounts(accounts) ? { success: true } : { success: false, error: 'Password could not be saved.' };
+  }
+  const admin = await supabaseEmployeeStore.findAccount(userId);
+  if (!admin || String(admin.role).toUpperCase() !== 'ADMIN' || admin.status !== 'ACTIVE' || String(admin.email).toLowerCase() !== ADMIN_EMAIL) {
+    return { success: false, error: 'Root Admin account verification failed.' };
+  }
+  await supabaseEmployeeStore.updateCredentials(admin.id, {
+    passwordHash: hashPassword(newPassword),
+    temporaryPasswordHash: null,
+    mustChangePassword: false,
+    tempPasswordExpiresAt: null
+  });
+  return { success: true };
 }
 
 async function listEmployeeAccountsDurable() {
