@@ -11452,6 +11452,8 @@ Owner Direct"></textarea>
       if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
+        // Always open the Settings landing menu first; never reopen the last subpage.
+        activeSettingsTab = '';
         renderSettingsView();
       } else if (tabId === 'leads') {
         renderFullLeadsView();
@@ -11469,7 +11471,7 @@ Owner Direct"></textarea>
     }
 
 
-    let activeSettingsTab = 'profile';
+    let activeSettingsTab = '';
     function switchSettingsTab(tab) {
       const allowed = ['profile','account','notifications','security','preferences','roles','reports','logout'];
       if (!allowed.includes(tab)) return;
