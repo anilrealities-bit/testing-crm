@@ -102,5 +102,8 @@ module.exports = {
   listEmployees,
   createEmployee,
   updateCredentials,
+  issuePasswordReset,
+  completePasswordReset,
+  cancelPasswordReset,
   rollbackEmployee
 };
