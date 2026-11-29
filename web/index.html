@@ -16838,7 +16838,7 @@ Contact: +91 98200 18559 Direct Owner`;
         let totalExtractedOriginalCount = 0;
 
         if (!rawExtractedList || rawExtractedList.length === 0) {
-          rawExtractedList = parseWhatsappMultiPropertyText(text);
+          throw new Error('Server extraction did not return any properties. Please retry; no fallback or sample property data was generated.');
         }
 
         totalExtractedOriginalCount = rawExtractedList.length;
@@ -17040,159 +17040,101 @@ Contact: +91 98200 18559 Direct Owner`;
 
     let totalExtractedOriginalCount = 0;
 
+    function buildExtractedPropertyPayload(idx) {
+      const p = extractedPropertiesStore[idx] || {};
+      const value = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : String(fallback || '').trim();
+      };
+      const title = value(`extTitle_${idx}`, p.title || p.building);
+      return {
+        ...p,
+        title,
+        building: value(`extTitle_${idx}`, p.building || title),
+        category: value(`extCategory_${idx}`, p.category),
+        transactionType: value(`extTransType_${idx}`, p.transactionType),
+        location: value(`extLocation_${idx}`, p.location),
+        area: value(`extArea_${idx}`, p.area),
+        price: value(`extPrice_${idx}`, p.price),
+        furnishing: value(`extFurnishing_${idx}`, p.furnishing),
+        source: value(`extSource_${idx}`, p.source),
+        ownerName: value(`extOwnerName_${idx}`, p.ownerName),
+        ownerPhone: value(`extPhone_${idx}`, p.ownerPhone || p.phone),
+        remarks: value(`extRemarks_${idx}`, p.remarks),
+        images: Array.isArray(p.images) ? p.images : []
+      };
+    }
+
+    function validateExtractedPropertyPayload(p) {
+      const required = ['title', 'location', 'area', 'price', 'category', 'transactionType'];
+      return required.filter(key => !String(p[key] == null ? '' : p[key]).trim());
+    }
+
     async function executeBulkSaveAllProperties() {
       if (!extractedPropertiesStore || extractedPropertiesStore.length === 0) {
         showToast('No extracted properties ready to save.', 'info');
         return;
       }
-
       const saveBtn = document.getElementById('btnBulkSaveAllProps');
       if (saveBtn) {
         saveBtn.disabled = true;
-        saveBtn.innerHTML = `⏳ Saving ${extractedPropertiesStore.length} Properties to Inventory...`;
+        saveBtn.innerHTML = '⏳ Validating and saving properties...';
         saveBtn.style.opacity = '0.7';
       }
 
-      const listToSave = extractedPropertiesStore.map((p, idx) => {
-        const cardTitle = document.getElementById(`extTitle_${idx}`)?.value.trim() || p.title || 'Luxury Property';
-        const cardBuilding = cardTitle;
-        const cardCategory = document.getElementById(`extCategory_${idx}`)?.value || p.category || 'RESIDENTIAL';
-        const cardTransType = document.getElementById(`extTransType_${idx}`)?.value || p.transactionType || 'OUTRIGHT';
-        const cardLocation = document.getElementById(`extLocation_${idx}`)?.value || p.location || 'Worli Sea Face';
-        const cardArea = document.getElementById(`extArea_${idx}`)?.value.trim() || p.area || '3,200 sq.ft';
-        const cardPrice = document.getElementById(`extPrice_${idx}`)?.value.trim() || p.price || '₹ 20.0 Cr';
-        const cardFurnishing = document.getElementById(`extFurnishing_${idx}`)?.value || p.furnishing || 'Fully Furnished';
-        const cardSource = document.getElementById(`extSource_${idx}`)?.value || p.source || 'Direct Owner';
-        const cardOwnerName = document.getElementById(`extOwnerName_${idx}`)?.value.trim() || p.ownerName || 'Mandate Client';
-        const cardPhone = document.getElementById(`extPhone_${idx}`)?.value.trim() || p.ownerPhone || '+91 98200 17925';
-        const cardRemarks = document.getElementById(`extRemarks_${idx}`)?.value.trim() || p.remarks || 'Extracted via WhatsApp AI';
-        const cardImages = (p.images && Array.isArray(p.images)) ? p.images : [];
-
-        return {
-          ...p,
-          title: cardTitle,
-          building: cardBuilding,
-          category: cardCategory,
-          transactionType: cardTransType,
-          location: cardLocation,
-          area: cardArea,
-          price: cardPrice,
-          furnishing: cardFurnishing,
-          source: cardSource,
-          ownerName: cardOwnerName,
-          ownerPhone: cardPhone,
-          remarks: cardRemarks,
-          images: cardImages
-        };
-      });
-
-      const activeUser = getActiveSession() || { agentName: 'Anil Patil', agentId: 'BNR-ADM-001', role: 'Root Admin' };
-      const nowStr = formatISTTimestamp(new Date());
-
-      let serverResult = null;
       try {
+        const listToSave = extractedPropertiesStore.map((_, idx) => buildExtractedPropertyPayload(idx));
+        const invalid = listToSave.map((property, index) => ({
+          index,
+          missingFields: validateExtractedPropertyPayload(property)
+        })).filter(item => item.missingFields.length);
+        if (invalid.length) {
+          const details = invalid.map(item => `#${item.index + 1}: ${item.missingFields.join(', ')}`).join(' | ');
+          showToast('Complete required fields before saving: ' + details, 'error');
+          return;
+        }
+
         const resp = await apiFetch('/api/ai/bulk-save-properties', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             properties: listToSave,
-            totalExtractedCount: totalExtractedOriginalCount || listToSave.length,
-            activeUser
+            totalExtractedCount: totalExtractedOriginalCount || listToSave.length
           })
         });
         const data = await resp.json();
-        if (data && data.ok) {
-          serverResult = data;
+        if (!resp.ok || !data || !data.ok) {
+          throw new Error((data && data.error) || 'Server rejected the inventory save.');
         }
-      } catch (e) {
-        console.warn("Server API bulk save notice, proceeding with client save:", e);
-      }
 
-      const savedRecords = [];
-      const skippedDuplicates = [];
-      const failedRecords = [];
-
-      listToSave.forEach((card) => {
-        try {
-          if (serverResult) {
-            const persistedRecord = (serverResult.savedProperties || []).find(record =>
-              record.title === card.title &&
-              record.building === card.building &&
-              record.location === card.location &&
-              record.area === card.area &&
-              record.price === card.price
-            );
-            if (persistedRecord) {
-              STAGING_PROPERTIES.unshift(persistedRecord);
-              savedRecords.push(persistedRecord);
-            }
-            return;
+        (data.savedProperties || []).forEach(record => {
+          if (!STAGING_PROPERTIES.some(existing => String(existing.id) === String(record.id))) {
+            STAGING_PROPERTIES.unshift(record);
           }
-          if (checkPropertyDuplicate(card)) {
-            skippedDuplicates.push(card);
-          }
-          let prefix = 'BNR-RO-';
-          if (card.category === 'COMMERCIAL' && card.transactionType === 'LEASE') prefix = 'BNR-CL-';
-          else if (card.category === 'COMMERCIAL' && card.transactionType === 'OUTRIGHT') prefix = 'BNR-CO-';
-          else if (card.category === 'RESIDENTIAL' && card.transactionType === 'LEASE') prefix = 'BNR-RL-';
+        });
+        persistAllData();
 
-          const newId = `${prefix}${String(STAGING_PROPERTIES.length + 1).padStart(3, '0')}`;
-          const newPropRecord = {
-            id: newId,
-            title: card.title,
-            building: card.building,
-            category: card.category,
-            transactionType: card.transactionType,
-            location: card.location,
-            area: card.area,
-            price: card.price,
-            status: 'Available',
-            furnishing: card.furnishing,
-            floor: card.floor || '10th Floor',
-            carParks: card.carParks || '2 Covered',
-            ownerName: card.ownerName,
-            ownerPhone: card.ownerPhone,
-            agentId: activeUser.agentId || 'BNR-ADM-001',
-            agentName: activeUser.agentName || 'Anil Patil',
-            agentRole: activeUser.role || 'Root Admin',
-            images: card.images || [],
-            image: (card.images && card.images[0]) ? card.images[0] : '',
-            remarks: card.remarks,
-            createdAt: nowStr,
-            createdBy: activeUser.agentName || 'Anil Patil',
-            updatedAt: nowStr,
-            updatedBy: activeUser.agentName || 'Anil Patil',
-            activityHistory: [{ action: 'Bulk Imported via AI WhatsApp Extractor', user: activeUser.agentName || 'Anil Patil', time: nowStr }],
-            source: card.source
-          };
+        document.getElementById('bulkSummaryExtracted').textContent = totalExtractedOriginalCount || listToSave.length;
+        document.getElementById('bulkSummarySelected').textContent = listToSave.length;
+        document.getElementById('bulkSummarySaved').textContent = data.savedCount || 0;
+        document.getElementById('bulkSummaryDuplicates').textContent = data.skippedDuplicatesCount || 0;
+        document.getElementById('bulkSummaryFailed').textContent = data.failedCount || 0;
+        document.getElementById('modalBulkSaveSummary')?.classList.add('active');
 
-          STAGING_PROPERTIES.unshift(newPropRecord);
-          savedRecords.push(newPropRecord);
-        } catch (errItem) {
-          failedRecords.push({ card, error: errItem.message });
+        if (data.failedCount) {
+          showToast('Some records were not saved. Check required fields and retry.', 'warning');
+        } else {
+          showToast(`Saved ${data.savedCount || 0} properties to server inventory.`, 'success');
         }
-      });
-
-      persistAllData();
-
-      const extractedCount = totalExtractedOriginalCount || listToSave.length;
-      const selectedCount = listToSave.length;
-      const savedCount = serverResult ? serverResult.savedCount : savedRecords.length;
-      const dupCount = serverResult ? serverResult.skippedDuplicatesCount : skippedDuplicates.length;
-      const failCount = serverResult ? serverResult.failedCount : failedRecords.length;
-
-      document.getElementById('bulkSummaryExtracted').textContent = extractedCount;
-      document.getElementById('bulkSummarySelected').textContent = selectedCount;
-      document.getElementById('bulkSummarySaved').textContent = savedCount;
-      document.getElementById('bulkSummaryDuplicates').textContent = dupCount;
-      document.getElementById('bulkSummaryFailed').textContent = failCount;
-
-      document.getElementById('modalBulkSaveSummary')?.classList.add('active');
-
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = `🚀 SAVE ALL PROPERTIES TO INVENTORY (${selectedCount})`;
-        saveBtn.style.opacity = '1';
+      } catch (error) {
+        console.error('Server inventory save failed:', error);
+        showToast('Server save failed. Nothing was saved locally. Please retry.', 'error');
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = `🚀 SAVE ALL PROPERTIES TO INVENTORY (${extractedPropertiesStore.length})`;
+          saveBtn.style.opacity = '1';
+        }
       }
     }
 
@@ -17205,77 +17147,41 @@ Contact: +91 98200 18559 Direct Owner`;
       showToast('🎉 Inventory updated with new bulk listings!', 'success');
     }
 
-    function saveSingleExtractedProperty(idx) {
+    async function saveSingleExtractedProperty(idx) {
       const p = extractedPropertiesStore[idx];
       if (!p) return;
+      const property = buildExtractedPropertyPayload(idx);
+      const missingFields = validateExtractedPropertyPayload(property);
+      if (missingFields.length) {
+        showToast('Complete required fields before saving: ' + missingFields.join(', '), 'error');
+        return;
+      }
 
-      const cardTitle = document.getElementById(`extTitle_${idx}`)?.value.trim() || p.title || 'Luxury Property';
-      const cardBuilding = cardTitle;
-      const cardCategory = document.getElementById(`extCategory_${idx}`)?.value || p.category || 'RESIDENTIAL';
-      const cardTransType = document.getElementById(`extTransType_${idx}`)?.value || p.transactionType || 'OUTRIGHT';
-      const cardLocation = document.getElementById(`extLocation_${idx}`)?.value || p.location || 'Worli Sea Face';
-      const cardArea = document.getElementById(`extArea_${idx}`)?.value.trim() || p.area || '3,200 sq.ft';
-      const cardPrice = document.getElementById(`extPrice_${idx}`)?.value.trim() || p.price || '₹ 20.0 Cr';
-      const cardFurnishing = document.getElementById(`extFurnishing_${idx}`)?.value || p.furnishing || 'Fully Furnished';
-      const cardSource = document.getElementById(`extSource_${idx}`)?.value || p.source || 'Direct Owner';
-      const cardOwnerName = document.getElementById(`extOwnerName_${idx}`)?.value.trim() || p.ownerName || 'Mandate Client';
-      const cardPhone = document.getElementById(`extPhone_${idx}`)?.value.trim() || p.ownerPhone || '+91 98200 17925';
-      const cardRemarks = document.getElementById(`extRemarks_${idx}`)?.value.trim() || p.remarks || 'Extracted via WhatsApp AI';
+      try {
+        const resp = await apiFetch('/api/ai/bulk-save-properties', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ properties: [property], totalExtractedCount: 1 })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data || !data.ok || !data.savedCount) {
+          throw new Error((data && data.failedProperties && data.failedProperties[0] && data.failedProperties[0].error) || (data && data.error) || 'Server did not save this property.');
+        }
 
-      const cardImages = (p.images && p.images.length > 0) ? p.images : [
-        cardSource === 'Broker' ? '/assets/aistudio/bnr_broker_property_card.jpeg' : '/assets/aistudio/bnr_direct_owner_card.jpeg'
-      ];
-
-      let prefix = 'BNR-RO-';
-      if (cardCategory === 'COMMERCIAL' && cardTransType === 'LEASE') prefix = 'BNR-CL-';
-      else if (cardCategory === 'COMMERCIAL' && cardTransType === 'OUTRIGHT') prefix = 'BNR-CO-';
-      else if (cardCategory === 'RESIDENTIAL' && cardTransType === 'LEASE') prefix = 'BNR-RL-';
-
-      const newId = `${prefix}${String(STAGING_PROPERTIES.length + 1).padStart(3, '0')}`;
-      const nowStr = formatISTTimestamp(new Date());
-      const activeUser = getActiveSession() || { agentName: 'Anil Patil', agentId: 'BNR-ADM-001', role: 'Root Admin' };
-
-      const newPropRecord = {
-        id: newId,
-        title: cardTitle,
-        building: cardBuilding,
-        category: cardCategory,
-        transactionType: cardTransType,
-        location: cardLocation,
-        area: cardArea,
-        price: cardPrice,
-        status: 'Available',
-        furnishing: cardFurnishing,
-        floor: p.floor || '10th Floor',
-        carParks: p.carParks || '2 Covered',
-        ownerName: cardOwnerName,
-        ownerPhone: cardPhone,
-        agentId: activeUser.agentId || 'BNR-ADM-001',
-        agentName: activeUser.agentName || 'Anil Patil',
-        agentRole: activeUser.role || 'Root Admin',
-        images: cardImages,
-        image: cardImages[0],
-        remarks: cardRemarks,
-        createdAt: nowStr,
-        createdBy: activeUser.agentName || 'Anil Patil',
-        updatedAt: nowStr,
-        updatedBy: activeUser.agentName || 'Anil Patil',
-        activityHistory: [{ action: 'Imported via AI WhatsApp Extractor', user: activeUser.agentName || 'Anil Patil', time: nowStr }],
-        source: cardSource
-      };
-
-      STAGING_PROPERTIES.unshift(newPropRecord);
-      extractedPropertiesStore.splice(idx, 1);
-
-      renderExtractedPropertiesWorkspace();
-
-      if (typeof updateInventoryCounts === 'function') updateInventoryCounts();
-      if (typeof renderInventoryModule === 'function') renderInventoryModule();
-
-      showToast(`✅ Saved "${cardTitle}" to Inventory! (ID: ${newId})`, 'success');
-
-      if (extractedPropertiesStore.length === 0) {
-        closeNewPropModal();
+        const saved = data.savedProperties[0];
+        if (!STAGING_PROPERTIES.some(existing => String(existing.id) === String(saved.id))) {
+          STAGING_PROPERTIES.unshift(saved);
+        }
+        persistAllData();
+        extractedPropertiesStore.splice(idx, 1);
+        renderExtractedPropertiesWorkspace();
+        if (typeof updateInventoryCounts === 'function') updateInventoryCounts();
+        if (typeof renderInventoryModule === 'function') renderInventoryModule();
+        showToast(`Saved "${saved.title}" to server inventory.`, 'success');
+        if (extractedPropertiesStore.length === 0) closeNewPropModal();
+      } catch (error) {
+        console.error('Single property server save failed:', error);
+        showToast('Server save failed. Property remains in the import workspace; retry later.', 'error');
       }
     }
 
@@ -17293,18 +17199,7 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     function saveAllExtractedProperties() {
-      if (!extractedPropertiesStore || extractedPropertiesStore.length === 0) {
-        showToast('No extracted properties ready to save.', 'info');
-        return;
-      }
-
-      const countToSave = extractedPropertiesStore.length;
-      while (extractedPropertiesStore.length > 0) {
-        saveSingleExtractedProperty(0);
-      }
-
-      showToast(`🎉 Successfully saved all ${countToSave} properties to CRM Inventory!`, 'success');
-      closeNewPropModal();
+      return executeBulkSaveAllProperties();
     }
 
     function removeExtractedCard(idx) {
