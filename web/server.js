@@ -2126,7 +2126,33 @@ verifyButton.addEventListener('click',async()=>{
           const payload = JSON.parse(body || '{}');
           const rawText = String(payload.rawMessage || payload.text || '').trim();
           
-          const properties = parseWhatsappMultiPropertyText(rawText);
+          const parsedListings = bnrAiEngine.parseWhatsAppListings(rawText);
+          const properties = parsedListings.map(listing => {
+            const fields = listing.fields || {};
+            return {
+              title: fields.title || '',
+              building: fields.title || '',
+              category: fields.category || '',
+              transactionType: fields.transactionType || '',
+              location: fields.location || '',
+              area: fields.area || '',
+              price: fields.price || '',
+              status: 'Available',
+              furnishing: fields.furnishing || '',
+              floor: fields.floor || '',
+              carParks: fields.parking || '',
+              source: fields.source || '',
+              ownerName: '',
+              ownerPhone: fields.phone || '',
+              remarks: '',
+              images: [],
+              missingFields: listing.missingFields || [],
+              needsReview: Boolean(listing.needsReview),
+              extractionConfidence: listing.confidence || 0,
+              rawChunk: listing.raw || '',
+              index: listing.index
+            };
+          });
 
           res.writeHead(200, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({
@@ -2134,7 +2160,7 @@ verifyButton.addEventListener('click',async()=>{
             count: properties.length,
             properties,
             extracted: properties[0] || {},
-            confidence: 0.98,
+            confidence: properties.length ? properties.reduce((sum, p) => sum + (p.extractionConfidence || 0), 0) / properties.length : 0,
             fieldsCount: properties.reduce((acc, p) => acc + Object.keys(p).length, 0)
           }));
         } catch (err) {
