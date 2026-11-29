@@ -1157,7 +1157,7 @@ verifyButton.addEventListener('click',async()=>{
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end(JSON.stringify({ok:false})); return; }
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 5000) req.destroy(); });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const otp = String(payload.otp || '').trim();
@@ -1179,10 +1179,13 @@ verifyButton.addEventListener('click',async()=>{
             res.writeHead(401, {'Content-Type':'application/json','Cache-Control':'no-store'});
             res.end(JSON.stringify({ok:false,message:'OTP is incorrect. Remaining attempts: ' + Math.max(0, 5-state.attempts)})); return;
           }
-          const accounts = authStore.loadAccounts();
-          const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
-          if (!admin) {
+          const saved = await authStore.setPasswordAfterVerifiedRecoveryDurable('BNR-ADM-001', newPassword);
+          if (!saved.success) {
             global.__bnrRootAdminRecovery = null;
+            res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
+            res.end(JSON.stringify({ok:false,message:'Root Admin password could not be saved. Existing credential remains unchanged.'})); return;
+          }
+          global.__bnrRootAdminRecovery = null;
             res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
             res.end(JSON.stringify({ok:false,message:'Root Admin account verification failed. No change made.'})); return;
           }
