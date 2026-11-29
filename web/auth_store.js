@@ -626,7 +626,7 @@ async function authenticateUserDurable(identifier, password) {
       user.mustChangePassword = false;
     }
   } else if (user.temporaryPasswordHash && verifyPassword(password, user.temporaryPasswordHash)) {
-    const tempExpiryMs = /^\\d+$/.test(String(user.tempPasswordExpiresAt || '')) ? Number(user.tempPasswordExpiresAt) : Date.parse(user.tempPasswordExpiresAt || '');
+    const tempExpiryMs = /^\d+$/.test(String(user.tempPasswordExpiresAt || '')) ? Number(user.tempPasswordExpiresAt) : Date.parse(user.tempPasswordExpiresAt || '');
     if (user.tempPasswordExpiresAt && Number.isFinite(tempExpiryMs) && Date.now() > tempExpiryMs) {
       return { success: false, error: 'Temporary password has expired. Please submit a Forgot Password request to Admin.' };
     }
@@ -741,7 +741,7 @@ async function cancelPasswordResetOtpDurable(userId) {
 async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
   if (!supabaseEmployeeStore.isConfigured()) return verifyPasswordResetOtp(identifier, otp, newPassword);
   if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
-  if (!/^\\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
+  if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
   const user = await supabaseEmployeeStore.findAccount(identifier);
   if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
