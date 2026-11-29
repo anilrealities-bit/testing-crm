@@ -1095,14 +1095,14 @@ verifyButton.addEventListener('click',async()=>{
 
     if (pathname === '/api/dev/root-admin-recovery/health' && req.method === 'GET') {
       if (process.env.RENDER_GIT_BRANCH !== 'DEVELOPMENT') { res.writeHead(404); res.end('Not found'); return; }
-      const accounts = await authStore.listEmployeeAccountsDurable();
-      const admin = accounts.find(a => a.id === 'BNR-ADM-001' && String(a.role).toUpperCase() === 'ADMIN' && a.status === 'ACTIVE' && String(a.email).toLowerCase() === 'admin@bombaynestrealities.com');
+      const admin = await authStore.getAccountDurable('BNR-ADM-001');
+      const adminVerified = !!(admin && String(admin.role).toUpperCase() === 'ADMIN' && admin.status === 'ACTIVE' && String(admin.email).toLowerCase() === 'admin@bombaynestrealities.com');
       const brevo = brevoEmailService.getStatus();
       res.writeHead(200, {'Content-Type':'application/json','Cache-Control':'no-store'});
       res.end(JSON.stringify({
         ok: true,
         environment: 'DEVELOPMENT',
-        adminAccountVerified: !!admin,
+        adminAccountVerified: adminVerified,
         adminPasswordHashPresent: !!(admin && admin.passwordHash),
         mailProviders: {
           brevoConfigured: !!brevo.configured,
@@ -1574,7 +1574,7 @@ verifyButton.addEventListener('click',async()=>{
             providerMessageId: dispatch.messageId || null
           }));
         } catch (err) {
-          if (issued?.user?.id) authStore.cancelPasswordResetOtp(issued.user.id);
+          if (issued?.user?.id) await authStore.cancelPasswordResetOtpDurable(issued.user.id);
           console.warn('Password reset OTP dispatch failed:', err.message);
           res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: 'Could not send the OTP to the Admin mailbox. No password was changed. Please retry later.' }));
