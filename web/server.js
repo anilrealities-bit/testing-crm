@@ -1186,22 +1186,6 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ok:false,message:'Root Admin password could not be saved. Existing credential remains unchanged.'})); return;
           }
           global.__bnrRootAdminRecovery = null;
-            res.writeHead(503, {'Content-Type':'application/json','Cache-Control':'no-store'});
-            res.end(JSON.stringify({ok:false,message:'Root Admin account verification failed. No change made.'})); return;
-          }
-          const old = {passwordHash:admin.passwordHash,temporaryPasswordHash:admin.temporaryPasswordHash,tempPasswordExpiresAt:admin.tempPasswordExpiresAt,mustChangePassword:admin.mustChangePassword,updatedAt:admin.updatedAt};
-          admin.passwordHash = authStore.hashPassword(newPassword);
-          admin.temporaryPasswordHash = null;
-          admin.tempPasswordExpiresAt = null;
-          admin.mustChangePassword = false;
-          admin.updatedAt = new Date().toISOString();
-          if (!authStore.saveAccounts(accounts)) {
-            Object.assign(admin, old);
-            global.__bnrRootAdminRecovery = null;
-            res.writeHead(500, {'Content-Type':'application/json','Cache-Control':'no-store'});
-            res.end(JSON.stringify({ok:false,message:'Password could not be saved. Existing credential remains unchanged.'})); return;
-          }
-          global.__bnrRootAdminRecovery = null;
           const confirmationEmail = {
             to: 'admin@bombaynestrealities.com',
             subject: '[Bombay Nest Realities] Root Admin Password Changed',
