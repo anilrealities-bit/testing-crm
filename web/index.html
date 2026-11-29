@@ -8014,7 +8014,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       <button class="mobile-nav-btn" id="mNavLeads" onclick="navigateTab('leads')"><span class="m-icon">♙</span><span>Leads</span></button>
       <button class="mobile-nav-btn" id="mNavProps" onclick="navigateTab('inventory')"><span class="m-icon">▥</span><span>Inventory</span></button>
       <button class="mobile-nav-btn" id="mNavBroker" onclick="navigateTab('brokerConnect')"><span class="m-icon">♧</span><span>Brokers</span></button>
-      <button class="mobile-nav-btn" id="mNavMore" onclick="toggleBnrMobileNav()"><span class="m-icon">▦</span><span>More</span></button>
+      <button class="mobile-nav-btn" id="mNavSettings" onclick="navigateTab('settings')"><span class="m-icon">⚙</span><span>Settings</span></button>
     </nav>
 
   </div>
@@ -11550,6 +11550,7 @@ Owner Direct"></textarea>
       if (tabId === 'leads') document.getElementById('mNavLeads')?.classList.add('active');
       if (tabId === 'inventory') document.getElementById('mNavProps')?.classList.add('active');
       if (tabId === 'brokerConnect') document.getElementById('mNavBroker')?.classList.add('active');
+      if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
         // Always open the Settings landing menu first; never reopen the last subpage.
