@@ -36,7 +36,7 @@ function buildEmployeeCredentialEmail(employee, temporaryPassword, createdAt = n
     'Regards,',
     SIGNATURE,
     LOCATION
-  ].join('\\n');
+  ].join('\n');
 
   const e = Object.fromEntries(Object.entries({
     name: employee.name, id: employee.id, phone: employee.phone, email: employee.email,
