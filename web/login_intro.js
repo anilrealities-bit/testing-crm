@@ -276,10 +276,11 @@
         margin: auto;
         pointer-events: none;
       }
-      /* Fill tall phone screens edge-to-edge while keeping the status-bar safe area clear */
+      /* Keep the complete original video visible on every screen size.
+         Contain prevents portrait phones from cropping the video edges. */
       @media (max-aspect-ratio: 1/1) {
         #bnrLoginIntroVideo {
-          object-fit: cover !important;
+          object-fit: contain !important;
           object-position: center center !important;
           transform: none !important;
         }
