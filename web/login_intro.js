@@ -230,8 +230,9 @@
         width: 100%;
         height: calc(100% + env(safe-area-inset-top, 0px));
         max-width: 100vw;
-        max-height: 100vh;
-        max-height: 100dvh;
+        max-height: none;
+        min-height: 100vh;
+        min-height: 100dvh;
         /* Full-bleed video canvas; controls retain their own safe-area offsets. */
         padding: 0;
         box-sizing: border-box;
@@ -280,10 +281,7 @@
         #bnrLoginIntroVideo {
           object-fit: cover !important;
           object-position: center center !important;
-          /* The uploaded portrait clip contains an empty navy strip at its top.
-             Zoom from the center to crop that baked-in padding without editing the asset. */
-          transform: scale(1.22);
-          transform-origin: center center;
+          transform: none !important;
         }
       }
       #bnrLoginIntroSkipBtn {
