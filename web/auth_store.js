@@ -127,12 +127,8 @@ function verifyPassword(plainText, storedHash) {
 }
 
 function generateTemporaryPassword() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-  let rand = '';
-  for (let i = 0; i < 6; i++) {
-    rand += chars.charAt(crypto.randomInt(0, chars.length));
-  }
-  return `BNR@${rand}#`;
+  // Exactly six cryptographically secure numeric digits (leading zero allowed).
+  return String(crypto.randomInt(0, 1000000)).padStart(6, '0');
 }
 
 function normalizePhone(rawPhone) {
