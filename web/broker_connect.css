@@ -640,3 +640,84 @@
 #viewBrokerConnect .bc-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:8px 2px 16px!important;margin:0 0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #viewBrokerConnect .bc-count-pill{border:0!important;border-left:1px solid rgba(225,190,112,.42)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 0 4px 10px!important}
 #viewBrokerConnect .bc-search-filter{display:none!important}
+
+
+/* BNR Broker Connect — restore compact, accurate horizontal phonebook cards */
+#viewBrokerConnect .bc-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:9px!important;width:100%!important;align-items:stretch!important;
+}
+#viewBrokerConnect .bc-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ width:100%!important;min-width:0!important;min-height:88px!important;height:auto!important;
+ box-sizing:border-box!important;margin:0!important;padding:9px 10px!important;
+ border:1px solid rgba(225,184,94,.55)!important;border-radius:16px!important;
+ background:linear-gradient(105deg,#0a1f3d 0%,#132f55 52%,#0a1d39 100%)!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#viewBrokerConnect .bc-card-main{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ flex:1 1 auto!important;min-width:0!important;gap:10px!important;
+}
+#viewBrokerConnect .bc-avatar-wrap{
+ display:flex!important;flex:0 0 54px!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ width:54px!important;min-width:54px!important;
+}
+#viewBrokerConnect .bc-avatar-frame{
+ display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+ min-width:48px!important;box-sizing:border-box!important;border:2px solid #e5b64f!important;
+ border-radius:0!important;background:#0a203d!important;padding:0!important;overflow:hidden!important;
+}
+#viewBrokerConnect .bc-avatar{
+ display:grid!important;place-items:center!important;width:100%!important;height:100%!important;
+ min-width:0!important;flex:initial!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;font-size:15px!important;line-height:1!important;
+}
+#viewBrokerConnect .bc-avatar img{width:100%!important;height:100%!important;object-fit:cover!important}
+#viewBrokerConnect .bc-kind{
+ display:block!important;min-width:0!important;width:auto!important;padding:2px 6px!important;
+ border-radius:8px!important;font-size:8px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+#viewBrokerConnect .bc-card-info{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;
+ padding:0 0 0 9px!important;border-left:2px solid #e8bd5d!important;
+}
+#viewBrokerConnect .bc-card h3{
+ margin:0 0 4px!important;font-size:13px!important;line-height:1.2!important;
+ font-weight:800!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#viewBrokerConnect .bc-firm{margin:0 0 3px!important;font-size:10px!important;line-height:1.2!important}
+#viewBrokerConnect .bc-meta{
+ display:flex!important;align-items:center!important;gap:4px!important;margin:0!important;
+ font-size:10px!important;line-height:1.25!important;color:#cbd8e8!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+#viewBrokerConnect .bc-card-actions{
+ display:flex!important;flex:0 0 94px!important;align-items:center!important;justify-content:center!important;
+ min-width:94px!important;width:94px!important;margin:0!important;padding:0 0 0 8px!important;
+ border:0!important;border-left:1px solid rgba(225,184,94,.22)!important;
+}
+#viewBrokerConnect .bc-contact-stack{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:center!important;gap:5px!important;width:100%!important;
+}
+#viewBrokerConnect .bc-card-actions a{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ width:100%!important;min-width:0!important;height:29px!important;min-height:29px!important;
+ box-sizing:border-box!important;padding:0 5px!important;border-radius:9px!important;
+ font-size:9px!important;line-height:1!important;white-space:nowrap!important;
+}
+#viewBrokerConnect .bc-contact-icon{width:15px!important;height:15px!important;flex:0 0 15px!important}
+#viewBrokerConnect .bc-no-contact{font-size:9px!important;overflow-wrap:anywhere!important}
+@media(max-width:390px){
+ #viewBrokerConnect .bc-card{min-height:82px!important;padding:8px!important;gap:7px!important}
+ #viewBrokerConnect .bc-avatar-wrap{flex-basis:49px!important;width:49px!important;min-width:49px!important}
+ #viewBrokerConnect .bc-avatar-frame{width:44px!important;height:44px!important;min-width:44px!important}
+ #viewBrokerConnect .bc-card-main{gap:7px!important}
+ #viewBrokerConnect .bc-card-info{padding-left:7px!important}
+ #viewBrokerConnect .bc-card-actions{flex-basis:84px!important;width:84px!important;min-width:84px!important;padding-left:6px!important}
+ #viewBrokerConnect .bc-card-actions a{height:27px!important;min-height:27px!important;font-size:8px!important}
+ #viewBrokerConnect .bc-contact-icon{width:14px!important;height:14px!important;flex-basis:14px!important}
+}
