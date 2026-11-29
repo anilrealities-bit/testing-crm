@@ -12,8 +12,12 @@ on:
       - "package.json"
       - ".github/workflows/bnr-ai-engine-tests.yml"
   pull_request:
+    branches:
+      - "master"
     paths:
       - "web/bnr_ai_engine.js"
+      - "web/server.js"
+      - "web/index.html"
       - "tests/bnr_ai_engine.test.js"
       - "package.json"
       - ".github/workflows/bnr-ai-engine-tests.yml"
