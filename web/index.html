@@ -6691,6 +6691,43 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
     }
+
+    /* BNR iPhone home layout — attached approved reference direction */
+    .bnr-dash-pipeline{padding:14px 16px!important}
+    .bnr-dash-pipeline-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .bnr-dash-pipeline-track .mini-stage-chip{border-radius:12px;padding:9px 5px;background:linear-gradient(145deg,#102b4b,#091a31);border:1px solid rgba(230,184,92,.48);color:#fff}
+    .bnr-dash-pipeline-track .mini-stage-name{font-size:10px;color:#f8e2b1;text-transform:none;letter-spacing:0}
+    .bnr-dash-pipeline-track .mini-stage-num{font-size:18px;color:#fff}
+    .bnr-dash-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 12px}
+    .bnr-dash-summary-card{min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:13px 12px;border:1px solid #d9a441;border-radius:17px;background:linear-gradient(145deg,#102b4b,#071a31);color:#fff;box-shadow:0 7px 20px rgba(0,0,0,.2)}
+    .bnr-dash-summary-card>span{font-size:25px;color:#f1cc7b}
+    .bnr-dash-summary-card div{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .bnr-dash-summary-card small{font-size:10px;color:#dbe5f2}
+    .bnr-dash-summary-card strong{font-size:19px;color:#fff}
+    .bnr-dash-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .bnr-dash-quick-grid button{min-width:0;min-height:68px;border:1px solid rgba(217,164,65,.75);border-radius:13px;background:linear-gradient(145deg,#102b4b,#071a31);color:#fff;font:700 11px 'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+    .bnr-dash-quick-grid button span{font-size:20px;color:#f1cc7b}
+    .bnr-dash-quick-actions{margin-bottom:8px!important}
+    .mobile-bottom-nav{background:linear-gradient(180deg,#0b2342,#041226)!important;border:1px solid rgba(217,164,65,.38)!important;border-radius:22px 22px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.35)!important;padding-top:5px}
+    .mobile-nav-btn{color:#e2e8f0!important;gap:4px}
+    .mobile-nav-btn .m-icon{font-size:23px!important;height:25px!important;color:inherit}
+    .mobile-nav-btn span:last-child{font-size:10px!important;font-weight:600!important}
+    .mobile-nav-btn.active{color:#f3c66a!important}
+    .mobile-nav-btn.active .m-icon{filter:drop-shadow(0 0 7px rgba(243,198,106,.45))}
+    @media(max-width:600px){
+      #viewDashboard .bnr-dash-hero{margin:0 8px;border-radius:0 0 20px 20px;padding:15px 13px 18px}
+      #viewDashboard .bnr-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 10px;gap:8px}
+      #viewDashboard .bnr-dash-kpi{min-height:82px}
+      #viewDashboard .bnr-dash-pipeline{margin-left:10px;margin-right:10px;padding:12px!important}
+      #viewDashboard .bnr-dash-pipeline-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      #viewDashboard .bnr-dash-summary-grid{margin:0 10px;gap:7px}
+      #viewDashboard .bnr-dash-summary-card{padding:10px 8px;gap:7px}
+      #viewDashboard .bnr-dash-summary-card strong{font-size:17px}
+      #viewDashboard .bnr-dash-panel:not(.bnr-dash-pipeline){margin-left:10px;margin-right:10px;padding:12px!important}
+      #viewDashboard .bnr-dash-quick-grid button{min-height:65px}
+      .mobile-bottom-nav{height:calc(62px + env(safe-area-inset-bottom,12px));padding-bottom:env(safe-area-inset-bottom,12px)}
+      #viewDashboard{padding-bottom:calc(88px + env(safe-area-inset-bottom,12px))!important}
+    }
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -6891,15 +6928,35 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         </section>
 
         <section class="bnr-dash-kpis" aria-label="Business overview">
-          <button class="bnr-dash-kpi" onclick="navigateTab('team')"><span>👥</span><strong id="bnrDashTeamCount">—</strong><small>Team Members</small></button>
+          <button class="bnr-dash-kpi" onclick="navigateTab('team')"><span>👥</span><strong id="bnrDashTeamCount">—</strong><small>Team</small></button>
           <button class="bnr-dash-kpi" onclick="navigateTab('inventory')"><span>🏢</span><strong id="bnrDashPropertyCount">—</strong><small>Properties</small></button>
           <button class="bnr-dash-kpi" onclick="navigateTab('leads'); filterLeadsView('ACTIVE');"><span>🎯</span><strong id="kpiActiveLeads">—</strong><small>Active Leads</small></button>
-          <button class="bnr-dash-kpi" onclick="navigateTab('leads'); filterLeadsView('NEGOTIATION');"><span>🤝</span><strong id="bnrDashNegotiationCount">—</strong><small>In Negotiation</small></button>
+          <button class="bnr-dash-kpi" onclick="navigateTab('leads'); filterLeadsView('NEGOTIATION');"><span>🤝</span><strong id="bnrDashNegotiationCount">—</strong><small>Deals in Negotiation</small></button>
+        </section>
+
+        <section class="bnr-dash-panel bnr-dash-pipeline">
+          <header class="bnr-dash-panel-head"><h2>⚑ Sales Pipeline</h2><button onclick="navigateTab('leads'); filterLeadsView('ALL');">View All <span>→</span></button></header>
+          <div class="bnr-dash-pipeline-track" id="pipelineMiniTrack"></div>
+        </section>
+
+        <section class="bnr-dash-summary-grid" aria-label="Sales summary">
+          <button class="bnr-dash-summary-card" onclick="navigateTab('leads'); filterLeadsView('ACTIVE');"><span>🤝</span><div><small>Active Deals / Leads</small><strong id="bnrDashActiveDealCount">—</strong></div></button>
+          <button class="bnr-dash-summary-card" onclick="navigateTab('leads'); filterLeadsView('NEGOTIATION');"><span>◎</span><div><small>In Negotiation</small><strong id="bnrDashBrokerageSummary">—</strong></div></button>
         </section>
 
         <section class="bnr-dash-panel">
           <header class="bnr-dash-panel-head"><h2>👥 Recent Leads</h2><button onclick="navigateTab('leads'); filterLeadsView('ALL');">View All <span>→</span></button></header>
           <div class="reference-recent-leads-list bnr-dash-recent-list" id="referenceRecentLeadsList"></div>
+        </section>
+
+        <section class="bnr-dash-panel bnr-dash-quick-actions">
+          <header class="bnr-dash-panel-head"><h2>⚡ Quick Actions</h2></header>
+          <div class="bnr-dash-quick-grid">
+            <button onclick="openNewLeadModal()"><span>＋</span>Add Lead</button>
+            <button onclick="navigateTab('inventory')"><span>＋</span>Add Property</button>
+            <button onclick="navigateTab('brokerConnect')"><span>🤝</span>Broker Connect</button>
+            <button onclick="navigateTab('attendance')"><span>▦</span>Follow-ups</button>
+          </div>
         </section>
 
         <div class="role-intelligence-container bnr-dash-intelligence" id="roleIntelligenceContainer"></div>
@@ -7888,31 +7945,12 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
     </main>
 
     <!-- MOBILE BOTTOM NAVIGATION -->
-    <nav class="mobile-bottom-nav">
-      <button class="mobile-nav-btn active" id="mNavDash" onclick="navigateTab('dashboard')">
-        <span class="m-icon">🏠</span>
-        <span>Home</span>
-      </button>
-      <button class="mobile-nav-btn" id="mNavLeads" onclick="navigateTab('leads')">
-        <span class="m-icon">🎯</span>
-        <span>Leads</span>
-      </button>
-      <button class="mobile-nav-btn" id="mNavProps" onclick="navigateTab('inventory')">
-        <span class="m-icon">🏛️</span>
-        <span>Inventory</span>
-      </button>
-      <button class="mobile-nav-btn" id="mNavTeam" onclick="navigateTab('team')">
-        <span class="m-icon">👥</span>
-        <span>Team</span>
-      </button>
-      <button class="mobile-nav-btn" id="mNavBroker" onclick="navigateTab('brokerConnect')">
-        <span class="m-icon"><img class="m-nav-contact-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"></span>
-        <span>Brokers</span>
-      </button>
-      <button class="mobile-nav-btn" id="mNavSettings" onclick="navigateTab('settings')">
-        <span class="m-icon">⚙️</span>
-        <span>Settings</span>
-      </button>
+    <nav class="mobile-bottom-nav" aria-label="Primary navigation">
+      <button class="mobile-nav-btn active" id="mNavDash" onclick="navigateTab('dashboard')"><span class="m-icon">⌂</span><span>Home</span></button>
+      <button class="mobile-nav-btn" id="mNavLeads" onclick="navigateTab('leads')"><span class="m-icon">♙</span><span>Leads</span></button>
+      <button class="mobile-nav-btn" id="mNavProps" onclick="navigateTab('inventory')"><span class="m-icon">▥</span><span>Inventory</span></button>
+      <button class="mobile-nav-btn" id="mNavBroker" onclick="navigateTab('brokerConnect')"><span class="m-icon">♧</span><span>Brokers</span></button>
+      <button class="mobile-nav-btn" id="mNavMore" onclick="toggleBnrMobileNav()"><span class="m-icon">▦</span><span>More</span></button>
     </nav>
 
   </div>
@@ -11447,9 +11485,7 @@ Owner Direct"></textarea>
       if (tabId === 'dashboard') document.getElementById('mNavDash')?.classList.add('active');
       if (tabId === 'leads') document.getElementById('mNavLeads')?.classList.add('active');
       if (tabId === 'inventory') document.getElementById('mNavProps')?.classList.add('active');
-      if (tabId === 'team') document.getElementById('mNavTeam')?.classList.add('active');
       if (tabId === 'brokerConnect') document.getElementById('mNavBroker')?.classList.add('active');
-      if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
         // Always open the Settings landing menu first; never reopen the last subpage.
