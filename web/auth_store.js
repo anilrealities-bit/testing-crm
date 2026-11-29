@@ -590,18 +590,215 @@ function getAdminEmailInbox(adminRole) {
   return { success: true, emails: [] };
 }
 
+
+// Durable Supabase-backed employee authentication. JSON stores remain a compatibility
+// fallback only when the Supabase service configuration is absent (e.g. local tests).
+const supabaseEmployeeStore = require('./supabase_employee_store.js');
+
+async function authenticateUserDurable(identifier, password) {
+  if (!supabaseEmployeeStore.isConfigured()) return authenticateUser(identifier, password);
+  if (!identifier || !password) return { success: false, error: 'Identifier and password are required.' };
+  const user = await supabaseEmployeeStore.findAccount(identifier);
+  if (!user || user.status !== 'ACTIVE') {
+    return { success: false, error: user ? 'Account is inactive.' : 'Invalid Credentials. User ID, Email, or Mobile Number not recognized.', suspended: Boolean(user) };
+  }
+
+  let matched = false;
+  let isTemp = false;
+  const previous = {
+    passwordHash: user.passwordHash,
+    temporaryPasswordHash: user.temporaryPasswordHash,
+    mustChangePassword: user.mustChangePassword,
+    tempPasswordExpiresAt: user.tempPasswordExpiresAt
+  };
+
+  if (user.passwordHash && verifyPassword(password, user.passwordHash)) {
+    matched = true;
+    const nextPasswordHash = String(user.passwordHash).startsWith('$2') ? user.passwordHash : hashPassword(password);
+    const staleFirstLogin = user.mustChangePassword || Boolean(user.temporaryPasswordHash) || Boolean(user.tempPasswordExpiresAt);
+    if (staleFirstLogin || nextPasswordHash !== user.passwordHash) {
+      await supabaseEmployeeStore.updateCredentials(user.id, {
+        passwordHash: nextPasswordHash,
+        temporaryPasswordHash: null,
+        mustChangePassword: false,
+        tempPasswordExpiresAt: null
+      });
+      user.mustChangePassword = false;
+    }
+  } else if (user.temporaryPasswordHash && verifyPassword(password, user.temporaryPasswordHash)) {
+    if (user.tempPasswordExpiresAt && Date.now() > Date.parse(user.tempPasswordExpiresAt)) {
+      return { success: false, error: 'Temporary password has expired. Please submit a Forgot Password request to Admin.' };
+    }
+    matched = true;
+    isTemp = true;
+  }
+
+  if (!matched) return { success: false, error: 'Invalid password. Please verify and try again.' };
+  return {
+    success: true,
+    user: {
+      id: user.id,
+      name: user.name,
+      role: user.role,
+      email: user.email,
+      phone: user.phone,
+      avatar: user.avatar || user.name.slice(0, 2).toUpperCase(),
+      mustChangePassword: user.mustChangePassword || isTemp
+    }
+  };
+}
+
+async function createEmployeeAccountDurable(adminRole, { name, role, email, phone }) {
+  if (!supabaseEmployeeStore.isConfigured()) return createEmployeeAccount(adminRole, { name, role, email, phone });
+  if (adminRole !== 'admin' && adminRole !== 'ADMIN') return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
+  if (!name || !name.trim()) return { success: false, error: 'Employee Full Name is required.' };
+  if (!['MANAGER', 'SALES_AGENT'].includes(role)) return { success: false, error: 'Role must be either Manager or Associate (SALES_AGENT).' };
+  if (!email || !email.includes('@')) return { success: false, error: 'Valid registered email address is required.' };
+  if (!phone || normalizePhone(phone).length < 10) return { success: false, error: 'Valid registered mobile number is required.' };
+
+  const employees = await supabaseEmployeeStore.listEmployees();
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanPhone = normalizePhone(phone);
+  const duplicateEmail = employees.find(a => String(a.email || '').toLowerCase() === cleanEmail);
+  if (duplicateEmail) return { success: false, error: `An employee with email ${cleanEmail} already exists (ID: ${duplicateEmail.id}).` };
+  const duplicatePhone = employees.find(a => normalizePhone(a.phone).slice(-10) === cleanPhone.slice(-10));
+  if (duplicatePhone) return { success: false, error: `An employee with mobile ${phone} already exists (ID: ${duplicatePhone.id}).` };
+
+  const prefix = role === 'MANAGER' ? 'BNR-MGR-' : 'BNR-AGT-';
+  const numbers = employees.filter(a => String(a.id || '').startsWith(prefix))
+    .map(a => parseInt(String(a.id).slice(prefix.length), 10)).filter(Number.isFinite);
+  const nextId = prefix + String(Math.max(role === 'MANAGER' ? 2 : 101, ...numbers) + 1).padStart(3, '0');
+  const temporaryPassword = generateTemporaryPassword();
+  const expiresAt = Date.now() + 72 * 60 * 60 * 1000;
+  const createdAt = new Date().toISOString();
+  const employee = {
+    id: nextId, name: name.trim(), role, email: cleanEmail, phone: phone.trim(),
+    status: 'ACTIVE', avatar: name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+    createdAt, createdBy: 'BNR-ADM-001'
+  };
+  await supabaseEmployeeStore.createEmployee(employee, {
+    passwordHash: null,
+    temporaryPasswordHash: hashPassword(temporaryPassword),
+    mustChangePassword: true,
+    tempPasswordExpiresAt: String(expiresAt)
+  });
+  return {
+    success: true,
+    employee: { id: employee.id, name: employee.name, role: employee.role, email: employee.email, phone: employee.phone, avatar: employee.avatar },
+    temporaryPassword,
+    expiresAt,
+    emailNotification: {
+      sentTo: ADMIN_EMAIL,
+      status: 'QUEUED_IN_CRM_ADMIN_INBOX',
+      subject: `[Bombay Nest Realities] New Employee Credentials: ${employee.name} (${employee.id})`
+    }
+  };
+}
+
+async function rollbackNewEmployeeAccountDurable(employeeId, employeeEmail) {
+  if (!supabaseEmployeeStore.isConfigured()) return rollbackNewEmployeeAccount(employeeId, employeeEmail);
+  const success = await supabaseEmployeeStore.rollbackEmployee(employeeId, employeeEmail);
+  return success ? { success: true } : { success: false, error: 'New employee record could not be safely identified for rollback.' };
+}
+
+async function changePasswordDurable(userId, currentPassword, newPassword) {
+  if (!supabaseEmployeeStore.isConfigured()) return changePassword(userId, currentPassword, newPassword);
+  if (!userId || !currentPassword || !newPassword) return { success: false, error: 'User ID, current password, and new password are required.' };
+  if (String(newPassword).length < 6) return { success: false, error: 'Permanent password must be at least 6 characters long.' };
+  const user = await supabaseEmployeeStore.findAccount(userId);
+  if (!user) return { success: false, error: 'User not found.' };
+  const validCurrent = (user.temporaryPasswordHash && verifyPassword(currentPassword, user.temporaryPasswordHash)) ||
+    (user.passwordHash && verifyPassword(currentPassword, user.passwordHash));
+  if (!validCurrent) return { success: false, error: 'Current password does not match records.' };
+  await supabaseEmployeeStore.updateCredentials(user.id, {
+    passwordHash: hashPassword(newPassword),
+    temporaryPasswordHash: null,
+    mustChangePassword: false,
+    tempPasswordExpiresAt: null
+  });
+  return { success: true, message: 'Permanent password updated successfully. You can now use your permanent password for all future logins.' };
+}
+
+async function issuePasswordResetOtpDurable(identifier) {
+  if (!supabaseEmployeeStore.isConfigured()) return issuePasswordResetOtp(identifier);
+  if (!identifier || !String(identifier).trim()) return { success: false, error: 'Enter your registered User ID, email, or mobile number.' };
+  const user = await supabaseEmployeeStore.findAccount(identifier);
+  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'No active account matches those details.' };
+  const otp = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+  passwordResetOtps.set(user.id, {
+    otpHash: crypto.createHash('sha256').update(otp).digest('hex'),
+    expiresAt: Date.now() + 10 * 60 * 1000,
+    attempts: 0,
+    issuedAt: Date.now()
+  });
+  return { success: true, user: { id: user.id, name: user.name, role: user.role }, otp, message: 'A 6-digit verification code has been sent to the Admin mailbox.' };
+}
+
+async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
+  if (!supabaseEmployeeStore.isConfigured()) return verifyPasswordResetOtp(identifier, otp, newPassword);
+  if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
+  if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
+  if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
+  const user = await supabaseEmployeeStore.findAccount(identifier);
+  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
+  const record = passwordResetOtps.get(user.id);
+  if (!record) return { success: false, error: 'No active OTP found. Request a new code.' };
+  if (Date.now() > record.expiresAt) {
+    passwordResetOtps.delete(user.id);
+    return { success: false, error: 'OTP expired. Request a new code.' };
+  }
+  record.attempts += 1;
+  if (record.attempts > 5) {
+    passwordResetOtps.delete(user.id);
+    return { success: false, error: 'Too many incorrect attempts. Request a new OTP.' };
+  }
+  const suppliedHash = crypto.createHash('sha256').update(String(otp)).digest('hex');
+  if (!crypto.timingSafeEqual(Buffer.from(record.otpHash, 'hex'), Buffer.from(suppliedHash, 'hex'))) {
+    return { success: false, error: 'Incorrect OTP. Please check the Admin mailbox and try again.' };
+  }
+  await supabaseEmployeeStore.updateCredentials(user.id, {
+    passwordHash: hashPassword(newPassword),
+    temporaryPasswordHash: null,
+    mustChangePassword: false,
+    tempPasswordExpiresAt: null
+  });
+  passwordResetOtps.delete(user.id);
+  recordAdminEmailNotification({
+    type: 'PASSWORD_RESET_COMPLETED',
+    subject: `[Security Notice] Password Reset Completed for ${user.name} (${user.id})`,
+    body: `Password reset was completed for ${user.name} (${user.id}). No password or OTP is stored in this notification.`,
+    employeeId: user.id
+  });
+  return { success: true, message: 'Password reset successful. You can now sign in with your new password.' };
+}
+
+async function listEmployeeAccountsDurable() {
+  if (!supabaseEmployeeStore.isConfigured()) return loadAccounts().map(a => ({
+    id: a.id, name: a.name, role: a.role, email: a.email, phone: a.phone,
+    status: a.status, avatar: a.avatar, mustChangePassword: a.mustChangePassword, createdAt: a.createdAt
+  }));
+  return supabaseEmployeeStore.listEmployees();
+}
+
 module.exports = {
   ADMIN_EMAIL,
   hashPassword,
   loadAccounts,
   saveAccounts,
   authenticateUser,
+  authenticateUserDurable,
   createEmployeeAccount,
+  createEmployeeAccountDurable,
   rollbackNewEmployeeAccount,
+  rollbackNewEmployeeAccountDurable,
   changePassword,
+  changePasswordDurable,
   issuePasswordResetOtp,
+  issuePasswordResetOtpDurable,
   cancelPasswordResetOtp,
   verifyPasswordResetOtp,
+  verifyPasswordResetOtpDurable,
+  listEmployeeAccountsDurable,
   requestPasswordReset,
   reviewResetRequest,
   getPendingResetRequests,
