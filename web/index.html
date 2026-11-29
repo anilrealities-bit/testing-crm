@@ -10978,8 +10978,12 @@ Owner Direct"></textarea>
         if (!data.ok) { showToast(data.error || 'Could not send OTP.', 'error'); return; }
         document.getElementById('forgotPassFormWrap').style.display = 'none';
         document.getElementById('forgotOtpWrap').style.display = 'block';
-        document.getElementById('forgotOtpMessage').textContent = data.message || 'OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.';
-        showToast('6-digit OTP sent to Admin mailbox.', 'success');
+        document.getElementById('forgotOtpMessage').textContent = data.message || 'Your request was received. Check the Admin mailbox only after confirming email delivery.';
+        if (data.adminEmailDispatch === 'ACCEPTED_BY_BREVO') {
+          showToast('Brevo accepted the email request; delivery is not confirmed yet.', 'info');
+        } else {
+          showToast(data.message || 'Request received. If the details match an active account, an OTP will be sent to Admin.', 'info');
+        }
       }).catch(() => {
         if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
         showToast('Network error sending OTP. Please retry.', 'error');
