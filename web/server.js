@@ -11,6 +11,7 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const brevoEmailService = require('./brevo_email_service.js');
+const employeeCredentialEmail = require('./employee_credential_email.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
@@ -1442,14 +1443,18 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
-          // Preserve the established workflow: temporary password goes to Admin only.
-          await brevoEmailService.sendEmail({
+          // Preserve the established workflow: credentials are sent to the Admin mailbox only.
+          const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
+            result.employee, result.temporaryPassword, new Date()
+          );
+          const dispatch = await brevoEmailService.sendEmail({
             to: authStore.ADMIN_EMAIL,
-            subject: `[Bombay Nest Realities] New Employee Credentials: ${result.employee.name} (${result.employee.id})`,
-            text: `A new employee account has been created for Bombay Nest Realities CRM.\\n\\nEmployee Name: ${result.employee.name}\\nEmployee ID: ${result.employee.id}\\nRole: ${result.employee.role === 'MANAGER' ? 'Branch Manager' : 'Luxury Sales Associate'}\\nRegistered Email: ${result.employee.email}\\nMobile: ${result.employee.phone}\\nTemporary Password: ${result.temporaryPassword}\\nValidity: 72 hours. The employee must set a permanent password on first login.\\n\\nPlease securely share the temporary password with the employee.`
+            subject: credentialEmail.subject,
+            text: credentialEmail.text,
+            html: credentialEmail.html
           });
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO' }, message: 'Employee created; temporary credentials accepted by the Admin email provider.' }));
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' }, message: 'Employee created; temporary credentials accepted by Brevo for the Admin mailbox.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
             const rollback = authStore.rollbackNewEmployeeAccount(result.employee.id, result.employee.email);
