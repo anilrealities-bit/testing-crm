@@ -8,7 +8,6 @@ const admin=()=>['ADMIN','ROOT_ADMIN','ROOT ADMIN'].includes(state.role);
 const edit=()=>admin()||(state.role==='MANAGER'&&state.managerCanEdit)||(state.role==='ASSOCIATE'&&state.associateCanEdit);
 const digits=v=>String(v||'').replace(/\D/g,'');
 const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
-async 
 /* Broker Connect mobile polish: compact phonebook cards and clear controls */
 (function(){const id='bnr-broker-connect-polish';if(document.getElementById(id))return;const st=document.createElement('style');st.id=id;st.textContent=`
 #viewBrokerConnect .bc-search-line{margin:12px 0 10px!important}
