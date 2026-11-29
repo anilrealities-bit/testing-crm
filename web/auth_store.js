@@ -827,6 +827,8 @@ module.exports = {
   verifyPasswordResetOtp,
   verifyPasswordResetOtpDurable,
   listEmployeeAccountsDurable,
+  getAccountDurable,
+  setPasswordAfterVerifiedRecoveryDurable,
   requestPasswordReset,
   reviewResetRequest,
   getPendingResetRequests,
