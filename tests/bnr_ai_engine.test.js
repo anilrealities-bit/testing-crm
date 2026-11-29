@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const {
   parseWhatsAppListing,
   parseWhatsAppListings,
+  validatePropertyForSave,
   matchProperties,
   summarizeStaffActivity,
   buildAdminOverview
@@ -80,4 +81,32 @@ test('property matching compares lakh and crore budgets on the same scale', () =
   ]);
   assert.equal(results.length, 1);
   assert.equal(results[0].property.id, 'within');
+});
+
+
+test('save validation blocks incomplete imports without inventing missing fields', () => {
+  const result = validatePropertyForSave({
+    title: 'Office in BKC',
+    location: 'BKC',
+    area: '2,000 sq.ft',
+    price: '₹ 4 lakh',
+    category: 'COMMERCIAL'
+  });
+  assert.equal(result.valid, false);
+  assert.deepEqual(result.missingFields, ['transactionType']);
+});
+
+test('save validation accepts complete property details and leaves optional owner fields optional', () => {
+  const result = validatePropertyForSave({
+    title: 'Office in BKC',
+    location: 'BKC',
+    area: '2,000 sq.ft',
+    price: '₹ 4 lakh',
+    category: 'COMMERCIAL',
+    transactionType: 'LEASE',
+    ownerName: '',
+    ownerPhone: ''
+  });
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.missingFields, []);
 });
