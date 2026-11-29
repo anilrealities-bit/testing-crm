@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  const VIDEO_SRC = '/assets/aistudio/WhatsApp_Video_2026-11-06_at_5.40.32_AM_16f5256c.mp4';
+  const VIDEO_SRC = '/bnr_intro_clean_with_original_audio.mov';
   const AUDIO_SRC = '/assets/aistudio/WhatsApp_Audio_2026-11-06_at_6.32.34_AM_dba55254.mpeg';
   const INTRO_DURATION_MS = 8000;
 
