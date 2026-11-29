@@ -6819,6 +6819,24 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
   .top-app-bar .header-action-cluster .btn-header-icon{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
   .top-app-bar .badge-notif-count{top:0!important;right:0!important}
 }
+
+/* Option 3 — elegant floating welcome tag; remove South Mumbai tagline */
+@media(max-width:640px){
+  #viewDashboard .bnr-dash-hero{padding:16px 14px 18px!important;min-height:0!important}
+  #viewDashboard .bnr-dash-brand{min-height:52px!important}
+  #viewDashboard .bnr-dash-welcome.bnr-welcome-option3{display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:flex-end!important;gap:10px!important;margin-top:14px!important;min-height:0!important;padding:0 2px 2px!important}
+  #viewDashboard .bnr-welcome-float{position:relative!important;align-self:flex-end!important;width:auto!important;max-width:88%!important;padding:10px 16px 11px 18px!important;margin:0!important;background:linear-gradient(105deg,rgba(7,24,48,.10),rgba(13,35,64,.48))!important;border:0!important;border-right:5px solid rgba(230,184,92,.9)!important;border-radius:14px 4px 14px 14px!important;box-shadow:0 8px 22px rgba(0,0,0,.16)!important;transform:skewX(-3deg)!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+  #viewDashboard .bnr-welcome-float h1{font-size:clamp(18px,5.1vw,25px)!important;line-height:1.2!important;margin:0!important;transform:skewX(3deg)!important;text-shadow:0 2px 8px rgba(0,0,0,.65)!important;color:#fff!important}
+  #viewDashboard .bnr-welcome-float h1 span:first-child{color:#fff!important}
+  #viewDashboard .bnr-welcome-float h1 span:last-child{color:#f1cc7b!important}
+  #viewDashboard .bnr-dash-date{align-self:flex-end!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:wrap!important;text-align:right!important;white-space:normal!important;font-size:10px!important;padding:5px 10px!important;border:1px solid rgba(230,184,92,.45)!important;border-radius:18px!important;background:rgba(4,17,36,.18)!important;color:#fff!important}
+  #viewDashboard .bnr-dash-date small{display:inline!important;margin:0!important;font-size:10px!important;color:rgba(255,255,255,.82)!important}
+}
+@media(min-width:641px){
+  #viewDashboard .bnr-welcome-option3{align-items:flex-end!important}
+  #viewDashboard .bnr-welcome-float{padding:10px 16px;border-right:5px solid rgba(230,184,92,.9);background:linear-gradient(105deg,rgba(7,24,48,.08),rgba(13,35,64,.4));border-radius:14px 4px 14px 14px;transform:skewX(-3deg)}
+  #viewDashboard .bnr-welcome-float h1{transform:skewX(3deg)}
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -6999,8 +7017,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <div><div class="bnr-dash-brand-name">Bombay Nest Realities</div><div class="bnr-dash-brand-sub">CRM</div></div>
             <div class="bnr-dash-actions"><button class="bnr-dash-bell" onclick="openNotificationsOrPriorityActivities()" aria-label="Notifications">🔔<span id="bnrDashNotifCount">3</span></button><button class="bnr-dash-profile" onclick="navigateTab('settings')" aria-label="Profile">AP</button></div>
           </div>
-          <div class="bnr-dash-welcome">
-            <div><h1><span id="bnrDashGreeting">Good Morning</span>, <span id="bnrDashUserName">Welcome</span></h1><p>Your South Mumbai business at a glance</p></div>
+          <div class="bnr-dash-welcome bnr-welcome-option3">
+            <div class="bnr-welcome-float"><h1><span id="bnrDashGreeting">Good Morning</span>, <span id="bnrDashUserName">Welcome</span></h1></div>
             <div class="bnr-dash-date"><span>📅</span><span id="bnrDashDate"></span><small>📍 Mumbai, Maharashtra</small></div>
           </div>
         </section>
