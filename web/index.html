@@ -6805,6 +6805,20 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
   .top-app-bar .header-action-cluster .btn-header-icon{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
   .top-app-bar .badge-notif-count{top:2px!important;right:1px!important}
 }
+
+/* Compact BNR header: keep the original crest, remove wordmark box, prevent status-bar overlap */
+@media(max-width:640px){
+  .top-app-bar{box-sizing:border-box!important;position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:10px!important;padding:48px 14px 12px!important;min-height:122px!important;height:auto!important;overflow:visible!important}
+  .top-app-bar .header-brand-col{display:flex!important;align-items:center!important;flex:1 1 auto!important;width:auto!important;max-width:calc(100% - 58px)!important;min-width:0!important;gap:10px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important}
+  .top-app-bar .reference-logo-wrap{flex:0 0 48px!important;width:48px!important;height:48px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .top-app-bar .reference-header-logo{display:block!important;width:46px!important;height:46px!important;object-fit:contain!important;border-radius:50%!important}
+  .top-app-bar .header-brand-info{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;max-width:100%!important;gap:2px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .top-app-bar .header-brand-title{font-family:'Cinzel',serif!important;font-size:clamp(13px,3.8vw,17px)!important;font-weight:900!important;line-height:1.12!important;letter-spacing:.45px!important;color:#fff!important;text-shadow:0 1px 0 #d8dce4,0 2px 0 #8b929e,0 3px 2px rgba(0,0,0,.9),0 0 8px rgba(217,164,65,.35)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .top-app-bar .header-brand-sub-title{font-family:'Cinzel',serif!important;font-size:clamp(16px,4.5vw,20px)!important;font-weight:900!important;line-height:1.08!important;letter-spacing:1.6px!important;color:#e6b84f!important;text-shadow:0 1px 0 #fff0c2,0 2px 0 #a76e16,0 3px 2px rgba(0,0,0,.95),0 0 9px rgba(230,184,79,.3)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .top-app-bar .header-action-cluster{flex:0 0 44px!important;width:44px!important;min-width:44px!important;margin:0 0 2px auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:2!important}
+  .top-app-bar .header-action-cluster .btn-header-icon{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .top-app-bar .badge-notif-count{top:0!important;right:0!important}
+}
 </style>
 
   <div id="loginScreen" style="display: none;">
