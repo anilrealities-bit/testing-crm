@@ -6693,6 +6693,55 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         padding-bottom: env(safe-area-inset-bottom, 0px);
       }
     }
+
+    /* Settings page cleanup — remove redundant outer containers only. */
+    #viewSettings > .view-header-row {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 0 12px !important;
+      min-height: 0 !important;
+      gap: 10px !important;
+    }
+    #viewSettings > .view-header-row .btn-back-nav {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    #viewSettings > .view-header-row .view-title-main {
+      flex: 1 1 180px;
+      min-width: 0;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    #viewSettings .bnr-settings-tabs {
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      margin: 0 0 14px !important;
+      gap: 9px !important;
+    }
+    @media (max-width: 600px) {
+      #viewSettings > .view-header-row {
+        align-items: center !important;
+        margin-bottom: 10px !important;
+      }
+      #viewSettings > .view-header-row .view-title-main {
+        font-size: clamp(21px, 5.6vw, 26px) !important;
+      }
+      #viewSettings .bnr-settings-tabs {
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
