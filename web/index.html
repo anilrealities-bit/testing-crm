@@ -6995,7 +6995,19 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
     }
     
     
-    </style>
+    
+    /* BNR dashboard-only sticky hero safe-area fix; keep tab navigation and shared header untouched */
+    @media (max-width: 600px) {
+      #viewDashboard .bnr-dash-hero {
+        position: sticky;
+        top: 0;
+        z-index: 1200;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px));
+        box-sizing: border-box;
+      }
+    }
+
+</style>
 
   <div id="loginScreen" style="display: none;">
     <div class="login-container">
