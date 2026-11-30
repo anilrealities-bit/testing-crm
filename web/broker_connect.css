@@ -640,3 +640,25 @@
 #viewBrokerConnect .bc-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:8px 2px 16px!important;margin:0 0 10px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #viewBrokerConnect .bc-count-pill{border:0!important;border-left:1px solid rgba(225,190,112,.42)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:4px 0 4px 10px!important}
 #viewBrokerConnect .bc-search-filter{display:none!important}
+
+
+/* Broker Connect — centered one-tap contact popup; existing broker cards remain unchanged */
+.bc-connect-backdrop{position:fixed!important;inset:0!important;z-index:100050!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:22px!important;box-sizing:border-box!important;background:rgba(2,9,22,.72)!important;-webkit-backdrop-filter:blur(12px) saturate(125%)!important;backdrop-filter:blur(12px) saturate(125%)!important;animation:bcConnectFade .18s ease-out both!important}
+.bc-connect-modal{position:relative!important;width:min(360px,100%)!important;box-sizing:border-box!important;padding:28px 22px 20px!important;border:1px solid rgba(238,194,99,.72)!important;border-radius:28px!important;background:radial-gradient(ellipse at 50% 0%,rgba(45,78,118,.96),rgba(10,31,58,.98) 58%,rgba(5,19,39,.99))!important;box-shadow:0 24px 70px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.18),0 0 24px rgba(227,181,83,.12)!important;text-align:center!important;animation:bcConnectPop .22s cubic-bezier(.2,.8,.2,1) both!important}
+.bc-connect-close{position:absolute!important;top:11px!important;right:13px!important;width:34px!important;height:34px!important;border:1px solid rgba(211,226,243,.22)!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important;color:#e9f1fb!important;font-size:23px!important;line-height:1!important}
+.bc-connect-kicker{margin:2px 0 10px!important;color:#e9c36e!important;font-size:9px!important;font-weight:900!important;letter-spacing:2.2px!important}
+.bc-connect-modal h2{margin:0!important;color:#fff!important;font-size:22px!important;font-weight:850!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+.bc-connect-location{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;margin:9px 0 22px!important;color:#c5d5e8!important;font-size:13px!important}
+.bc-connect-location span{color:#efc35f!important;font-size:18px!important}
+.bc-connect-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:11px!important}
+.bc-connect-action{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:92px!important;padding:12px 8px!important;box-sizing:border-box!important;border:1px solid rgba(238,198,112,.66)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(39,72,111,.98),rgba(9,29,54,.98))!important;color:#fff!important;text-decoration:none!important;font-size:13px!important;font-weight:850!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 18px rgba(0,0,0,.22)!important}
+.bc-connect-action img{display:block!important;width:30px!important;height:30px!important;object-fit:contain!important}
+.bc-connect-whatsapp{border-color:rgba(101,205,157,.62)!important;background:linear-gradient(145deg,rgba(25,88,79,.96),rgba(7,45,47,.98))!important}
+.bc-connect-action:active{transform:scale(.97)!important}
+.bc-connect-unavailable{grid-column:1/-1;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:15px;color:#d4dfed;font-size:12px}
+.bc-connect-manage{display:flex!important;justify-content:center!important;gap:10px!important;margin-top:16px!important;padding-top:13px!important;border-top:1px solid rgba(210,225,242,.13)!important}
+.bc-connect-manage button{border:0!important;background:transparent!important;color:#b8c9dc!important;font-family:inherit!important;font-size:11px!important;font-weight:700!important;padding:7px 12px!important}
+.bc-connect-manage button[data-sheet-delete]{color:#e99a9f!important}
+@keyframes bcConnectFade{from{opacity:0}to{opacity:1}}
+@keyframes bcConnectPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.bc-connect-backdrop,.bc-connect-modal{animation:none!important}}
