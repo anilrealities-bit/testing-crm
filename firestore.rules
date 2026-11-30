@@ -1,0 +1,195 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function currentUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // 1. Root Admin is SOLELY bound to immutable system_admins registry
+    function isSystemAdmin() {
+      return isAuthenticated() && exists(/databases/$(database)/documents/system_admins/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isSystemAdmin();
+    }
+
+    // 2. Manager Role: Requires authenticated user profile with role == 'MANAGER' (or system admin)
+    function isManager() {
+      return isAuthenticated() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         currentUserDoc().role == 'MANAGER')
+      );
+    }
+
+    function isStaff() {
+      return isAuthenticated() && (
+        isManager() ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         (currentUserDoc().role == 'STAFF' || currentUserDoc().role == 'SALES_AGENT'))
+      );
+    }
+
+    // 3. Unmasked Access: Least-privilege and configurable. Managers DO NOT get blanket unmasked access.
+    function canViewUnmasked() {
+      return isAdmin() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        currentUserDoc().permissions.canViewUnmaskedContacts == true
+      );
+    }
+
+    // System Admins Registry (Immutable Root UIDs - Console/Backend Only)
+    match /system_admins/{uid} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
+    // Private User Profiles
+    match /users/{uid} {
+      allow read: if isAuthenticated() && (request.auth.uid == uid || isAdmin() || isManager());
+      allow write: if isAdmin();
+    }
+
+    // Staff Directory (Public Name & ID only for assignment dropdowns)
+    match /staff_directory/{uid} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Properties Catalog (Zero contact info)
+    match /properties/{propertyId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isManager();
+      allow delete: if isAdmin();
+    }
+
+    // Property Contacts Vault (Restricted Access - Configurable Least-Privilege)
+    match /property_contacts/{propertyId} {
+      allow read: if canViewUnmasked();
+      allow create, update: if isManager();
+      allow delete: if isAdmin();
+    }
+
+    // Leads Collection (Pipeline Metadata - Zero Phone Numbers)
+    match /leads/{leadId} {
+      allow read: if isManager() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        resource.data.assignedAgentId == currentUserDoc().userId
+      );
+      
+      allow create: if isManager();
+      allow delete: if isAdmin();
+      
+      allow update: if isManager() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        resource.data.assignedAgentId == currentUserDoc().userId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'nextFollowUpDate', 'lastAgentUpdateAt', 'updatedAt'
+        ]) &&
+        request.resource.data.assignedAgentId == resource.data.assignedAgentId &&
+        request.resource.data.clientName == resource.data.clientName &&
+        request.resource.data.budget == resource.data.budget &&
+        request.resource.data.status in [
+          'NEW', 'CONTACTED', 'INTERESTED', 'SITE_VISIT', 'NEGOTIATION', 'CONVERTED', 'LOST'
+        ] &&
+        request.resource.data.updatedAt is timestamp
+      );
+    }
+
+    // Protected Lead Contacts Collection (Separated Client Phone Numbers)
+    match /lead_contacts/{leadId} {
+      // Individual document get: Allowed if user has canViewUnmasked AND (isManager/Admin OR assigned agent)
+      allow get: if canViewUnmasked() && (
+        isAdmin() || isManager() || (
+          isAuthenticated() &&
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          resource.data.assignedAgentId == currentUserDoc().userId
+        )
+      );
+      // Collection list queries: Strictly restricted to Admin or Managers who have canViewUnmasked == true
+      allow list: if canViewUnmasked() && isManager();
+      allow create, update: if isManager();
+      allow delete: if isAdmin();
+    }
+
+    // Append-Only Lead Activities & Comments
+    match /lead_activities/{activityId} {
+      allow read: if isManager() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        (resource.data.agentId == currentUserDoc().userId ||
+         resource.data.assignedAgentId == currentUserDoc().userId)
+      );
+      allow create: if isAuthenticated() && (
+        isManager() || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          request.resource.data.agentId == currentUserDoc().userId &&
+          request.resource.data.timestamp is timestamp
+        )
+      );
+      allow update, delete: if false;
+    }
+
+    // Attendance Collection (Tamper-Proof Server Timestamps with request.time)
+    match /attendance/{attendanceId} {
+      allow read: if isManager() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        resource.data.agentId == currentUserDoc().userId
+      );
+      
+      // Clock-in: Must use deterministic ID, must set clockInTime to server timestamp request.time
+      allow create: if isAuthenticated() && (
+        isAdmin() || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          request.resource.data.agentId == currentUserDoc().userId &&
+          attendanceId == currentUserDoc().userId + '_' + request.resource.data.dateString &&
+          request.resource.data.clockInTime == request.time &&
+          request.resource.data.clockOutTime == null &&
+          request.resource.data.workingHoursMinutes == 0
+        )
+      );
+      
+      // Clock-out: Can only modify clockOutTime, workingHoursMinutes, status
+      // Must not be already clocked out, must use server timestamp request.time
+      allow update: if isAuthenticated() && (
+        isAdmin() || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          resource.data.agentId == currentUserDoc().userId &&
+          attendanceId == currentUserDoc().userId + '_' + resource.data.dateString &&
+          resource.data.clockOutTime == null &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'clockOutTime', 'workingHoursMinutes', 'status'
+          ]) &&
+          request.resource.data.clockOutTime == request.time &&
+          request.resource.data.clockInTime == resource.data.clockInTime &&
+          request.resource.data.workingHoursMinutes > 0 &&
+          request.resource.data.workingHoursMinutes <= 960 &&
+          request.resource.data.status == 'COMPLETED'
+        )
+      );
+      
+      allow delete: if isAdmin();
+    }
+
+    // Live Presence & Office Pulse (Real-Time Team Activity)
+    match /presence/{agentId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && (
+        isAdmin() ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         (currentUserDoc().userId == agentId || request.auth.uid == agentId))
+      );
+    }
+  }
+}
+

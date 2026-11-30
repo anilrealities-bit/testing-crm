@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+web/employee_accounts_store.json
+web/team_attendance_store.json
+web/password_reset_requests.json
+web/admin_email_inbox.json
+
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.DS_Store

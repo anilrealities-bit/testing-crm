@@ -1,0 +1,24 @@
+{
+  "name": "Bombay Nest Realities CRM",
+  "short_name": "Bombay Nest",
+  "description": "Enterprise-grade luxury real estate CRM for Bombay Nest Realities",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071F43",
+  "theme_color": "#071F43",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__2__a7dbd83a.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
