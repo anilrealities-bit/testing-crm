@@ -7007,6 +7007,76 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       }
     }
 
+
+    /* BNR FIXED HEADER BOX — shared mobile shell behaviour across every CRM tab.
+       Keep the complete branded header/hero stationary; let the active page body scroll. */
+    @media (max-width: 600px) {
+      html, body {
+        min-height: 100% !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      #appShell.active-session {
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+        align-items: stretch !important;
+      }
+      #appShell.active-session .main-viewport {
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      /* Shared fixed-header box on Leads, Inventory, Brokers, Team and Settings. */
+      #appShell.active-session .main-viewport > .top-app-bar {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1200 !important;
+        flex: 0 0 auto !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        padding-bottom: 12px !important;
+        min-height: 110px !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+      }
+      /* Dashboard uses the complete hero image/header box instead of the shared bar. */
+      #appShell.active-session.bnr-dashboard-active .top-app-bar {
+        display: none !important;
+      }
+      #appShell.active-session #viewDashboard.dashboard-content-scroll {
+        overflow: visible !important;
+        padding-top: 0 !important;
+      }
+      #appShell.active-session #viewDashboard .bnr-dash-hero {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1200 !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        box-sizing: border-box !important;
+      }
+      /* Every active tab grows naturally; no nested panel traps vertical scrolling. */
+      #appShell.active-session .dashboard-content-scroll {
+        min-height: 0 !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        overscroll-behavior-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      #appShell.active-session .mobile-bottom-nav {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 1100 !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
