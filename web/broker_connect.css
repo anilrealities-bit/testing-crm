@@ -662,3 +662,46 @@
 @keyframes bcConnectFade{from{opacity:0}to{opacity:1}}
 @keyframes bcConnectPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.bc-connect-backdrop,.bc-connect-modal{animation:none!important}}
+
+
+/* Broker cards — applied to match the user's supplied reference image exactly */
+#viewBrokerConnect .bc-grid{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+#viewBrokerConnect .bc-card.bc-reference-card{
+ display:flex!important;flex-direction:row!important;align-items:center!important;gap:0!important;
+ min-height:188px!important;padding:22px 19px!important;box-sizing:border-box!important;
+ border:1.5px solid #e8bd61!important;border-radius:29px!important;
+ background:linear-gradient(112deg,#08284e 0%,#062448 55%,#031d3b 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,231,171,.16),0 5px 18px rgba(0,0,0,.22)!important;
+ transition:none!important;cursor:pointer!important
+}
+#viewBrokerConnect .bc-card.bc-reference-card:hover{transform:none!important;box-shadow:inset 0 1px 0 rgba(255,231,171,.16),0 5px 18px rgba(0,0,0,.22)!important}
+#viewBrokerConnect .bc-reference-icon{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 96px!important;width:96px!important;height:104px!important;overflow:hidden!important}
+#viewBrokerConnect .bc-reference-icon img{display:block!important;width:96px!important;height:104px!important;object-fit:cover!important;border:0!important;border-radius:0!important}
+#viewBrokerConnect .bc-reference-divider{align-self:stretch!important;flex:0 0 4px!important;width:4px!important;margin:0 22px 0 17px!important;border-radius:3px!important;background:#efc35f!important}
+#viewBrokerConnect .bc-reference-info{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important;padding:0!important;border:0!important}
+#viewBrokerConnect .bc-reference-info h3{width:100%!important;margin:0 0 12px!important;color:#fff!important;font-size:24px!important;font-weight:850!important;line-height:1.18!important;letter-spacing:.1px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#viewBrokerConnect .bc-reference-location{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;margin:0 0 9px!important;color:#eaf1fb!important;font-size:19px!important;font-weight:450!important;line-height:1.25!important}
+#viewBrokerConnect .bc-reference-location svg{display:block!important;flex:0 0 27px!important;width:27px!important;height:27px!important;fill:none!important;stroke:#f0c45e!important;stroke-width:2.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#viewBrokerConnect .bc-reference-location span{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#viewBrokerConnect .bc-reference-connect{margin:0!important;color:#f3c35d!important;font-size:19px!important;font-weight:850!important;line-height:1.2!important}
+#viewBrokerConnect .bc-reference-card .bc-card-actions,#viewBrokerConnect .bc-reference-card .bc-kind,#viewBrokerConnect .bc-reference-card .bc-avatar-wrap{display:none!important}
+@media(max-width:600px){
+ #viewBrokerConnect .bc-grid{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+ #viewBrokerConnect .bc-card.bc-reference-card{min-height:188px!important;padding:22px 18px!important;border-radius:29px!important}
+ #viewBrokerConnect .bc-reference-icon{flex-basis:96px!important;width:96px!important;height:104px!important}
+ #viewBrokerConnect .bc-reference-icon img{width:96px!important;height:104px!important}
+ #viewBrokerConnect .bc-reference-divider{margin-left:17px!important;margin-right:22px!important}
+ #viewBrokerConnect .bc-reference-info h3{font-size:24px!important}
+ #viewBrokerConnect .bc-reference-location{font-size:19px!important}
+ #viewBrokerConnect .bc-reference-connect{font-size:19px!important}
+}
+@media(max-width:390px){
+ #viewBrokerConnect .bc-card.bc-reference-card{min-height:166px!important;padding:17px 13px!important}
+ #viewBrokerConnect .bc-reference-icon{flex-basis:82px!important;width:82px!important;height:90px!important}
+ #viewBrokerConnect .bc-reference-icon img{width:82px!important;height:90px!important}
+ #viewBrokerConnect .bc-reference-divider{margin-left:13px!important;margin-right:15px!important}
+ #viewBrokerConnect .bc-reference-info h3{font-size:19px!important;margin-bottom:10px!important}
+ #viewBrokerConnect .bc-reference-location{font-size:15px!important;gap:8px!important}
+ #viewBrokerConnect .bc-reference-location svg{width:23px!important;height:23px!important;flex-basis:23px!important}
+ #viewBrokerConnect .bc-reference-connect{font-size:16px!important}
+}
