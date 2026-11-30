@@ -6929,6 +6929,70 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         flex-shrink: 0 !important;
       }
     }
+    
+    
+    /* BNR approved iPhone layout: persistent top identity area, scrolling page body. */
+    @media (max-width: 600px) {
+      html, body {
+        min-height: 100% !important;
+        height: auto !important;
+        overflow-x: clip !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      #appShell.active-session,
+      .main-viewport {
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      /* Shared branded header stays fixed at the top on every non-dashboard tab. */
+      .top-app-bar {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1200 !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        padding-bottom: 12px !important;
+        min-height: 110px !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        flex-wrap: nowrap !important;
+      }
+      .top-app-bar .reference-logo-wrap {
+        width: 42px !important;
+        height: 42px !important;
+        flex: 0 0 42px !important;
+      }
+      .top-app-bar .header-brand-col {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+      }
+      .top-app-bar .header-profile-capsule {
+        display: none !important;
+      }
+      .top-app-bar .header-action-cluster {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+      }
+      /* Dashboard replaces the shared bar with its image hero; freeze that full hero. */
+      .bnr-dashboard-active .top-app-bar {
+        display: none !important;
+      }
+      #viewDashboard.dashboard-content-scroll {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+        padding-top: 0 !important;
+      }
+      #viewDashboard .bnr-dash-hero {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1200 !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        box-sizing: border-box !important;
+        background-color: #071F43 !important;
+      }
+    }
     </style>
 
   <div id="loginScreen" style="display: none;">
