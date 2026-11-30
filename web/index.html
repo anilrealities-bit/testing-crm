@@ -6876,6 +6876,59 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         flex-shrink: 0 !important;
       }
     }
+    
+    
+    /* LOCKED BNR mobile shell baseline — all tabs/pages. */
+    @media (max-width: 600px) {
+      html, body {
+        min-height: 100% !important;
+        height: auto !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      #appShell.active-session {
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+        align-items: stretch !important;
+      }
+      .main-viewport {
+        min-height: 100dvh !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .top-app-bar {
+        position: relative !important;
+        top: auto !important;
+        margin-top: 0 !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        padding-bottom: 12px !important;
+        min-height: 110px !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        align-items: center !important;
+        overflow: visible !important;
+        flex-wrap: nowrap !important;
+      }
+      .top-app-bar .reference-logo-wrap {
+        width: 42px !important;
+        height: 42px !important;
+        flex: 0 0 42px !important;
+      }
+      .top-app-bar .header-brand-col {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+      }
+      /* Remove the signed-in user/role capsule from the shared heading bar. */
+      .top-app-bar .header-profile-capsule {
+        display: none !important;
+      }
+      .top-app-bar .header-action-cluster {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+      }
+    }
     </style>
 
   <div id="loginScreen" style="display: none;">
