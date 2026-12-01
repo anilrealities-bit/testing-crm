@@ -7307,9 +7307,12 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       align-items: center;
       justify-content: space-between;
       width: 100%;
+      height: 94px;
       min-height: 94px;
+      max-height: 94px;
       box-sizing: border-box;
-      padding: 12px 18px;
+      padding: 8px 18px;
+      overflow: hidden;
       margin-top: 2px;
       border: 1.5px solid #F3C66A;
       border-radius: 18px;
@@ -8363,7 +8366,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
 
         <div class="bnr-settings-tabs" role="tablist" aria-label="Settings sections">
-          <button type="button" class="bnr-settings-tab active" role="tab" aria-selected="true" data-settings-tab="profile" onclick="switchSettingsTab('profile')">👤 My Profile</button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="profile" onclick="switchSettingsTab('profile')">👤 My Profile</button>
           <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="account" onclick="switchSettingsTab('account')">🏢 Account Information</button>
           <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="notifications" onclick="switchSettingsTab('notifications')">🔔 Notifications</button>
           <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="security" onclick="switchSettingsTab('security')">🛡️ Security</button>
@@ -12094,7 +12097,7 @@ Owner Direct"></textarea>
     }
 
 
-    let activeSettingsTab = 'profile';
+    let activeSettingsTab = '';
     function switchSettingsTab(tab) {
       const allowed = ['profile','account','notifications','security','preferences','roles','reports'];
       if (!allowed.includes(tab)) return;
