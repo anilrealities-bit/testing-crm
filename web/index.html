@@ -7449,7 +7449,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
     }
     #bnrLuxuryWelcomeOverlay.is-visible{display:flex;animation:bnrWelcomeFadeIn .35s ease forwards}
     #bnrLuxuryWelcomeCard{
-      width:min(620px,calc(100vw - 44px),calc(100dvh - 44px));aspect-ratio:1/1;
+      width:min(527px,calc((100vw - 44px)*.85),calc((100dvh - 44px)*.85));aspect-ratio:1/1;
       max-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-content:center;align-items:center;
       position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
       padding:clamp(30px,7vw,76px);border:0;border-radius:0;
@@ -7473,8 +7473,22 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       color:#FFFDF9;font:600 clamp(17px,3.6vw,29px)/1.25 Georgia,serif;
       margin-top:clamp(18px,4vw,34px);max-width:88%;text-shadow:0 2px 9px rgba(0,0,0,.86)
     }
+    #bnrLuxuryWelcomeCard .bnr-welcome-hey,
+    #bnrLuxuryWelcomeCard .bnr-welcome-name,
+    #bnrLuxuryWelcomeCard .bnr-welcome-back,
+    #bnrLuxuryWelcomeCard .bnr-welcome-main{
+      opacity:0;transform:translateY(9px);
+      animation:bnrWelcomeTextIn .62s cubic-bezier(.22,1,.36,1) forwards;
+      will-change:opacity,transform
+    }
+    #bnrLuxuryWelcomeCard .bnr-welcome-hey{animation-delay:.10s}
+    #bnrLuxuryWelcomeCard .bnr-welcome-name{animation-delay:.20s}
+    #bnrLuxuryWelcomeCard .bnr-welcome-back{animation-delay:.30s}
+    #bnrLuxuryWelcomeCard .bnr-welcome-main{animation-delay:.42s}
+    @keyframes bnrWelcomeTextIn{to{opacity:1;transform:translateY(0)}}
     @keyframes bnrWelcomeFadeIn{from{opacity:0}to{opacity:1}}
-    @media(max-width:480px){#bnrLuxuryWelcomeOverlay{padding:16px}#bnrLuxuryWelcomeCard{width:min(calc(100vw - 32px),440px);max-height:calc(100dvh - 32px);padding:22px 18px}}
+    @media(max-width:480px){#bnrLuxuryWelcomeOverlay{padding:16px}#bnrLuxuryWelcomeCard{width:min(calc((100vw - 32px)*.85),374px);max-height:calc((100dvh - 32px)*.85);padding:22px 18px}}
+    @media(prefers-reduced-motion:reduce){#bnrLuxuryWelcomeCard .bnr-welcome-hey,#bnrLuxuryWelcomeCard .bnr-welcome-name,#bnrLuxuryWelcomeCard .bnr-welcome-back,#bnrLuxuryWelcomeCard .bnr-welcome-main{animation:none;opacity:1;transform:none}}
 
 
 </style>
