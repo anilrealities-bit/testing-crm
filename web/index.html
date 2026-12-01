@@ -4333,7 +4333,22 @@
 
     .logout-modal-btn-row {
       display: flex;
+      flex-direction: column;
       gap: 12px;
+      width: 100%;
+    }
+
+    #modalConfirmLogout .modal-box-logout-luxury {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    #modalConfirmLogout .logout-modal-btn-row button {
+      display: block;
+      width: 100%;
+      flex: 0 0 auto;
+      box-sizing: border-box;
     }
 
     .btn-logout-cancel {
@@ -9949,8 +9964,8 @@ Owner Direct"></textarea>
         Are you sure you want to logout? You will be redirected to the login page.
       </p>
       <div class="logout-modal-btn-row">
-        <button class="btn-logout-cancel" onclick="closeModal('modalConfirmLogout')">Cancel</button>
         <button class="btn-logout-confirm" onclick="executeConfirmedLogout()">Yes, Logout</button>
+        <button class="btn-logout-cancel" onclick="closeModal('modalConfirmLogout')">Cancel</button>
       </div>
     </div>
   </div>
