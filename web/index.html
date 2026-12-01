@@ -4110,14 +4110,10 @@
     /* ====================================================================
        LUXURY DANGER CONFIRMATION MODALS (MATCHING REFERENCE)
        ==================================================================== */
-    .modal-box-danger-luxury {
+    .modal-box-danger-luxury,
+    .modal-box-logout-luxury {
       background: #091C36;
       border: 1.5px solid #1C3963;
-    }
-
-    .modal-box-logout-luxury {
-      background: transparent;
-      border: none;
       border-radius: 24px;
       max-width: 420px;
       width: 100%;
@@ -4126,6 +4122,12 @@
       position: relative;
       text-align: center;
       animation: modalPopInAnim 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-box-logout-luxury {
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     @keyframes modalPopInAnim {
