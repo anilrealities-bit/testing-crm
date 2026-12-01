@@ -7245,6 +7245,20 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       }
     }
 
+    /* Bottom counterpart to the approved top gap: reserve the fixed nav's
+       full height plus a matching visible breathing gap after page content.
+       Applies to every tab; Dashboard receives bottom spacing only. */
+    @media (max-width: 600px) {
+      #appShell.active-session .main-viewport {
+        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+        box-sizing: border-box !important;
+      }
+      #appShell.active-session #viewDashboard.dashboard-content-scroll {
+        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+        scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
