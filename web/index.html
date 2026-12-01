@@ -7108,6 +7108,34 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       }
     }
 
+
+      /* BNR Team page: use the same single page scroll as Broker Connect.
+         Remove the staff-directory's nested scroll box; keep header/nav fixed. */
+      @media (max-width: 600px) {
+        #appShell.active-session #viewTeam.dashboard-content-scroll {
+          min-height: 0 !important;
+          height: auto !important;
+          max-height: none !important;
+          overflow-x: hidden !important;
+          overflow-y: visible !important;
+          padding-bottom: calc(120px + env(safe-area-inset-bottom, 12px)) !important;
+        }
+        #appShell.active-session #viewTeam .team-presence-directory {
+          min-height: 0 !important;
+          height: auto !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        #appShell.active-session #viewTeam .team-presence-directory-list {
+          min-height: 0 !important;
+          height: auto !important;
+          max-height: none !important;
+          overflow-x: visible !important;
+          overflow-y: visible !important;
+          overscroll-behavior-y: auto !important;
+          -webkit-overflow-scrolling: auto !important;
+        }
+      }
 </style>
 
   <div id="loginScreen" style="display: none;">
