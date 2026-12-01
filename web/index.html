@@ -4110,10 +4110,14 @@
     /* ====================================================================
        LUXURY DANGER CONFIRMATION MODALS (MATCHING REFERENCE)
        ==================================================================== */
-    .modal-box-danger-luxury,
-    .modal-box-logout-luxury {
+    .modal-box-danger-luxury {
       background: #091C36;
       border: 1.5px solid #1C3963;
+    }
+
+    .modal-box-logout-luxury {
+      background: transparent;
+      border: none;
       border-radius: 24px;
       max-width: 420px;
       width: 100%;
@@ -4332,7 +4336,7 @@
 
     .btn-logout-cancel {
       flex: 1;
-      background: #152E52;
+      background: #DC2626;
       border: none;
       color: #FFFFFF;
       padding: 12px 18px;
@@ -4344,26 +4348,26 @@
     }
 
     .btn-logout-cancel:hover {
-      background: #1E3F6F;
+      background: #B91C1C;
     }
 
     .btn-logout-confirm {
       flex: 1;
-      background: #F3C66A;
+      background: #16A34A;
       border: none;
-      color: #061832;
+      color: #FFFFFF;
       padding: 12px 18px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(243, 198, 106, 0.3);
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
       transition: all 0.15s;
     }
 
     .btn-logout-confirm:hover {
-      background: #E5B757;
-      box-shadow: 0 6px 18px rgba(243, 198, 106, 0.45);
+      background: #15803D;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.45);
     }
 
     /* ====================================================================
@@ -9944,7 +9948,7 @@ Owner Direct"></textarea>
       </p>
       <div class="logout-modal-btn-row">
         <button class="btn-logout-cancel" onclick="closeModal('modalConfirmLogout')">Cancel</button>
-        <button class="btn-logout-confirm" onclick="executeConfirmedLogout()">Logout</button>
+        <button class="btn-logout-confirm" onclick="executeConfirmedLogout()">Yes, Logout</button>
       </div>
     </div>
   </div>
