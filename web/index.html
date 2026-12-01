@@ -5531,6 +5531,42 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       }
     }
 
+
+    /* BNR unified mobile tab-heading lock: keep each tab's title strip visible
+       beneath the shared identity bar while the rest of the page scrolls. */
+    @media (max-width: 600px) {
+      #appShell.active-session #viewInventory > .inv-title-section,
+      #appShell.active-session #viewLeads > .view-header-row,
+      #appShell.active-session #viewSettings > .view-header-row,
+      #appShell.active-session #viewBrokerConnect > .bnr-context-back-row,
+      #appShell.active-session #viewTeam .team-lux-topbar {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 110px !important;
+        z-index: 1050 !important;
+        align-self: stretch !important;
+        background-color: #071F43 !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+        margin-top: 0 !important;
+      }
+
+      #appShell.active-session #viewInventory > .inv-title-section {
+        background: #000000 !important;
+      }
+
+      #appShell.active-session #viewSettings > .view-header-row {
+        background: var(--bg-page) !important;
+      }
+
+      #appShell.active-session #viewBrokerConnect .bc-hero {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 110px !important;
+        z-index: 1040 !important;
+      }
+    }
+
 </style>
 
 <style id="bnr-royal-mumbai-header-official-preview">
