@@ -5532,11 +5532,11 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
 
 
-    /* Match the proven Team mobile behaviour: fixed shared identity bar,
-       one natural document scroll for each tab, and no separately sticky
-       title strips inside the scrolling page. Dashboard keeps its full hero. */
+    /* Match Team's fixed-header + natural page-scroll behaviour on every
+       non-dashboard tab, with the requested clear gap below the fixed header.
+       Dashboard hero/layout is intentionally excluded and left untouched. */
     @media (max-width: 600px) {
-      #appShell.active-session .main-viewport > .top-app-bar {
+      #appShell.active-session:not(.bnr-dashboard-active) .main-viewport > .top-app-bar {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
@@ -5547,13 +5547,9 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       #appShell.active-session #viewLeads.dashboard-content-scroll,
       #appShell.active-session #viewInventory.dashboard-content-scroll,
       #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
-      #appShell.active-session #viewSettings.dashboard-content-scroll {
-        padding-top: 122px !important;
-      }
-      #appShell.active-session #viewDashboard .bnr-dash-hero {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 1400 !important;
+      #appShell.active-session #viewSettings.dashboard-content-scroll,
+      #appShell.active-session #viewTeam.dashboard-content-scroll {
+        padding-top: 150px !important;
       }
       #appShell.active-session #viewInventory > .inv-title-section,
       #appShell.active-session #viewLeads > .view-header-row,
