@@ -5500,6 +5500,38 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
   .bc-card-actions a{font-size:8px!important}
 }
 
+
+    
+    /* BNR INVENTORY SCROLL CONTRACT — fixed shell, one natural vertical page scroll. */
+    @media (max-width: 600px) {
+      /* Panel 1: retain the existing branded header at the top of the viewport. */
+      #appShell.active-session .main-viewport > .top-app-bar {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1200 !important;
+      }
+      /* Panel 2: inventory content is one continuous vertical page, not a nested scroller. */
+      #appShell.active-session #viewInventory.dashboard-content-scroll {
+        display: block !important;
+        min-height: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        padding-bottom: calc(120px + env(safe-area-inset-bottom, 12px)) !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      /* Panel 3: keep the existing bottom tab bar anchored to the viewport. */
+      #appShell.active-session .mobile-bottom-nav {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        z-index: 1300 !important;
+      }
+    }
+
 </style>
 
 <style id="bnr-royal-mumbai-header-official-preview">
