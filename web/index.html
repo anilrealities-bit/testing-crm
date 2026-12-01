@@ -12063,11 +12063,21 @@ Owner Direct"></textarea>
         if (el) el.style.display = (v === tabId) ? 'flex' : 'none';
       });
 
-      // Global navigation rule: tabs never retain a selected/highlighted state.
-      document.querySelectorAll('.sidebar-nav-item, .mobile-nav-btn').forEach(item => {
+      // Keep the current main CRM destination highlighted in sidebar and mobile navigation.
+      document.querySelectorAll('.sidebar-nav-item').forEach(item => {
         item.classList.remove('active');
-        item.setAttribute('aria-current', 'false');
+        if (item.getAttribute('onclick')?.includes(tabId)) {
+          item.classList.add('active');
+        }
       });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => btn.classList.remove('active'));
+      if (tabId === 'dashboard') document.getElementById('mNavDash')?.classList.add('active');
+      if (tabId === 'leads') document.getElementById('mNavLeads')?.classList.add('active');
+      if (tabId === 'inventory') document.getElementById('mNavProps')?.classList.add('active');
+      if (tabId === 'team') document.getElementById('mNavTeam')?.classList.add('active');
+      if (tabId === 'brokerConnect') document.getElementById('mNavBroker')?.classList.add('active');
+      if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
         renderSettingsView();
