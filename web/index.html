@@ -7196,6 +7196,55 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       }
     }
 
+    /* Mobile team cards: reserve independent columns for role and lead/status
+       metadata so long role labels cannot collide with the leads column. */
+    @media (max-width: 600px) {
+      #appShell.active-session #viewTeam .team-presence-member-card {
+        display: grid !important;
+        grid-template-columns: 40px minmax(0, 1fr) minmax(104px, 36%) 10px !important;
+        align-items: center !important;
+        column-gap: 7px !important;
+        min-width: 0 !important;
+      }
+      #appShell.active-session #viewTeam .team-presence-member-main,
+      #appShell.active-session #viewTeam .team-presence-member-role {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+      }
+      #appShell.active-session #viewTeam .team-presence-member-role {
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+      #appShell.active-session #viewTeam .team-presence-member-meta {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow-wrap: anywhere !important;
+      }
+      #appShell.active-session #viewTeam .team-presence-member-meta > * {
+        max-width: 100% !important;
+        overflow-wrap: anywhere !important;
+      }
+      #appShell.active-session #viewTeam .team-kpi-arrow {
+        justify-self: end !important;
+      }
+    }
+
+    /* Bottom clearance should match the modest top breathing gap, not leave
+       a large empty tail before the fixed mobile navigation. */
+    @media (max-width: 600px) {
+      #appShell.active-session #viewLeads.dashboard-content-scroll,
+      #appShell.active-session #viewInventory.dashboard-content-scroll,
+      #appShell.active-session #viewTeam.dashboard-content-scroll,
+      #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+      #appShell.active-session #viewSettings.dashboard-content-scroll {
+        padding-bottom: calc(32px + env(safe-area-inset-bottom, 12px)) !important;
+        scroll-padding-bottom: calc(32px + env(safe-area-inset-bottom, 12px)) !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
