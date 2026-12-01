@@ -12011,7 +12011,12 @@ Owner Direct"></textarea>
     // SETTINGS — IMMEDIATE ONE-CLICK LOGOUT & REDIRECTION (TASK 1 FIX)
     // ====================================================================
     function openLogoutModal() {
-      executeConfirmedLogout();
+      const logoutModal = document.getElementById('modalConfirmLogout');
+      if (!logoutModal) {
+        console.error('Logout confirmation modal is missing from the page.');
+        return;
+      }
+      logoutModal.classList.add('active');
     }
 
     function executeConfirmedLogout() {
