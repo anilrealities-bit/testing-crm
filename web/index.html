@@ -5532,38 +5532,38 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
 
 
-    /* BNR unified mobile tab-heading lock: keep each tab's title strip visible
-       beneath the shared identity bar while the rest of the page scrolls. */
+    /* Match the proven Team mobile behaviour: fixed shared identity bar,
+       one natural document scroll for each tab, and no separately sticky
+       title strips inside the scrolling page. Dashboard keeps its full hero. */
     @media (max-width: 600px) {
+      #appShell.active-session .main-viewport > .top-app-bar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1400 !important;
+      }
+      #appShell.active-session #viewLeads.dashboard-content-scroll,
+      #appShell.active-session #viewInventory.dashboard-content-scroll,
+      #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+      #appShell.active-session #viewSettings.dashboard-content-scroll {
+        padding-top: 122px !important;
+      }
+      #appShell.active-session #viewDashboard .bnr-dash-hero {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1400 !important;
+      }
       #appShell.active-session #viewInventory > .inv-title-section,
       #appShell.active-session #viewLeads > .view-header-row,
       #appShell.active-session #viewSettings > .view-header-row,
       #appShell.active-session #viewBrokerConnect > .bnr-context-back-row,
+      #appShell.active-session #viewBrokerConnect .bc-hero,
       #appShell.active-session #viewTeam .team-lux-topbar {
-        position: -webkit-sticky !important;
-        position: sticky !important;
-        top: 110px !important;
-        z-index: 1050 !important;
-        align-self: stretch !important;
-        background-color: #071F43 !important;
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
-        margin-top: 0 !important;
-      }
-
-      #appShell.active-session #viewInventory > .inv-title-section {
-        background: #000000 !important;
-      }
-
-      #appShell.active-session #viewSettings > .view-header-row {
-        background: var(--bg-page) !important;
-      }
-
-      #appShell.active-session #viewBrokerConnect .bc-hero {
-        position: -webkit-sticky !important;
-        position: sticky !important;
-        top: 110px !important;
-        z-index: 1040 !important;
+        position: static !important;
+        top: auto !important;
+        z-index: auto !important;
       }
     }
 
