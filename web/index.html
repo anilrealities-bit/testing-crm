@@ -7184,6 +7184,18 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           padding-top: 150px !important;
         }
       }
+    /* Keep the final content clear of the fixed bottom tab bar.
+       Apply the same breathing room to all scrolling tabs; Dashboard excluded. */
+    @media (max-width: 600px) {
+      #appShell.active-session #viewLeads.dashboard-content-scroll,
+      #appShell.active-session #viewInventory.dashboard-content-scroll,
+      #appShell.active-session #viewTeam.dashboard-content-scroll,
+      #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+      #appShell.active-session #viewSettings.dashboard-content-scroll {
+        padding-bottom: calc(150px + env(safe-area-inset-bottom, 12px)) !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
