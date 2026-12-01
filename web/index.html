@@ -12065,8 +12065,32 @@ Owner Direct"></textarea>
     function showBnrLuxuryWelcome() {
       const overlay=document.getElementById('bnrLuxuryWelcomeOverlay');
       const name=document.getElementById('bnrLuxuryWelcomeName');
-      if(!overlay||!name)return;
+      const quote=document.getElementById('bnrLuxuryWelcomeQuote');
+      if(!overlay||!name||!quote)return;
       name.textContent=(typeof currentAgentName!=='undefined'&&currentAgentName)?currentAgentName:'Welcome';
+
+      // Pick a fresh motivational line for each successful login; avoid the last shown quote.
+      const welcomeQuotes = [
+        "Every new day is a fresh opportunity to grow.",
+        "Small steps today. Big achievements tomorrow.",
+        "Your dedication makes the difference.",
+        "Great things happen when we work together.",
+        "Stay focused. Keep moving forward.",
+        "Every connection is an opportunity.",
+        "Consistency turns effort into achievement.",
+        "Bring your best. Make today count.",
+        "Success is built one step at a time.",
+        "Your work creates your own success.",
+        "Believe in your potential. Keep growing.",
+        "Let's make today better than yesterday."
+      ];
+      let previousQuote = '';
+      try { previousQuote = localStorage.getItem('bnrLuxuryWelcomeLastQuote') || ''; } catch (storageErr) {}
+      const availableQuotes = welcomeQuotes.filter(item => item !== previousQuote);
+      const selectedQuote = availableQuotes[Math.floor(Math.random() * availableQuotes.length)] || welcomeQuotes[0];
+      quote.textContent = selectedQuote;
+      try { localStorage.setItem('bnrLuxuryWelcomeLastQuote', selectedQuote); } catch (storageErr) {}
+
       overlay.style.display='flex'; overlay.classList.add('is-visible'); overlay.setAttribute('aria-hidden','false');
       const dismiss=function(event){
         if(event){event.preventDefault();event.stopPropagation();}
@@ -19657,7 +19681,7 @@ Contact: +91 98200 18559 Direct Owner`;
     <div id="bnrLuxuryWelcomeCard">
       <div class="bnr-welcome-hey">Hey</div><div class="bnr-welcome-name" id="bnrLuxuryWelcomeName">Welcome</div>
       <div class="bnr-welcome-back">Welcome back…</div><div class="bnr-welcome-divider"></div>
-      <div class="bnr-welcome-main">Good to see you again.</div><div class="bnr-welcome-sub">Let's make something happen today.</div>
+      <div class="bnr-welcome-main" id="bnrLuxuryWelcomeQuote">Every new day is a fresh opportunity to grow.</div>
     </div>
   </div>
 
