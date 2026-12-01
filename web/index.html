@@ -7259,6 +7259,43 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       }
     }
 
+    /* One consistent bottom breathing gap above the fixed mobile navigation.
+       Keep it on each scroll surface; do not add a second gap to its parent. */
+    @media (max-width: 600px) {
+      #appShell.active-session .main-viewport {
+        padding-bottom: 0 !important;
+      }
+      #appShell.active-session #viewDashboard.dashboard-content-scroll,
+      #appShell.active-session #viewLeads.dashboard-content-scroll,
+      #appShell.active-session #viewInventory.dashboard-content-scroll,
+      #appShell.active-session #viewTeam.dashboard-content-scroll,
+      #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+      #appShell.active-session #viewSettings.dashboard-content-scroll {
+        padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+        scroll-padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
+    /* Keep Team role text inside its own grid column on narrow iPhone widths. */
+    @media (max-width: 600px) {
+      #appShell.active-session #viewTeam .team-presence-member-card {
+        grid-template-columns: 40px minmax(0, 1fr) minmax(96px, 31%) 8px !important;
+        column-gap: 7px !important;
+      }
+      #appShell.active-session #viewTeam .team-presence-member-role,
+      #appShell.active-session #viewTeam .team-presence-member-role .bnr-team-role-badge {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+      }
+    }
+
 </style>
 
   <div id="loginScreen" style="display: none;">
