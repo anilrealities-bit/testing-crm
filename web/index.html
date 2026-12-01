@@ -7441,20 +7441,59 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       width: 100%; min-height: 48px; padding: 11px 16px; border-radius: 12px;
     }
 
-    /* Centered luxury welcome overlay — fresh login only; dismissed by any tap/click */
-    #bnrLuxuryWelcomeOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;background:rgba(3,10,22,.76);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer}
+    /* Centered luxury crystal-glass welcome card — reference-matched finish */
+    #bnrLuxuryWelcomeOverlay{
+      position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;
+      padding:22px;box-sizing:border-box;background:rgba(3,10,22,.66);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;
+    }
     #bnrLuxuryWelcomeOverlay.is-visible{display:flex;animation:bnrWelcomeFadeIn .35s ease forwards}
-    #bnrLuxuryWelcomeCard{width:min(620px,calc(100vw - 44px));aspect-ratio:1/1;max-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;box-sizing:border-box;padding:clamp(22px,5vw,52px);border-radius:clamp(22px,4vw,38px);border:1px solid rgba(225,190,116,.9);background:radial-gradient(ellipse at 50% 0%,rgba(72,100,139,.28),transparent 55%),linear-gradient(145deg,rgba(20,39,67,.94),rgba(5,16,34,.97));box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 22px 80px rgba(0,0,0,.52),0 0 36px rgba(220,174,88,.16);text-align:center;cursor:pointer}
-    #bnrLuxuryWelcomeCard:before{content:'';position:absolute;inset:7px;border:1px solid rgba(218,185,119,.25);border-radius:inherit;pointer-events:none}
+    #bnrLuxuryWelcomeCard{
+      width:min(620px,calc(100vw - 44px));aspect-ratio:1/1;max-height:calc(100dvh - 44px);
+      display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;isolation:isolate;
+      overflow:hidden;box-sizing:border-box;padding:clamp(22px,5vw,52px);border-radius:clamp(24px,4vw,40px);
+      border:1px solid rgba(194,211,230,.72);
+      background:
+        linear-gradient(132deg,rgba(255,255,255,.17) 0%,rgba(183,207,233,.045) 12%,transparent 27%,transparent 72%,rgba(176,204,231,.08) 88%,rgba(255,255,255,.12) 100%),
+        radial-gradient(ellipse at 50% 5%,rgba(105,143,184,.22),transparent 52%),
+        linear-gradient(145deg,rgba(19,39,66,.91),rgba(5,17,35,.96));
+      -webkit-backdrop-filter:blur(18px) saturate(125%);backdrop-filter:blur(18px) saturate(125%);
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.82),
+        inset 1px 0 3px rgba(218,233,249,.42),
+        inset -1px 0 3px rgba(218,233,249,.36),
+        inset 0 -2px 5px rgba(204,223,244,.35),
+        0 18px 60px rgba(0,0,0,.48),
+        0 0 18px rgba(215,174,98,.045);
+      text-align:center;cursor:pointer;
+    }
+    #bnrLuxuryWelcomeCard:before{
+      content:'';position:absolute;inset:8px;border-radius:inherit;pointer-events:none;z-index:-1;
+      border:1px solid rgba(190,211,235,.32);
+      box-shadow:inset 0 1px 2px rgba(255,255,255,.34),inset 0 -1px 2px rgba(255,255,255,.12);
+      background:
+        linear-gradient(118deg,rgba(255,255,255,.13),transparent 18%,transparent 80%,rgba(255,255,255,.07)),
+        linear-gradient(180deg,rgba(224,237,250,.045),transparent 22%,transparent 78%,rgba(224,237,250,.035));
+    }
+    #bnrLuxuryWelcomeCard:after{
+      content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+      background:
+        linear-gradient(118deg,rgba(255,255,255,.23) 0%,rgba(220,236,252,.08) 8%,transparent 19%),
+        linear-gradient(242deg,rgba(255,255,255,.16) 0%,transparent 15%),
+        linear-gradient(12deg,rgba(205,225,246,.10) 0%,transparent 13%),
+        linear-gradient(180deg,transparent 0%,transparent 91%,rgba(220,236,252,.10) 98%,transparent 100%);
+      opacity:.72;
+    }
     #bnrLuxuryWelcomeCard .bnr-welcome-hey{color:#E8C477;font:500 clamp(19px,3.5vw,30px)/1.2 Georgia,serif;letter-spacing:.08em;margin-bottom:clamp(8px,2vw,18px)}
-    #bnrLuxuryWelcomeCard .bnr-welcome-name{color:#FFFDF8;font:600 clamp(30px,7vw,62px)/1.08 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+    #bnrLuxuryWelcomeCard .bnr-welcome-name{color:#FFFDF8;font:600 clamp(30px,7vw,62px)/1.08 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.22)}
     #bnrLuxuryWelcomeCard .bnr-welcome-back{color:#E8C477;font:italic clamp(20px,4vw,34px)/1.3 Georgia,serif;margin-top:clamp(8px,2vw,17px)}
-    #bnrLuxuryWelcomeCard .bnr-welcome-divider{width:88%;height:1px;margin:clamp(17px,4vw,34px) 0;background:linear-gradient(90deg,transparent,#DDB66C 22%,#FFF0C8 50%,#DDB66C 78%,transparent);position:relative}
-    #bnrLuxuryWelcomeCard .bnr-welcome-divider:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);color:#F2CC7C;background:#10233D;padding:0 10px;font-size:17px}
+    #bnrLuxuryWelcomeCard .bnr-welcome-divider{width:88%;height:1px;margin:clamp(17px,4vw,34px) 0;background:linear-gradient(90deg,transparent,rgba(221,182,108,.65) 22%,rgba(255,240,200,.88) 50%,rgba(221,182,108,.65) 78%,transparent);position:relative}
+    #bnrLuxuryWelcomeCard .bnr-welcome-divider:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);color:#F2CC7C;background:#10233D;padding:0 10px;font-size:17px;text-shadow:0 0 7px rgba(242,204,124,.24)}
     #bnrLuxuryWelcomeCard .bnr-welcome-main{color:#FFFDF9;font:600 clamp(19px,4vw,34px)/1.2 Georgia,serif}
     #bnrLuxuryWelcomeCard .bnr-welcome-sub{color:#E4E8F0;font:400 clamp(13px,2.7vw,22px)/1.45 'Helvetica Neue',Arial,sans-serif;margin-top:clamp(10px,2vw,18px)}
     @keyframes bnrWelcomeFadeIn{from{opacity:0}to{opacity:1}}
     @media(max-width:480px){#bnrLuxuryWelcomeOverlay{padding:16px}#bnrLuxuryWelcomeCard{width:min(calc(100vw - 32px),440px);max-height:calc(100dvh - 32px);padding:22px 18px}}
+
 
 </style>
 
