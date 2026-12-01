@@ -7307,11 +7307,12 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      height: 94px;
-      min-height: 94px;
-      max-height: 94px;
-      box-sizing: border-box;
-      padding: 8px 18px;
+      height: 94px !important;
+      min-height: 94px !important;
+      max-height: 94px !important;
+      box-sizing: border-box !important;
+      padding: 8px 18px !important;
+      align-self: start;
       overflow: hidden;
       margin-top: 2px;
       border: 1.5px solid #F3C66A;
@@ -12062,22 +12063,11 @@ Owner Direct"></textarea>
         if (el) el.style.display = (v === tabId) ? 'flex' : 'none';
       });
 
-      // Update sidebar
-      document.querySelectorAll('.sidebar-nav-item').forEach(item => {
+      // Global navigation rule: tabs never retain a selected/highlighted state.
+      document.querySelectorAll('.sidebar-nav-item, .mobile-nav-btn').forEach(item => {
         item.classList.remove('active');
-        if (item.getAttribute('onclick')?.includes(tabId)) {
-          item.classList.add('active');
-        }
+        item.setAttribute('aria-current', 'false');
       });
-
-      // Update mobile bottom nav
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => btn.classList.remove('active'));
-      if (tabId === 'dashboard') document.getElementById('mNavDash')?.classList.add('active');
-      if (tabId === 'leads') document.getElementById('mNavLeads')?.classList.add('active');
-      if (tabId === 'inventory') document.getElementById('mNavProps')?.classList.add('active');
-      if (tabId === 'team') document.getElementById('mNavTeam')?.classList.add('active');
-      if (tabId === 'brokerConnect') document.getElementById('mNavBroker')?.classList.add('active');
-      if (tabId === 'settings') document.getElementById('mNavSettings')?.classList.add('active');
 
       if (tabId === 'settings') {
         renderSettingsView();
@@ -12116,10 +12106,10 @@ Owner Direct"></textarea>
         if (title) title.textContent = titles[tab] || 'Settings';
       }
       document.querySelectorAll('#viewSettings [data-settings-panel]').forEach(el => el.classList.toggle('active', el.getAttribute('data-settings-panel') === tab));
+      // Global selection rule: settings controls never stay highlighted after selection.
       document.querySelectorAll('#viewSettings [data-settings-tab]').forEach(btn => {
-        const active = btn.getAttribute('data-settings-tab') === tab;
-        btn.classList.toggle('active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
       });
       if (tab === 'reports') renderSettingsReports();
       const scroller = document.getElementById('viewSettings');
