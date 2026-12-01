@@ -11,6 +11,7 @@ const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const STORE_PATH = path.resolve(WEB_DIR, 'team_attendance_store.json');
 const authStore = require('./auth_store.js');
 const brevoEmailService = require('./brevo_email_service.js');
+const employeeCredentialEmail = require('./employee_credential_email.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
 const bnrAiEngine = require('./bnr_ai_engine.js');
 
