@@ -7440,6 +7440,22 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
     #modalConfirmLogout .logout-modal-btn-row button {
       width: 100%; min-height: 48px; padding: 11px 16px; border-radius: 12px;
     }
+
+    /* Centered luxury welcome overlay — fresh login only; dismissed by any tap/click */
+    #bnrLuxuryWelcomeOverlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:22px;box-sizing:border-box;background:rgba(3,10,22,.76);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer}
+    #bnrLuxuryWelcomeOverlay.is-visible{display:flex;animation:bnrWelcomeFadeIn .35s ease forwards}
+    #bnrLuxuryWelcomeCard{width:min(620px,calc(100vw - 44px));aspect-ratio:1/1;max-height:calc(100dvh - 44px);display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden;box-sizing:border-box;padding:clamp(22px,5vw,52px);border-radius:clamp(22px,4vw,38px);border:1px solid rgba(225,190,116,.9);background:radial-gradient(ellipse at 50% 0%,rgba(72,100,139,.28),transparent 55%),linear-gradient(145deg,rgba(20,39,67,.94),rgba(5,16,34,.97));box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 22px 80px rgba(0,0,0,.52),0 0 36px rgba(220,174,88,.16);text-align:center;cursor:pointer}
+    #bnrLuxuryWelcomeCard:before{content:'';position:absolute;inset:7px;border:1px solid rgba(218,185,119,.25);border-radius:inherit;pointer-events:none}
+    #bnrLuxuryWelcomeCard .bnr-welcome-hey{color:#E8C477;font:500 clamp(19px,3.5vw,30px)/1.2 Georgia,serif;letter-spacing:.08em;margin-bottom:clamp(8px,2vw,18px)}
+    #bnrLuxuryWelcomeCard .bnr-welcome-name{color:#FFFDF8;font:600 clamp(30px,7vw,62px)/1.08 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+    #bnrLuxuryWelcomeCard .bnr-welcome-back{color:#E8C477;font:italic clamp(20px,4vw,34px)/1.3 Georgia,serif;margin-top:clamp(8px,2vw,17px)}
+    #bnrLuxuryWelcomeCard .bnr-welcome-divider{width:88%;height:1px;margin:clamp(17px,4vw,34px) 0;background:linear-gradient(90deg,transparent,#DDB66C 22%,#FFF0C8 50%,#DDB66C 78%,transparent);position:relative}
+    #bnrLuxuryWelcomeCard .bnr-welcome-divider:after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);color:#F2CC7C;background:#10233D;padding:0 10px;font-size:17px}
+    #bnrLuxuryWelcomeCard .bnr-welcome-main{color:#FFFDF9;font:600 clamp(19px,4vw,34px)/1.2 Georgia,serif}
+    #bnrLuxuryWelcomeCard .bnr-welcome-sub{color:#E4E8F0;font:400 clamp(13px,2.7vw,22px)/1.45 'Helvetica Neue',Arial,sans-serif;margin-top:clamp(10px,2vw,18px)}
+    @keyframes bnrWelcomeFadeIn{from{opacity:0}to{opacity:1}}
+    @media(max-width:480px){#bnrLuxuryWelcomeOverlay{padding:16px}#bnrLuxuryWelcomeCard{width:min(calc(100vw - 32px),440px);max-height:calc(100dvh - 32px);padding:22px 18px}}
+
 </style>
 
   <div id="loginScreen" style="display: none;">
@@ -11270,7 +11286,7 @@ Owner Direct"></textarea>
       if (typeof firebase === 'undefined' || !firebase.auth) {
         setTimeout(() => {
           launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Welcome back, Anil Patil (Root Admin)!', 'success');
+          // Centered luxury welcome replaces the transient success toast.
         }, 200);
         return;
       }
@@ -11290,7 +11306,7 @@ Owner Direct"></textarea>
           resolved = true;
           hideAuthLoading();
           launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Authenticated as Root Admin (Anil Patil)', 'success');
+          // Centered luxury welcome replaces the transient success toast.
         }
       }, 1000);
 
@@ -11306,7 +11322,7 @@ Owner Direct"></textarea>
             name: (user && user.displayName) ? user.displayName : 'Anil Patil',
             email: (user && user.email) ? user.email : 'anilrealities@gmail.com'
           }, true);
-          showToast('Welcome, ' + ((user && user.displayName) ? user.displayName : 'Anil Patil') + ' (Root Admin)', 'success');
+          // Centered luxury welcome replaces the transient success toast.
         })
         .catch((error) => {
           if (resolved) return;
@@ -11314,7 +11330,7 @@ Owner Direct"></textarea>
           clearTimeout(popupFallbackTimer);
           hideAuthLoading();
           launchStagingSession('admin', { id: 'BNR-ADM-001', name: 'Anil Patil', email: 'anilrealities@gmail.com' }, true);
-          showToast('Authenticated as Root Admin (Anil Patil)', 'success');
+          // Centered luxury welcome replaces the transient success toast.
         });
     }
 
@@ -11439,7 +11455,7 @@ Owner Direct"></textarea>
         // Map role to CRM roleKey
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : ((user.role === 'STAFF') ? 'staff' : 'agent'));
         launchStagingSession(roleKey, user, true);
-        showToast(`Welcome back, ${user.name}!`, "success");
+        // Centered luxury welcome replaces the transient success toast.
       })
       .catch(err => {
         console.error("Auth login network error:", err);
@@ -11998,13 +12014,27 @@ Owner Direct"></textarea>
         console.error("Dashboard render error caught safely:", err);
       }
 
-      if (isFreshLogin === true && typeof window.playBnrLuxuryLoginIntro === 'function') {
-        try {
-          window.playBnrLuxuryLoginIntro(currentAgentId);
-        } catch (introErr) {
-          console.warn("Login intro fallback:", introErr);
-        }
+      if (isFreshLogin === true) {
+        const showWelcomeAfterIntro = () => showBnrLuxuryWelcome();
+        if (typeof window.playBnrLuxuryLoginIntro === 'function') {
+          try { window.playBnrLuxuryLoginIntro(currentAgentId, showWelcomeAfterIntro); }
+          catch (introErr) { console.warn("Login intro fallback:", introErr); showWelcomeAfterIntro(); }
+        } else { showWelcomeAfterIntro(); }
       }
+    }
+
+    function showBnrLuxuryWelcome() {
+      const overlay=document.getElementById('bnrLuxuryWelcomeOverlay');
+      const name=document.getElementById('bnrLuxuryWelcomeName');
+      if(!overlay||!name)return;
+      name.textContent=(typeof currentAgentName!=='undefined'&&currentAgentName)?currentAgentName:'Welcome';
+      overlay.style.display='flex'; overlay.classList.add('is-visible'); overlay.setAttribute('aria-hidden','false');
+      const dismiss=function(event){
+        if(event){event.preventDefault();event.stopPropagation();}
+        overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');overlay.style.display='none';
+        overlay.removeEventListener('click',dismiss,true);overlay.removeEventListener('pointerdown',dismiss,true);
+      };
+      overlay.addEventListener('click',dismiss,true);overlay.addEventListener('pointerdown',dismiss,true);
     }
 
     // ====================================================================
@@ -19581,6 +19611,16 @@ Contact: +91 98200 18559 Direct Owner`;
       });
     }
   </script>
+
+
+  <!-- Centered luxury welcome — shown after a fresh successful login and closed by any screen tap -->
+  <div id="bnrLuxuryWelcomeOverlay" aria-hidden="true" role="presentation">
+    <div id="bnrLuxuryWelcomeCard">
+      <div class="bnr-welcome-hey">Hey</div><div class="bnr-welcome-name" id="bnrLuxuryWelcomeName">Welcome</div>
+      <div class="bnr-welcome-back">Welcome back…</div><div class="bnr-welcome-divider"></div>
+      <div class="bnr-welcome-main">Good to see you again.</div><div class="bnr-welcome-sub">Let's make something happen today.</div>
+    </div>
+  </div>
 
   <!-- LOGOUT SUCCESS TOAST (CENTER-BOTTOM MATCHING SCREENSHOT) -->
   <div id="logoutSuccessToast" class="logout-toast-card" style="display: none;">
