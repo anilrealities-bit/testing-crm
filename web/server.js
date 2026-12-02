@@ -14,6 +14,7 @@ const brevoEmailService = require('./brevo_email_service.js');
 const employeeCredentialEmail = require('./employee_credential_email.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
 const bnrAiEngine = require('./bnr_ai_engine.js');
+const bnrControl = require('./bnr_control_store.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1779,6 +1780,20 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
+    if (pathname === '/api/admin/control-access' && req.method === 'GET') {
+      const actor=await requireAuthenticatedSession(req,res); if(!actor)return;
+      try{const permissions=await bnrControl.get();res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions,canManage:bnrControl.role(actor.role)==='ADMIN'}));}
+      catch(err){console.error('Control Access read:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Control & Access is temporarily unavailable.'}));} return;
+    }
+    if (pathname === '/api/admin/control-access' && req.method === 'PATCH') {
+      const actor=await requireAdminSession(req,res); if(!actor)return;
+      let body='';req.on('data',chunk=>{body+=chunk;if(body.length>20000)req.destroy();});
+      req.on('end',async()=>{try{const payload=JSON.parse(body||'{}');const permissions=await bnrControl.save(payload,actor);res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));}catch(err){console.error('Control Access save:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Permissions could not be saved.'}));}});return;
+    }
+    if (pathname === '/api/admin/control-access/history' && req.method === 'GET') {
+      const actor=await requireAdminSession(req,res);if(!actor)return;
+      try{const history=await bnrControl.history();res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,history}));}catch(err){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Access history unavailable.'}));}return;
+    }
     // ========================================================================
     // TEAM ATTENDANCE, SESSION HEARTBEAT & ACTIVITY API ENDPOINTS
     // ========================================================================
