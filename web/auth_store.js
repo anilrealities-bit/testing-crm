@@ -131,15 +131,15 @@ function generateTemporaryPassword() {
 }
 
 function buildEmployeeLoginAlias(name, accounts) {
-  const parts = String(name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const parts = String(name || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const first = (parts[0] || '').replace(/[^a-z0-9]/g, '');
   if (!first) return '';
-  const sameFirst = accounts.filter(a => String(a.name || '').trim().toLowerCase().split(/\\s+/)[0] === parts[0]);
+  const sameFirst = accounts.filter(a => String(a.name || '').trim().toLowerCase().split(/\s+/)[0] === parts[0]);
   if (sameFirst.length <= 1) return first;
   const surnameInitial = ((parts[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x');
   const base = first + surnameInitial;
   const sameInitial = sameFirst.filter(a => {
-    const surname = String(a.name || '').trim().toLowerCase().split(/\\s+/)[1] || 'x';
+    const surname = String(a.name || '').trim().toLowerCase().split(/\s+/)[1] || 'x';
     return ((surname.replace(/[^a-z0-9]/g, '')[0] || 'x') === surnameInitial);
   });
   if (sameInitial.length <= 1) return base;
@@ -151,7 +151,7 @@ function buildEmployeeLoginAlias(name, accounts) {
 function refreshEmployeeLoginAliases(accounts) {
   const groups = new Map();
   accounts.forEach(account => {
-    const first = String(account.name || '').trim().toLowerCase().split(/\\s+/)[0] || '';
+    const first = String(account.name || '').trim().toLowerCase().split(/\s+/)[0] || '';
     if (!groups.has(first)) groups.set(first, []);
     groups.get(first).push(account);
   });
@@ -163,7 +163,7 @@ function refreshEmployeeLoginAliases(accounts) {
     }
     const used = new Set();
     group.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).forEach(account => {
-      const surname = String(account.name || '').trim().split(/\\s+/)[1] || 'x';
+      const surname = String(account.name || '').trim().split(/\s+/)[1] || 'x';
       const initial = (surname.replace(/[^a-z0-9]/gi, '')[0] || 'x').toLowerCase();
       const base = cleanFirst + initial;
       let alias = base;
@@ -227,7 +227,7 @@ function rollbackNewEmployeeAccount(employeeId, employeeEmail) {
     a.id === String(employeeId) &&
     a.email === String(employeeEmail).trim().toLowerCase() &&
     (a.role === 'MANAGER' || a.role === 'SALES_AGENT') &&
-    a.createdBy === 'BNR-ADM-001'
+    (a.createdBy === 'BNR-ADM-001' || a.createdBy === 'SELF_REGISTRATION')
   );
   if (!target) return { success: false, error: 'New employee record could not be safely identified for rollback.' };
   const next = accounts.filter(a => a !== target);
@@ -294,8 +294,8 @@ function authenticateUser(identifier, password) {
     if (acc.email.toLowerCase() === identClean) return true;
     if (String(acc.loginName || '').toLowerCase() === identClean) return true;
     if (phoneDigits.length >= 8 && normalizePhone(acc.phone).includes(phoneDigits.slice(-10))) return true;
-    const firstName = String(acc.name || '').trim().split(/\\s+/)[0].toLowerCase();
-    if (firstName === identClean && accounts.filter(a => String(a.name || '').trim().split(/\\s+/)[0].toLowerCase() === identClean).length === 1) return true;
+    const firstName = String(acc.name || '').trim().split(/\s+/)[0].toLowerCase();
+    if (firstName === identClean && accounts.filter(a => String(a.name || '').trim().split(/\s+/)[0].toLowerCase() === identClean).length === 1) return true;
     return false;
   });
 
@@ -651,20 +651,20 @@ async function authenticateUserDurable(identifier, password) {
   if (!user) {
     const cleanIdentifier = String(identifier).trim().toLowerCase();
     const employees = await supabaseEmployeeStore.listEmployees();
-    const firstNameMatches = employees.filter(a => String(a.name || '').trim().split(/\\s+/)[0].toLowerCase() === cleanIdentifier);
+    const firstNameMatches = employees.filter(a => String(a.name || '').trim().split(/\s+/)[0].toLowerCase() === cleanIdentifier);
     const aliasMatches = employees.filter(a => {
-      const parts = String(a.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+      const parts = String(a.name || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
       const first = (parts[0] || '').replace(/[^a-z0-9]/g, '');
       if (!first) return false;
       if (firstNameMatches.length === 1) return first === cleanIdentifier;
       const initial = ((parts[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x');
       const sameInitialCount = employees.filter(other => {
-        const op = String(other.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        const op = String(other.name || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
         return op[0] === parts[0] && (((op[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x') === initial);
       }).length;
       const base = first + initial;
       const ordered = employees.filter(other => {
-        const op = String(other.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        const op = String(other.name || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
         return op[0] === parts[0] && (((op[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x') === initial);
       });
       const index = ordered.findIndex(other => other.id === a.id);
