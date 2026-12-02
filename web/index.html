@@ -19861,5 +19861,21 @@ Contact: +91 98200 18559 Direct Owner`;
 
 
   <!-- BNR LIGHT MODE SCOPE: TOP AND BOTTOM SECTIONS ARE FROZEN. DO NOT CHANGE THEIR COLORS, STYLES, LAYOUT, OR WORKING SYSTEM. ONLY APPROVED COLOR-COMBINATION CHANGES OUTSIDE THESE SECTIONS ARE ALLOWED. -->
+
+  <style id="bnr-light-mode-content-colors">
+    /* BNR LIGHT MODE: CONTENT CANVAS ONLY — IVORY PAGE, BLACK TEXT. HEADER AND BOTTOM NAV ARE EXCLUDED. */
+    body:not(.dark-mode) #appShell .main-viewport {
+      background-color: #FFFFF0;
+    }
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll {
+      background-color: #FFFFF0;
+      color: #000000;
+    }
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll,
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll * {
+      color: #000000 !important;
+    }
+  </style>
+
 </body>
 </html>
