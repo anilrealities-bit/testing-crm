@@ -20041,34 +20041,70 @@ Contact: +91 98200 18559 Direct Owner`;
   <!-- BNR LIGHT MODE SCOPE: TOP AND BOTTOM SECTIONS ARE FROZEN. DO NOT CHANGE THEIR COLORS, STYLES, LAYOUT, OR WORKING SYSTEM. ONLY APPROVED COLOR-COMBINATION CHANGES OUTSIDE THESE SECTIONS ARE ALLOWED. -->
 
   <style id="bnr-light-mode-content-colors">
-    /* LIGHT MODE ONLY: IVORY CONTENT CANVAS + BLACK CONTENT TEXT. TOP BAR, BOTTOM NAV AND DARK MODE ARE EXCLUDED. */
-    body:not(.dark-mode) #appShell .main-viewport {
-      background-color: #FFFFF0;
-    }
+    /*
+      GLOBAL LIGHT MODE PALETTE — approved Ivory / Black / Luxury Gold.
+      Strictly scoped to body:not(.dark-mode) content. Dark Mode, shared top
+      header, bottom navigation, functionality and data are intentionally excluded.
+    */
+    body:not(.dark-mode) #appShell .main-viewport,
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll {
       background-color: #FFFFF0 !important;
       color: #000000 !important;
     }
+
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll,
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll * {
-      color: #000000 !important;
+      color: #000000;
     }
 
-    /* Neutralize dark content surfaces in light mode so black text never sits on navy. */
+    /* Consistent ivory surfaces and subtle champagne-gold edges on every page. */
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll :is(
       [class*="card"], [class*="shell"], [class*="frame"], [class*="panel"],
-      [class*="box"], [class*="modal"], [class*="pill"], [class*="badge"],
-      [class*="compartment"], [class*="surface"]
+      [class*="box"], [class*="compartment"], [class*="surface"]
     ) {
       background-color: #FFFFF0 !important;
       background-image: none !important;
       color: #000000 !important;
+      border-color: rgba(214, 169, 79, 0.38);
+      box-shadow: 0 5px 16px rgba(37, 35, 24, 0.10);
     }
-    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll button,
-    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll [role="button"] {
+
+    /* Search, text entry and sorting controls use the approved light treatment. */
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll :is(
+      input:not([type="checkbox"]):not([type="radio"]),
+      select, textarea, .inv-global-search-container, .inv-sort-select
+    ) {
       background-color: #FFFFF0 !important;
       background-image: none !important;
       color: #000000 !important;
+      border-color: #D6A94F !important;
+      box-shadow: 0 3px 10px rgba(37, 35, 24, 0.07);
+    }
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll input::placeholder,
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll textarea::placeholder {
+      color: #77766F !important;
+      opacity: 1;
+    }
+
+    /* Standard light buttons; retain dedicated branded/navy action controls. */
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll button:not(
+      .btn-header-icon, .btn-back-nav, .btn-bulk-delete, .btn-primary,
+      .btn-danger, .btn-success, .btn-cat-view
+    ),
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll [role="button"]:not(
+      .btn-header-icon, .btn-back-nav, .btn-primary, .btn-danger, .btn-success
+    ) {
+      background-color: #FFFFF0;
+      background-image: none;
+      color: #000000;
+      border-color: rgba(214, 169, 79, 0.55);
+    }
+
+    /* Preserve semantic status colours (e.g. Available / Active) in Light Mode. */
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll :is(
+      [class*="available"], [class*="active"], [class*="success"], [class*="warning"], [class*="danger"]
+    ) {
+      box-shadow: none;
     }
   </style>
 
