@@ -8749,47 +8749,103 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
   <!-- MODAL B: ADMIN-MAILBOX OTP PASSWORD RESET -->
   <div class="modal-overlay" id="modalForgotPassword" style="z-index: 99990;">
-    <div class="modal-box" style="max-width: 480px; background: #071F43; border: 1.5px solid #D9A441; border-radius: 22px; padding: 24px; color: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.85); position: relative;">
-      <button class="modal-close-danger-btn" onclick="closeModal('modalForgotPassword')" style="position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: #94A3B8; font-size: 20px; cursor: pointer;">✕</button>
-      <div style="text-align: center; margin-bottom: 18px;">
-        <div style="font-size: 36px; margin-bottom: 8px;">🔑</div>
-        <h3 style="font-size: 20px; font-weight: 800; color: #F3C66A; margin: 0 0 6px 0;">Reset Password</h3>
-        <p style="font-size: 13px; color: #CBD5E1; margin: 0; line-height: 1.4;">A 6-digit OTP will be sent to the Admin mailbox <strong>admin@bombaynestrealities.com</strong>. The Admin can share it with you to authorize the reset.</p>
+    <style>
+      #modalForgotPassword .bnr-reset-modal{box-sizing:border-box;width:min(620px,calc(100vw - 28px));max-width:620px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:clamp(22px,4.5vw,38px);color:#F7F4EC;background:radial-gradient(ellipse at 50% 0%,rgba(35,73,119,.34),transparent 54%),linear-gradient(145deg,#071B37 0%,#06162D 100%);border:2px solid #D9A441;border-radius:30px;box-shadow:0 24px 70px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08)}
+      #modalForgotPassword .bnr-reset-close{position:absolute;top:17px;right:18px;width:38px;height:38px;display:grid;place-items:center;border:0;background:transparent;color:#A8B7CA;font-size:29px;line-height:1;cursor:pointer}
+      #modalForgotPassword .bnr-reset-head{text-align:center;padding:4px 30px 22px}
+      #modalForgotPassword .bnr-reset-key{width:76px;height:76px;margin:0 auto 12px;display:grid;place-items:center;border:2px solid #D9A441;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(8,27,54,.25));box-shadow:0 0 24px rgba(217,164,65,.12);font-size:42px}
+      #modalForgotPassword .bnr-reset-title{margin:0 0 8px;color:#F3C66A;font-size:clamp(27px,5vw,36px);font-weight:850;letter-spacing:-.6px}
+      #modalForgotPassword .bnr-reset-subtitle{margin:0;color:#CFD8E5;font-size:15px;line-height:1.5}
+      #modalForgotPassword .bnr-reset-mailbox{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:17px 20px;border:1px solid rgba(190,204,222,.46);border-radius:20px;background:rgba(255,255,255,.035)}
+      #modalForgotPassword .bnr-reset-mailicon{flex:0 0 54px;display:grid;place-items:center;color:#F3C66A;font-size:32px}
+      #modalForgotPassword .bnr-reset-mailcopy{min-width:0;border-left:1px solid rgba(190,204,222,.42);padding-left:18px;color:#D8E0EB;font-size:15px;line-height:1.45}
+      #modalForgotPassword .bnr-reset-mailcopy strong{display:block;margin-top:2px;color:#F3C66A;font-size:clamp(14px,3.5vw,19px);overflow-wrap:anywhere}
+      #modalForgotPassword .bnr-reset-stage{margin:0 0 20px}
+      #modalForgotPassword .bnr-reset-stage-title{display:flex;align-items:center;gap:12px;margin:0 0 12px;color:#F4E8CE;font-size:19px;font-weight:750}
+      #modalForgotPassword .bnr-reset-stage-icon{width:30px;flex:0 0 30px;text-align:center;color:#F3C66A;font-size:25px}
+      #modalForgotPassword .bnr-reset-field{position:relative;margin:0 0 14px}
+      #modalForgotPassword .bnr-reset-input{box-sizing:border-box;width:100%;height:62px;padding:0 18px;border:1.5px solid rgba(190,204,222,.7);border-radius:17px;background:rgba(4,15,31,.62);color:#FFF9E9;font-size:20px;outline:none;box-shadow:inset 0 1px 4px rgba(0,0,0,.22)}
+      #modalForgotPassword .bnr-reset-input:focus{border-color:#E5B64F;box-shadow:0 0 0 3px rgba(229,182,79,.14)}
+      #modalForgotPassword .bnr-reset-input.has-leading{padding-left:62px}
+      #modalForgotPassword .bnr-reset-leading{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#D9A441;font-size:24px;pointer-events:none}
+      #modalForgotPassword .bnr-reset-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#AAB8CA;font-size:21px;padding:8px;cursor:pointer}
+      #modalForgotPassword .bnr-reset-help{margin:2px 0 12px;color:#C3CFDE;font-size:14px;line-height:1.5}
+      #modalForgotPassword .bnr-reset-notice{margin:0 0 16px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.045);color:#CFD8E5;font-size:13px;line-height:1.45}
+      #modalForgotPassword .bnr-reset-primary{width:100%;min-height:66px;padding:14px 18px;border:1px solid #E7B54A;border-radius:18px;background:linear-gradient(135deg,#F8D98D 0%,#D9A441 100%);color:#07172E;font-size:clamp(15px,3.5vw,19px);font-weight:850;letter-spacing:.1px;box-shadow:0 8px 22px rgba(217,164,65,.2);cursor:pointer}
+      #modalForgotPassword .bnr-reset-primary:disabled{opacity:.65;cursor:wait}
+      #modalForgotPassword .bnr-reset-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;padding:16px 8px;border:1px solid rgba(190,204,222,.4);border-radius:20px;background:rgba(255,255,255,.025)}
+      #modalForgotPassword .bnr-reset-infoitem{min-width:0;padding:0 7px;text-align:center}
+      #modalForgotPassword .bnr-reset-infoitem+.bnr-reset-infoitem{border-left:1px solid rgba(190,204,222,.45)}
+      #modalForgotPassword .bnr-reset-infoicon{display:block;margin-bottom:5px;color:#F3C66A;font-size:23px}
+      #modalForgotPassword .bnr-reset-infolabel{display:block;color:#E2E8F0;font-size:12px;line-height:1.3}
+      #modalForgotPassword .bnr-reset-infovalue{display:block;margin-top:4px;color:#F3C66A;font-size:13px;font-weight:800;line-height:1.3}
+      #modalForgotPassword .bnr-reset-success{padding:18px 0;text-align:center}
+      #modalForgotPassword .bnr-reset-success h4{margin:0 0 8px;color:#F3C66A;font-size:21px}
+      #modalForgotPassword .bnr-reset-success p{margin:0 0 18px;color:#CFD8E5;font-size:14px;line-height:1.5}
+      @media(max-width:520px){#modalForgotPassword .bnr-reset-modal{width:calc(100vw - 22px);padding:23px 18px 20px;border-radius:27px}#modalForgotPassword .bnr-reset-head{padding-left:16px;padding-right:16px}#modalForgotPassword .bnr-reset-mailbox{gap:12px;padding:14px 12px}#modalForgotPassword .bnr-reset-mailicon{flex-basis:38px;font-size:27px}#modalForgotPassword .bnr-reset-mailcopy{padding-left:12px;font-size:13px}#modalForgotPassword .bnr-reset-stage-title{font-size:17px}#modalForgotPassword .bnr-reset-input{height:58px;font-size:18px}#modalForgotPassword .bnr-reset-info{padding:13px 3px}#modalForgotPassword .bnr-reset-infoitem{padding:0 4px}#modalForgotPassword .bnr-reset-infolabel{font-size:11px}#modalForgotPassword .bnr-reset-infovalue{font-size:11px}}
+    </style>
+    <div class="modal-box bnr-reset-modal">
+      <button type="button" class="bnr-reset-close" aria-label="Close password reset" onclick="closeModal('modalForgotPassword')">×</button>
+
+      <div class="bnr-reset-head">
+        <div class="bnr-reset-key" aria-hidden="true">🔑</div>
+        <h3 class="bnr-reset-title">Reset Password</h3>
+        <p class="bnr-reset-subtitle">Verify your identity with a 6-digit OTP and set a new password.</p>
       </div>
-      <div id="forgotPassFormWrap">
+
+      <div class="bnr-reset-mailbox">
+        <div class="bnr-reset-mailicon" aria-hidden="true">✉</div>
+        <div class="bnr-reset-mailcopy">OTP will be sent to Admin Mailbox<strong>admin@bombaynestrealities.com</strong></div>
+      </div>
+
+      <div id="forgotPassFormWrap" class="bnr-reset-stage">
+        <h4 class="bnr-reset-stage-title"><span class="bnr-reset-stage-icon" aria-hidden="true">◎</span> Enter Your Registered Details</h4>
+        <p class="bnr-reset-help">Enter your registered User ID, email, or mobile number. If the details match an active account, an OTP will be sent to the Admin mailbox.</p>
         <form onsubmit="event.preventDefault(); submitForgotPasswordRequest();">
-          <div class="input-field-group" style="margin-bottom: 16px;">
-            <label class="input-label" style="color: #CBD5E1;">Registered User ID, Email, or Mobile Number</label>
-            <input type="text" id="forgotIdentInput" class="text-input" style="background: #0B2553; border-color: #D9A441; color: #FFFFFF;" placeholder="Enter your registered details" required>
+          <div class="bnr-reset-field">
+            <input type="text" id="forgotIdentInput" class="bnr-reset-input" autocomplete="username" placeholder="User ID, email, or mobile number" aria-label="Registered User ID, email, or mobile number" required>
           </div>
-          <button type="submit" id="btnSubmitForgotReq" class="btn-gold" style="width: 100%; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer;">Send 6-Digit OTP to Admin</button>
+          <button type="submit" id="btnSubmitForgotReq" class="bnr-reset-primary">Send 6-Digit OTP to Admin</button>
         </form>
       </div>
-      <div id="forgotOtpWrap" style="display:none;">
-        <p id="forgotOtpMessage" style="font-size:13px;color:#CBD5E1;line-height:1.5;">OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.</p>
+
+      <div id="forgotOtpWrap" class="bnr-reset-stage" style="display:none;">
+        <h4 class="bnr-reset-stage-title"><span class="bnr-reset-stage-icon" aria-hidden="true">♢</span> Step 1: Enter OTP</h4>
+        <p id="forgotOtpMessage" class="bnr-reset-notice">If the details match an active account, an OTP will be sent to the Admin mailbox.</p>
         <form onsubmit="event.preventDefault(); verifyForgotPasswordOtp();">
-          <div class="input-field-group" style="margin-bottom:12px;">
-            <label class="input-label" style="color:#CBD5E1;">6-Digit OTP</label>
-            <input type="text" id="forgotOtpInput" class="text-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+          <div class="bnr-reset-field">
+            <span class="bnr-reset-leading" aria-hidden="true">▣</span>
+            <input type="text" id="forgotOtpInput" class="bnr-reset-input has-leading" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit OTP" aria-label="6-digit OTP" required>
           </div>
-          <div class="input-field-group" style="margin-bottom:12px;">
-            <label class="input-label" style="color:#CBD5E1;">New Password (minimum 8 characters)</label>
-            <input type="password" id="forgotNewPassword" class="text-input" autocomplete="new-password" minlength="8" required>
+
+          <h4 class="bnr-reset-stage-title" style="margin-top:22px;"><span class="bnr-reset-stage-icon" aria-hidden="true">♙</span> Step 2: Set New Password</h4>
+          <div class="bnr-reset-field">
+            <span class="bnr-reset-leading" aria-hidden="true">▣</span>
+            <input type="password" id="forgotNewPassword" class="bnr-reset-input has-leading" autocomplete="new-password" minlength="8" placeholder="New password (minimum 8 characters)" aria-label="New password, minimum 8 characters" required>
+            <button type="button" class="bnr-reset-eye" aria-label="Show new password" aria-pressed="false" onclick="toggleForgotPasswordVisibility('forgotNewPassword', this)">◉</button>
           </div>
-          <div class="input-field-group" style="margin-bottom:16px;">
-            <label class="input-label" style="color:#CBD5E1;">Confirm New Password</label>
-            <input type="password" id="forgotConfirmPassword" class="text-input" autocomplete="new-password" minlength="8" required>
+          <div class="bnr-reset-field">
+            <span class="bnr-reset-leading" aria-hidden="true">▣</span>
+            <input type="password" id="forgotConfirmPassword" class="bnr-reset-input has-leading" autocomplete="new-password" minlength="8" placeholder="Confirm new password" aria-label="Confirm new password" required>
+            <button type="button" class="bnr-reset-eye" aria-label="Show confirm password" aria-pressed="false" onclick="toggleForgotPasswordVisibility('forgotConfirmPassword', this)">◉</button>
           </div>
-          <button type="submit" id="btnVerifyForgotOtp" class="btn-gold" style="width:100%;padding:13px;font-weight:800;border-radius:10px;cursor:pointer;">Verify OTP & Set New Password</button>
+          <button type="submit" id="btnVerifyForgotOtp" class="bnr-reset-primary">✓ &nbsp; Verify OTP &amp; Set New Password</button>
         </form>
       </div>
-      <div id="forgotPassResultWrap" style="display:none;text-align:center;padding:10px 0;">
-        <div style="font-size:32px;margin-bottom:10px;">✅</div>
-        <h4 style="color:#4ADE80;font-size:16px;margin:0 0 8px 0;" id="forgotSuccessTitle">Password Reset Successful</h4>
-        <p style="font-size:13px;color:#CBD5E1;line-height:1.5;margin:0 0 16px 0;" id="forgotSuccessMessage">You can now sign in with your new password.</p>
-        <button type="button" class="btn-outline-gold" onclick="closeModal('modalForgotPassword')" style="padding:10px 24px;border-radius:10px;border:1px solid #D9A441;color:#F3C66A;background:transparent;cursor:pointer;font-weight:700;">Return to Login</button>
+
+      <div id="forgotPassResultWrap" class="bnr-reset-success" style="display:none;">
+        <div style="font-size:38px;margin-bottom:10px;" aria-hidden="true">✓</div>
+        <h4 id="forgotSuccessTitle">Password Reset Successful</h4>
+        <p id="forgotSuccessMessage">You can now sign in with your new password.</p>
+        <button type="button" class="bnr-reset-primary" onclick="closeModal('modalForgotPassword')">Return to Login</button>
       </div>
-      <p style="font-size:11px;color:#94A3B8;line-height:1.4;margin-top:14px;">OTP expires in 10 minutes and allows up to 5 attempts. Your password changes only after OTP verification.</p>
+
+      <div class="bnr-reset-info" aria-label="Password reset security information">
+        <div class="bnr-reset-infoitem"><span class="bnr-reset-infoicon" aria-hidden="true">◷</span><span class="bnr-reset-infolabel">OTP Validity</span><strong class="bnr-reset-infovalue">10 Minutes</strong></div>
+        <div class="bnr-reset-infoitem"><span class="bnr-reset-infoicon" aria-hidden="true">↻</span><span class="bnr-reset-infolabel">Max Attempts</span><strong class="bnr-reset-infovalue">5 Times</strong></div>
+        <div class="bnr-reset-infoitem"><span class="bnr-reset-infoicon" aria-hidden="true">♙</span><span class="bnr-reset-infolabel">Password Rule</span><strong class="bnr-reset-infovalue">Minimum 8 Characters</strong></div>
+      </div>
+      <p style="margin:14px 2px 0;color:#94A3B8;font-size:12px;line-height:1.45;">Your password changes only after successful OTP verification.</p>
     </div>
   </div>
 
@@ -11596,11 +11652,30 @@ Owner Direct"></textarea>
       });
     }
 
+    function toggleForgotPasswordVisibility(inputId, button) {
+      const input = document.getElementById(inputId);
+      if (!input || !button) return;
+      const showing = input.type === 'password';
+      input.type = showing ? 'text' : 'password';
+      button.setAttribute('aria-pressed', showing ? 'true' : 'false');
+      button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+      button.textContent = showing ? '⊘' : '◉';
+    }
+
     // ADMIN-MAILBOX OTP PASSWORD RESET FLOW
     function resetForgotPasswordModal() {
       ['forgotIdentInput', 'forgotOtpInput', 'forgotNewPassword', 'forgotConfirmPassword'].forEach(id => {
         const input = document.getElementById(id);
         if (input) input.value = '';
+      });
+      ['forgotNewPassword', 'forgotConfirmPassword'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.type = 'password';
+      });
+      document.querySelectorAll('#modalForgotPassword .bnr-reset-eye').forEach(button => {
+        button.textContent = '◉';
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', 'Show password');
       });
       const formWrap = document.getElementById('forgotPassFormWrap');
       const otpWrap = document.getElementById('forgotOtpWrap');
