@@ -146,14 +146,14 @@ function findPasswordResetAccount(accounts, identifier) {
   const clean = String(identifier || '').trim().toLowerCase();
   if (!clean || !Array.isArray(accounts)) return null;
   const digits = normalizePhone(identifier).replace(/\D/g, '');
-  const active = accounts.filter(acc => String(acc.status || '').toUpperCase() === 'ACTIVE');
-  const direct = active.find(acc =>
+  // Password recovery accepts any registered account, regardless of account status.
+  const direct = accounts.find(acc =>
     String(acc.id || '').trim().toLowerCase() === clean ||
     String(acc.email || '').trim().toLowerCase() === clean ||
     (digits.length >= 10 && normalizePhone(acc.phone).replace(/\D/g, '').slice(-10) === digits.slice(-10))
   );
   if (direct) return direct;
-  const firstNameMatches = active.filter(acc =>
+  const firstNameMatches = accounts.filter(acc =>
     String(acc.name || '').trim().split(/\s+/)[0].toLowerCase() === clean
   );
   return firstNameMatches.length === 1 ? firstNameMatches[0] : null;
@@ -165,7 +165,7 @@ async function findPasswordResetAccountDurable(identifier) {
   }
   // Keep exact ID/email/mobile lookups on the existing indexed account lookup.
   const direct = await supabaseEmployeeStore.findAccount(identifier);
-  if (direct && String(direct.status || '').toUpperCase() === 'ACTIVE') return direct;
+  if (direct) return direct;
   // First-name lookup is checked against the current employee records, never client data.
   const employees = await supabaseEmployeeStore.listEmployees();
   return findPasswordResetAccount(employees, identifier);
