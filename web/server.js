@@ -909,13 +909,27 @@ async function requireAdminSession(req, res) {
   // The immutable Root Admin account is the final authority when an older
   // persisted session carries a stale/non-canonical role label. Verify the
   // account from the server-side employee store; never trust a client role.
-  const sessionUserId = String(session.agentId || session.user?.id || '').trim().toUpperCase();
-  if (sessionUserId === 'BNR-ADM-001') {
-    const rootAdminAccount = await authStore.getAccountDurable(sessionUserId);
-    const accountRole = String(rootAdminAccount?.role || '').trim().toUpperCase();
-    if (rootAdminAccount && rootAdminAccount.status === 'ACTIVE' && accountRole === 'ADMIN') {
-      return { ...session, role: rootAdminAccount.role };
-    }
+  const sessionUserId = String(session.agentId || session.user?.id || '').trim();
+  const sessionEmail = String(session.user?.email || '').trim().toLowerCase();
+  let rootAdminAccount = null;
+
+  // Resolve by the session's immutable account ID first, then its verified
+  // email. This handles older sessions whose agentId differs from the
+  // canonical employee ID while still requiring the exact Root Admin record.
+  if (sessionUserId) rootAdminAccount = await authStore.getAccountDurable(sessionUserId);
+  if (!rootAdminAccount && sessionEmail) rootAdminAccount = await authStore.getAccountDurable(sessionEmail);
+
+  const canonicalId = String(rootAdminAccount?.id || '').trim().toUpperCase();
+  const accountRole = String(rootAdminAccount?.role || '').trim().toUpperCase();
+  const accountEmail = String(rootAdminAccount?.email || '').trim().toLowerCase();
+  if (
+    rootAdminAccount &&
+    canonicalId === 'BNR-ADM-001' &&
+    rootAdminAccount.status === 'ACTIVE' &&
+    accountRole === 'ADMIN' &&
+    (!sessionEmail || !accountEmail || sessionEmail === accountEmail)
+  ) {
+    return { ...session, agentId: rootAdminAccount.id, role: rootAdminAccount.role };
   }
 
   res.writeHead(403, { 'Content-Type': 'application/json' });
