@@ -127,12 +127,23 @@ function verifyPassword(plainText, storedHash) {
 }
 
 function generateTemporaryPassword() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-  let rand = '';
-  for (let i = 0; i < 6; i++) {
-    rand += chars.charAt(crypto.randomInt(0, chars.length));
-  }
-  return `BNR@${rand}#`;
+  return String(crypto.randomInt(0, 1000000)).padStart(6, '0');
+}
+
+function buildEmployeeLoginAlias(name, accounts) {
+  const parts = String(name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const first = (parts[0] || '').replace(/[^a-z0-9]/g, '');
+  if (!first) return '';
+  const sameFirst = accounts.filter(a => String(a.name || '').trim().toLowerCase().split(/\\s+/)[0] === parts[0]);
+  if (sameFirst.length === 0) return first;
+  if (sameFirst.length === 1) return first;
+  const surnameInitial = ((parts[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x');
+  const base = first + surnameInitial;
+  const used = new Set(accounts.map(a => String(a.loginName || '').toLowerCase()));
+  if (!used.has(base)) return base;
+  let suffix = 2;
+  while (used.has(base + suffix)) suffix++;
+  return base + suffix;
 }
 
 function normalizePhone(rawPhone) {
@@ -252,7 +263,10 @@ function authenticateUser(identifier, password) {
     if (identClean === 'admin' && acc.id === 'BNR-ADM-001' && String(acc.role).toUpperCase() === 'ADMIN') return true;
     if (acc.id.toLowerCase() === identClean) return true;
     if (acc.email.toLowerCase() === identClean) return true;
+    if (String(acc.loginName || '').toLowerCase() === identClean) return true;
     if (phoneDigits.length >= 8 && normalizePhone(acc.phone).includes(phoneDigits.slice(-10))) return true;
+    const firstName = String(acc.name || '').trim().split(/\\s+/)[0].toLowerCase();
+    if (firstName === identClean && accounts.filter(a => String(a.name || '').trim().split(/\\s+/)[0].toLowerCase() === identClean).length === 1) return true;
     return false;
   });
 
@@ -324,8 +338,8 @@ function authenticateUser(identifier, password) {
 }
 
 // Phase 2 & 3: Admin-Controlled Employee Creation
-function createEmployeeAccount(adminRole, { name, role, email, phone }) {
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') {
+function createEmployeeAccount(adminRole, { name, role, email, phone }, selfRegistration = false) {
+  if (!selfRegistration && adminRole !== 'admin' && adminRole !== 'ADMIN') {
     return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
   }
 
@@ -369,12 +383,14 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }) {
     nextId = `BNR-AGT-${String(maxNum + 1).padStart(3, '0')}`;
   }
 
+  const loginName = buildEmployeeLoginAlias(name, accounts);
   const temporaryPassword = generateTemporaryPassword();
   const expiresAt = Date.now() + 72 * 60 * 60 * 1000; // 72 hours
 
   const newAccount = {
     id: nextId,
     name: name.trim(),
+    loginName,
     role: role,
     email: cleanEmail,
     phone: phone.trim(),
@@ -385,7 +401,7 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }) {
     status: 'ACTIVE',
     avatar: name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
     createdAt: new Date().toISOString(),
-    createdBy: 'BNR-ADM-001'
+    createdBy: selfRegistration ? 'SELF_REGISTRATION' : 'BNR-ADM-001'
   };
 
   accounts.push(newAccount);
@@ -601,7 +617,32 @@ const supabaseEmployeeStore = require('./supabase_employee_store.js');
 async function authenticateUserDurable(identifier, password) {
   if (!supabaseEmployeeStore.isConfigured()) return authenticateUser(identifier, password);
   if (!identifier || !password) return { success: false, error: 'Identifier and password are required.' };
-  const user = await supabaseEmployeeStore.findAccount(identifier);
+  let user = await supabaseEmployeeStore.findAccount(identifier);
+  if (!user) {
+    const cleanIdentifier = String(identifier).trim().toLowerCase();
+    const employees = await supabaseEmployeeStore.listEmployees();
+    const firstNameMatches = employees.filter(a => String(a.name || '').trim().split(/\\s+/)[0].toLowerCase() === cleanIdentifier);
+    const aliasMatches = employees.filter(a => {
+      const parts = String(a.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+      const first = (parts[0] || '').replace(/[^a-z0-9]/g, '');
+      if (!first) return false;
+      if (firstNameMatches.length === 1) return first === cleanIdentifier;
+      const initial = ((parts[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x');
+      const sameInitialCount = employees.filter(other => {
+        const op = String(other.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        return op[0] === parts[0] && (((op[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x') === initial);
+      }).length;
+      const base = first + initial;
+      const ordered = employees.filter(other => {
+        const op = String(other.name || '').trim().toLowerCase().split(/\\s+/).filter(Boolean);
+        return op[0] === parts[0] && (((op[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x') === initial);
+      });
+      const index = ordered.findIndex(other => other.id === a.id);
+      return cleanIdentifier === (sameInitialCount > 1 ? base + (index ? String(index + 1) : '') : base);
+    });
+    const match = aliasMatches[0];
+    if (match) user = await supabaseEmployeeStore.findAccount(match.id);
+  }
   if (!user || user.status !== 'ACTIVE') {
     return { success: false, error: user ? 'Account is inactive.' : 'Invalid Credentials. User ID, Email, or Mobile Number not recognized.', suspended: Boolean(user) };
   }
@@ -652,9 +693,9 @@ async function authenticateUserDurable(identifier, password) {
   };
 }
 
-async function createEmployeeAccountDurable(adminRole, { name, role, email, phone }) {
-  if (!supabaseEmployeeStore.isConfigured()) return createEmployeeAccount(adminRole, { name, role, email, phone });
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
+async function createEmployeeAccountDurable(adminRole, { name, role, email, phone }, selfRegistration = false) {
+  if (!supabaseEmployeeStore.isConfigured()) return createEmployeeAccount(adminRole, { name, role, email, phone }, selfRegistration);
+  if (!selfRegistration && adminRole !== 'admin' && adminRole !== 'ADMIN') return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
   if (!name || !name.trim()) return { success: false, error: 'Employee Full Name is required.' };
   if (!['MANAGER', 'SALES_AGENT'].includes(role)) return { success: false, error: 'Role must be either Manager or Associate (SALES_AGENT).' };
   if (!email || !email.includes('@')) return { success: false, error: 'Valid registered email address is required.' };
@@ -672,13 +713,14 @@ async function createEmployeeAccountDurable(adminRole, { name, role, email, phon
   const numbers = employees.filter(a => String(a.id || '').startsWith(prefix))
     .map(a => parseInt(String(a.id).slice(prefix.length), 10)).filter(Number.isFinite);
   const nextId = prefix + String(Math.max(role === 'MANAGER' ? 2 : 101, ...numbers) + 1).padStart(3, '0');
+  const loginName = buildEmployeeLoginAlias(name, employees);
   const temporaryPassword = generateTemporaryPassword();
   const expiresAt = Date.now() + 72 * 60 * 60 * 1000;
   const createdAt = new Date().toISOString();
   const employee = {
-    id: nextId, name: name.trim(), role, email: cleanEmail, phone: phone.trim(),
+    id: nextId, name: name.trim(), loginName, role, email: cleanEmail, phone: phone.trim(),
     status: 'ACTIVE', avatar: name.trim().split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
-    createdAt, createdBy: 'BNR-ADM-001'
+    createdAt, createdBy: selfRegistration ? 'SELF_REGISTRATION' : 'BNR-ADM-001'
   };
   await supabaseEmployeeStore.createEmployee(employee, {
     passwordHash: null,
