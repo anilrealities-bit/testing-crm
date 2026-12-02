@@ -7506,7 +7506,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <form onsubmit="event.preventDefault(); handleEmployeeLogin();">
             <h2 class="bnr-login-heading">LOG IN</h2>
             <div class="input-field-group">
-              <input type="text" id="employeeIdentInput" class="text-input" placeholder="Email / Mobile" value="" autocomplete="username" aria-label="Email or mobile number" required>
+              <input type="text" id="employeeIdentInput" class="text-input" placeholder="First Name / Email / Mobile / Employee ID" value="" autocomplete="username" aria-label="First name, email, mobile number, or employee ID" required>
             </div>
             <div class="input-field-group" style="margin-bottom: 8px;">
               <label class="input-label" for="employeePassInput">Password</label>
@@ -7535,7 +7535,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
               <span class="bnr-create-employee-icon" aria-hidden="true">＋</span>
               <span class="bnr-create-employee-copy">
                 <strong>Create Employee Account</strong>
-                <small>ADMIN ONBOARDING</small>
+                <small>EMPLOYEE SELF-REGISTRATION</small>
               </span>
               <span class="bnr-create-employee-arrow" aria-hidden="true">›</span>
             </button>
@@ -8858,7 +8858,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         <span style="font-size: 28px;">👑</span>
         <div>
           <h3 style="font-size: 18px; font-weight: 800; color: #F3C66A; margin: 0;">Create Employee Account</h3>
-          <p style="font-size: 12px; color: #94A3B8; margin: 2px 0 0 0;">Admin Onboarding • Auto-Sequence ID &amp; 72h Temp Credentials</p>
+          <p style="font-size: 12px; color: #94A3B8; margin: 2px 0 0 0;">Employee Self-Registration • Auto Employee ID &amp; 6-Digit Temporary Password</p>
         </div>
       </div>
 
@@ -8890,8 +8890,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <div style="background: rgba(217, 164, 65, 0.12); border: 1px solid rgba(217, 164, 65, 0.3); border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 12px; color: #CBD5E1; line-height: 1.4;">
             🛡️ <strong>Employee Registration:</strong><br>
             1. Submit your details to request a Bombay Nest CRM account.<br>
-            2. A unique Employee ID and 72-hour temporary password will be generated.<br>
-            3. Registration details and credentials will be emailed to the Bombay Nest Admin. First login requires a permanent password update. Admin notification: <strong style="color: #F3C66A;">admin@bombaynestrealities.com</strong>.
+            2. A unique Employee ID and a 6-digit temporary password will be generated.<br>
+            3. Registration details and the 6-digit temporary password will be emailed only to the Bombay Nest Admin. No Admin approval is required. First login requires a permanent password update. Admin notification: <strong style="color: #F3C66A;">admin@bombaynestrealities.com</strong>.
           </div>
 
           <button type="submit" id="btnSubmitCreateEmp" class="btn-gold" style="width: 100%; padding: 13px; font-weight: 800; border-radius: 10px; cursor: pointer;">
@@ -11488,7 +11488,7 @@ Owner Direct"></textarea>
       });
     }
 
-    // Phase 6: Authenticate with User ID, Registered Email, or Mobile Number
+    // Phase 6: Authenticate with First Name, User ID, Registered Email, or Mobile Number
     function handleEmployeeLogin() {
       const identInput = document.getElementById('employeeIdentInput');
       const passInput = document.getElementById('employeePassInput');
@@ -11496,7 +11496,7 @@ Owner Direct"></textarea>
       const pass = passInput ? passInput.value.trim() : '';
 
       if (!ident) {
-        showToast("Please enter your User ID, registered email, or mobile number.", "error");
+        showToast("Please enter your first name, Employee ID, registered email, or mobile number.", "error");
         if (identInput) identInput.focus();
         return;
       }
@@ -11748,7 +11748,7 @@ Owner Direct"></textarea>
     }
 
     // ========================================================================
-    // PHASE 2 & 3: ADMIN-CONTROLLED EMPLOYEE SIGNUP FLOW
+    // PHASE 2 & 3: EMPLOYEE SELF-REGISTRATION FLOW
     // ========================================================================
     function openCreateAccountModal() {
       resetCreateEmpForm();
