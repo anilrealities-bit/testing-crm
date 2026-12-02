@@ -903,7 +903,7 @@ async function requireAdminSession(req, res) {
     res.end(JSON.stringify({ ok: false, error: 'Authentication required. Please log in.' }));
     return null;
   }
-  const roleUpper = String(session.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+  const roleUpper = String(session.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
   if (roleUpper === 'ADMIN' || roleUpper === 'ROOT_ADMIN') return session;
 
   // The immutable Root Admin account is the final authority when an older
