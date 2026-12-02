@@ -8777,13 +8777,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="preferences" onclick="switchSettingsTab('preferences')">📱 App Preferences</button>
           <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="roles" onclick="switchSettingsTab('roles')">🛡️ Control & Access</button>
           <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="reports" onclick="switchSettingsTab('reports')">📊 Reports & Analysis</button>
-          <button type="button" class="bnr-settings-logout-entry" aria-label="Logout — sign out from your account" onclick="openLogoutModal()">
-            <span class="bnr-settings-logout-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3C66A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-            </span>
-            <span class="bnr-settings-logout-copy"><strong>Logout</strong><small>Sign out from your account</small></span>
-            <span class="bnr-settings-logout-chevron" aria-hidden="true">›</span>
-          </button>
+          <button type="button" class="bnr-settings-logout-entry" aria-label="Logout — sign out from your account" onclick="openLogoutModal()">🚪 Logout</button>
         </div>
         <!-- 1. MY PROFILE -->
         
@@ -20851,68 +20845,107 @@ Contact: +91 98200 18559 Direct Owner`;
       }
     }
   
-/* BNR Settings header + category cards: final scoped alignment overrides */
+/* BNR Settings overview — authoritative final rules */
 #appShell.active-session #viewSettings > .view-header-row,
-body.dark-mode #appShell.active-session #viewSettings > .view-header-row{
-  display:flex!important;
-  align-items:center!important;
-  padding:0!important;
-  margin:0 0 14px!important;
-  min-height:0!important;
+#appShell.active-session #viewSettings > .view-header-row .view-title-main{
   background:transparent!important;
   border:0!important;
   border-radius:0!important;
+  outline:0!important;
   box-shadow:none!important;
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
+}
+#appShell.active-session #viewSettings > .view-header-row{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  padding:0!important;
+  margin:0 0 14px!important;
+  min-height:0!important;
 }
 #appShell.active-session #viewSettings > .view-header-row::before,
 #appShell.active-session #viewSettings > .view-header-row::after{
   content:none!important;
   display:none!important;
 }
+#appShell.active-session #viewSettings > .view-header-row .view-title-main{
+  margin:0!important;
+  padding:0!important;
+}
+
+/* Remove the surrounding panel from the Settings options list itself. */
 #appShell.active-session #viewSettings .bnr-settings-tabs{
+  display:flex!important;
+  flex-direction:column!important;
+  flex-wrap:nowrap!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+  max-width:100%!important;
   padding:0!important;
   margin:0 0 16px!important;
+  overflow:visible!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
+  filter:none!important;
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
-  gap:9px!important;
+  scroll-snap-type:none!important;
 }
-#appShell.active-session #viewSettings .bnr-settings-tab,
-#appShell.active-session #viewSettings .bnr-settings-logout-entry{
-  box-sizing:border-box!important;
-  width:100%!important;
-  min-height:56.16px!important;
-  height:56.16px!important;
-  padding:14.04px 17.28px!important;
-  margin:0!important;
-  border:1px solid rgba(182,204,229,.16)!important;
-  border-radius:16.2px!important;
-  background:rgba(10,30,55,.58)!important;
-  box-shadow:none!important;
+
+/* Every Settings option, including Logout, uses one identical card shell. */
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry{
+  appearance:none!important;
+  -webkit-appearance:none!important;
   display:flex!important;
   align-items:center!important;
   justify-content:flex-start!important;
-  gap:12px!important;
-  transform:none!important;
-}
-#appShell.active-session #viewSettings .bnr-settings-tab:hover,
-#appShell.active-session #viewSettings .bnr-settings-tab:focus,
-#appShell.active-session #viewSettings .bnr-settings-tab:focus-visible,
-#appShell.active-session #viewSettings .bnr-settings-tab:active,
-#appShell.active-session #viewSettings .bnr-settings-logout-entry:hover,
-#appShell.active-session #viewSettings .bnr-settings-logout-entry:focus,
-#appShell.active-session #viewSettings .bnr-settings-logout-entry:focus-visible,
-#appShell.active-session #viewSettings .bnr-settings-logout-entry:active{
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  min-height:56.16px!important;
+  height:56.16px!important;
+  max-height:56.16px!important;
+  margin:0!important;
+  padding:14.04px 17.28px!important;
   border:1px solid rgba(182,204,229,.16)!important;
   border-radius:16.2px!important;
   background:rgba(10,30,55,.58)!important;
+  color:#dbe5f2!important;
+  font-family:inherit!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  text-align:left!important;
+  white-space:nowrap!important;
+  gap:0!important;
   box-shadow:none!important;
   transform:none!important;
+  filter:none!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab:hover,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab:focus,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab:focus-visible,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab:active,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry:hover,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry:focus,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry:focus-visible,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry:active{
+  outline:none!important;
+  border:1px solid rgba(182,204,229,.16)!important;
+  border-radius:16.2px!important;
+  background:rgba(10,30,55,.58)!important;
+  color:#dbe5f2!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
 }
 </style>
 
