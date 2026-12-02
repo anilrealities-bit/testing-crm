@@ -941,6 +941,23 @@ function allowPasswordResetRequest(req, identifier) {
   return true;
 }
 
+const employeeRegistrationLimits = new Map();
+function allowEmployeeSelfRegistration(req) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  for (const [key, value] of employeeRegistrationLimits) {
+    if (now - value.startedAt >= windowMs) employeeRegistrationLimits.delete(key);
+  }
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
+  const key = crypto.createHash('sha256').update(ip).digest('hex');
+  const entry = employeeRegistrationLimits.get(key) || { startedAt: now, count: 0 };
+  if (entry.count >= 3) return false;
+  entry.count += 1;
+  employeeRegistrationLimits.set(key, entry);
+  return true;
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = url.parse(req.url || '/', true);
@@ -1412,6 +1429,11 @@ verifyButton.addEventListener('click',async()=>{
     // Public employee self-registration. Only Manager and Associate roles are accepted;
     // no session or Admin-device login is required. Credentials are dispatched only to Admin.
     if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
+      if (!allowEmployeeSelfRegistration(req)) {
+        res.writeHead(429, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '900' });
+        res.end(JSON.stringify({ ok: false, error: 'Too many registration attempts. Please wait 15 minutes before trying again.' }));
+        return;
+      }
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => {
