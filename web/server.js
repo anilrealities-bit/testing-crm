@@ -1512,8 +1512,9 @@ verifyButton.addEventListener('click',async()=>{
           }
           issued = await authStore.issuePasswordResetOtpDurable(identifier);
           if (!issued.success) {
-            res.writeHead(404, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: false, error: 'Details doesn’t exist' }));
+            const notFound = issued.error === 'Details doesn’t exist';
+            res.writeHead(notFound ? 404 : 503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: issued.error || 'Could not send OTP. Please retry.' }));
             return;
           }
           const safeName = employeeCredentialEmail.escapeHtml(issued.user.name);
