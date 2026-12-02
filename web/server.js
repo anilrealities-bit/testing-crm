@@ -1781,14 +1781,26 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/control-access' && req.method === 'GET') {
-      const actor=await requireAuthenticatedSession(req,res); if(!actor)return;
-      try{const permissions=await bnrControl.get();res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions,canManage:bnrControl.role(actor.role)==='ADMIN'}));}
-      catch(err){console.error('Control Access read:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Control & Access is temporarily unavailable.'}));} return;
+      const actor=await requireAdminSession(req,res); if(!actor)return;
+      try{
+        const [permissions,employees]=await Promise.all([bnrControl.get(),authStore.listEmployeeAccountsDurable()]);
+        const safeEmployees=employees.filter(a=>bnrControl.role(a.role)!=='ADMIN').map(a=>({id:String(a.id||''),name:String(a.name||''),role:bnrControl.role(a.role),email:String(a.email||''),status:String(a.status||'ACTIVE'),avatar:String(a.avatar||'')}));
+        res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:true,permissions,employees:safeEmployees,modules:bnrControl.MODULES,defaults:bnrControl.DEFAULTS,canManage:true}));
+      }catch(err){console.error('Control Access read:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Control & Access is temporarily unavailable.'}));} return;
     }
     if (pathname === '/api/admin/control-access' && req.method === 'PATCH') {
       const actor=await requireAdminSession(req,res); if(!actor)return;
-      let body='';req.on('data',chunk=>{body+=chunk;if(body.length>20000)req.destroy();});
-      req.on('end',async()=>{try{const payload=JSON.parse(body||'{}');const permissions=await bnrControl.save(payload,actor);res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));}catch(err){console.error('Control Access save:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Permissions could not be saved.'}));}});return;
+      let body='';req.on('data',chunk=>{body+=chunk;if(body.length>50000)req.destroy();});
+      req.on('end',async()=>{try{
+        const payload=JSON.parse(body||'{}');
+        const employees=await authStore.listEmployeeAccountsDurable();
+        const allowed=new Set(employees.filter(a=>bnrControl.role(a.role)!=='ADMIN').map(a=>String(a.id)));
+        const changes=Array.isArray(payload.changes)?payload.changes:[];
+        if(!changes.length||changes.some(c=>!allowed.has(String(c.userId||''))))throw new Error('Select a valid Manager or Associate account.');
+        const permissions=await bnrControl.saveIndividuals(changes,actor);
+        res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));
+      }catch(err){console.error('Control Access save:',err.message);res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:err.message||'Permissions could not be saved.'}));}});return;
     }
     if (pathname === '/api/admin/control-access/history' && req.method === 'GET') {
       const actor=await requireAdminSession(req,res);if(!actor)return;
