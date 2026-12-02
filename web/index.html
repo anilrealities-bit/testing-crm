@@ -14974,6 +14974,7 @@ Owner Direct"></textarea>
     // ====================================================================
     let teamDirectoryLoadInFlight = false;
     let teamDirectoryLastLoadedAt = 0;
+    let teamDirectoryLastErrorToastAt = 0;
 
     async function loadTeamMembersFromServer(force = false) {
       if (teamDirectoryLoadInFlight) return false;
@@ -15012,7 +15013,12 @@ Owner Direct"></textarea>
         return true;
       } catch (error) {
         console.error('Unable to refresh Team directory from authenticated employee store:', error);
-        showToast('Team directory could not be refreshed. Please retry.', 'error');
+        // Repeated navigation/taps must not stack identical error banners.
+        const now = Date.now();
+        if (now - teamDirectoryLastErrorToastAt >= 15000) {
+          teamDirectoryLastErrorToastAt = now;
+          showToast('Team directory could not be refreshed. Please retry.', 'error');
+        }
         return false;
       } finally {
         teamDirectoryLoadInFlight = false;
@@ -20164,6 +20170,23 @@ Contact: +91 98200 18559 Direct Owner`;
         -webkit-overflow-scrolling: touch !important;
       }
     }
+
+  <style id="bnr-team-light-mode-contrast-fix">
+    /* Team directory text contrast correction — Light Mode only. */
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card,
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card .team-member-name {
+      color: #000000 !important;
+    }
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card [style*="color:#FFFFFF"],
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card [style*="color: #FFFFFF"],
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card [style*="color:#fff"],
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card [style*="color: #fff"] {
+      color: #000000 !important;
+    }
+    body:not(.dark-mode) #appShell #viewTeam .team-workload-card .bnr-team-role-badge {
+      color: #102B4D !important;
+    }
+  </style>
 
   <style id="bnr-broker-connect-light-mode-palette">
     /* BROKER CONNECT — approved global Light Mode palette only. Dark Mode is excluded. */
