@@ -65,7 +65,7 @@ function buildEmployeeCredentialEmail(employee, temporaryPassword, createdAt = n
     '<div style="margin:22px 0;padding:20px 16px;background:#fff8e8;border:1px solid #ead39c;border-radius:8px">' +
     '<div style="font-size:12px;letter-spacing:1.5px;color:#765b20;font-weight:700">6-DIGIT TEMPORARY PASSWORD</div>' +
     '<div style="margin-top:10px;font-size:22px;letter-spacing:1px;font-weight:700;color:#071f43;overflow-wrap:anywhere">' + escapeHtml(temporaryPassword) + '</div>' +
-    '</div><p style="font-size:14px;line-height:1.6">This temporary password expires in <strong>72 hours</strong>. The employee must set a permanent password after first login. Share these credentials securely only with the intended employee.</p>' +
+    '</div><p style="font-size:14px;line-height:1.6">This 6-digit numeric temporary password expires in <strong>72 hours</strong>. The employee must set a permanent password after first login. Share these credentials securely only with the intended employee.</p>' +
     '<p style="margin-top:28px">Regards,<br><strong>' + BRAND + ' Security Dispatch</strong></p></div></div></body></html>';
 
   return { subject, text, html, expiresAt: expiresAt.toISOString() };
