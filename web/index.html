@@ -1266,6 +1266,53 @@
       animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* Access-denied notices: one centered square dialog, dismissed by any screen tap. */
+    .toast-container.toast-center-active {
+      inset: 0;
+      top: 0;
+      left: 0;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+      display: grid;
+      place-items: center;
+      pointer-events: auto;
+      background: transparent;
+      gap: 0;
+    }
+    .toast-container.toast-center-active .toast-pill {
+      width: min( min(82vw, 360px), calc(100vw - 32px) );
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+      max-height: min(82vw, 520px);
+      padding: 26px;
+      border-radius: 28px;
+      border: 1.5px solid var(--gold-500);
+      background: var(--navy-900);
+      color: #FFFFFF;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+      font-size: clamp(14px, 4vw, 18px);
+      line-height: 1.5;
+      pointer-events: none;
+      animation: toastCenterPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .toast-container.toast-center-active .toast-pill > span:first-child {
+      font-size: 34px;
+      line-height: 1;
+    }
+    @keyframes toastCenterPop {
+      from { opacity: 0; transform: scale(.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     @keyframes toastSlide {
       from { opacity: 0; transform: translateY(-12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -10819,6 +10866,32 @@ Owner Direct"></textarea>
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
+      const isAccessDenied = type === 'error' && String(message || '').includes('Access Restricted');
+      if (isAccessDenied) {
+        // Replace any prior access-denied notice so rapid permission checks never stack.
+        container.replaceChildren();
+        container.classList.add('toast-center-active');
+        const pill = document.createElement('div');
+        pill.className = 'toast-pill';
+        pill.setAttribute('role', 'alertdialog');
+        pill.setAttribute('aria-modal', 'true');
+        const icon = document.createElement('span');
+        icon.textContent = '🔒';
+        const copy = document.createElement('span');
+        copy.textContent = String(message).replace(/^🔒\\s*/, '');
+        pill.append(icon, copy);
+        container.appendChild(pill);
+        // Any tap/click anywhere on the viewport dismisses the single dialog.
+        const dismissAccessNotice = () => {
+          container.classList.remove('toast-center-active');
+          container.replaceChildren();
+          container.removeEventListener('click', dismissAccessNotice);
+          container.removeEventListener('touchstart', dismissAccessNotice);
+        };
+        container.addEventListener('click', dismissAccessNotice, { once: true });
+        container.addEventListener('touchstart', dismissAccessNotice, { once: true, passive: true });
+        return;
+      }
       const pill = document.createElement('div');
       pill.className = 'toast-pill';
       const icon = type === 'error' ? '❌' : (type === 'success' ? '✅' : '⚡');
