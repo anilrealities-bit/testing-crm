@@ -135,15 +135,44 @@ function buildEmployeeLoginAlias(name, accounts) {
   const first = (parts[0] || '').replace(/[^a-z0-9]/g, '');
   if (!first) return '';
   const sameFirst = accounts.filter(a => String(a.name || '').trim().toLowerCase().split(/\\s+/)[0] === parts[0]);
-  if (sameFirst.length === 0) return first;
-  if (sameFirst.length === 1) return first;
+  if (sameFirst.length <= 1) return first;
   const surnameInitial = ((parts[1] || 'x').replace(/[^a-z0-9]/g, '')[0] || 'x');
   const base = first + surnameInitial;
-  const used = new Set(accounts.map(a => String(a.loginName || '').toLowerCase()));
-  if (!used.has(base)) return base;
-  let suffix = 2;
-  while (used.has(base + suffix)) suffix++;
-  return base + suffix;
+  const sameInitial = sameFirst.filter(a => {
+    const surname = String(a.name || '').trim().toLowerCase().split(/\\s+/)[1] || 'x';
+    return ((surname.replace(/[^a-z0-9]/g, '')[0] || 'x') === surnameInitial);
+  });
+  if (sameInitial.length <= 1) return base;
+  const ordered = sameInitial.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || '')));
+  const index = ordered.findIndex(a => String(a.name || '').trim().toLowerCase() === String(name || '').trim().toLowerCase());
+  return base + (index > 0 ? String(index + 1) : '');
+}
+
+function refreshEmployeeLoginAliases(accounts) {
+  const groups = new Map();
+  accounts.forEach(account => {
+    const first = String(account.name || '').trim().toLowerCase().split(/\\s+/)[0] || '';
+    if (!groups.has(first)) groups.set(first, []);
+    groups.get(first).push(account);
+  });
+  for (const [first, group] of groups) {
+    const cleanFirst = first.replace(/[^a-z0-9]/g, '');
+    if (group.length === 1) {
+      group[0].loginName = cleanFirst;
+      continue;
+    }
+    const used = new Set();
+    group.slice().sort((a, b) => String(a.id || '').localeCompare(String(b.id || ''))).forEach(account => {
+      const surname = String(account.name || '').trim().split(/\\s+/)[1] || 'x';
+      const initial = (surname.replace(/[^a-z0-9]/gi, '')[0] || 'x').toLowerCase();
+      const base = cleanFirst + initial;
+      let alias = base;
+      let suffix = 2;
+      while (used.has(alias)) alias = base + suffix++;
+      used.add(alias);
+      account.loginName = alias;
+    });
+  }
 }
 
 function normalizePhone(rawPhone) {
@@ -405,6 +434,7 @@ function createEmployeeAccount(adminRole, { name, role, email, phone }, selfRegi
   };
 
   accounts.push(newAccount);
+  refreshEmployeeLoginAliases(accounts);
   if (!saveAccounts(accounts)) {
     return { success: false, error: 'Account could not be saved securely. No credentials were issued; please retry.' };
   }
