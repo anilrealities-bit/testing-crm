@@ -20072,5 +20072,62 @@ Contact: +91 98200 18559 Direct Owner`;
     }
   </style>
 
+
+  <style id="bnr-mobile-horizontal-overflow-header-fix">
+    /* Mobile viewport containment: prevent the CRM shell from panning sideways. */
+    @media (max-width: 600px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: clip !important;
+        overscroll-behavior-x: none !important;
+      }
+      #appShell,
+      #appShell.active-session,
+      #appShell.active-session .main-viewport,
+      #appShell.active-session .dashboard-content-scroll {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+      }
+      #appShell.active-session {
+        overflow-x: clip !important;
+      }
+      #appShell.active-session .main-viewport {
+        overflow-x: clip !important;
+      }
+      #appShell.active-session .dashboard-content-scroll {
+        overflow-x: clip !important;
+      }
+
+      /* Keep the shared header fully inside the viewport so its gold edge
+         and lower border cannot be clipped by fixed-position width arithmetic. */
+      #appShell.active-session .main-viewport > .top-app-bar {
+        left: 0 !important;
+        right: 0 !important;
+        width: auto !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+        border-bottom-width: 1.5px !important;
+        border-bottom-style: solid !important;
+        overflow: visible !important;
+      }
+
+      /* Preserve intentional horizontal scrolling only inside data strips/tables. */
+      #appShell.active-session .table-responsive,
+      #appShell.active-session .inventory-table-wrap,
+      #appShell.active-session .lead-table-container,
+      #appShell.active-session #aiPropUploadedThumbnails,
+      #appShell.active-session #previewThumbnailsRow {
+        max-width: 100% !important;
+        overscroll-behavior-x: contain !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+    }
+  </style>
 </body>
 </html>
