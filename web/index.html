@@ -5858,11 +5858,11 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 
   <style id="bnr-dashboard-hero-fullbleed-sticky-fix">
     /* CRM-wide dashboard hero behaviour: identical in light and dark themes. */
-    #appShell.active-session.bnr-dashboard-active,
-    #appShell.active-session.bnr-dashboard-active .main-viewport {
+    body.bnr-dashboard-active #appShell.active-session,
+    body.bnr-dashboard-active #appShell.active-session .main-viewport {
       overflow: visible !important;
     }
-    #appShell.active-session.bnr-dashboard-active #viewDashboard.bnr-premium-dashboard {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard.bnr-premium-dashboard {
       width: 100% !important;
       max-width: none !important;
       margin: 0 !important;
@@ -5870,7 +5870,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       overflow-y: visible !important;
       align-self: stretch !important;
     }
-    #appShell.active-session.bnr-dashboard-active #viewDashboard > .bnr-dash-hero {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
       position: -webkit-sticky !important;
       position: sticky !important;
       top: 0 !important;
@@ -5887,14 +5887,14 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       isolation: isolate !important;
     }
     @media (max-width: 600px) {
-      #appShell.active-session.bnr-dashboard-active #viewDashboard > .bnr-dash-hero {
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
         top: 0 !important;
         padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
       }
     }
 
     /* Full-bleed frozen dashboard hero: edge-to-edge with square corners. */
-    #appShell.active-session.bnr-dashboard-active #viewDashboard > .bnr-dash-hero {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
       position: -webkit-sticky !important;
       position: sticky !important;
       top: 0 !important;
@@ -5911,7 +5911,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       flex-shrink: 0 !important;
     }
     @media (max-width: 600px) {
-      #appShell.active-session.bnr-dashboard-active #viewDashboard > .bnr-dash-hero {
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
         padding-left: max(18px, env(safe-area-inset-left, 0px)) !important;
         padding-right: max(18px, env(safe-area-inset-right, 0px)) !important;
         padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
@@ -5919,13 +5919,13 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
 
     /* Dashboard scroll contract: hero stays sticky; all following sections scroll as one page. */
-    #appShell.active-session.bnr-dashboard-active .main-viewport {
+    body.bnr-dashboard-active #appShell.active-session .main-viewport {
       min-height: 100dvh !important;
       height: auto !important;
       overflow-x: clip !important;
       overflow-y: visible !important;
     }
-    #appShell.active-session.bnr-dashboard-active #viewDashboard {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard {
       display: flex !important;
       flex-direction: column !important;
       min-height: 100dvh !important;
@@ -5937,7 +5937,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       -webkit-overflow-scrolling: touch !important;
       overscroll-behavior-y: auto !important;
     }
-    #appShell.active-session.bnr-dashboard-active #viewDashboard > :not(.bnr-dash-hero) {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard > :not(.bnr-dash-hero) {
       flex-shrink: 0 !important;
     }
   </style>
