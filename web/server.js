@@ -952,7 +952,7 @@ function allowEmployeeSelfRegistration(req) {
   const ip = forwarded || req.socket?.remoteAddress || 'unknown';
   const key = crypto.createHash('sha256').update(ip).digest('hex');
   const entry = employeeRegistrationLimits.get(key) || { startedAt: now, count: 0 };
-  if (entry.count >= 3) return false;
+  if (entry.count >= 10) return false;
   entry.count += 1;
   employeeRegistrationLimits.set(key, entry);
   return true;
