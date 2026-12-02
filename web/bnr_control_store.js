@@ -1,8 +1,8 @@
 'use strict';
 const BASE='/rest/v1';
 const DEFAULTS={
-  MANAGER:{inventory:{view:true,create:true,edit:true,delete:false},brokers:{view:true,create:true,edit:true,delete:false},team:{view:true,manage:false},reports:{view:true}},
-  ASSOCIATE:{inventory:{view:true,create:false,edit:false,delete:false},brokers:{view:true,create:false,edit:false,delete:false},team:{view:false,manage:false},reports:{view:false}}
+  MANAGER:{inventory:{view:true,create:true,edit:true,delete:false},brokers:{view:true,create:true,edit:true,delete:false},attendance:{view:true}},
+  ASSOCIATE:{inventory:{view:true,create:false,edit:false,delete:false},brokers:{view:true,create:false,edit:false,delete:false},attendance:{view:true}}
 };
 const MODULES=[
   {key:'inventory',label:'Inventory',actions:['view','create','edit','delete']},
