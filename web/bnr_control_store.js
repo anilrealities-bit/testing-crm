@@ -7,6 +7,7 @@ const DEFAULTS={
 const MODULES=[
   {key:'inventory',label:'Inventory',actions:['view','create','edit','delete']},
   {key:'brokers',label:'Broker Connect',actions:['view','create','edit','delete']},
+  {key:'attendance',label:'Attendance & Activity',actions:['view']}
 ];
 function cfg(){
   const rawUrl=String(process.env.SUPABASE_URL||'').trim();
