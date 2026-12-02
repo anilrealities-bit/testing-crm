@@ -19896,6 +19896,27 @@ Contact: +91 98200 18559 Direct Owner`;
       color: var(--text-main);
     }
 
+    /* iPhone translucent status-bar safe area: replace the grey Safari/iOS haze
+       with a clean, opaque ivory strip. Keep black status icons readable. */
+    @media (max-width: 600px) {
+      body:not(.dark-mode)::before {
+        content: "" !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: env(safe-area-inset-top, 0px) !important;
+        min-height: 24px !important;
+        background: #F8F5EF !important;
+        opacity: 1 !important;
+        filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        pointer-events: none !important;
+        z-index: 1399 !important;
+      }
+    }
+
     /* Clear light-mode header: remove the frosted/fog overlay without changing its layout. */
     body:not(.dark-mode) #appShell .top-app-bar {
       -webkit-backdrop-filter: none !important;
