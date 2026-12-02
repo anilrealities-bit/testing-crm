@@ -11597,13 +11597,27 @@ Owner Direct"></textarea>
     }
 
     // ADMIN-MAILBOX OTP PASSWORD RESET FLOW
-    function openForgotPasswordModal() {
+    function resetForgotPasswordModal() {
+      ['forgotIdentInput', 'forgotOtpInput', 'forgotNewPassword', 'forgotConfirmPassword'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.value = '';
+      });
       const formWrap = document.getElementById('forgotPassFormWrap');
       const otpWrap = document.getElementById('forgotOtpWrap');
       const resultWrap = document.getElementById('forgotPassResultWrap');
       if (formWrap) formWrap.style.display = 'block';
       if (otpWrap) otpWrap.style.display = 'none';
       if (resultWrap) resultWrap.style.display = 'none';
+      const message = document.getElementById('forgotOtpMessage');
+      if (message) message.textContent = 'OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.';
+      const sendBtn = document.getElementById('btnSubmitForgotReq');
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send 6-Digit OTP to Admin'; }
+      const verifyBtn = document.getElementById('btnVerifyForgotOtp');
+      if (verifyBtn) { verifyBtn.disabled = false; verifyBtn.textContent = 'Verify OTP & Set New Password'; }
+    }
+
+    function openForgotPasswordModal() {
+      resetForgotPasswordModal();
       const input = document.getElementById('forgotIdentInput');
       if (input) input.value = document.getElementById('employeeIdentInput')?.value.trim() || '';
       const modal = document.getElementById('modalForgotPassword');
@@ -19450,7 +19464,8 @@ Contact: +91 98200 18559 Direct Owner`;
 
     function closeModal(id) { 
       const el = document.getElementById(id);
-      if (el) el.classList.remove('active'); 
+      if (el) el.classList.remove('active');
+      if (id === 'modalForgotPassword') resetForgotPasswordModal();
     }
 
     function submitNewLead() {
