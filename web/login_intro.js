@@ -10,48 +10,15 @@
   const AUDIO_SRC = '/assets/aistudio/WhatsApp_Audio_2026-11-06_at_6.32.34_AM_dba55254.mpeg';
   const INTRO_DURATION_MS = 8000;
 
-  let sharedAudioCtx = null;
-  let activeAudioNodes = [];
   let activeHtmlAudio = null;
   let introFallbackTimer = null;
   let introCompleted = false;
   let audioStartedForCurrentIntro = false;
-  let preloadedBlobUrl = null;
-  let preloadedAudioArrayBuffer = null;
-  let preloadedAudioBuffer = null;
   let iosHapticLabelEl = null;
 
   // iPhone Safari memory guard:
-  // Stream the intro video natively and load the soundtrack only when playback starts.
-  // Do not fetch whole media files into Blob/ArrayBuffer or decode audio on page load.
-
-  // Unlock & warm Web Audio API on any click/touch inside the login screen (including iOS Safari silent buffer unlock)
-  function unlockWebAudioOnInteraction() {
-    try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioContextClass();
-      }
-      if (sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume().catch(function () {});
-      }
-      // Play a 1-sample silent buffer on user gesture to fully unlock WebKit/iOS Safari AudioContext output
-      const silentBuf = sharedAudioCtx.createBuffer(1, 1, 22050);
-      const src = sharedAudioCtx.createBufferSource();
-      src.buffer = silentBuf;
-      src.connect(sharedAudioCtx.destination);
-      if (typeof src.start === 'function') {
-        src.start(0);
-      }
-      attemptDecodeAudioBuffer();
-    } catch (e) {}
-  }
-
-  document.addEventListener('pointerdown', unlockWebAudioOnInteraction, { passive: true });
-  document.addEventListener('touchstart', unlockWebAudioOnInteraction, { passive: true });
-  document.addEventListener('touchend', unlockWebAudioOnInteraction, { passive: true });
-  document.addEventListener('click', unlockWebAudioOnInteraction, { passive: true });
+  // Native media elements stream only when the login intro is actually shown.
+  // No full-file Blob, ArrayBuffer, Web Audio decode, or page-wide audio unlock listeners.
 
   /**
    * Ensure hidden iOS 17.4+ / iOS 18+ switch control exists for Safari Taptic Engine attempt
@@ -96,25 +63,16 @@
     return vibrateApiSupported;
   }
 
-  // Stop any active Web Audio nodes or HTML audio instances cleanly to prevent overlapping
+  // Stop any active soundtrack cleanly so repeat logins never overlap.
   function stopCinematicAudio() {
+    if (!activeHtmlAudio) return;
     try {
-      activeAudioNodes.forEach(function (node) {
-        try {
-          if (typeof node.stop === 'function') node.stop();
-          if (typeof node.disconnect === 'function') node.disconnect();
-        } catch (e) {}
-      });
-      activeAudioNodes = [];
-
-      if (activeHtmlAudio) {
-        try {
-          activeHtmlAudio.pause();
-          activeHtmlAudio.currentTime = 0;
-        } catch (e) {}
-        activeHtmlAudio = null;
-      }
+      activeHtmlAudio.pause();
+      activeHtmlAudio.currentTime = 0;
+      activeHtmlAudio.removeAttribute('src');
+      activeHtmlAudio.load();
     } catch (e) {}
+    activeHtmlAudio = null;
   }
 
   /**
@@ -129,18 +87,17 @@
   function startLuxuryCinematicSoundtrack() {
     stopCinematicAudio();
     try {
-      // Native HTMLAudio streams progressively and avoids retaining a decoded copy
-      // of the complete soundtrack in WebKit memory.
+      // Progressive native playback avoids decoding the complete track into memory.
       activeHtmlAudio = new Audio(AUDIO_SRC);
       activeHtmlAudio.preload = 'none';
       activeHtmlAudio.volume = 0.95;
       const playResult = activeHtmlAudio.play();
-      if (playResult && typeof playResult.catch === 'function') {
-        playResult.catch(function () {});
+      if (playResult && typeof playResult.then === 'function') {
+        return playResult.then(() => true).catch(() => false);
       }
-      return true;
+      return Promise.resolve(true);
     } catch (e) {
-      return false;
+      return Promise.resolve(false);
     }
   }
 
@@ -291,7 +248,7 @@
           muted
           playsinline
           webkit-playsinline
-          preload="metadata"
+          preload="none"
         ></video>
       </div>
       <button type="button" id="bnrLoginIntroSkipBtn" title="Skip Intro">
@@ -383,21 +340,20 @@
 
         // Trigger native haptic feedback (where supported) + play synchronized uploaded audio track
         triggerOptionalHapticVibration();
-        const audioRunning = startLuxuryCinematicSoundtrack();
-
         if (soundBtn) {
-          if (!audioRunning && sharedAudioCtx && sharedAudioCtx.state !== 'running') {
+          soundBtn.style.display = 'none';
+        }
+        startLuxuryCinematicSoundtrack().then((audioStarted) => {
+          if (!audioStarted && soundBtn && !introCompleted) {
             soundBtn.style.display = 'inline-flex';
             soundBtn.onclick = function (e) {
               if (e) e.stopPropagation();
-              soundBtn.style.display = 'none';
-              unlockWebAudioOnInteraction();
-              startLuxuryCinematicSoundtrack();
+              startLuxuryCinematicSoundtrack().then((retryStarted) => {
+                if (retryStarted) soundBtn.style.display = 'none';
+              });
             };
-          } else {
-            soundBtn.style.display = 'none';
           }
-        }
+        });
 
         // Safety ceiling set well past the full 8.000s duration so it never trims the video
         if (introFallbackTimer) clearTimeout(introFallbackTimer);
