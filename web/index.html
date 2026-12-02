@@ -7786,7 +7786,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       <!-- ====================================================================
            VIEW 3: LUXURY INVENTORY (5 COMPARTMENTS & WORKING ACTIONS)
            ==================================================================== -->
-      <div class="dashboard-content-scroll" id="viewInventory" style="display: none; background: #000000 !important; min-height: 100vh; padding: 14px 14px 120px 14px;">
+      <div class="dashboard-content-scroll" id="viewInventory" style="display: none; background: #FFFFF0 !important; min-height: 100vh; padding: 14px 14px 120px 14px;">
         <!-- 1. Top Navigation Row: Dashboard Back + South Mumbai Luxury Inventory Badge -->
         <div class="inv-top-nav-bar">
           <button class="btn-dash-back" onclick="navigateTab('dashboard')">
@@ -19863,16 +19863,33 @@ Contact: +91 98200 18559 Direct Owner`;
   <!-- BNR LIGHT MODE SCOPE: TOP AND BOTTOM SECTIONS ARE FROZEN. DO NOT CHANGE THEIR COLORS, STYLES, LAYOUT, OR WORKING SYSTEM. ONLY APPROVED COLOR-COMBINATION CHANGES OUTSIDE THESE SECTIONS ARE ALLOWED. -->
 
   <style id="bnr-light-mode-content-colors">
-    /* BNR LIGHT MODE: CONTENT CANVAS ONLY — IVORY PAGE, BLACK TEXT. HEADER AND BOTTOM NAV ARE EXCLUDED. */
+    /* LIGHT MODE ONLY: IVORY CONTENT CANVAS + BLACK CONTENT TEXT. TOP BAR, BOTTOM NAV AND DARK MODE ARE EXCLUDED. */
     body:not(.dark-mode) #appShell .main-viewport {
       background-color: #FFFFF0;
     }
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll {
-      background-color: #FFFFF0;
-      color: #000000;
+      background-color: #FFFFF0 !important;
+      color: #000000 !important;
     }
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll,
     body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll * {
+      color: #000000 !important;
+    }
+
+    /* Neutralize dark content surfaces in light mode so black text never sits on navy. */
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll :is(
+      [class*="card"], [class*="shell"], [class*="frame"], [class*="panel"],
+      [class*="box"], [class*="modal"], [class*="pill"], [class*="badge"],
+      [class*="compartment"], [class*="surface"]
+    ) {
+      background-color: #FFFFF0 !important;
+      background-image: none !important;
+      color: #000000 !important;
+    }
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll button,
+    body:not(.dark-mode) #appShell .main-viewport > .dashboard-content-scroll [role="button"] {
+      background-color: #FFFFF0 !important;
+      background-image: none !important;
       color: #000000 !important;
     }
   </style>
