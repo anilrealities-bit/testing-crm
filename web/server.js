@@ -2518,13 +2518,16 @@ verifyButton.addEventListener('click',async()=>{
       const visibleActivities = isAdmin
         ? attendanceStore.activities.slice(0, 50)
         : attendanceStore.activities.filter(a => a.agentId === userSess.agentId).slice(0, 50);
+      const visiblePresence = isAdmin
+        ? attendanceStore.presence
+        : { [userSess.agentId]: attendanceStore.presence[userSess.agentId] || null };
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({
         ok: true,
         timezone: 'Asia/Kolkata',
         todayDateKey: formatISTDateKey(nowMs),
-        presence: attendanceStore.presence,
+        presence: visiblePresence,
         sessions: visibleSessions,
         activities: visibleActivities
       }));
