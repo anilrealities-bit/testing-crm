@@ -81,7 +81,7 @@ async function saveIndividuals(changes,actor){
     if(!safe.users[userId][moduleName])safe.users[userId][moduleName]={};
     safe.users[userId][moduleName][action]=effect;
   }
-  auditChanges.push({userId,module:moduleName,action,effect});
+  auditChanges.push({userId,targetName:String(payload.targetName||userId),targetRole:role(payload.targetRole),module:moduleName,action,effect});
   });
   await request('/bnr_crm_control?on_conflict=setting_key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({setting_key:'permissions',setting_value:safe,updated_at:new Date().toISOString(),updated_by:String(actor.agentId||'')})});
   await audit(actor,{changes:auditChanges});

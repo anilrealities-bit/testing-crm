@@ -1798,7 +1798,8 @@ verifyButton.addEventListener('click',async()=>{
         const allowed=new Set(employees.filter(a=>bnrControl.role(a.role)!=='ADMIN').map(a=>String(a.id)));
         const changes=Array.isArray(payload.changes)?payload.changes:[];
         if(!changes.length||changes.some(c=>!allowed.has(String(c.userId||''))))throw new Error('Select a valid Manager or Associate account.');
-        const permissions=await bnrControl.saveIndividuals(changes,actor);
+        const enrichedChanges=changes.map(c=>{const employee=employees.find(a=>String(a.id)===String(c.userId));return Object.assign({},c,{targetName:String(employee&&employee.name||c.userId),targetRole:bnrControl.role(employee&&employee.role)});});
+        const permissions=await bnrControl.saveIndividuals(enrichedChanges,actor);
         res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));
       }catch(err){console.error('Control Access save:',err.message);res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:err.message||'Permissions could not be saved.'}));}});return;
     }
