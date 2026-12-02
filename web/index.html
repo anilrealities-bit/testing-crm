@@ -11668,6 +11668,15 @@ Owner Direct"></textarea>
         const input = document.getElementById(id);
         if (input) input.value = '';
       });
+      ['forgotNewPassword', 'forgotConfirmPassword'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.type = 'password';
+      });
+      document.querySelectorAll('#modalForgotPassword .bnr-reset-eye').forEach(button => {
+        button.textContent = '◉';
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', 'Show password');
+      });
       const formWrap = document.getElementById('forgotPassFormWrap');
       const otpWrap = document.getElementById('forgotOtpWrap');
       const resultWrap = document.getElementById('forgotPassResultWrap');
