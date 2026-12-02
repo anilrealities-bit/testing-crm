@@ -2111,9 +2111,7 @@ verifyButton.addEventListener('click',async()=>{
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Authentication required.' })); return; }
       const controlPermissions = await bnrControl.get();
       if (!bnrControl.can(session, controlPermissions, 'brokers', 'delete')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers delete permission is disabled for your role. Ask Admin.'})); return; }
-      const role = String(session.role || '').toUpperCase();
       try {
-        const directory = await brokerStore.list();
         const id = decodeURIComponent((brokerRestoreMatch || brokerDeleteMatch)[1]);
         const broker = brokerRestoreMatch ? await brokerStore.restore(id) : await brokerStore.remove(id);
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
