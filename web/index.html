@@ -7657,7 +7657,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       <div class="login-card">
         <!-- SINGLE LOGIN: ADMIN AND EMPLOYEES USE THEIR REGISTERED CREDENTIALS -->
         <div id="formEmployeeLogin">
-          <form onsubmit="event.preventDefault(); handleEmployeeLogin();">
+          <form onsubmit="if (typeof window.handleEmployeeLogin === 'function') { window.handleEmployeeLogin(); } else { console.error('BNR login handler is unavailable'); alert('Login module did not load. Please refresh once and retry.'); } return false;">
             <h2 class="bnr-login-heading">LOG IN</h2>
             <div class="input-field-group">
               <input type="text" id="employeeIdentInput" class="text-input" placeholder="Email / Mobile" value="" autocomplete="username" aria-label="Email or mobile number" required>
