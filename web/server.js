@@ -1409,8 +1409,71 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    // Both legacy employee-creation URLs use one identical, Admin-only credential flow.
-    if ((pathname === '/api/auth/register-employee' || pathname === '/api/admin/create-employee') && req.method === 'POST') {
+    // Public employee self-registration. Only Manager and Associate roles are accepted;
+    // no session or Admin-device login is required. Credentials are dispatched only to Admin.
+    if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
+      req.on('end', async () => {
+        let result;
+        try {
+          const payload = JSON.parse(body || '{}');
+          const role = String(payload.role || '').trim();
+          if (!['MANAGER', 'SALES_AGENT'].includes(role)) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Only Manager or Associate registration is allowed.' }));
+            return;
+          }
+          result = await authStore.createEmployeeAccountDurable('SELF_REGISTRATION', {
+            name: String(payload.name || '').trim(),
+            role,
+            email: String(payload.email || '').trim(),
+            phone: String(payload.phone || '').trim()
+          }, true);
+          if (!result.success) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: result.error }));
+            return;
+          }
+          const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
+            result.employee, result.temporaryPassword, new Date()
+          );
+          const dispatch = await brevoEmailService.sendEmail({
+            to: authStore.ADMIN_EMAIL,
+            subject: credentialEmail.subject,
+            text: credentialEmail.text,
+            html: credentialEmail.html
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({
+            ok: true,
+            employee: result.employee,
+            emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' },
+            message: 'Registration successful. Temporary credentials have been sent to the Admin email.'
+          }));
+        } catch (err) {
+          if (result && result.success && result.employee) {
+            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
+            console.warn('Self-registration email failed; account rollback:', rollback.success ? 'completed' : 'failed');
+            res.writeHead(502, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED',
+              error: rollback.success
+                ? 'Admin email could not be accepted. The new account was rolled back; please retry.'
+                : 'Email failed and account rollback failed. Contact Admin before retrying.'
+            }));
+            return;
+          }
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to complete employee registration.' }));
+        }
+      });
+      return;
+    }
+
+    // Legacy Admin-only account creation endpoint retained for existing internal workflows.
+    if (pathname === '/api/admin/create-employee' && req.method === 'POST') {
       const adminSession = await requireAdminSession(req, res);
       if (!adminSession) return;
       let body = '';
