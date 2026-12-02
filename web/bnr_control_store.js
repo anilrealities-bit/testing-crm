@@ -33,7 +33,7 @@ function sanitize(doc){
     out.roles[r]={};
     Object.keys(DEFAULTS[r]).forEach(m=>{
       out.roles[r][m]={};
-      Object.keys(DEFAULTS[r][m]).forEach(a=>{out.roles[r][m][a]=!!(doc&&doc.roles&&doc.roles[r]&&doc.roles[r][m]&&doc.roles[r][m][a]===true);});
+      Object.keys(DEFAULTS[r][m]).forEach(a=>{const saved=doc&&doc.roles&&doc.roles[r]&&doc.roles[r][m]&&doc.roles[r][m][a];out.roles[r][m][a]=typeof saved==='boolean'?saved:!!DEFAULTS[r][m][a];});
     });
   });
   const users=doc&&doc.users&&typeof doc.users==='object'?doc.users:{};
