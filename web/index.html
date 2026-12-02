@@ -8813,7 +8813,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
         <section class="panel-card-v2 bnr-settings-panel" data-settings-panel="roles" id="settingsRoleCard">
           <div class="settings-sec-title">🛡️ Control & Access</div>
-          <p class="bnr-access-intro">Choose a role, search by name, then open a team member to grant or deny individual permissions. Individual decisions override the role default. More CRM modules will be added after their server-side permission checks are secured.</p>
           <div id="controlAccessNotice" role="status">Loading permissions…</div>
           <div class="bnr-access-tabs" role="tablist" aria-label="Employee roles">
             <button type="button" id="controlAccessManagerTab" class="bnr-access-tab active" role="tab" aria-selected="true" onclick="switchControlAccessRole('MANAGER')">Managers</button>
@@ -8824,41 +8823,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <div id="controlAccessActions"><button type="button" class="btn-primary" onclick="saveControlAccess()">Save Permission Changes</button><span id="controlAccessPendingCount">No unsaved changes</span></div>
           <div id="controlAccessHistory" style="margin-top:16px"></div>
         </section>
-          <style>
-            #settingsRoleCard .bnr-access-intro{max-width:760px;margin:8px 0 18px;color:var(--text-muted);font-size:13px;line-height:1.65}
-            #settingsRoleCard #controlAccessNotice{display:flex;align-items:center;gap:9px;padding:12px 14px;margin:0 0 16px!important;border:1px solid var(--border-color,rgba(180,160,120,.22));border-radius:14px;background:rgba(217,164,65,.07);font-size:12px!important}
-            #settingsRoleCard #controlAccessNotice:before{content:'●';color:#C99A3D;font-size:10px}
-            #settingsRoleCard .bnr-access-roles{display:grid;grid-template-columns:1fr;gap:14px}
-            #settingsRoleCard .bnr-access-role{padding:18px 18px 8px;border:1px solid var(--border-color,rgba(180,160,120,.25));border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(250,246,230,.52));box-shadow:0 8px 22px rgba(35,29,12,.045)}
-            #settingsRoleCard .bnr-access-role-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
-            #settingsRoleCard .bnr-access-role-title{margin:0;font-size:17px;font-weight:800;color:var(--text-primary,#172033)}
-            #settingsRoleCard .bnr-access-role-tag{padding:5px 9px;border-radius:999px;background:rgba(201,154,61,.13);color:#8D6822;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-            #settingsRoleCard .bnr-access-module{padding:13px 0 15px;border-top:1px solid var(--border-color,rgba(180,160,120,.18))}
-            #settingsRoleCard .bnr-access-module-name{display:block;margin:0 0 11px;color:var(--text-primary,#172033);font-size:14px;font-weight:750}
-            #settingsRoleCard .bnr-access-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-            #settingsRoleCard .bnr-access-action{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 5px;border:1px solid var(--border-color,rgba(180,160,120,.28));border-radius:11px;background:rgba(255,255,255,.58);color:var(--text-primary,#172033);font-size:12px;font-weight:650;cursor:pointer}
-            #settingsRoleCard .bnr-access-action input{width:16px;height:16px;margin:0;accent-color:#1677D2}
-            #settingsRoleCard .bnr-access-action:has(input:checked){border-color:rgba(22,119,210,.28);background:rgba(22,119,210,.08)}
-            #settingsRoleCard .bnr-access-action:has(input:disabled){opacity:.7;cursor:default}
-            #settingsRoleCard #controlAccessHistory{padding:16px 0 2px}
-            #settingsRoleCard #controlAccessHistory h3{font-size:15px!important;font-weight:800!important;margin:0 0 10px!important;color:var(--text-primary,#172033)}
-            #settingsRoleCard .bnr-access-history-empty{padding:13px 14px;border-radius:12px;background:rgba(120,130,140,.07);color:var(--text-muted);font-size:12px}
-            #settingsRoleCard #controlAccessActions{padding-top:14px;border-top:1px solid var(--border-color,rgba(180,160,120,.2))}
-            #settingsRoleCard #controlAccessActions .btn-primary{width:100%;min-height:46px;border-radius:13px;font-weight:800}
-            @media(max-width:430px){#settingsRoleCard .bnr-access-role{padding:15px 13px 6px}#settingsRoleCard .bnr-access-actions{gap:5px}#settingsRoleCard .bnr-access-action{gap:4px;min-height:36px;font-size:11px;padding:6px 3px}#settingsRoleCard .bnr-access-action input{width:15px;height:15px}}
-          </style>
-          <div class="settings-sec-title">🛡️ Control & Access</div>
-          <p class="bnr-access-intro">Set what each role can do across protected CRM modules. Admin manages permissions for all Managers and Associates. Individual overrides are not available.</p>
-          <div id="controlAccessNotice">Loading role permissions…</div>
-          <div id="controlAccessEditor"></div><div id="controlAccessHistory"></div>
-          <div id="controlAccessActions"><button type="button" class="btn-primary" onclick="saveControlAccess()">Save Role Permissions</button></div>
-        </section>
-          <p style="font-size:12px;color:var(--text-muted);line-height:1.5">Manage permissions by role. Admin has full access. Root Admin protection is immutable. Only Manager and Associate roles are configurable. No individual staff overrides. Inventory and Broker Connect are currently server-enforced; other modules will be added after their backend controls are secured.</p>
-          <div id="controlAccessNotice" style="font-size:12px;color:var(--text-muted);margin:12px 0">Loading permissions…</div>
-          <div id="controlAccessEditor"></div><div id="controlAccessHistory" style="margin-top:16px"></div>
-          <div id="controlAccessActions" style="margin-top:14px"><button type="button" class="btn-primary" onclick="saveControlAccess()">Save Role Permissions</button></div>
-        </section>
-
 
         <section class="bnr-settings-panel" data-settings-panel="reports" id="settingsReportsPanel">
           <div class="bnr-report-heading"><div><div class="bnr-report-kicker">BOMBAY NEST REALITIES</div><h3>📊 Reports & Analysis</h3><p>Live insights calculated from CRM records</p></div><button type="button" class="bnr-report-refresh" onclick="renderSettingsReports()">↻ Refresh</button></div>
