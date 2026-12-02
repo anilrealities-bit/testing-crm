@@ -940,6 +940,22 @@ async function requireAdminSession(req, res) {
 // In-memory OTP request throttling for the development service. The counters
 // are intentionally separate from account data and contain no OTP or password.
 const passwordResetRequestLimits = new Map();
+const employeeRegistrationLimits = new Map();
+function allowEmployeeRegistration(req) {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  for (const [key, value] of employeeRegistrationLimits) {
+    if (now - value.startedAt >= windowMs) employeeRegistrationLimits.delete(key);
+  }
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
+  const key = crypto.createHash('sha256').update(ip).digest('hex');
+  const entry = employeeRegistrationLimits.get(key) || { startedAt: now, count: 0 };
+  if (entry.count >= 10) return false;
+  entry.count += 1;
+  employeeRegistrationLimits.set(key, entry);
+  return true;
+}
 function allowPasswordResetRequest(req, identifier) {
   const now = Date.now();
   const windowMs = 15 * 60 * 1000;
@@ -1434,8 +1450,66 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    // Both legacy employee-creation URLs use one identical, Admin-only credential flow.
-    if ((pathname === '/api/auth/register-employee' || pathname === '/api/admin/create-employee') && req.method === 'POST') {
+    // Employee self-registration is intentionally public from the login screen.
+    // Only MANAGER and SALES_AGENT roles are accepted; Root Admin creation remains protected.
+    if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
+      if (!allowEmployeeRegistration(req)) {
+        res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '900' });
+        res.end(JSON.stringify({ ok: false, error: 'Too many registration attempts. Please try again after 15 minutes.' }));
+        return;
+      }
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
+      req.on('end', async () => {
+        let result;
+        try {
+          const payload = JSON.parse(body || '{}');
+          const requestedRole = String(payload.role || '').trim().toUpperCase();
+          if (!['MANAGER', 'SALES_AGENT'].includes(requestedRole)) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Only Manager or Associate registration is permitted.' }));
+            return;
+          }
+          // The public route explicitly constrains role and input; it never accepts ADMIN.
+          result = await authStore.createEmployeeAccountDurable('ADMIN', {
+            name: String(payload.name || '').trim(),
+            role: requestedRole,
+            email: String(payload.email || '').trim(),
+            phone: String(payload.phone || '').trim()
+          });
+          if (!result.success) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: result.error }));
+            return;
+          }
+          const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
+            result.employee, result.temporaryPassword, new Date()
+          );
+          const dispatch = await brevoEmailService.sendEmail({
+            to: authStore.ADMIN_EMAIL,
+            subject: credentialEmail.subject,
+            text: credentialEmail.text,
+            html: credentialEmail.html
+          });
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' }, message: 'Registration received; temporary credentials accepted by Brevo for the Admin mailbox.' }));
+        } catch (err) {
+          if (result && result.success && result.employee) {
+            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
+            console.warn('Employee registration email failed; account rollback:', rollback.success ? 'completed' : 'failed');
+            res.writeHead(502, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
+            return;
+          }
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to register employee.' }));
+        }
+      });
+      return;
+    }
+
+    // Administrative account creation remains Root-Admin-only.
+    if (pathname === '/api/admin/create-employee' && req.method === 'POST') {
       const adminSession = await requireAdminSession(req, res);
       if (!adminSession) return;
       let body = '';
@@ -1455,7 +1529,6 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
-          // Preserve the established workflow: credentials are sent to the Admin mailbox only.
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
@@ -1470,7 +1543,6 @@ verifyButton.addEventListener('click',async()=>{
         } catch (err) {
           if (result && result.success && result.employee) {
             const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
-            console.warn('Employee credential email failed; account rollback:', rollback.success ? 'completed' : 'failed');
             res.writeHead(502, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
             return;
