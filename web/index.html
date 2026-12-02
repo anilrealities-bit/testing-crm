@@ -19896,6 +19896,24 @@ Contact: +91 98200 18559 Direct Owner`;
       color: var(--text-main);
     }
 
+    /* Clear light-mode header: remove the frosted/fog overlay without changing its layout. */
+    body:not(.dark-mode) #appShell .top-app-bar {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      filter: none !important;
+      opacity: 1 !important;
+      isolation: isolate;
+      background-image: linear-gradient(115deg, #07172E 0%, #0B1D3A 58%, #142F52 100%) !important;
+    }
+    body:not(.dark-mode) #appShell .top-app-bar::before,
+    body:not(.dark-mode) #appShell .top-app-bar::after {
+      content: none !important;
+      display: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      filter: none !important;
+    }
+
     /* Consistent branded navy header with gold edge. */
     body:not(.dark-mode) #appShell .top-app-bar {
       background: linear-gradient(115deg, #07172E 0%, #0B1D3A 58%, #142F52 100%) !important;
