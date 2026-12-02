@@ -18,6 +18,7 @@ function buildEmployeeCredentialEmail(employee, temporaryPassword, createdAt = n
 
   const name = String(employee.name);
   const id = String(employee.id);
+  const loginName = String(employee.loginName || '');
   const role = String(employee.role || 'EMPLOYEE');
   const email = String(employee.email || '');
   const phone = String(employee.phone || '');
@@ -32,6 +33,7 @@ function buildEmployeeCredentialEmail(employee, temporaryPassword, createdAt = n
     '',
     'Employee Name: ' + name,
     'Employee ID: ' + id,
+    'Login Name: ' + loginName,
     'Role: ' + role,
     'Registered Email: ' + email,
     'Mobile: ' + phone,
@@ -49,6 +51,7 @@ function buildEmployeeCredentialEmail(employee, temporaryPassword, createdAt = n
   const rows = [
     ['Employee Name', name],
     ['Employee ID', id],
+    ['Login Name', loginName],
     ['Role', role],
     ['Registered Email', email],
     ['Mobile', phone]
