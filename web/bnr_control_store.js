@@ -62,14 +62,17 @@ async function audit(actor,details){
   const r=await fetch(c.url+BASE+'/bnr_crm_access_audit',{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
   if(!r.ok)throw new Error('Audit write failed');
 }
-async function saveIndividual(payload,actor){
+async function saveIndividuals(changes,actor){
+  if(!Array.isArray(changes)||!changes.length||changes.length>500)throw new Error('Provide valid permission changes.');
+  const safe=await get();
+  const auditChanges=[];
+  changes.forEach(payload=>{
   const userId=String(payload&&payload.userId||'').trim();
   const moduleName=String(payload&&payload.module||'').trim();
   const action=String(payload&&payload.action||'').trim();
   const effect=String(payload&&payload.effect||'').trim().toUpperCase();
   const mod=MODULES.find(x=>x.key===moduleName);
   if(!userId||userId.length>128||!mod||!mod.actions.includes(action)||!['ALLOW','DENY','DEFAULT'].includes(effect))throw new Error('Invalid permission change.');
-  const safe=await get();
   if(!safe.users[userId])safe.users[userId]={};
   if(effect==='DEFAULT'){
     if(safe.users[userId][moduleName])delete safe.users[userId][moduleName][action];
@@ -79,10 +82,13 @@ async function saveIndividual(payload,actor){
     if(!safe.users[userId][moduleName])safe.users[userId][moduleName]={};
     safe.users[userId][moduleName][action]=effect;
   }
+  auditChanges.push({userId,module:moduleName,action,effect});
+  });
   await request('/bnr_crm_control?on_conflict=setting_key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({setting_key:'permissions',setting_value:safe,updated_at:new Date().toISOString(),updated_by:String(actor.agentId||'')})});
-  await audit(actor,{userId,module:moduleName,action,effect});
+  await audit(actor,{changes:auditChanges});
   return safe;
 }
+async function saveIndividual(payload,actor){return saveIndividuals([payload],actor);}
 function can(session,doc,moduleName,action){
   const r=role(session&&session.role);
   if(r==='ADMIN')return true;
@@ -95,4 +101,4 @@ function can(session,doc,moduleName,action){
 async function history(){
   return request('/bnr_crm_access_audit?select=id,actor_id,actor_name,action,target_type,target_id,details,created_at&order=created_at.desc&limit=50');
 }
-module.exports={get,saveIndividual,can,history,role,MODULES,DEFAULTS,sanitize};
+module.exports={get,saveIndividual,saveIndividuals,can,history,role,MODULES,DEFAULTS,sanitize};
