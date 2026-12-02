@@ -20745,6 +20745,17 @@ Contact: +91 98200 18559 Direct Owner`;
       }
     }
 
+    /* Dashboard hero: remove the gold bottom separator shown in the mobile reference. */
+    @media (max-width: 600px) {
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
+        border-bottom: 0 !important;
+      }
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero::after {
+        content: none !important;
+        display: none !important;
+      }
+    }
+
     /* iPhone Safari: pin the dashboard hero to the viewport and reserve its real height. */
     @media (max-width: 600px) {
       body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
