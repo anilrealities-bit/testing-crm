@@ -21,68 +21,9 @@
   let preloadedAudioBuffer = null;
   let iosHapticLabelEl = null;
 
-  // Preload video and audio assets into memory for zero-lag playback on iPhone Safari, Android & Desktop
-  function preloadIntroAssets() {
-    try {
-      if (typeof fetch !== 'function') return;
-
-      // 1. Video asset pre-fetch
-      if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
-        fetch(VIDEO_SRC)
-          .then(function (res) {
-            if (!res.ok) throw new Error('Video fetch status ' + res.status);
-            return res.blob();
-          })
-          .then(function (blob) {
-            if (blob && blob.size > 0) {
-              preloadedBlobUrl = URL.createObjectURL(blob);
-            }
-          })
-          .catch(function () {});
-      }
-
-      // 2. Audio asset pre-fetch & decode for zero-latency Web Audio playback
-      fetch(AUDIO_SRC)
-        .then(function (res) {
-          if (!res.ok) throw new Error('Audio fetch status ' + res.status);
-          return res.arrayBuffer();
-        })
-        .then(function (ab) {
-          if (ab && ab.byteLength > 0) {
-            preloadedAudioArrayBuffer = ab;
-            attemptDecodeAudioBuffer();
-          }
-        })
-        .catch(function () {});
-    } catch (e) {}
-  }
-
-  function attemptDecodeAudioBuffer() {
-    try {
-      if (!preloadedAudioArrayBuffer || preloadedAudioBuffer) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioContextClass();
-      }
-      const abCopy = preloadedAudioArrayBuffer.slice(0);
-      sharedAudioCtx.decodeAudioData(
-        abCopy,
-        function (decoded) {
-          if (decoded) {
-            preloadedAudioBuffer = decoded;
-          }
-        },
-        function () {}
-      );
-    } catch (e) {}
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', preloadIntroAssets);
-  } else {
-    preloadIntroAssets();
-  }
+  // iPhone Safari memory guard:
+  // Stream the intro video natively and load the soundtrack only when playback starts.
+  // Do not fetch whole media files into Blob/ArrayBuffer or decode audio on page load.
 
   // Unlock & warm Web Audio API on any click/touch inside the login screen (including iOS Safari silent buffer unlock)
   function unlockWebAudioOnInteraction() {
@@ -188,58 +129,15 @@
   function startLuxuryCinematicSoundtrack() {
     stopCinematicAudio();
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      let webAudioStarted = false;
-
-      if (AudioContextClass) {
-        if (!sharedAudioCtx) {
-          sharedAudioCtx = new AudioContextClass();
-        }
-        const ctx = sharedAudioCtx;
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(function () {});
-        }
-
-        // If audio buffer is pre-decoded, use Web Audio API for zero-latency playback & exact gain envelope
-        if (preloadedAudioBuffer && ctx.state === 'running') {
-          const now = ctx.currentTime + 0.01;
-          const masterGain = ctx.createGain();
-
-          // Smooth Fade-In (0.00s -> 0.25s)
-          masterGain.gain.setValueAtTime(0.001, now);
-          masterGain.gain.linearRampToValueAtTime(0.95, now + 0.25);
-
-          // Smooth Fade-Out before 8.00s end (7.40s -> 7.95s)
-          masterGain.gain.setValueAtTime(0.95, now + 7.40);
-          masterGain.gain.linearRampToValueAtTime(0.0001, now + 7.95);
-
-          masterGain.connect(ctx.destination);
-          activeAudioNodes.push(masterGain);
-
-          const source = ctx.createBufferSource();
-          source.buffer = preloadedAudioBuffer;
-          source.connect(masterGain);
-
-          // Start at frame 0 and stop naturally at 8.00s
-          source.start(now, 0, 8.00);
-          activeAudioNodes.push(source);
-          webAudioStarted = true;
-        }
+      // Native HTMLAudio streams progressively and avoids retaining a decoded copy
+      // of the complete soundtrack in WebKit memory.
+      activeHtmlAudio = new Audio(AUDIO_SRC);
+      activeHtmlAudio.preload = 'none';
+      activeHtmlAudio.volume = 0.95;
+      const playResult = activeHtmlAudio.play();
+      if (playResult && typeof playResult.catch === 'function') {
+        playResult.catch(function () {});
       }
-
-      // Fallback: HTML5 Audio element if Web Audio buffer decoding is not yet complete or suspended
-      if (!webAudioStarted) {
-        if (!activeHtmlAudio) {
-          activeHtmlAudio = new Audio(AUDIO_SRC);
-        }
-        activeHtmlAudio.currentTime = 0;
-        activeHtmlAudio.volume = 0.95;
-        const p = activeHtmlAudio.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(function () {});
-        }
-      }
-
       return true;
     } catch (e) {
       return false;
@@ -393,7 +291,7 @@
           muted
           playsinline
           webkit-playsinline
-          preload="auto"
+          preload="metadata"
         ></video>
       </div>
       <button type="button" id="bnrLoginIntroSkipBtn" title="Skip Intro">
@@ -513,7 +411,7 @@
       };
 
       // Reset video to 0.00s and ensure original video track is muted so our custom audio replaces it
-      const desiredSrc = preloadedBlobUrl || VIDEO_SRC;
+      const desiredSrc = VIDEO_SRC;
       if (video.getAttribute('src') !== desiredSrc && (!video.src || !video.src.endsWith(desiredSrc))) {
         video.src = desiredSrc;
       }
