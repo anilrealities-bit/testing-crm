@@ -1266,8 +1266,9 @@
       animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Access-denied notices: one centered square dialog, dismissed by any screen tap. */
+    /* Access-denied: compact frosted-glass modal, centered and dismissible anywhere. */
     .toast-container.toast-center-active {
+      position: fixed;
       inset: 0;
       top: 0;
       left: 0;
@@ -1279,34 +1280,97 @@
       display: grid;
       place-items: center;
       pointer-events: auto;
-      background: transparent;
+      background: rgba(3, 12, 28, 0.28);
+      -webkit-backdrop-filter: blur(8px) saturate(125%);
+      backdrop-filter: blur(8px) saturate(125%);
       gap: 0;
     }
     .toast-container.toast-center-active .toast-pill {
-      width: min( min(82vw, 360px), calc(100vw - 32px) );
+      width: min(64vw, 280px);
+      max-width: calc(100vw - 32px);
       aspect-ratio: 1 / 1;
       min-height: 0;
-      max-height: min(82vw, 520px);
-      padding: 26px;
-      border-radius: 28px;
-      border: 1.5px solid var(--gold-500);
-      background: var(--navy-900);
+      max-height: calc(100dvh - 48px);
+      padding: 17px;
+      border-radius: 25px;
+      border: 1px solid rgba(232, 204, 145, 0.76);
+      background: linear-gradient(145deg, rgba(210, 222, 236, 0.34), rgba(42, 65, 91, 0.60) 42%, rgba(12, 31, 57, 0.72));
       color: #FFFFFF;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
+      backdrop-filter: blur(24px) saturate(155%);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34), 0 0 24px rgba(217, 164, 65, 0.18), inset 0 1px 0 rgba(255,255,255,0.42);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 18px;
+      gap: 9px;
       text-align: center;
-      font-size: clamp(14px, 4vw, 18px);
-      line-height: 1.5;
       pointer-events: none;
-      animation: toastCenterPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: toastCenterPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
     }
-    .toast-container.toast-center-active .toast-pill > span:first-child {
-      font-size: 34px;
+    .toast-container.toast-center-active .access-denied-symbol {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid #FF5B58;
+      color: #FF514D;
+      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.22), rgba(180,18,24,0.20) 55%, rgba(65,4,15,0.28));
+      box-shadow: 0 0 12px rgba(255, 50, 54, 0.58), inset 0 0 12px rgba(255, 70, 70, 0.18);
+      font-size: 42px;
+      font-weight: 400;
       line-height: 1;
+    }
+    .toast-container.toast-center-active .access-denied-laurel {
+      color: #E8C16D;
+      font-size: 17px;
+      letter-spacing: 8px;
+      line-height: 1;
+      text-shadow: 0 0 10px rgba(232, 193, 109, 0.35);
+      margin-top: -3px;
+    }
+    .toast-container.toast-center-active .access-denied-title {
+      color: #FF625B;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.055em;
+      line-height: 1.15;
+      text-shadow: 0 0 12px rgba(255, 65, 65, 0.30);
+    }
+    .toast-container.toast-center-active .access-denied-divider {
+      width: 82%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #E8C16D;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .toast-container.toast-center-active .access-denied-divider::before,
+    .toast-container.toast-center-active .access-denied-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(232,193,109,0.9));
+    }
+    .toast-container.toast-center-active .access-denied-divider::after {
+      transform: scaleX(-1);
+    }
+    .toast-container.toast-center-active .access-denied-copy {
+      color: rgba(255,255,255,0.96);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.42;
+      max-width: 100%;
+      text-wrap: balance;
+    }
+    @media (max-width: 360px) {
+      .toast-container.toast-center-active .toast-pill { width: min(68vw, 250px); padding: 14px; gap: 7px; }
+      .toast-container.toast-center-active .access-denied-copy { font-size: 12px; }
     }
     @keyframes toastCenterPop {
       from { opacity: 0; transform: scale(.94); }
@@ -10869,25 +10933,52 @@ Owner Direct"></textarea>
       const isAccessDenied = type === 'error' && String(message || '').includes('Access Restricted');
       if (isAccessDenied) {
         // Replace any prior access-denied notice so rapid permission checks never stack.
+        if (container._dismissAccessNotice) {
+          container.removeEventListener('click', container._dismissAccessNotice);
+          container.removeEventListener('touchstart', container._dismissAccessNotice);
+        }
         container.replaceChildren();
         container.classList.add('toast-center-active');
         const pill = document.createElement('div');
-        pill.className = 'toast-pill';
+        pill.className = 'toast-pill access-denied-glass';
         pill.setAttribute('role', 'alertdialog');
         pill.setAttribute('aria-modal', 'true');
-        const icon = document.createElement('span');
-        icon.textContent = '🔒';
+
+        const symbol = document.createElement('span');
+        symbol.className = 'access-denied-symbol';
+        symbol.setAttribute('aria-hidden', 'true');
+        symbol.textContent = '×';
+
+        const laurel = document.createElement('span');
+        laurel.className = 'access-denied-laurel';
+        laurel.setAttribute('aria-hidden', 'true');
+        laurel.textContent = '❧   ❧';
+
+        const heading = document.createElement('strong');
+        heading.className = 'access-denied-title';
+        heading.textContent = 'ACCESS DENIED';
+
+        const divider = document.createElement('span');
+        divider.className = 'access-denied-divider';
+        divider.setAttribute('aria-hidden', 'true');
+        divider.textContent = '♙';
+
         const copy = document.createElement('span');
-        copy.textContent = String(message).replace(/^🔒\\s*/, '');
-        pill.append(icon, copy);
+        copy.className = 'access-denied-copy';
+        copy.textContent = String(message).replace(/^🔒\\s*/, '').replace(/^Access Restricted:\\s*/i, '');
+
+        pill.append(symbol, laurel, heading, divider, copy);
         container.appendChild(pill);
-        // Any tap/click anywhere on the viewport dismisses the single dialog.
+
+        // A tap anywhere on the full-screen overlay dismisses the single notice.
         const dismissAccessNotice = () => {
           container.classList.remove('toast-center-active');
           container.replaceChildren();
           container.removeEventListener('click', dismissAccessNotice);
           container.removeEventListener('touchstart', dismissAccessNotice);
+          container._dismissAccessNotice = null;
         };
+        container._dismissAccessNotice = dismissAccessNotice;
         container.addEventListener('click', dismissAccessNotice, { once: true });
         container.addEventListener('touchstart', dismissAccessNotice, { once: true, passive: true });
         return;
