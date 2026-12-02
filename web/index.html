@@ -5942,7 +5942,49 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
   </style>
 
-<style id="bnr-control-access-export-style">.bnr-access-export{border-top:1px solid var(--border-color,rgba(180,160,120,.22));padding-top:16px}.bnr-access-export-actions{display:flex;gap:10px;flex-wrap:wrap}.bnr-access-export-actions .btn-primary{border-radius:999px!important;min-height:38px;padding:8px 16px;font-size:12px}@media(max-width:600px){.bnr-access-export-actions{display:grid;grid-template-columns:1fr 1fr}.bnr-access-export-actions .btn-primary{width:100%;padding:8px 7px;font-size:11px}}</style></head>
+<style id="bnr-control-access-export-style">.bnr-access-export{border-top:1px solid var(--border-color,rgba(180,160,120,.22));padding-top:16px}.bnr-access-export-actions{display:flex;gap:10px;flex-wrap:wrap}.bnr-access-export-actions .btn-primary{border-radius:999px!important;min-height:38px;padding:8px 16px;font-size:12px}@media(max-width:600px){.bnr-access-export-actions{display:grid;grid-template-columns:1fr 1fr}.bnr-access-export-actions .btn-primary{width:100%;padding:8px 7px;font-size:11px}}</style><style id="bnr-settings-overview-unified-cards">
+/* Settings overview: remove the title strip/card while preserving its typography and spacing. */
+#viewSettings > .view-header-row,
+#viewSettings > .view-header-row::before,
+#viewSettings > .view-header-row::after,
+#viewSettings > .view-header-row .view-title-main{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+#viewSettings > .view-header-row{padding:0!important;min-height:0!important}
+#viewSettings > .view-header-row .view-title-main{padding:0!important;margin:0!important}
+/* Logout is a peer settings option: match the same card geometry and surface. */
+#viewSettings .bnr-settings-logout-entry{
+  min-height:56.16px!important;
+  height:56.16px!important;
+  padding:14.04px 17.28px!important;
+  border:1px solid rgba(182,204,229,.16)!important;
+  border-radius:16.2px!important;
+  background:rgba(10,30,55,.58)!important;
+  box-shadow:none!important;
+  gap:0!important;
+}
+#viewSettings .bnr-settings-logout-entry:hover,
+#viewSettings .bnr-settings-logout-entry:focus,
+#viewSettings .bnr-settings-logout-entry:focus-visible,
+#viewSettings .bnr-settings-logout-entry:active{
+  border:1px solid rgba(182,204,229,.16)!important;
+  border-radius:16.2px!important;
+  background:rgba(10,30,55,.58)!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+#viewSettings .bnr-settings-logout-icon{
+  width:32.4px!important;height:32.4px!important;flex:0 0 32.4px!important;
+  border-radius:10px!important;background:rgba(10,30,55,.58)!important;
+  border:1px solid rgba(182,204,229,.16)!important;
+}
+#viewSettings .bnr-settings-logout-copy strong{font-size:13px!important;color:#dbe5f2!important}
+#viewSettings .bnr-settings-logout-copy small{font-size:10px!important;color:#B8C4D5!important}
+</style>
+</head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
   <div class="toast-container" id="toastContainer"></div>
