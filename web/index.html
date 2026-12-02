@@ -19856,5 +19856,219 @@ Contact: +91 98200 18559 Direct Owner`;
   </div>
   <script src="/broker_connect.js?v=20261125-header2"></script>
   <script src="login_intro.js"></script>
+
+  <style id="bnr-hybrid-light-mode">
+    /* BNR LUXURY HYBRID LIGHT MODE — VISUAL ONLY.
+       Every selector is scoped to body:not(.dark-mode); dark mode remains untouched.
+       Preserve existing component geometry, data, actions, permissions and workflows. */
+    body:not(.dark-mode) {
+      --navy-950: #07172E;
+      --navy-900: #0B1D3A;
+      --navy-850: #122C50;
+      --navy-800: #183B67;
+      --gold-600: #B88A20;
+      --gold-500: #D4AF37;
+      --gold-400: #E8C96B;
+      --gold-100: #FFF3CF;
+      --gold-50: #FBF7EE;
+      --bg-page: #F8F5EF;
+      --surface-white: #FFFFFF;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #F4EFE5;
+      --border-subtle: #E6E0D4;
+      --border-card: #E6DDCB;
+      --text-main: #0B1D3A;
+      --text-muted: #59677D;
+      --text-light: #8792A3;
+      --shadow-sm: 0 2px 7px rgba(11,29,58,.055);
+      --shadow-md: 0 5px 16px rgba(11,29,58,.075);
+      --shadow-lg: 0 12px 30px rgba(11,29,58,.11);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body:not(.dark-mode) #appShell,
+    body:not(.dark-mode) #appShell .main-viewport,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll,
+    body:not(.dark-mode) #appShell .view-content,
+    body:not(.dark-mode) #appShell .content-area {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* Consistent branded navy header with gold edge. */
+    body:not(.dark-mode) #appShell .top-app-bar {
+      background: linear-gradient(115deg, #07172E 0%, #0B1D3A 58%, #142F52 100%) !important;
+      color: #FFFFFF !important;
+      border-bottom: 1px solid rgba(212,175,55,.58) !important;
+      box-shadow: 0 5px 18px rgba(7,23,46,.16) !important;
+    }
+    body:not(.dark-mode) #appShell .top-app-bar .header-brand-title,
+    body:not(.dark-mode) #appShell .top-app-bar .header-brand-info,
+    body:not(.dark-mode) #appShell .top-app-bar .header-profile-user,
+    body:not(.dark-mode) #appShell .top-app-bar .header-role-status-row {
+      color: #FFFFFF !important;
+    }
+    body:not(.dark-mode) #appShell .top-app-bar .header-brand-title span,
+    body:not(.dark-mode) #appShell .top-app-bar .header-brand-sub-title,
+    body:not(.dark-mode) #appShell .top-app-bar .header-role-status-row .role-badge-pill {
+      color: #E8C96B !important;
+    }
+    body:not(.dark-mode) #appShell .top-app-bar .btn-header-icon,
+    body:not(.dark-mode) #appShell .top-app-bar .header-profile-capsule,
+    body:not(.dark-mode) #appShell .top-app-bar .btn-header-action {
+      background: rgba(255,255,255,.09) !important;
+      color: #F5E5B5 !important;
+      border-color: rgba(212,175,55,.42) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.10) !important;
+    }
+
+    /* Navy desktop rail and iPhone bottom navigation remain visually related. */
+    body:not(.dark-mode) #appShell .desktop-sidebar {
+      background: linear-gradient(180deg, #07172E 0%, #0B1D3A 100%) !important;
+      color: #FFFFFF !important;
+      border-right-color: rgba(212,175,55,.34) !important;
+    }
+    body:not(.dark-mode) #appShell .mobile-bottom-nav {
+      background: linear-gradient(180deg, #102849 0%, #07172E 100%) !important;
+      border-top: 1px solid rgba(212,175,55,.62) !important;
+      box-shadow: 0 -6px 22px rgba(7,23,46,.15) !important;
+    }
+    body:not(.dark-mode) #appShell .mobile-nav-btn {
+      color: #D9E1EC !important;
+      background: transparent !important;
+    }
+    body:not(.dark-mode) #appShell .mobile-nav-btn.active,
+    body:not(.dark-mode) #appShell .mobile-nav-btn.active .m-icon {
+      color: #E8C96B !important;
+    }
+    body:not(.dark-mode) #appShell .sidebar-nav-item {
+      color: #C4CFDD;
+    }
+    body:not(.dark-mode) #appShell .sidebar-nav-item.active {
+      color: #FFFFFF !important;
+      background: linear-gradient(90deg, rgba(212,175,55,.20), rgba(212,175,55,.045)) !important;
+      border-left-color: #D4AF37 !important;
+    }
+    body:not(.dark-mode) #appShell .sidebar-nav-item.active .nav-icon {
+      color: #E8C96B !important;
+    }
+
+    /* White content cards on warm ivory, without changing layout or dimensions. */
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .stat-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .panel,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .content-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .role-intel-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .total-hours-highlight-box,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .lead-table-container,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .data-table,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .panel-card-v2,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .panel-card-reference,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .panel-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .settings-item-box,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .metric-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .kpi-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .list-item-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .lead-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .property-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .team-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .team-workload-card,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .team-lux-frame,
+    body:not(.dark-mode) #appShell #viewBrokerConnect .bc-card {
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border-color: #E6DDCB;
+      box-shadow: 0 3px 12px rgba(11,29,58,.065);
+    }
+
+    body:not(.dark-mode) #appShell .dashboard-content-scroll h1,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll h2,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll h3,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll h4,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .view-title-main,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .section-title,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .panel-title-v2,
+    body:not(.dark-mode) #appShell .dashboard-content-scroll .card-title {
+      color: #0B1D3A;
+    }
+
+    /* Inputs and search surfaces: clear white fields with soft warm borders. */
+    body:not(.dark-mode) #appShell input:not([type="checkbox"]):not([type="radio"]),
+    body:not(.dark-mode) #appShell select,
+    body:not(.dark-mode) #appShell textarea {
+      background-color: #FFFFFF;
+      color: #0B1D3A;
+      border-color: #DED7C9;
+    }
+    body:not(.dark-mode) #appShell input::placeholder,
+    body:not(.dark-mode) #appShell textarea::placeholder {
+      color: #8792A3;
+      opacity: 1;
+    }
+
+    /* Primary action buttons retain the approved rich-gold finish. */
+    body:not(.dark-mode) #appShell .btn-gold,
+    body:not(.dark-mode) #appShell button.btn-gold,
+    body:not(.dark-mode) #appShell #viewBrokerConnect .bc-add,
+    body:not(.dark-mode) #appShell #viewBrokerConnect .bc-save {
+      background: linear-gradient(135deg, #E8C96B 0%, #D4AF37 55%, #B88A20 100%) !important;
+      color: #0B1D3A !important;
+      border-color: rgba(184,138,32,.42) !important;
+      box-shadow: 0 4px 12px rgba(184,138,32,.18) !important;
+    }
+    body:not(.dark-mode) #appShell .btn-header-action,
+    body:not(.dark-mode) #appShell .btn-back-nav,
+    body:not(.dark-mode) #appShell .btn-secondary,
+    body:not(.dark-mode) #appShell .btn-outline {
+      background: #FFFFFF;
+      color: #0B1D3A;
+      border-color: #D8C69B;
+    }
+
+    /* Settings logout remains the same navy feature card, with no focus highlight. */
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-entry,
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-entry:hover,
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-entry:focus,
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-entry:focus-visible,
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-entry:active {
+      background: linear-gradient(110deg, #0B1D3A, #183B67) !important;
+      color: #E8C96B !important;
+      border-color: #D4AF37 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      outline: none !important;
+    }
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-copy strong,
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-chevron {
+      color: #E8C96B !important;
+    }
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-copy small {
+      color: #E7EDF5 !important;
+    }
+    body:not(.dark-mode) #appShell #viewSettings .bnr-settings-logout-icon {
+      background: rgba(255,255,255,.08) !important;
+      border-color: rgba(212,175,55,.42) !important;
+    }
+
+    /* Broker Connect keeps its established navy hero; its cards use hybrid surfaces. */
+    body:not(.dark-mode) #appShell #viewBrokerConnect .bc-hero {
+      background: linear-gradient(120deg, #07172E 0%, #0B1D3A 62%, #183B67 100%);
+      border: 1px solid rgba(212,175,55,.38);
+    }
+    body:not(.dark-mode) #appShell #viewBrokerConnect .bc-search {
+      background: #FFFFFF;
+      border-color: #E6DDCB;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body:not(.dark-mode) #appShell .top-app-bar,
+      body:not(.dark-mode) #appShell .mobile-bottom-nav {
+        transition: none !important;
+      }
+    }
+  </style>
+
 </body>
 </html>
