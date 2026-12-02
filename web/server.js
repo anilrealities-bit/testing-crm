@@ -1512,9 +1512,8 @@ verifyButton.addEventListener('click',async()=>{
           }
           issued = await authStore.issuePasswordResetOtpDurable(identifier);
           if (!issued.success) {
-            // Avoid confirming whether a particular employee ID/email/mobile exists.
-            res.writeHead(202, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, message: 'If the details match an active account, an OTP will be sent to the Admin mailbox.' }));
+            res.writeHead(404, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'Details doesn’t exist' }));
             return;
           }
           const safeName = employeeCredentialEmail.escapeHtml(issued.user.name);
