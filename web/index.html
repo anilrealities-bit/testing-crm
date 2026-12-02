@@ -14,12 +14,12 @@
   <link rel="manifest" href="/manifest.json">
 
   <!-- Firebase Compatibility SDK for Genuine Auth & Firestore SignOut -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  
+  
+  
 
   <!-- SheetJS for Bulk Excel (.xlsx, .xls) and CSV parsing -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  
   <!-- 104 Verified South Mumbai Luxury Properties Baseline Dataset -->
   <!-- Private property baseline loads only after server-side authentication. -->
 
@@ -10992,20 +10992,59 @@ Owner Direct"></textarea>
 
     let fbAuth = null;
     let fbDb = null;
-    try {
-      if (typeof firebase !== 'undefined') {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
+    let firebaseCompatPromise = null;
+
+    function loadBnrScript(src) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Could not load required module: ' + src));
+        document.head.appendChild(script);
+      });
+    }
+
+    function ensureFirebaseCompat() {
+      if (window.firebase && window.firebase.auth && window.firebase.firestore) {
+        try {
+          if (!window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
+          fbAuth = window.firebase.auth();
+          fbDb = window.firebase.firestore();
+          return Promise.resolve(window.firebase);
+        } catch (error) {
+          return Promise.reject(error);
         }
-        fbAuth = firebase.auth();
-        fbDb = firebase.firestore();
-        // Set persistent local auth storage for iOS Safari, desktop browsers and PWA
-        fbAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch((err) => {
-          console.warn("Auth persistence setup notice:", err);
-        });
       }
-    } catch (e) {
-      console.warn("Firebase client initialization notice:", e);
+      if (firebaseCompatPromise) return firebaseCompatPromise;
+
+      const sdkFiles = [
+        'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
+        'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js',
+        'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js'
+      ];
+
+      firebaseCompatPromise = sdkFiles.reduce(
+        (chain, src) => chain.then(() => loadBnrScript(src)),
+        Promise.resolve()
+      ).then(() => {
+        const fb = window.firebase;
+        if (!fb || !fb.auth || !fb.firestore) {
+          throw new Error('Firebase compatibility modules did not initialize.');
+        }
+        if (!fb.apps.length) fb.initializeApp(firebaseConfig);
+        fbAuth = fb.auth();
+        fbDb = fb.firestore();
+        fbAuth.setPersistence(fb.auth.Auth.Persistence.LOCAL).catch((err) => {
+          console.warn('Firebase persistence setup notice:', err);
+        });
+        return fb;
+      }).catch((error) => {
+        firebaseCompatPromise = null;
+        throw error;
+      });
+
+      return firebaseCompatPromise;
     }
 
     // Interactive Toast Component
@@ -11383,8 +11422,7 @@ Owner Direct"></textarea>
       initiateWhatsAppChat(phone, clientName, req);
     }
 
-    // Load persisted state immediately
-    loadPersistedData();
+    // CRM data is hydrated once after authentication in launchStagingSession().
 
     // Initialize persisted theme on load
     (function initPersistedSettings() {
@@ -12284,6 +12322,14 @@ Owner Direct"></textarea>
 
     function launchStagingSession(role, userObj = null, isFreshLogin = false) {
       currentRole = role;
+      if (!window.__bnrPersistedDataHydrated) {
+        loadPersistedData();
+        window.__bnrPersistedDataHydrated = true;
+      }
+      // Firebase is optional for login and is loaded only after the authenticated CRM session opens.
+      ensureFirebaseCompat().catch((error) => {
+        console.warn('Optional Firebase module unavailable; server-authenticated CRM remains active.', error);
+      });
       hideAuthLoading();
       try {
         localStorage.removeItem('bnr_explicit_logout');
@@ -19549,46 +19595,75 @@ Contact: +91 98200 18559 Direct Owner`;
       showToast('Official Bombay Nest inventory template downloaded!', 'success');
     }
 
+    let xlsxLoadPromise = null;
+
+    function ensureXlsxLibrary() {
+      if (window.XLSX) return Promise.resolve(window.XLSX);
+      if (xlsxLoadPromise) return xlsxLoadPromise;
+
+      xlsxLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        script.async = true;
+        script.onload = () => window.XLSX
+          ? resolve(window.XLSX)
+          : reject(new Error('Excel parser loaded without its XLSX API.'));
+        script.onerror = () => reject(new Error('Excel parser could not be downloaded.'));
+        document.head.appendChild(script);
+      }).catch((error) => {
+        xlsxLoadPromise = null;
+        throw error;
+      });
+
+      return xlsxLoadPromise;
+    }
+
     function handleBulkFileSelect(event) {
       const file = event.target.files?.[0];
       if (!file) return;
 
       const fileName = file.name.toLowerCase();
-      const reader = new FileReader();
+      const isExcel = fileName.endsWith('.xlsx') || fileName.endsWith('.xls');
 
-      reader.onload = function(e) {
-        try {
-          let rows = [];
-
-          if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
-            if (typeof XLSX === 'undefined') {
-              showToast('Excel parser library not loaded. Please use CSV format.', 'error');
-              return;
+      const readSelectedFile = function() {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            let rows = [];
+            if (isExcel) {
+              if (!window.XLSX) throw new Error('Excel parser is not ready.');
+              const data = new Uint8Array(e.target.result);
+              const workbook = window.XLSX.read(data, { type: 'array' });
+              const firstSheetName = workbook.SheetNames[0];
+              const worksheet = workbook.Sheets[firstSheetName];
+              rows = window.XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+            } else {
+              const csvText = (typeof e.target.result === 'string')
+                ? e.target.result
+                : new TextDecoder().decode(e.target.result);
+              rows = parseCSVToObjects(csvText);
             }
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: 'array' });
-            const firstSheetName = workbook.SheetNames[0];
-            const worksheet = workbook.Sheets[firstSheetName];
-            rows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
-          } else {
-            // CSV Parsing
-            const text = (typeof e.target.result === 'string')
-              ? e.target.result
-              : new TextDecoder().decode(e.target.result);
-            rows = parseCSVToObjects(text);
+            processBulkImportRows(rows);
+          } catch (err) {
+            console.error('Bulk file parse error:', err);
+            showToast('Failed to parse spreadsheet file. Please check format.', 'error');
           }
-
-          processBulkImportRows(rows);
-        } catch (err) {
-          console.error("Bulk file parse error:", err);
-          showToast('Failed to parse spreadsheet file. Please check format.', 'error');
-        }
+        };
+        reader.onerror = function() {
+          showToast('Unable to read the selected file. Please try again.', 'error');
+        };
+        if (isExcel) reader.readAsArrayBuffer(file);
+        else reader.readAsText(file);
       };
 
-      if (fileName.endsWith('.xlsx') || fileName.endsWith('.xls')) {
-        reader.readAsArrayBuffer(file);
+      if (isExcel) {
+        showToast('Loading Excel support…', 'info');
+        ensureXlsxLibrary().then(readSelectedFile).catch((error) => {
+          console.error('Excel parser load error:', error);
+          showToast('Excel support could not load. You can still import a CSV file.', 'error');
+        });
       } else {
-        reader.readAsText(file);
+        readSelectedFile();
       }
     }
 
