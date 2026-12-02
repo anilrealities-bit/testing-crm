@@ -20850,7 +20850,71 @@ Contact: +91 98200 18559 Direct Owner`;
         padding-top: var(--bnr-dashboard-fixed-hero-height, 252px) !important;
       }
     }
-  </style>
+  
+/* BNR Settings header + category cards: final scoped alignment overrides */
+#appShell.active-session #viewSettings > .view-header-row,
+body.dark-mode #appShell.active-session #viewSettings > .view-header-row{
+  display:flex!important;
+  align-items:center!important;
+  padding:0!important;
+  margin:0 0 14px!important;
+  min-height:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#appShell.active-session #viewSettings > .view-header-row::before,
+#appShell.active-session #viewSettings > .view-header-row::after{
+  content:none!important;
+  display:none!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tabs{
+  padding:0!important;
+  margin:0 0 16px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  gap:9px!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tab,
+#appShell.active-session #viewSettings .bnr-settings-logout-entry{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:56.16px!important;
+  height:56.16px!important;
+  padding:14.04px 17.28px!important;
+  margin:0!important;
+  border:1px solid rgba(182,204,229,.16)!important;
+  border-radius:16.2px!important;
+  background:rgba(10,30,55,.58)!important;
+  box-shadow:none!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  transform:none!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tab:hover,
+#appShell.active-session #viewSettings .bnr-settings-tab:focus,
+#appShell.active-session #viewSettings .bnr-settings-tab:focus-visible,
+#appShell.active-session #viewSettings .bnr-settings-tab:active,
+#appShell.active-session #viewSettings .bnr-settings-logout-entry:hover,
+#appShell.active-session #viewSettings .bnr-settings-logout-entry:focus,
+#appShell.active-session #viewSettings .bnr-settings-logout-entry:focus-visible,
+#appShell.active-session #viewSettings .bnr-settings-logout-entry:active{
+  border:1px solid rgba(182,204,229,.16)!important;
+  border-radius:16.2px!important;
+  background:rgba(10,30,55,.58)!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+</style>
 
 </body>
 </html>
