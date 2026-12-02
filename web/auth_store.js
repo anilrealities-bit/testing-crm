@@ -140,6 +140,37 @@ function normalizePhone(rawPhone) {
   return String(rawPhone).replace(/[^\d+]/g, '');
 }
 
+// Resolve password recovery only against current ACTIVE account records.
+// First-name lookup is accepted only when it identifies exactly one account.
+function findPasswordResetAccount(accounts, identifier) {
+  const clean = String(identifier || '').trim().toLowerCase();
+  if (!clean || !Array.isArray(accounts)) return null;
+  const digits = normalizePhone(identifier).replace(/\D/g, '');
+  const active = accounts.filter(acc => String(acc.status || '').toUpperCase() === 'ACTIVE');
+  const direct = active.find(acc =>
+    String(acc.id || '').trim().toLowerCase() === clean ||
+    String(acc.email || '').trim().toLowerCase() === clean ||
+    (digits.length === 10 && normalizePhone(acc.phone).replace(/\D/g, '').slice(-10) === digits.slice(-10))
+  );
+  if (direct) return direct;
+  const firstNameMatches = active.filter(acc =>
+    String(acc.name || '').trim().split(/\s+/)[0].toLowerCase() === clean
+  );
+  return firstNameMatches.length === 1 ? firstNameMatches[0] : null;
+}
+
+async function findPasswordResetAccountDurable(identifier) {
+  if (!supabaseEmployeeStore.isConfigured()) {
+    return findPasswordResetAccount(loadAccounts(), identifier);
+  }
+  // Keep exact ID/email/mobile lookups on the existing indexed account lookup.
+  const direct = await supabaseEmployeeStore.findAccount(identifier);
+  if (direct && String(direct.status || '').toUpperCase() === 'ACTIVE') return direct;
+  // First-name lookup is checked against the current employee records, never client data.
+  const employees = await supabaseEmployeeStore.listEmployees();
+  return findPasswordResetAccount(employees, identifier);
+}
+
 function loadAccounts() {
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
@@ -470,16 +501,9 @@ const passwordResetOtps = new Map();
 
 function issuePasswordResetOtp(identifier) {
   if (!identifier || !String(identifier).trim()) return { success: false, error: 'Enter your registered User ID, email, or mobile number.' };
-  const accounts = loadAccounts();
-  const clean = String(identifier).trim().toLowerCase();
-  const digits = normalizePhone(identifier);
-  const user = accounts.find(acc =>
-    String(acc.id || '').toLowerCase() === clean ||
-    String(acc.email || '').toLowerCase() === clean ||
-    (digits.length >= 8 && normalizePhone(acc.phone).includes(digits.slice(-10)))
-  );
-  if (!user || user.status !== 'ACTIVE') {
-    return { success: false, error: 'No active account matches those details. Check your User ID, email, or mobile number.' };
+  const user = findPasswordResetAccount(loadAccounts(), identifier);
+  if (!user) {
+    return { success: false, error: 'Details doesn’t exist' };
   }
   const otp = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
   const key = user.id;
@@ -506,15 +530,8 @@ function verifyPasswordResetOtp(identifier, otp, newPassword) {
   if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
 
-  const accounts = loadAccounts();
-  const clean = String(identifier).trim().toLowerCase();
-  const digits = normalizePhone(identifier);
-  const user = accounts.find(acc =>
-    String(acc.id || '').toLowerCase() === clean ||
-    String(acc.email || '').toLowerCase() === clean ||
-    (digits.length >= 8 && normalizePhone(acc.phone).includes(digits.slice(-10)))
-  );
-  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
+  const user = findPasswordResetAccount(loadAccounts(), identifier);
+  if (!user) return { success: false, error: 'Account could not be verified.' };
 
   const record = passwordResetOtps.get(user.id);
   if (!record) return { success: false, error: 'No active OTP found. Request a new code.' };
@@ -724,10 +741,10 @@ async function changePasswordDurable(userId, currentPassword, newPassword) {
 }
 
 async function issuePasswordResetOtpDurable(identifier) {
+  if (!identifier || !String(identifier).trim()) return { success: false, error: 'Enter your registered First Name, User ID, email, or mobile number.' };
   if (!supabaseEmployeeStore.isConfigured()) return issuePasswordResetOtp(identifier);
-  if (!identifier || !String(identifier).trim()) return { success: false, error: 'Enter your registered User ID, email, or mobile number.' };
-  const user = await supabaseEmployeeStore.findAccount(identifier);
-  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'No active account matches those details.' };
+  const user = await findPasswordResetAccountDurable(identifier);
+  if (!user) return { success: false, error: 'Details doesn’t exist' };
   const otp = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
   const otpHash = crypto.createHash('sha256').update(otp).digest('hex');
   const expiresAt = Date.now() + 10 * 60 * 1000;
@@ -746,8 +763,8 @@ async function verifyPasswordResetOtpDurable(identifier, otp, newPassword) {
   if (!identifier || !otp || !newPassword) return { success: false, error: 'User ID, 6-digit OTP, and new password are required.' };
   if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
-  const user = await supabaseEmployeeStore.findAccount(identifier);
-  if (!user || user.status !== 'ACTIVE') return { success: false, error: 'Account could not be verified.' };
+  const user = await findPasswordResetAccountDurable(identifier);
+  if (!user) return { success: false, error: 'Account could not be verified.' };
   const otpHash = crypto.createHash('sha256').update(String(otp)).digest('hex');
   const status = await supabaseEmployeeStore.completePasswordReset(user.id, otpHash, hashPassword(newPassword));
   if (status !== 'SUCCESS') {
