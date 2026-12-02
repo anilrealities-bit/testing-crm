@@ -1781,14 +1781,26 @@ verifyButton.addEventListener('click',async()=>{
     }
 
     if (pathname === '/api/admin/control-access' && req.method === 'GET') {
-      const actor=await requireAuthenticatedSession(req,res); if(!actor)return;
-      try{const permissions=await bnrControl.get();res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions,canManage:bnrControl.role(actor.role)==='ADMIN'}));}
-      catch(err){console.error('Control Access read:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Control & Access is temporarily unavailable.'}));} return;
+      const actor=await requireAdminSession(req,res); if(!actor)return;
+      try{
+        const [permissions,employees]=await Promise.all([bnrControl.get(),authStore.listEmployeeAccountsDurable()]);
+        const safeEmployees=employees.filter(a=>bnrControl.role(a.role)!=='ADMIN').map(a=>({id:String(a.id||''),name:String(a.name||''),role:bnrControl.role(a.role),email:String(a.email||''),status:String(a.status||'ACTIVE'),avatar:String(a.avatar||'')}));
+        res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});
+        res.end(JSON.stringify({ok:true,permissions,employees:safeEmployees,modules:bnrControl.MODULES,defaults:bnrControl.DEFAULTS,canManage:true}));
+      }catch(err){console.error('Control Access read:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Control & Access is temporarily unavailable.'}));} return;
     }
     if (pathname === '/api/admin/control-access' && req.method === 'PATCH') {
       const actor=await requireAdminSession(req,res); if(!actor)return;
-      let body='';req.on('data',chunk=>{body+=chunk;if(body.length>20000)req.destroy();});
-      req.on('end',async()=>{try{const payload=JSON.parse(body||'{}');const permissions=await bnrControl.save(payload,actor);res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));}catch(err){console.error('Control Access save:',err.message);res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:'Permissions could not be saved.'}));}});return;
+      let body='';req.on('data',chunk=>{body+=chunk;if(body.length>50000)req.destroy();});
+      req.on('end',async()=>{try{
+        const payload=JSON.parse(body||'{}');
+        const employees=await authStore.listEmployeeAccountsDurable();
+        const allowed=new Set(employees.filter(a=>bnrControl.role(a.role)!=='ADMIN').map(a=>String(a.id)));
+        const changes=Array.isArray(payload.changes)?payload.changes:[];
+        if(!changes.length||changes.some(c=>!allowed.has(String(c.userId||''))))throw new Error('Select a valid Manager or Associate account.');
+        const permissions=await bnrControl.saveIndividuals(changes,actor);
+        res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:true,permissions}));
+      }catch(err){console.error('Control Access save:',err.message);res.writeHead(400,{'Content-Type':'application/json'});res.end(JSON.stringify({ok:false,error:err.message||'Permissions could not be saved.'}));}});return;
     }
     if (pathname === '/api/admin/control-access/history' && req.method === 'GET') {
       const actor=await requireAdminSession(req,res);if(!actor)return;
@@ -2068,11 +2080,13 @@ verifyButton.addEventListener('click',async()=>{
     }
     if (pathname === '/api/brokers' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res); if (!session) return;
-      const controlPermissions = await bnrControl.get();
-      if (!bnrControl.can(session, controlPermissions, 'brokers', 'create')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers create permission is disabled for your role. Ask Admin.'})); return; }
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => { try {
         const payload = JSON.parse(body || '{}');
+        const isEdit = !!(payload.id && await brokerStore.exists(payload.id));
+        const action = isEdit ? 'edit' : 'create';
+        const controlPermissions = await bnrControl.get();
+        if (!bnrControl.can(session, controlPermissions, 'brokers', action)) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'Broker '+action+' permission is disabled for your account. Ask Admin.'})); return; }
         const broker = await brokerStore.save(payload);
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
       } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
@@ -2097,10 +2111,7 @@ verifyButton.addEventListener('click',async()=>{
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Authentication required.' })); return; }
       const controlPermissions = await bnrControl.get();
       if (!bnrControl.can(session, controlPermissions, 'brokers', 'delete')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers delete permission is disabled for your role. Ask Admin.'})); return; }
-      const role = String(session.role || '').toUpperCase();
       try {
-        const directory = await brokerStore.list();
-        if (!(role === 'ADMIN' || role === 'ROOT_ADMIN' || role === 'ROOT ADMIN' || (role === 'MANAGER' && (await bnrControl.get()).roles.MANAGER.brokers.delete))) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Delete/restore permission is not enabled for your role.' })); return; }
         const id = decodeURIComponent((brokerRestoreMatch || brokerDeleteMatch)[1]);
         const broker = brokerRestoreMatch ? await brokerStore.restore(id) : await brokerStore.remove(id);
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
@@ -2435,6 +2446,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/team/employee-profile' && req.method === 'GET') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'attendance', 'view')) { res.writeHead(403, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify({ok:false,error:'Attendance and activity access is disabled for your account. Ask Admin.'})); return; }
 
       const q = parsedUrl.query || {};
       const targetAgentId = String(q.targetAgentId || userSess.agentId).trim();
@@ -2489,6 +2502,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/team/overview' && req.method === 'GET') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'attendance', 'view')) { res.writeHead(403, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify({ok:false,error:'Attendance and activity access is disabled for your account. Ask Admin.'})); return; }
 
       const nowMs = Date.now();
       sweepExpiredSessions(nowMs);
@@ -2501,13 +2516,16 @@ verifyButton.addEventListener('click',async()=>{
       const visibleActivities = isAdmin
         ? attendanceStore.activities.slice(0, 50)
         : attendanceStore.activities.filter(a => a.agentId === userSess.agentId).slice(0, 50);
+      const visiblePresence = isAdmin
+        ? attendanceStore.presence
+        : { [userSess.agentId]: attendanceStore.presence[userSess.agentId] || null };
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({
         ok: true,
         timezone: 'Asia/Kolkata',
         todayDateKey: formatISTDateKey(nowMs),
-        presence: attendanceStore.presence,
+        presence: visiblePresence,
         sessions: visibleSessions,
         activities: visibleActivities
       }));
