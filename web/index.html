@@ -8770,6 +8770,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       #modalForgotPassword .bnr-reset-leading{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#D9A441;font-size:24px;pointer-events:none}
       #modalForgotPassword .bnr-reset-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#AAB8CA;font-size:21px;padding:8px;cursor:pointer}
       #modalForgotPassword .bnr-reset-help{margin:2px 0 12px;color:#C3CFDE;font-size:14px;line-height:1.5}
+      #modalForgotPassword .bnr-reset-error{display:none;margin:10px 2px 0;color:#FF5B62;font-size:14px;font-weight:750;line-height:1.4}
+      #modalForgotPassword .bnr-reset-error.visible{display:block}
       #modalForgotPassword .bnr-reset-notice{margin:0 0 16px;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,.045);color:#CFD8E5;font-size:13px;line-height:1.45}
       #modalForgotPassword .bnr-reset-primary{width:100%;min-height:66px;padding:14px 18px;border:1px solid #E7B54A;border-radius:18px;background:linear-gradient(135deg,#F8D98D 0%,#D9A441 100%);color:#07172E;font-size:clamp(15px,3.5vw,19px);font-weight:850;letter-spacing:.1px;box-shadow:0 8px 22px rgba(217,164,65,.2);cursor:pointer}
       #modalForgotPassword .bnr-reset-primary:disabled{opacity:.65;cursor:wait}
@@ -8800,12 +8802,13 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
       <div id="forgotPassFormWrap" class="bnr-reset-stage">
         <h4 class="bnr-reset-stage-title"><span class="bnr-reset-stage-icon" aria-hidden="true">◎</span> Enter Your Registered Details</h4>
-        <p class="bnr-reset-help">Enter your registered User ID, email, or mobile number. If the details match an active account, an OTP will be sent to the Admin mailbox.</p>
+        <p class="bnr-reset-help">Enter your registered First Name, User ID, mobile number, or email. OTP is sent only when the details match one active account record.</p>
         <form onsubmit="event.preventDefault(); submitForgotPasswordRequest();">
           <div class="bnr-reset-field">
-            <input type="text" id="forgotIdentInput" class="bnr-reset-input" autocomplete="username" placeholder="User ID, email, or mobile number" aria-label="Registered User ID, email, or mobile number" required>
+            <input type="text" id="forgotIdentInput" class="bnr-reset-input" autocomplete="username" placeholder="First Name, User ID, mobile number, or email" aria-label="Registered First Name, User ID, mobile number, or email" oninput="clearForgotPasswordError()" required>
           </div>
           <button type="submit" id="btnSubmitForgotReq" class="bnr-reset-primary">Send 6-Digit OTP to Admin</button>
+          <p id="forgotDetailsError" class="bnr-reset-error" role="alert" aria-live="polite"></p>
         </form>
       </div>
 
@@ -11685,6 +11688,7 @@ Owner Direct"></textarea>
       if (resultWrap) resultWrap.style.display = 'none';
       const message = document.getElementById('forgotOtpMessage');
       if (message) message.textContent = 'OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.';
+      clearForgotPasswordError();
       const sendBtn = document.getElementById('btnSubmitForgotReq');
       if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Send 6-Digit OTP to Admin'; }
       const verifyBtn = document.getElementById('btnVerifyForgotOtp');
@@ -11699,25 +11703,38 @@ Owner Direct"></textarea>
       if (modal) modal.classList.add('active');
     }
 
+    function clearForgotPasswordError() {
+      const error = document.getElementById('forgotDetailsError');
+      if (error) { error.textContent = ''; error.classList.remove('visible'); }
+    }
+
+    function showForgotPasswordError(message) {
+      const error = document.getElementById('forgotDetailsError');
+      if (!error) return;
+      error.textContent = message || 'Details doesn’t exist';
+      error.classList.add('visible');
+    }
+
     function submitForgotPasswordRequest() {
       const ident = document.getElementById('forgotIdentInput')?.value.trim() || '';
-      if (!ident) { showToast('Enter your registered User ID, email, or mobile number.', 'error'); return; }
+      clearForgotPasswordError();
+      if (!ident) { showForgotPasswordError('Enter your registered First Name, User ID, mobile number, or email.'); return; }
       const btn = document.getElementById('btnSubmitForgotReq');
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending OTP to Admin...'; }
+      if (btn) { btn.disabled = true; btn.textContent = 'Checking registered details...'; }
       apiFetch('/api/auth/forgot-password-request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier: ident })
       }).then(res => res.json()).then(data => {
         if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
-        if (!data.ok) { showToast(data.error || 'Could not send OTP.', 'error'); return; }
+        if (!data.ok) { showForgotPasswordError(data.error || 'Details doesn’t exist'); return; }
         document.getElementById('forgotPassFormWrap').style.display = 'none';
         document.getElementById('forgotOtpWrap').style.display = 'block';
         document.getElementById('forgotOtpMessage').textContent = data.message || 'OTP sent to the Admin mailbox. Ask the Admin for the 6-digit code.';
         showToast('6-digit OTP sent to Admin mailbox.', 'success');
       }).catch(() => {
         if (btn) { btn.disabled = false; btn.textContent = 'Send 6-Digit OTP to Admin'; }
-        showToast('Network error sending OTP. Please retry.', 'error');
+        showForgotPasswordError('Unable to verify details right now. Please retry.');
       });
     }
 
