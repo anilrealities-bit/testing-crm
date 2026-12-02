@@ -2057,6 +2057,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/brokers' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(session, controlPermissions, 'brokers', 'view')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers view permission is disabled for your role. Ask Admin.'})); return; }
       try {
         const directory = await brokerStore.list();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -2066,6 +2068,8 @@ verifyButton.addEventListener('click',async()=>{
     }
     if (pathname === '/api/brokers' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res); if (!session) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(session, controlPermissions, 'brokers', 'create')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers create permission is disabled for your role. Ask Admin.'})); return; }
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => { try {
         const payload = JSON.parse(body || '{}');
@@ -2094,6 +2098,8 @@ verifyButton.addEventListener('click',async()=>{
     if ((brokerRestoreMatch && req.method === 'POST') || (brokerDeleteMatch && req.method === 'DELETE')) {
       const session = await getAuthenticatedSession(req);
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Authentication required.' })); return; }
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(session, controlPermissions, 'brokers', 'delete')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'brokers delete permission is disabled for your role. Ask Admin.'})); return; }
       const role = String(session.role || '').toUpperCase();
       try {
         const directory = await brokerStore.list();
@@ -2107,6 +2113,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/properties' && req.method === 'GET') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'inventory', 'view')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'inventory view permission is disabled for your role. Ask Admin.'})); return; }
       try {
         const properties = propertyInventoryStore.loadProperties();
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -2145,6 +2153,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/properties/bulk-import' && req.method === 'POST') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'inventory', 'create')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'inventory create permission is disabled for your role. Ask Admin.'})); return; }
       let body = '';
       req.on('data', chunk => {
         body += chunk;
@@ -2179,6 +2189,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/properties' && req.method === 'POST') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'inventory', 'create')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'inventory create permission is disabled for your role. Ask Admin.'})); return; }
       let body = '';
       req.on('data', chunk => { body += chunk; });
       req.on('end', () => {
@@ -2207,10 +2219,11 @@ verifyButton.addEventListener('click',async()=>{
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
       const propertyId = propertyMutationMatch[1];
-      const role = String(userSess.role || '').toUpperCase().replace(/[ -]/g, '_');
-      if (req.method === 'DELETE' && !['ADMIN', 'ROOT_ADMIN'].includes(role) && role !== 'MANAGER') {
+      const controlPermissions = await bnrControl.get();
+      const propertyAction = req.method === 'DELETE' ? 'delete' : 'edit';
+      if (!bnrControl.can(userSess, controlPermissions, 'inventory', propertyAction)) {
         res.writeHead(403, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ok: false, error: 'Only Admin or Manager can delete an individual property.' }));
+        res.end(JSON.stringify({ ok: false, error: 'Inventory ' + propertyAction + ' permission is disabled for your role. Ask Admin.' }));
         return;
       }
       if (req.method === 'DELETE') {
