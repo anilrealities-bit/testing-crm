@@ -762,7 +762,7 @@ async function createEmployeeAccountDurable(adminRole, { name, role, email, phon
   });
   return {
     success: true,
-    employee: { id: employee.id, name: employee.name, loginName: buildEmployeeLoginAlias(employee.name, employees), role: employee.role, email: employee.email, phone: employee.phone, avatar: employee.avatar },
+    employee: { id: employee.id, name: employee.name, loginName: buildEmployeeLoginAlias(employee.name, employees.concat(employee)), role: employee.role, email: employee.email, phone: employee.phone, avatar: employee.avatar },
     temporaryPassword,
     expiresAt,
     emailNotification: {
