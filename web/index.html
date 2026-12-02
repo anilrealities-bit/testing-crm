@@ -5957,14 +5957,17 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
         }
       } catch(e) {}
 
-      // Hard safety timer for mobile network stalls (1500ms max)
+      // Boot fail-safe: if the main auth script does not initialize (for example,
+      // a Safari parse/runtime failure), never leave the branded loader covering login.
+      // A successfully initialized auth gate owns session restoration and clears this timer.
       window.__authLoadingEarlyTimeout = setTimeout(function() {
         var ls = document.getElementById('authLoadingScreen');
-        var rw = document.getElementById('authLoadingRetryWrap');
-        if (ls && ls.style.display !== 'none' && rw) {
-          rw.style.display = 'flex';
+        var sc = document.getElementById('loginScreen');
+        if (ls && ls.style.display !== 'none' && !window.__bnrAuthGateInitialized) {
+          ls.style.setProperty('display', 'none', 'important');
+          if (sc) sc.style.setProperty('display', 'flex', 'important');
         }
-      }, 1500);
+      }, 1800);
     })();
 
     function forceDismissLoadingAndShowLogin() {
@@ -20078,6 +20081,9 @@ Contact: +91 98200 18559 Direct Owner`;
 
     // Strict Authentication Gate & Session Verification (Hardened for iPhone Safari, Android & PWA)
     function initAuthGate() {
+      // Mark successful execution so the early boot fail-safe does not interrupt
+      // the normal authenticated-session restoration path.
+      window.__bnrAuthGateInitialized = true;
       // 0. If user explicitly clicked Logout, immediately show login in 0ms
       try {
         if (localStorage.getItem('bnr_explicit_logout') === 'true') {
