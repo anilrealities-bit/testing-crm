@@ -150,7 +150,7 @@ function findPasswordResetAccount(accounts, identifier) {
   const direct = active.find(acc =>
     String(acc.id || '').trim().toLowerCase() === clean ||
     String(acc.email || '').trim().toLowerCase() === clean ||
-    (digits.length === 10 && normalizePhone(acc.phone).replace(/\D/g, '').slice(-10) === digits.slice(-10))
+    (digits.length >= 10 && normalizePhone(acc.phone).replace(/\D/g, '').slice(-10) === digits.slice(-10))
   );
   if (direct) return direct;
   const firstNameMatches = active.filter(acc =>
