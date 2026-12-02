@@ -11433,10 +11433,36 @@ Owner Direct"></textarea>
     let pendingForcePasswordCurrent = null;
 
     // Secure Authenticated API Fetch Wrapper
+    // Bind the browser's visible CRM identity to the server-issued session token.
+    // The UI session is stored separately for iOS Safari recovery; without this
+    // check an old Manager token can survive while a stale Admin UI is restored.
     function apiFetch(url, options = {}) {
       const headers = { ...options.headers };
       const token = sessionStorage.getItem('bnr_session_token');
-      if (token && !headers['Authorization']) {
+      const requestPath = String(url || '').split('?')[0];
+      const publicAuthPaths = new Set([
+        '/api/auth/login',
+        '/api/auth/logout',
+        '/api/auth/forgot-password-request',
+        '/api/auth/verify-password-reset-otp'
+      ]);
+      if (!publicAuthPaths.has(requestPath)) {
+        const authenticatedAgentId = String(sessionStorage.getItem('bnr_authenticated_agent_id') || '').trim();
+        const visibleAgentId = String(currentAgentId || '').trim();
+        if (!authenticatedAgentId || !visibleAgentId || authenticatedAgentId !== visibleAgentId) {
+          sessionStorage.removeItem('bnr_session_token');
+          sessionStorage.removeItem('bnr_authenticated_agent_id');
+          sessionStorage.removeItem('bnr_active_session');
+          try {
+            localStorage.removeItem('bnr_active_session');
+            localStorage.setItem('bnr_explicit_logout', 'true');
+          } catch (e) {}
+          showLoginScreen();
+          return Promise.reject(new Error('CRM session identity mismatch. Please log in again.'));
+        }
+      }
+      // Never attach an old bearer token to a new login attempt.
+      if (token && requestPath !== '/api/auth/login' && !headers['Authorization']) {
         headers['Authorization'] = `Bearer ${token}`;
       }
       return fetch(url, {
@@ -11527,11 +11553,18 @@ Owner Direct"></textarea>
           return;
         }
 
-        if (data.token) {
-          sessionStorage.setItem('bnr_session_token', data.token);
-        }
-
         const user = data.user;
+        if (!data.token || !user?.id) {
+          showLoginScreen();
+          showToast('Secure login session was not issued. Please log in again.', 'error');
+          return;
+        }
+        // Store the server-authenticated identity beside its token before any
+        // authenticated API request (including first-login password change).
+        sessionStorage.setItem('bnr_session_token', data.token);
+        sessionStorage.setItem('bnr_authenticated_agent_id', String(user.id));
+        currentAgentId = String(user.id);
+        currentAgentName = String(user.name || '');
 
         // Check if account is suspended or inactive
         if (user.status === 'INACTIVE' || data.suspended) {
