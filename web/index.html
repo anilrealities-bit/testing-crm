@@ -11098,9 +11098,15 @@ Owner Direct"></textarea>
         return;
       }
       const pill = document.createElement('div');
-      pill.className = 'toast-pill';
-      const icon = type === 'error' ? '❌' : (type === 'success' ? '✅' : '⚡');
-      pill.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+      pill.className = 'toast-pill toast-pill-' + (type === 'success' || type === 'error' ? type : 'info');
+      const icon = type === 'error' ? '×' : (type === 'success' ? '✓' : '•');
+      const iconEl = document.createElement('span');
+      iconEl.className = 'toast-status-icon';
+      iconEl.setAttribute('aria-hidden', 'true');
+      iconEl.textContent = icon;
+      const messageEl = document.createElement('span');
+      messageEl.textContent = String(message == null ? '' : message);
+      pill.append(iconEl, messageEl);
       container.appendChild(pill);
       setTimeout(() => {
         pill.style.opacity = '0';
@@ -20461,5 +20467,170 @@ Contact: +91 98200 18559 Direct Owner`;
     }
   </style>
   </style>
+
+  <style id="bnr-global-premium-glass-3d">
+    /* BNR GLOBAL PREMIUM GLASS — shared visual language across every authenticated CRM module.
+       Geometry, navigation, theme palettes, data and interactions remain owned by existing components. */
+    #appShell {
+      --bnr-glass-edge: rgba(226,238,255,.42);
+      --bnr-glass-highlight: rgba(255,255,255,.18);
+      --bnr-glass-depth: 0 14px 32px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.17);
+      --bnr-glass-blur: blur(18px) saturate(155%);
+    }
+
+    /* Dark mode: transparent midnight glass, silver edges, restrained gold reflections. */
+    body.dark-mode #appShell :is(
+      .card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,
+      .metric-card,.kpi-card,.stat-card,.role-intel-card,.list-item-card,.lead-card,
+      .property-card,.team-card,.settings-item-box,.bnr-report-card,.bnr-report-kpi,
+      .bc-card,.bc-modal,.modal-box,.modal-content,.bnr-access-member-card,
+      .team-presence-member-card,.team-workload-card,.broker-card,.inventory-card,
+      .lead-list-card,.employee-card,.settings-card
+    ) {
+      background: linear-gradient(145deg,rgba(31,57,88,.62) 0%,rgba(7,23,44,.78) 100%) !important;
+      border-color: rgba(220,234,252,.34) !important;
+      box-shadow: var(--bnr-glass-depth) !important;
+      -webkit-backdrop-filter: var(--bnr-glass-blur);
+      backdrop-filter: var(--bnr-glass-blur);
+    }
+
+    body.dark-mode #appShell :is(
+      .card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,
+      .metric-card,.kpi-card,.role-intel-card,.list-item-card,.lead-card,
+      .property-card,.team-card,.settings-item-box,.bnr-report-card,.bnr-report-kpi,
+      .bc-card,.modal-box,.modal-content,.team-presence-member-card,.team-workload-card
+    ) :is(h1,h2,h3,h4,.card-title,.section-title,.panel-title-v2) {
+      text-shadow: 0 1px 12px rgba(255,255,255,.07);
+    }
+
+    body.dark-mode #appShell :is(
+      .btn-primary,.btn-gold,.btn-secondary,.btn-outline,.btn-header-action,
+      .btn-back-nav,.bc-add,.bc-save,.bc-call,.bc-more,.bnr-report-refresh,
+      .bnr-settings-tab,.emp-subtab-btn,.bnr-access-tab
+    ) {
+      border-color: rgba(220,234,252,.42) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 7px 18px rgba(0,0,0,.22) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    body.dark-mode #appShell :is(.btn-primary,.btn-gold,.bc-add,.bc-save) {
+      background: linear-gradient(145deg,#F5D88E 0%,#DDB45F 48%,#B98735 100%) !important;
+      color: #101B2D !important;
+      border-color: rgba(255,225,158,.88) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 7px 20px rgba(218,171,80,.20), 0 2px 0 rgba(121,82,25,.5) !important;
+    }
+
+    body.dark-mode #appShell :is(.btn-primary,.btn-gold,.btn-secondary,.btn-outline,.btn-header-action,.btn-back-nav,.bc-add,.bc-save,.bc-call,.bc-more):active {
+      transform: translateY(1px) scale(.99);
+    }
+
+    /* Existing search shells remain the only visible frame; the inner input stays borderless. */
+    body.dark-mode #appShell :is(.bnr-access-search-wrap,.bc-search,.team-search-box,.search-box,.search-input-wrap) {
+      background: linear-gradient(145deg,rgba(255,255,255,.09),rgba(7,22,42,.52)) !important;
+      border: 1px solid rgba(220,234,252,.38) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(0,0,0,.16) !important;
+      -webkit-backdrop-filter: var(--bnr-glass-blur);
+      backdrop-filter: var(--bnr-glass-blur);
+    }
+    body.dark-mode #appShell :is(.bnr-access-search-wrap,.bc-search,.team-search-box,.search-box,.search-input-wrap) input {
+      border: 0 !important; outline: 0 !important; box-shadow: none !important;
+      background: transparent !important; border-radius: 0 !important;
+    }
+
+    /* Modals share the same transparent glass language without changing their sizing or workflows. */
+    body.dark-mode #appShell .modal-overlay ~ .modal-box,
+    body.dark-mode .modal-overlay .modal-box {
+      background: linear-gradient(145deg,rgba(27,53,84,.94),rgba(4,17,35,.97)) !important;
+      border: 1px solid rgba(225,237,252,.48) !important;
+      box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      backdrop-filter: blur(24px) saturate(160%);
+    }
+
+    /* Success feedback: small centered transparent glass square; green is reserved for the check only. */
+    #appShell .toast-container:not(.toast-center-active) {
+      left: 50% !important; right: auto !important;
+      transform: translateX(-50%) !important;
+      align-items: center !important;
+    }
+    #appShell .toast-container:not(.toast-center-active) .toast-pill {
+      width: min(76vw, 260px) !important;
+      min-height: 88px !important;
+      padding: 13px 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 7px !important;
+      text-align: center !important;
+      border-radius: 18px !important;
+      background: rgba(8,25,47,.36) !important;
+      border: 1px solid rgba(235,243,255,.76) !important;
+      color: #F8FAFF !important;
+      box-shadow: 0 12px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.24), 0 0 18px rgba(224,237,255,.16) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(155%) !important;
+      backdrop-filter: blur(22px) saturate(155%) !important;
+    }
+    #appShell .toast-pill .toast-status-icon {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 2px solid currentColor; border-radius: 50%;
+      font-size: 22px; line-height: 1; font-weight: 800;
+    }
+    #appShell .toast-pill-success .toast-status-icon {
+      color: #35E6A0 !important;
+      border-color: #35E6A0 !important;
+      text-shadow: 0 0 12px rgba(53,230,160,.55);
+      box-shadow: 0 0 14px rgba(53,230,160,.18), inset 0 0 8px rgba(53,230,160,.10);
+    }
+    #appShell .toast-pill-error .toast-status-icon { color: #FF737D !important; border-color: #FF737D !important; }
+    #appShell .toast-pill-info .toast-status-icon { color: #E8CC91 !important; border-color: #E8CC91 !important; }
+    #appShell .toast-pill-success > span:last-child { color: #F8FAFF !important; font-weight: 750; font-size: 13px; }
+
+    /* Light mode keeps the approved ivory canvas and black typography, with a restrained glass edge. */
+    body:not(.dark-mode) #appShell :is(
+      .card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,
+      .metric-card,.kpi-card,.role-intel-card,.list-item-card,.lead-card,
+      .property-card,.team-card,.settings-item-box,.bnr-report-card,.bnr-report-kpi,
+      .bc-card,.bc-modal,.modal-box,.modal-content,.team-presence-member-card,.team-workload-card
+    ) {
+      background: rgba(255,255,240,.88) !important;
+      border-color: rgba(120,133,151,.32) !important;
+      box-shadow: 0 10px 24px rgba(25,35,50,.08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+    }
+    body:not(.dark-mode) #appShell :is(
+      .card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,
+      .metric-card,.kpi-card,.role-intel-card,.list-item-card,.lead-card,
+      .property-card,.team-card,.settings-item-box,.bnr-report-card,.bnr-report-kpi,
+      .bc-card,.bc-modal,.modal-box,.modal-content,.team-presence-member-card,.team-workload-card
+    ) :is(h1,h2,h3,h4,p,span,label,strong,small) {
+      color: #000 !important;
+    }
+    body:not(.dark-mode) #appShell :is(.btn-primary,.btn-gold,.bc-add,.bc-save) {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.48), 0 7px 18px rgba(35,45,60,.12) !important;
+    }
+    body:not(.dark-mode) #appShell .toast-container:not(.toast-center-active) .toast-pill {
+      background: rgba(255,255,240,.42) !important;
+      color: #000 !important;
+      border-color: rgba(80,92,108,.48) !important;
+      box-shadow: 0 12px 30px rgba(25,35,50,.12), inset 0 1px 0 rgba(255,255,255,.72) !important;
+    }
+    body:not(.dark-mode) #appShell .toast-pill-success > span:last-child { color: #000 !important; }
+
+    @media (prefers-reduced-transparency: reduce) {
+      body.dark-mode #appShell :is(.card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,.modal-box,.modal-content,.bc-card) {
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        background: rgba(8,25,47,.96) !important;
+      }
+      body:not(.dark-mode) #appShell :is(.card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,.modal-box,.modal-content,.bc-card) {
+        -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+        background: #FFFFF0 !important;
+      }
+    }
+  </style>
+
 </body>
 </html>
