@@ -2074,7 +2074,7 @@ verifyButton.addEventListener('click',async()=>{
       req.on('end', async () => { try {
         const payload = JSON.parse(body || '{}');
         const broker = await brokerStore.save(payload);
-        const broker = await brokerStore.save(payload); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
       } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
       return;
     }
