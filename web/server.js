@@ -903,13 +903,24 @@ async function requireAdminSession(req, res) {
     res.end(JSON.stringify({ ok: false, error: 'Authentication required. Please log in.' }));
     return null;
   }
-  const roleUpper = String(session.role || '').toUpperCase();
-  if (roleUpper !== 'ADMIN' && roleUpper !== 'ROOT_ADMIN' && roleUpper !== 'ROOT ADMIN') {
-    res.writeHead(403, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ ok: false, error: 'Access Denied: Root Admin authorization required.' }));
-    return null;
+  const roleUpper = String(session.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+  if (roleUpper === 'ADMIN' || roleUpper === 'ROOT_ADMIN') return session;
+
+  // The immutable Root Admin account is the final authority when an older
+  // persisted session carries a stale/non-canonical role label. Verify the
+  // account from the server-side employee store; never trust a client role.
+  const sessionUserId = String(session.agentId || session.user?.id || '').trim().toUpperCase();
+  if (sessionUserId === 'BNR-ADM-001') {
+    const rootAdminAccount = await authStore.getAccountDurable(sessionUserId);
+    const accountRole = String(rootAdminAccount?.role || '').trim().toUpperCase();
+    if (rootAdminAccount && rootAdminAccount.status === 'ACTIVE' && accountRole === 'ADMIN') {
+      return { ...session, role: rootAdminAccount.role };
+    }
   }
-  return session;
+
+  res.writeHead(403, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ ok: false, error: 'Access Denied: Root Admin authorization required.' }));
+  return null;
 }
 
 // In-memory OTP request throttling for the development service. The counters
