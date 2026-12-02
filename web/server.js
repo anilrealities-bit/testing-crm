@@ -2073,10 +2073,7 @@ verifyButton.addEventListener('click',async()=>{
       let body = ''; req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => { try {
         const payload = JSON.parse(body || '{}');
-        const directory = await brokerStore.list();
-        const role = String(session.role || '').toUpperCase().replace(/[ -]/g, '_');
-        const allowed = ['ADMIN','ROOT_ADMIN'].includes(role) || (role === 'MANAGER' && directory.managerCanEdit) || (role === 'ASSOCIATE' && directory.associateCanEdit);
-        if (!allowed) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Add/Edit permission is disabled for your role. Ask Admin to enable it.' })); return; }
+        const broker = await brokerStore.save(payload);
         const broker = await brokerStore.save(payload); res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
       } catch (err) { console.error('Broker save failed:', err.message); res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false, error: err.message || 'Broker could not be saved.' })); } });
       return;
@@ -2103,7 +2100,7 @@ verifyButton.addEventListener('click',async()=>{
       const role = String(session.role || '').toUpperCase();
       try {
         const directory = await brokerStore.list();
-        if (!(role === 'ADMIN' || role === 'ROOT_ADMIN' || role === 'ROOT ADMIN' || (role === 'MANAGER' && directory.managerCanDelete))) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Delete/restore permission is not enabled for your role.' })); return; }
+        if (!(role === 'ADMIN' || role === 'ROOT_ADMIN' || role === 'ROOT ADMIN' || (role === 'MANAGER' && (await bnrControl.get()).roles.MANAGER.brokers.delete))) { res.writeHead(403, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: false, error: 'Delete/restore permission is not enabled for your role.' })); return; }
         const id = decodeURIComponent((brokerRestoreMatch || brokerDeleteMatch)[1]);
         const broker = brokerRestoreMatch ? await brokerStore.restore(id) : await brokerStore.remove(id);
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: true, broker }));
@@ -2325,6 +2322,8 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/ai/bulk-save-properties' && req.method === 'POST') {
       const userSess = await requireAuthenticatedSession(req, res);
       if (!userSess) return;
+      const controlPermissions = await bnrControl.get();
+      if (!bnrControl.can(userSess, controlPermissions, 'inventory', 'create')) { res.writeHead(403, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'Inventory create permission is disabled for your role. Ask Admin.'})); return; }
 
       let body = '';
       req.on('data', chunk => { body += chunk; });
