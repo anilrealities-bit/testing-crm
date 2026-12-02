@@ -293,6 +293,7 @@ function authenticateUser(identifier, password) {
     if (acc.id.toLowerCase() === identClean) return true;
     if (acc.email.toLowerCase() === identClean) return true;
     if (String(acc.loginName || '').toLowerCase() === identClean) return true;
+    if (buildEmployeeLoginAlias(acc.name, accounts).toLowerCase() === identClean) return true;
     if (phoneDigits.length >= 8 && normalizePhone(acc.phone).includes(phoneDigits.slice(-10))) return true;
     const firstName = String(acc.name || '').trim().split(/\s+/)[0].toLowerCase();
     if (firstName === identClean && accounts.filter(a => String(a.name || '').trim().split(/\s+/)[0].toLowerCase() === identClean).length === 1) return true;
