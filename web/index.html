@@ -5917,6 +5917,29 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
         padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
       }
     }
+
+    /* Dashboard scroll contract: hero stays sticky; all following sections scroll as one page. */
+    #appShell.active-session.bnr-dashboard-active .main-viewport {
+      min-height: 100dvh !important;
+      height: auto !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+    }
+    #appShell.active-session.bnr-dashboard-active #viewDashboard {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: 100dvh !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow-x: clip !important;
+      overflow-y: visible !important;
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior-y: auto !important;
+    }
+    #appShell.active-session.bnr-dashboard-active #viewDashboard > :not(.bnr-dash-hero) {
+      flex-shrink: 0 !important;
+    }
   </style>
 
 </head>
