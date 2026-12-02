@@ -56,6 +56,10 @@ async function list() {
   const associateEdit = (settings || []).find(x => x.setting_key === 'associateCanEdit')?.setting_value?.enabled;
   return { brokers, recycleBin, managerCanDelete: setting('managerCanDelete'), managerCanEdit: managerEdit !== false, associateCanEdit: associateEdit === true };
 }
+async function exists(id) {
+  const rows = await request('/broker_contacts?select=id,deleted_at&id=eq.' + encodeURIComponent(String(id || '')) + '&limit=1');
+  return !!(rows && rows[0] && !rows[0].deleted_at);
+}
 async function save(input) {
   const id = String(input.id || '').trim();
   let existing = null;
@@ -110,4 +114,4 @@ async function restore(id) {
   });
   return found[0].data;
 }
-module.exports = { list, save, remove, restore, setManagerDelete, setPermissions };
+module.exports = { list, save, exists, remove, restore, setManagerDelete, setPermissions };
