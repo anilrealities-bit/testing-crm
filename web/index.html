@@ -10665,12 +10665,10 @@ Owner Direct"></textarea>
       { id: 'lead_28', clientName: 'Prashant Ruia', req: 'Commercial Floorplate BKC', budget: '₹ 15.0 L/mo', location: 'BKC', agentId: 'BNR-MGR-002', agentName: 'Priya Desai', status: 'CONVERTED', phone: '+91 98205 33333', image: '/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM__1__af70d4b0.jpeg' }
     ];
 
-    const STAGING_TEAM = [
-      { id: 'BNR-ADM-001', name: 'Admin', role: 'ADMIN', email: 'admin@bombaynestrealities.com', phone: '+91 98200 11001', unmasked: true, status: 'ACTIVE', online: true, sessionStartTime: '11:45 AM', lastLoginLabel: 'Today, 11:45 AM', activity: 'Executive Review', avatar: 'AD' },
-      { id: 'BNR-MGR-002', name: 'Priya Desai', role: 'MANAGER', email: 'manager.dummy@example.com', phone: '+91 98200 11002', unmasked: false, status: 'ACTIVE', online: false, sessionStartTime: null, lastLoginLabel: 'Yesterday, 06:32 PM', activity: 'Leasing Approvals', avatar: 'PD' },
-      { id: 'BNR-STF-003', name: 'Sunil Kadam', role: 'STAFF', email: 'staff.dummy@example.com', phone: '+91 98200 11003', unmasked: false, status: 'ACTIVE', online: true, sessionStartTime: '09:18 AM', lastLoginLabel: 'Today, 09:18 AM', activity: 'Documentation & KYC', avatar: 'SK' },
-      { id: 'BNR-AGT-101', name: 'Rohan Mehta', role: 'SALES_AGENT', email: 'agent.dummy@example.com', phone: '+91 98200 11004', unmasked: false, status: 'ACTIVE', online: false, sessionStartTime: null, lastLoginLabel: 'Oct 30, 2026, 07:21 PM', activity: 'Worli Sea Face Site Visit', avatar: 'RM' },
-      { id: 'BNR-DIS-999', name: 'Amit Verma', role: 'SALES_AGENT', email: 'inactive.dummy@example.com', phone: '+91 98200 11999', unmasked: false, status: 'INACTIVE', online: false, sessionStartTime: null, lastLoginLabel: 'Suspended Account', activity: 'Suspended Account', avatar: 'AV' }
+    // Team directory is hydrated from the authenticated employee account store.
+    // Keep only the signed-in admin as a safe initial render; never seed demo users.
+    let STAGING_TEAM = [
+      { id: 'BNR-ADM-001', name: 'Admin', role: 'ADMIN', email: 'admin@bombaynestrealities.com', phone: '', unmasked: true, status: 'ACTIVE', online: true, sessionStartTime: null, lastLoginLabel: 'Current Session', activity: 'Admin', avatar: 'AD' }
     ];
 
     const STAGING_ATTENDANCE = [
@@ -12395,6 +12393,13 @@ Owner Direct"></textarea>
         renderInventoryModule();
       } else if (tabId === 'team') {
         renderTeamModule();
+        loadTeamMembersFromServer(true).then(loaded => {
+          if (loaded && tabId === 'team') {
+            renderTeamModule();
+            if (currentTeamSubScreen === 'presence') renderTeamPresenceDirectory();
+            else if (currentTeamSubScreen === 'compact') renderTeamCompactView();
+          }
+        });
       } else if (tabId === 'attendance') {
         renderAttendanceModule();
       } else if (tabId === 'brokerConnect') {
@@ -14788,8 +14793,54 @@ Owner Direct"></textarea>
     // ====================================================================
     // ADMIN BULK SELECTION & DELETE ENGINE — TEAM (EMPLOYEE, MANAGER, ASSOCIATE)
     // ====================================================================
+    let teamDirectoryLoadInFlight = false;
+    let teamDirectoryLastLoadedAt = 0;
+
+    async function loadTeamMembersFromServer(force = false) {
+      if (teamDirectoryLoadInFlight) return false;
+      if (!force && Date.now() - teamDirectoryLastLoadedAt < 15000) return true;
+      teamDirectoryLoadInFlight = true;
+      try {
+        const response = await apiFetch('/api/admin/employees', { method: 'GET', cache: 'no-store' });
+        if (!response.ok) throw new Error('Employee directory request failed (' + response.status + ').');
+        const payload = await response.json();
+        if (!payload || payload.ok !== true || !Array.isArray(payload.employees)) {
+          throw new Error('Employee directory response was invalid.');
+        }
+        const previousById = new Map(STAGING_TEAM.map(member => [String(member.id), member]));
+        STAGING_TEAM = payload.employees
+          .filter(account => account && account.id && String(account.status || '').toUpperCase() === 'ACTIVE')
+          .map(account => {
+            const prior = previousById.get(String(account.id)) || {};
+            const role = String(account.role || '').toUpperCase();
+            return {
+              ...prior,
+              id: String(account.id),
+              name: String(account.name || 'Team Member'),
+              role,
+              email: String(account.email || ''),
+              phone: String(account.phone || ''),
+              avatar: String(account.avatar || String(account.name || 'BN').split(/\\s+/).map(part => part[0] || '').join('').slice(0, 2)),
+              status: 'ACTIVE',
+              unmasked: role === 'ADMIN',
+              online: prior.online === true && String(account.id) === String(currentAgentId),
+              sessionStartTime: prior.sessionStartTime || null,
+              lastLoginLabel: prior.lastLoginLabel || 'No recent login',
+              activity: prior.activity || '—'
+            };
+          });
+        teamDirectoryLastLoadedAt = Date.now();
+        return true;
+      } catch (error) {
+        console.error('Unable to refresh Team directory from authenticated employee store:', error);
+        showToast('Team directory could not be refreshed. Please retry.', 'error');
+        return false;
+      } finally {
+        teamDirectoryLoadInFlight = false;
+      }
+    }
+
     function getActiveTeamMembersBase() {
-      // Return active team members for Team Workload & Distribution (Anil, Priya, Sunil, Rohan)
       return STAGING_TEAM.filter(t => t && t.status === 'ACTIVE');
     }
 
