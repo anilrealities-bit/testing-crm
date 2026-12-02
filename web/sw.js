@@ -1,5 +1,5 @@
 // Bombay Nest Realities CRM - Service Worker for iPhone Safari PWA
-const CACHE_NAME = 'bombay-nest-crm-v4';
+const CACHE_NAME = 'bombay-nest-crm-v5-ios-startup';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
