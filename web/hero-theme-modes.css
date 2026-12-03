@@ -1464,7 +1464,7 @@ body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-
 }
 
 /* Light Mode receives the same geometry and hierarchy, with the existing ivory palette. */
-body:not(.dark-mode) #appShell :is(.top-app-bar,.desktop-sidebar,.mobile-sidebar,.sidebar-header,.panel-header-v2,.view-header-row){
+body:not(.dark-mode) #appShell :is(.panel-header-v2,.view-header-row){
   background:rgba(255,255,255,.82)!important;background-image:none!important;
   border-color:rgba(48,41,34,.13)!important;box-shadow:none!important;
 }
