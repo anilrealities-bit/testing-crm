@@ -8911,6 +8911,13 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
               <div class="bnr-theme-options">
                 <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light" style=""></span><span>Light</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark" style=""></span><span>Dark</span></button>
+                <div class="bnr-theme-collection-label" aria-hidden="true">PASTEL COLLECTION</div>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-ivory" onclick="setBnrThemeMode('pastel-ivory')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#F7E8CB;border:1px solid #D8BC82"></span><span>Ivory Classic</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-powder-blue" onclick="setBnrThemeMode('pastel-powder-blue')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#DCEEFF;border:1px solid #AFCFEF"></span><span>Powder Blue</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-sage-mint" onclick="setBnrThemeMode('pastel-sage-mint')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#DDEEE3;border:1px solid #B8D9C3"></span><span>Sage Mint</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-lavender" onclick="setBnrThemeMode('pastel-lavender')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#E9DFFF;border:1px solid #CCB9EC"></span><span>Lavender Luxe</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-rose-blush" onclick="setBnrThemeMode('pastel-rose-blush')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#F8DDE5;border:1px solid #E8BFCB"></span><span>Rose Blush</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-sky-teal" onclick="setBnrThemeMode('pastel-sky-teal')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#D7F0F0;border:1px solid #A9D9DC"></span><span>Sky Teal</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="black-orange" onclick="setBnrThemeMode('black-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Copper Orange Glass</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="lemon-green" onclick="setBnrThemeMode('lemon-green')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-lemon"></span><span>Lemon Green</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="turquoise" onclick="setBnrThemeMode('turquoise')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-turquoise"></span><span>Turquoise</span></button>
@@ -11708,16 +11715,19 @@ Owner Direct"></textarea>
     }
 
     function setBnrThemeMode(mode, persist = true) {
-      const allowed = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange'];
+      const pastelModes = ['pastel-ivory','pastel-powder-blue','pastel-sage-mint','pastel-lavender','pastel-rose-blush','pastel-sky-teal'];
+      const allowed = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange', ...pastelModes];
       const selected = allowed.includes(mode) ? mode : 'light';
       const body = document.body;
       body.classList.remove('dark-mode', 'theme-obsidian-emerald', 'theme-obsidian-orange');
       Array.from(body.classList).filter(name => name.startsWith('theme-bnr-')).forEach(name => body.classList.remove(name));
-      isDarkMode = selected !== 'light';
+      // Pastel themes are light surfaces; keep dark-mode disabled so the original
+      // BNR Hero Light/Dark modes remain unchanged.
+      isDarkMode = selected !== 'light' && !pastelModes.includes(selected);
       body.classList.toggle('dark-mode', isDarkMode);
       if (selected === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
       if (selected === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
-      if (selected.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(selected)) body.classList.add('theme-bnr-' + selected);
+      if (selected.startsWith('pastel-') || selected.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(selected)) body.classList.add('theme-bnr-' + selected);
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY_THEME, selected); } catch (error) {}
       }
@@ -21378,7 +21388,7 @@ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-
 }
 </style>
 
-<link rel="stylesheet" href="/hero-theme-modes.css?v=20261204-settings-header-compact1">
+<link rel="stylesheet" href="/hero-theme-modes.css?v=20261204-six-pastel-themes1">
 
 </body>
 </html>
