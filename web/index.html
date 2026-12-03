@@ -8784,25 +8784,28 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       </div>
 
       <div class="dashboard-content-scroll" id="viewSettings" style="display: none;">
-        <div class="view-header-row">
-          <h2 class="view-title-main">⚙️ Settings &amp; Account</h2>
+        <div class="view-header-row bnr-settings-hero">
+          <div class="bnr-settings-hero-mark" aria-hidden="true">⚙</div>
+          <div class="bnr-settings-hero-copy">
+            <h2 class="view-title-main">Settings</h2>
+            <span>Account &amp; Preferences</span>
+          </div>
         </div>
 
-
         <div class="bnr-settings-tabs" role="tablist" aria-label="Settings sections">
-          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="profile" onclick="switchSettingsTab('profile')">👤 My Profile</button>
-          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="account" onclick="switchSettingsTab('account')">🏢 Account Information</button>
-          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="notifications" onclick="switchSettingsTab('notifications')">🔔 Notifications</button>
-          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="security" onclick="switchSettingsTab('security')">🛡️ Security</button>
-          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="preferences" onclick="switchSettingsTab('preferences')">📱 App Preferences</button>
-          <button type="button" class="bnr-settings-tab " role="tab" aria-selected="false" data-settings-tab="roles" onclick="switchSettingsTab('roles')">🛡️ Control & Access</button>
-          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="reports" onclick="switchSettingsTab('reports')">📊 Reports & Analysis</button>
-          <button type="button" class="bnr-settings-logout-entry" aria-label="Logout — sign out from your account" onclick="openLogoutModal()">🚪 Logout</button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="profile" onclick="switchSettingsTab('profile')"><span class="bnr-settings-card-icon" aria-hidden="true">👤</span><span class="bnr-settings-card-label">My Profile</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="account" onclick="switchSettingsTab('account')"><span class="bnr-settings-card-icon" aria-hidden="true">🏢</span><span class="bnr-settings-card-label">Account Information</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="notifications" onclick="switchSettingsTab('notifications')"><span class="bnr-settings-card-icon" aria-hidden="true">🔔</span><span class="bnr-settings-card-label">Notifications</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="security" onclick="switchSettingsTab('security')"><span class="bnr-settings-card-icon" aria-hidden="true">🛡️</span><span class="bnr-settings-card-label">Security</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="preferences" onclick="switchSettingsTab('preferences')"><span class="bnr-settings-card-icon" aria-hidden="true">📱</span><span class="bnr-settings-card-label">App Preferences</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="roles" onclick="switchSettingsTab('roles')"><span class="bnr-settings-card-icon" aria-hidden="true">🔐</span><span class="bnr-settings-card-label">Control &amp; Access</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="reports" onclick="switchSettingsTab('reports')"><span class="bnr-settings-card-icon" aria-hidden="true">📊</span><span class="bnr-settings-card-label">Reports &amp; Analysis</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="bnr-settings-logout-entry" aria-label="Logout — sign out from your account" onclick="openLogoutModal()"><span class="bnr-settings-card-icon" aria-hidden="true">↪</span><span class="bnr-settings-card-label">Logout</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
         </div>
         <!-- 1. MY PROFILE -->
         
         <div class="bnr-settings-subpage-head" id="settingsSubpageHead" style="display:none">
-          <button type="button" class="btn-back-nav" onclick="backToSettingsTabs()">← Back to Settings</button>
+          <button type="button" class="btn-back-nav" onclick="backToSettingsTabs()" aria-label="Back to Settings">←</button>
           <h2 id="settingsSubpageTitle">My Profile</h2>
         </div>
 <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="profile">
