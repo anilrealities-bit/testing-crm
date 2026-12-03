@@ -238,3 +238,183 @@ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
   .settings-item-box,.team-lux-topbar,.team-lux-member-card,.team-lux-stat-card,
   .bc-card,.broker-card,.inventory-category-card,.inventory-type-card
 ){color:var(--text-main)!important}
+
+
+/* ================================================================
+   BNR OBSIDIAN FULL-SURFACE REDESIGN — v2
+   Purpose: real theme identity, not accent/border recolouring.
+   Strictly scoped to Obsidian Orange and Obsidian Emerald.
+   Existing Light and standard Dark modes remain untouched.
+   ================================================================ */
+body.dark-mode.theme-obsidian-orange #appShell{
+  --obs-bg:#080909;--obs-bg-raised:#101311;--obs-panel:#151916;--obs-panel-hi:#1c211d;
+  --obs-control:#0b100d;--obs-line:rgba(255,126,43,.20);
+  --obs-text:#f7f3ed;--obs-muted:#b9b1a7;--obs-accent:#ff7626;--obs-accent-hi:#ffad67;
+  --obs-metal:#b96a37;--obs-shadow:0 18px 44px rgba(0,0,0,.48);
+}
+body.dark-mode.theme-obsidian-emerald #appShell{
+  --obs-bg:#070b09;--obs-bg-raised:#0d1410;--obs-panel:#121b15;--obs-panel-hi:#19251d;
+  --obs-control:#09110c;--obs-line:rgba(54,190,129,.19);
+  --obs-text:#f1f6f1;--obs-muted:#afc1b5;--obs-accent:#19b77a;--obs-accent-hi:#70e2ae;
+  --obs-metal:#d4bd88;--obs-shadow:0 18px 44px rgba(0,0,0,.50);
+}
+/* Entire working canvas: deep, tonal, layered black instead of old navy. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .main-viewport,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .dashboard-content-scroll,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .view-container{
+  background-color:var(--obs-bg)!important;color:var(--obs-text)!important;
+}
+body.dark-mode.theme-obsidian-orange #appShell .main-viewport{
+  background-image:radial-gradient(ellipse at 80% 0%,rgba(255,111,34,.12),transparent 34%),linear-gradient(180deg,#0b0d0c,#080909 62%)!important;
+}
+body.dark-mode.theme-obsidian-emerald #appShell .main-viewport{
+  background-image:radial-gradient(ellipse at 80% 0%,rgba(24,184,119,.12),transparent 34%),linear-gradient(180deg,#09100c,#070b09 62%)!important;
+}
+/* Remove the legacy forced-black inventory canvas and give each mode its own atmosphere. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory{
+  background:transparent!important;color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewTeam{
+  background:transparent!important;color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewBrokerConnect,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewSettings,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewDashboard{
+  background:transparent!important;color:var(--obs-text)!important;
+}
+/* App chrome: near-black surfaces, not the previous blue-black/navy shell. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .desktop-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-sidebar,.sidebar-footer-profile,
+ .mobile-nav,.bottom-navigation,.header-profile-capsule
+){
+ background:linear-gradient(155deg,#080b09 0%,#111713 52%,#090d0a 100%)!important;
+ color:var(--obs-text)!important;border-color:var(--obs-line)!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+/* All major cards become layered graphite/obsidian slabs with soft internal light. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+ .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+ .bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,
+ .team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+ .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+ .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,
+ .bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+ .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,
+ .quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal
+){
+ background:linear-gradient(148deg,var(--obs-panel-hi) 0%,var(--obs-panel) 48%,var(--obs-bg-raised) 100%)!important;
+ color:var(--obs-text)!important;border:1px solid var(--obs-line)!important;
+ box-shadow:var(--obs-shadow),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+/* Separate the surfaces visually with depth rather than thick coloured outlines. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .panel-card-v2,.panel-card-reference,.team-lux-frame,.team-workload-card,
+ .property-luxury-card,.bc-card,.bc-broker-card,.inventory-category-card
+){border-radius:16px!important}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,
+ .team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,
+ .kpi-val-v2,.team-lux-stat-value
+){color:var(--obs-text)!important}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,
+ .team-lux-subtitle,.bc-subtitle,.inventory-subtitle
+){color:var(--obs-muted)!important}
+/* The dashboard hero is redesigned as a dark cinematic surface with a theme-specific glow. */
+body.dark-mode.theme-obsidian-orange #appShell #viewDashboard .bnr-dash-hero{
+ background:radial-gradient(ellipse at 88% 12%,rgba(255,112,34,.34),transparent 42%),
+ linear-gradient(128deg,#26150d 0%,#17110d 38%,#0b0d0c 100%)!important;
+ border:1px solid rgba(255,143,74,.34)!important;box-shadow:0 22px 52px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body.dark-mode.theme-obsidian-emerald #appShell #viewDashboard .bnr-dash-hero{
+ background:radial-gradient(ellipse at 88% 12%,rgba(23,185,120,.30),transparent 42%),
+ linear-gradient(128deg,#0d261a 0%,#101a13 38%,#090d0b 100%)!important;
+ border:1px solid rgba(88,210,153,.30)!important;box-shadow:0 22px 52px rgba(0,0,0,.54),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewDashboard .bnr-dash-hero:after{
+ background:linear-gradient(90deg,transparent,var(--obs-metal),var(--obs-accent-hi),var(--obs-metal),transparent)!important;
+ opacity:.82!important;height:3px!important;clip-path:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewDashboard :is(.bnr-dash-date,.bnr-dash-brand-sub){
+ background:rgba(0,0,0,.24)!important;border-color:var(--obs-line)!important;color:var(--obs-accent-hi)!important;
+}
+/* Inventory category tiles, filters, property cards and controls. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory :is(
+ .inv-title-section,.inventory-active-header,.inventory-section-header,.inventory-toolbar,
+ .inventory-filter-bar,.inventory-pagination-bar,.inv-search-input,.inv-select,
+ .property-luxury-card,.luxury-prop-content,.prop-card-actions,.prop-spec-chip,
+ .view-toggle-btn,.page-num-btn,.bulk-upload-dropzone,.lead-match-item
+){background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory :is(.view-toggle-btn.active,.page-num-btn.active){
+ background:var(--obs-accent)!important;color:#10130f!important;border-color:var(--obs-accent-hi)!important;
+}
+/* Team screens: convert legacy navy-and-gold hard-coded cards to theme-specific graphite. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewTeam :is(
+ .team-lux-topbar,.team-lux-frame,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+ .team-compact-row,.total-hours-highlight-box,.team-lux-stat-card,.team-lux-member-card,
+ .team-lux-card,.team-member-row,.team-mode-pill,.emp-subtabs-bar,.emp-subtab-btn
+){background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewTeam :is(.team-mode-pill.active,.emp-subtab-btn.active){
+ background:color-mix(in srgb,var(--obs-accent) 22%,#111713)!important;color:var(--obs-accent-hi)!important;border-color:var(--obs-accent)!important;
+}
+/* Settings and Broker Connect: remove old navy inline surfaces and use the same surface hierarchy. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(#viewSettings,#viewBrokerConnect) [style*="background"]{
+ background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(#viewSettings,#viewBrokerConnect) [style*="color: #071F43"],
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(#viewSettings,#viewBrokerConnect) [style*="color:#071F43"],
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(#viewSettings,#viewBrokerConnect) [style*="color: var(--navy-900)"]{
+ color:var(--obs-text)!important;
+}
+/* Inputs, selects and search fields become inset dark controls. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,
+ .search-input,.search-box,.form-control
+){
+ background:linear-gradient(180deg,#080d0a,#111813)!important;color:var(--obs-text)!important;
+ border:1px solid var(--obs-line)!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.34)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(input,select,textarea):focus{
+ border-color:var(--obs-accent-hi)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--obs-accent) 20%,transparent),inset 0 2px 7px rgba(0,0,0,.3)!important;
+}
+/* Buttons, tabs and active navigation carry the identity throughout the product. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,
+ .sidebar-nav-item.active,.mobile-nav-btn.active,.sidebar-nav-item.active .nav-icon,
+ .act-pill.active,.tab-button.active,.nav-tab.active
+){
+ background:linear-gradient(135deg,var(--obs-accent-hi),var(--obs-accent) 58%,color-mix(in srgb,var(--obs-accent) 72%,#070907))!important;
+ color:#10130f!important;border-color:var(--obs-accent-hi)!important;
+ box-shadow:0 8px 24px color-mix(in srgb,var(--obs-accent) 24%,transparent),inset 0 1px 0 rgba(255,255,255,.26)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,
+ .bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn
+){
+ background:linear-gradient(145deg,#202722,#111713)!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+ .nav-icon,.header-brand-title span,.sidebar-brand-name span,.sidebar-brand-sub,
+ .section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon
+){color:var(--obs-accent-hi)!important}
+/* Data tables and dividers use charcoal rows; status colours remain semantically intact. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+ background:#111813!important;color:var(--obs-accent-hi)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+ background-color:transparent!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell hr,
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .divider{
+ border-color:var(--obs-line)!important;background-color:var(--obs-line)!important;
+}
+@media(max-width:700px){
+ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .main-viewport{
+  background-image:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--obs-accent) 10%,transparent),transparent 38%),linear-gradient(180deg,var(--obs-bg-raised),var(--obs-bg) 58%)!important;
+ }
+ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(.panel-card-v2,.property-luxury-card,.team-lux-frame,.bc-card){
+  box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04)!important;
+ }
+}
