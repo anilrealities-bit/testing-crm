@@ -1,27 +1,62 @@
-/* BNR four-mode appearance layer — intentionally isolated from application logic. */
-.bnr-theme-picker{padding:12px;background:var(--surface-subtle);border:1px solid var(--border-subtle);border-radius:12px}
-.bnr-theme-picker-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+/* BNR Obsidian theme family — visual-only layer. Existing Light and Dark modes remain unchanged. */
+.bnr-theme-picker{padding:13px;background:var(--surface-subtle);border:1px solid var(--border-subtle);border-radius:14px}
+.bnr-theme-picker-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
 .bnr-theme-picker-title{font-size:13px;font-weight:800;color:var(--text-main)}
 .bnr-theme-picker-subtitle{font-size:10px;color:var(--text-muted);margin-top:3px}
 .bnr-theme-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.bnr-theme-option{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--surface-white);color:var(--text-main);font:700 10px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
-.bnr-theme-option.active{border:2px solid var(--gold-500);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold-500) 16%,transparent)}
+.bnr-theme-option{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:10px 5px;border:1px solid var(--border-subtle);border-radius:11px;background:var(--surface-white);color:var(--text-main);font:700 10px/1.2 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s}
+.bnr-theme-option.active{border:2px solid var(--gold-500);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold-500) 18%,transparent)}
 .bnr-theme-option:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px}
-.bnr-theme-swatch{display:block;width:100%;height:22px;border-radius:6px;border:1px solid rgba(127,127,127,.25)}
-.bnr-swatch-light{background:linear-gradient(90deg,#fff 0 70%,#e8dfd0 70%)}
+.bnr-theme-swatch{display:block;width:100%;height:23px;border-radius:7px;border:1px solid rgba(127,127,127,.25)}
+.bnr-swatch-light{background:linear-gradient(90deg,#fffff0 0 70%,#d8d0c2 70%)}
 .bnr-swatch-dark{background:linear-gradient(90deg,#07152b 0 70%,#c6a668 70%)}
-.bnr-swatch-glass{background:linear-gradient(120deg,#071326,#263e60 58%,#d4b477)}
-.bnr-swatch-orange{background:linear-gradient(90deg,#080808 0 70%,#ff7900 70%)}
-body.dark-mode.theme-hero-glass{--bg-page:#050b18;--surface-white:rgba(11,22,40,.96);--surface-card:rgba(16,31,54,.88);--surface-subtle:rgba(25,43,69,.78);--border-subtle:rgba(190,205,230,.18);--border-card:rgba(214,180,113,.28);--text-main:#f5f3ee;--text-muted:#bdc8d8;--text-light:#91a0b5;--gold-600:#b88d4d;--gold-500:#d8b979;--gold-400:#efd49b;--shadow-sm:0 5px 18px rgba(0,0,0,.22);--shadow-md:0 12px 32px rgba(0,0,0,.3);--shadow-lg:0 20px 55px rgba(0,0,0,.4)}
-body.dark-mode.theme-hero-glass .desktop-sidebar,body.dark-mode.theme-hero-glass .top-app-bar{background:linear-gradient(145deg,rgba(8,19,36,.97),rgba(16,33,56,.94));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(216,185,121,.24)}
-body.dark-mode.theme-hero-glass .panel-card-v2,body.dark-mode.theme-hero-glass .bnr-settings-panel,body.dark-mode.theme-hero-glass .metric-card,body.dark-mode.theme-hero-glass .stat-card{background:linear-gradient(145deg,rgba(20,38,63,.92),rgba(9,20,37,.96));border:1px solid rgba(216,185,121,.22);box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-body.dark-mode.theme-hero-glass .sidebar-nav-item.active{background:linear-gradient(100deg,rgba(216,185,121,.24),rgba(216,185,121,.06));border-left-color:#d8b979}
-body.dark-mode.theme-hero-orange{--bg-page:#080808;--surface-white:#111111;--surface-card:#151515;--surface-subtle:#202020;--border-subtle:rgba(255,121,0,.22);--border-card:rgba(255,121,0,.3);--text-main:#f5f5f5;--text-muted:#b9b9b9;--text-light:#888;--gold-600:#e85d04;--gold-500:#ff7900;--gold-400:#ff9b3d;--gold-100:rgba(255,121,0,.14);--gold-50:#17100a;--shadow-sm:0 4px 14px rgba(0,0,0,.28);--shadow-md:0 10px 28px rgba(0,0,0,.36);--shadow-lg:0 18px 48px rgba(0,0,0,.48)}
-body.dark-mode.theme-hero-orange .desktop-sidebar,body.dark-mode.theme-hero-orange .top-app-bar{background:#090909;border-color:rgba(255,121,0,.3);box-shadow:0 6px 22px rgba(0,0,0,.4)}
-body.dark-mode.theme-hero-orange .panel-card-v2,body.dark-mode.theme-hero-orange .bnr-settings-panel,body.dark-mode.theme-hero-orange .metric-card,body.dark-mode.theme-hero-orange .stat-card{background:linear-gradient(145deg,#191919,#101010);border:1px solid rgba(255,121,0,.25);box-shadow:0 10px 28px rgba(0,0,0,.34)}
-body.dark-mode.theme-hero-orange .sidebar-nav-item.active{background:rgba(255,121,0,.14);border-left-color:#ff7900}
-body.dark-mode.theme-hero-orange .sidebar-nav-item.active .nav-icon,body.dark-mode.theme-hero-orange .nav-icon,body.dark-mode.theme-hero-orange .header-brand-title span,body.dark-mode.theme-hero-orange .sidebar-brand-name span,body.dark-mode.theme-hero-orange .sidebar-brand-sub{color:#ff7900}
-body.dark-mode.theme-hero-orange .btn-gold,body.dark-mode.theme-hero-orange .sidebar-nav-item.active{color:#fff}
-body.dark-mode.theme-hero-orange .btn-gold{background:linear-gradient(135deg,#ff8a1d,#e85d04);box-shadow:0 5px 18px rgba(255,121,0,.2)}
-body.dark-mode.theme-hero-orange .btn-header-action,body.dark-mode.theme-hero-orange .btn-header-icon{border-color:rgba(255,121,0,.35)}
+.bnr-swatch-emerald{background:linear-gradient(90deg,#080d0b 0 70%,#16a875 70%)}
+.bnr-swatch-orange{background:linear-gradient(90deg,#090909 0 70%,#ff7918 70%)}
+
+/* Obsidian Orange — deep carbon black, vivid burnt orange, restrained amber light. */
+body.dark-mode.theme-obsidian-orange{
+ --bg-page:#080909;--surface-white:#101211;--surface-card:#141715;--surface-subtle:#1c211e;
+ --border-subtle:rgba(255,128,48,.20);--border-card:rgba(255,128,48,.30);
+ --text-main:#f7f4ef;--text-muted:#c2b9b0;--text-light:#91877e;
+ --gold-600:#df5b16;--gold-500:#ff7918;--gold-400:#ff9a4a;--gold-100:rgba(255,121,24,.15);--gold-50:#1b110b;
+ --shadow-sm:0 5px 16px rgba(0,0,0,.30);--shadow-md:0 12px 30px rgba(0,0,0,.40);--shadow-lg:0 22px 54px rgba(0,0,0,.52)
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.desktop-sidebar,.top-app-bar){
+ background:linear-gradient(145deg,#090b0a,#121512)!important;border-color:rgba(255,121,24,.28)!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035)!important
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.panel-card-v2,.bnr-settings-panel,.metric-card,.stat-card,.card,.panel,.content-card,.lead-card,.property-card,.team-card,.bnr-report-card,.bnr-report-kpi){
+ background:linear-gradient(145deg,#191d1a,#101311)!important;border:1px solid rgba(255,121,24,.20)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.sidebar-nav-item.active,.btn-primary,.btn-gold,.bc-add,.bc-save){
+ background:linear-gradient(135deg,#ff8b32,#e85b13)!important;color:#160d07!important;border-color:#ff9a4a!important;
+ box-shadow:0 6px 20px rgba(255,111,28,.20)!important
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.nav-icon,.header-brand-title span,.sidebar-brand-name span,.sidebar-brand-sub){color:#ff8a36!important}
+body.dark-mode.theme-obsidian-orange #appShell :is(.btn-header-action,.btn-header-icon,.btn-secondary,.btn-outline){border-color:rgba(255,137,59,.32)!important}
+
+/* Obsidian Emerald — black-on-black depth, jewel emerald controls, tiny champagne details. */
+body.dark-mode.theme-obsidian-emerald{
+ --bg-page:#070b09;--surface-white:#0d1310;--surface-card:#111a15;--surface-subtle:#18231c;
+ --border-subtle:rgba(44,190,128,.19);--border-card:rgba(44,190,128,.27);
+ --text-main:#f3f6f2;--text-muted:#b7c7bd;--text-light:#84968b;
+ --gold-600:#11865b;--gold-500:#19a873;--gold-400:#4bd49a;--gold-100:rgba(25,168,115,.14);--gold-50:#0d1b14;
+ --shadow-sm:0 5px 16px rgba(0,0,0,.30);--shadow-md:0 12px 30px rgba(0,0,0,.40);--shadow-lg:0 22px 54px rgba(0,0,0,.52)
+}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.desktop-sidebar,.top-app-bar){
+ background:linear-gradient(145deg,#080d0a,#101913)!important;border-color:rgba(206,176,112,.22)!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035)!important
+}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.panel-card-v2,.bnr-settings-panel,.metric-card,.stat-card,.card,.panel,.content-card,.lead-card,.property-card,.team-card,.bnr-report-card,.bnr-report-kpi){
+ background:linear-gradient(145deg,#151e18,#0d130f)!important;border:1px solid rgba(44,190,128,.19)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important
+}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.sidebar-nav-item.active,.btn-primary,.btn-gold,.bc-add,.bc-save){
+ background:linear-gradient(135deg,#28bd82,#10865a)!important;color:#06140d!important;border-color:#4bd49a!important;
+ box-shadow:0 6px 20px rgba(25,168,115,.20)!important
+}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.nav-icon,.header-brand-title span,.sidebar-brand-name span,.sidebar-brand-sub){color:#48c991!important}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.btn-header-action,.btn-header-icon,.btn-secondary,.btn-outline){border-color:rgba(44,190,128,.30)!important}
+body.dark-mode.theme-obsidian-emerald #appShell .sidebar-nav-item.active{border-left-color:#d3b77b!important}
 @media(max-width:520px){.bnr-theme-options{gap:5px}.bnr-theme-option{font-size:9px;padding:9px 3px}}
