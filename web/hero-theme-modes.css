@@ -2033,3 +2033,49 @@ body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-ora
   #appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-card-icon{flex-basis:46px!important;width:46px!important;height:46px!important;font-size:23px!important;border-radius:13px!important}
   #appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-card-label{font-size:16px!important}
 }
+
+
+/* Settings navigation state guard — panels are never rendered below the menu.
+   Visibility is controlled by the explicit settings-subpage-open state. */
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-tabs{
+  display:grid!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) > .bnr-settings-hero{
+  display:flex!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-subpage-head{
+  display:none!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) [data-settings-panel]{
+  display:none!important;
+}
+#appShell.active-session #viewSettings.settings-subpage-open .bnr-settings-tabs,
+#appShell.active-session #viewSettings.settings-subpage-open > .bnr-settings-hero{
+  display:none!important;
+}
+#appShell.active-session #viewSettings.settings-subpage-open .bnr-settings-subpage-head{
+  display:flex!important;
+}
+#appShell.active-session #viewSettings.settings-subpage-open [data-settings-panel]:not(.active){
+  display:none!important;
+}
+#appShell.active-session #viewSettings.settings-subpage-open [data-settings-panel].active{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0 0 16px!important;
+  transform:none!important;
+}
+#appShell.active-session #viewSettings.settings-subpage-open .settings-logout-row-luxury[data-settings-panel].active{
+  display:flex!important;
+}
+#appShell.active-session #viewSettings.dashboard-content-scroll{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding-bottom:calc(160px + env(safe-area-inset-bottom,12px))!important;
+}
