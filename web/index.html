@@ -11746,7 +11746,7 @@ Owner Direct"></textarea>
         themeLabel.innerText = isDarkMode ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
       }
       const settingsButton = document.getElementById('settingsThemeToggleBtn');
-      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
+      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected === 'lemon-green' ? 'Black vs Lemon' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
     }
 
     function toggleDarkMode() {
