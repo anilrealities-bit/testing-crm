@@ -3467,3 +3467,58 @@ body.dark-mode.theme-bnr-lemon-green #appShell :is(table td,tr){
 body.dark-mode.theme-bnr-lemon-green #appShell *:focus-visible{
   outline-color:var(--dms-lemon)!important;
 }
+
+
+/* BNR DMS — screenshot-led contrast and legacy-blue cleanup.
+   Scoped exclusively to Black vs Lemon; preserve component structure and actions. */
+body.dark-mode.theme-bnr-lemon-green #appShell *:not(svg):not(path):not(img):not(video){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;text-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.settings-item-val,
+  .text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .recent-lead-detail,.activity-details-text,.team-presence-member-meta,
+  .team-presence-member-leads,.activity-type-label,.activity-title-text,
+  .bnr-report-note,.bnr-report-kicker,.logout-modal-sub,.logout-toast-subtitle
+){color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .settings-item-lbl,.settings-item-val,.lead-detail-label,.lead-detail-value,
+  .client-detail-label,.client-detail-value,.profile-field-label,.profile-field-value,
+  .property-detail-label,.property-detail-value,.requirement-label,.requirement-value,
+  .assigned-associate,.phone-number,.client-phone,.client-assignee,
+  [class*="field-label"],[class*="detail-label"],[class*="info-label"]
+){color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-compact-row,.team-presence-member-card,.role-intel-card,
+  .role-intel-row,.property-luxury-card,.inventory-category-card,.inventory-type-card,
+  .inventory-summary-card,.inv-cat-card,.extracted-property-card,
+  .luxury-prop-card-horizontal,.lead-card,.mobile-lead-card,.property-card,.team-card,
+  .activity-card-item,.followup-item-row,.settings-grid-row,.settings-item-box,
+  .client-profile-card,.client-dossier-card,.contact-assignment-card,
+  .property-requirement-card,.pipeline-stage-card,.attendance-history,
+  .attendance-history-list,.attendance-log-list,.working-hours-card
+){
+  background:#151A12!important;background-image:none!important;color:#F4F5EF!important;
+  border-color:#303923!important;box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-presence-member-card,.property-luxury-card,
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.mobile-lead-card,.property-card,.team-card,.client-profile-card,
+  .client-dossier-card,.contact-assignment-card,.property-requirement-card,
+  .pipeline-stage-card,.attendance-history,.attendance-history-list,.attendance-log-list
+) :is(.inner-card,.info-card,.detail-card,.history-card,.history-list,.log-list,.stat-card,.kpi-card){
+  background:#1B2116!important;background-image:none!important;color:#F4F5EF!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.online,.status-online,.success,.text-success,.active-status){
+  color:#7BE495!important;-webkit-text-fill-color:#7BE495!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-wa-action,.btn-wa-circle,.whatsapp-btn,.whatsapp-action){
+  background:#123B2A!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;border-color:#236B49!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-call-action,.btn-call-circle,.call-btn,.call-action){
+  background:#142B43!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;border-color:#315C82!important;
+}
