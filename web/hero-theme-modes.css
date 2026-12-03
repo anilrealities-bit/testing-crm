@@ -3135,3 +3135,188 @@ body.dark-mode.theme-bnr-lemon-green #appShell :is(.status-badge,.lead-status,.s
     border-bottom: 2px solid #D7F52B !important;
   }
 }
+
+
+/* BNR DARK MINIMAL SYSTEM — GLOBAL APPLICATION LAYER
+   Applies to every CRM module only while Black vs Lemon is selected.
+   No markup, workflows, data, permissions, or other theme palettes are changed. */
+body.dark-mode.theme-bnr-lemon-green{
+  color-scheme:dark;
+  background:#080A08!important;
+  color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell,
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.main-viewport,.view-container,.dashboard-content-scroll,.content-area,.page-content,.page-shell,.module-content,.module-shell,.view-content,.scroll-content){
+  background-color:#080A08!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+}
+/* Shared surfaces across Leads, Inventory, Team, Brokers, Reports and Settings */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-settings-panel,.settings-item-box,.settings-grid-row,.bnr-settings-hero,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .inv-cat-card,.extracted-property-card,.luxury-prop-card-horizontal,
+  .lead-card,.mobile-lead-card,.property-card,.team-card,.activity-card-item,.followup-item-row,
+  .bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,
+  .broker-connect-shell,.broker-directory,.bnr-report-card,.bnr-report-kpi,.report-wrap,
+  .chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,
+  .modal-box-danger-luxury,.modal-box-logout-luxury,.bnr-reset-modal,.bnr-access-success-modal,
+  .logout-toast-card,.toast,.toast-card,.dropdown-menu,.popover,.context-menu,
+  .filter-panel,.search-panel,.activity-filter-grid,.activity-meta-pills-row
+){
+  background-color:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+/* Typography hierarchy */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  h1,h2,h3,h4,h5,h6,.view-title-main,.page-title,.section-title,.panel-title-v2,
+  .panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,
+  .card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-dash-panel-head h2,
+  .mobile-lead-client-name,.recent-lead-name,.luxury-prop-title-row,.bnr-report-heading
+){
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  text-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.settings-item-val,
+  .text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .recent-lead-detail,.activity-details-text,.activity-meta-pills-row,.team-presence-member-meta,
+  .team-presence-member-leads,.activity-type-label,.activity-title-text,.activity-due-chip,
+  .bnr-report-note,.bnr-report-kicker,.logout-modal-sub,.logout-toast-subtitle
+){
+  color:#A5AD9A!important;
+  -webkit-text-fill-color:#A5AD9A!important;
+}
+/* Accent colour: reserved for key actions, selected states, numbers and icons */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon,
+  .inv-title-eyebrow,.inv-heading-badge,.bnr-report-kicker,.team-kpi-icon,
+  .activity-icon-badge,.bnr-settings-card-icon
+){
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+}
+/* Buttons, action controls and pills */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  .btn-add-prop-gold,.btn-outline-gold,.btn-all-inventory,.bnr-empty-state-action,
+  .bnr-report-refresh,.bnr-settings-card-arrow,.team-kpi-action
+){
+  background:#D7F52B!important;
+  background-image:none!important;
+  color:#080A08!important;
+  -webkit-text-fill-color:#080A08!important;
+  border:1px solid #D7F52B!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  button,.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .btn-back-nav,.btn-dash-back,.btn-circle-action,.btn-item-dots,.btn-bulk-clear,
+  .btn-bulk-upload-white,.btn-call-action,.btn-wa-action,.btn-call-circle,.btn-wa-circle,
+  .btn-schedule-sm,.btn-cat-view,.btn-act-chip,.act-pill,.emp-subtab-btn,.team-mode-pill,
+  .team-lux-back-btn,.team-lux-chart-btn,.filter-chip,.filter-select-sm,.bnr-settings-tab,
+  .bnr-access-tab,.view-toggle-btn,.bnr-access-tabs button,.activity-filter-grid button
+){
+  background-color:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-bottom-nav .active,
+  .bottom-navigation .active,.bnr-settings-tab.active,.bnr-access-tab.active,
+  .emp-subtab-btn.active,.team-mode-pill.active,.filter-chip.active,
+  .act-pill.active,.view-toggle-btn.active,.tab-button.active,.nav-tab.active,
+  .bnr-theme-option.active
+){
+  background:#202817!important;
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+  border-color:#D7F52B!important;
+  box-shadow:none!important;
+}
+/* Inputs, selectors, search and editable controls */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-sort-select,
+  .inv-global-search-input,.team-search-box,.bnr-reset-input,.filter-select-sm,
+  .search-input,.search-box,.form-control,[contenteditable="true"]
+){
+  background:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  border:1px solid #303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea)::placeholder{
+  color:#A5AD9A!important;
+  -webkit-text-fill-color:#A5AD9A!important;
+  opacity:1!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+  border-color:#D7F52B!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+/* Tables, lists, separators and empty states */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,.desktop-only-table) :is(th,thead){
+  background:#151A12!important;
+  color:#D7F52B!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,.desktop-only-table) :is(td,tr,tbody){
+  background:transparent!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .recent-lead-row,.activity-main-row,.activity-card-item,.followup-item-row,
+  .bnr-report-row,.bnr-team-compact-row,.team-compact-row,.team-presence-member-card,
+  .settings-grid-row,.settings-item-box,.luxury-prop-card-horizontal
+){
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .bnr-empty-state,.bnr-empty-state-compact,.bnr-empty-state-table,.bnr-report-empty,
+  .team-directory-empty,.bnr-access-empty,.bnr-notif-empty
+){
+  background:#151A12!important;
+  color:#A5AD9A!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+/* Status and activity badges: neutral dark surface with lemon for selected/positive emphasis */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .badge-status,.status-badge,.lead-status,.stage-badge,.status-pill,.tag-badge,
+  .priority-tag-pill,.role-badge-pill,.role-badge,.team-status-pill,.team-emp-role-pill,
+  .bnr-team-role-badge,.activity-due-chip,.activity-meta-pills-row span
+){
+  background:#202817!important;
+  color:#D7F52B!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+/* Modal backdrops remain legible; the modal itself uses the shared panel surface */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.modal-overlay,.bnr-mobile-nav-backdrop){
+  background:rgba(0,0,0,.78)!important;
+  backdrop-filter:blur(3px)!important;
+}
+/* Scrollbars and focus states */
+body.dark-mode.theme-bnr-lemon-green #appShell *:focus-visible{
+  outline:2px solid #D7F52B!important;
+  outline-offset:2px!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell ::selection{
+  background:rgba(215,245,43,.28)!important;
+  color:#F4F5EF!important;
+}
