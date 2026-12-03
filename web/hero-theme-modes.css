@@ -3522,3 +3522,170 @@ body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-wa-action,.btn-wa-circle
 body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-call-action,.btn-call-circle,.call-btn,.call-action){
   background:#142B43!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;border-color:#315C82!important;
 }
+
+
+/* BNR DMS — precise component pass from iPhone screenshots.
+   The Settings navigation uses .bnr-settings-tab (not generic card selectors).
+   Every rule below is isolated to the Black vs Lemon body theme class. */
+
+/* SETTINGS: directly target the real Settings view and its actual tab markup. */
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings,
+body.theme-bnr-lemon-green #appShell #viewSettings{
+  background:#080A08!important;color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero{
+  background:linear-gradient(135deg,#171D13 0%,#0E130C 100%)!important;
+  border:1px solid #56652B!important;border-radius:22px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero :is(h1,h2,span),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero :is(h1,h2,span){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero span,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero span{
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tabs,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tabs{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:68px!important;padding:12px 14px!important;
+  gap:13px!important;border-radius:17px!important;
+  background:linear-gradient(135deg,#191F14 0%,#11160E 100%)!important;
+  border:1px solid #38452A!important;color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab :is(span),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab :is(span){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;opacity:1!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-icon,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 46px!important;width:46px!important;height:46px!important;
+  border-radius:13px!important;background:#222D18!important;
+  border:1px solid #46552D!important;font-size:23px!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-label,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-label{
+  flex:1 1 auto!important;font-size:15px!important;font-weight:750!important;
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-arrow,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-arrow{
+  flex:0 0 28px!important;width:28px!important;height:28px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:9px!important;background:#28351A!important;
+  color:#D7F52B!important;-webkit-text-fill-color:#D7F52B!important;font-size:24px!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active,
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab[aria-selected="true"],
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,#29371A 0%,#1B2512 100%)!important;
+  border:1.5px solid #D7F52B!important;
+  box-shadow:0 0 0 1px rgba(215,245,43,.12),0 8px 20px rgba(0,0,0,.3)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active .bnr-settings-card-label,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active .bnr-settings-card-label{
+  color:#E5FA83!important;-webkit-text-fill-color:#E5FA83!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel{
+  background:linear-gradient(145deg,#151B11 0%,#0E130C 100%)!important;
+  border:1px solid #46552D!important;border-radius:20px!important;
+  color:#F4F5EF!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-box,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-box{
+  background:linear-gradient(145deg,#20291A 0%,#171E12 100%)!important;
+  border:1px solid #3C4A2A!important;border-radius:14px!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel :is(.settings-sec-title,.settings-item-val),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel :is(.settings-sec-title,.settings-item-val){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-lbl,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-lbl{
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-subpage-head :is(h2,button),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-subpage-head :is(h2,button){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+
+/* CLIENT DOSSIER: replace pale/legacy navy text and white cards with layered dark surfaces. */
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier,
+body.theme-bnr-lemon-green .bnr-client-dossier{
+  background:#0D120B!important;border:1.5px solid #D7F52B!important;
+  color:#F4F5EF!important;box-shadow:0 20px 55px rgba(0,0,0,.62)!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier > div:first-child,
+body.theme-bnr-lemon-green .bnr-client-dossier > div:first-child{
+  background:linear-gradient(135deg,#1B2512,#0D130A)!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier section,
+body.theme-bnr-lemon-green .bnr-client-dossier section{
+  background:#171E12!important;border:1px solid #46552D!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier section > div:first-child,
+body.theme-bnr-lemon-green .bnr-client-dossier section > div:first-child{
+  background:#222D18!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier :is(strong,div,span,h3),
+body.theme-bnr-lemon-green .bnr-client-dossier :is(strong,div,span,h3){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier :is(button,.btn-wa-action,.btn-call-action),
+body.theme-bnr-lemon-green .bnr-client-dossier :is(button,.btn-wa-action,.btn-call-action){
+  color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier .btn-wa-action,
+body.theme-bnr-lemon-green .bnr-client-dossier .btn-wa-action{
+  background:#123B2A!important;border-color:#39835B!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;
+}
+body.dark-mode.theme-bnr-lemon-green .bnr-client-dossier .btn-call-action,
+body.theme-bnr-lemon-green .bnr-client-dossier .btn-call-action{
+  background:#142B43!important;border-color:#4778A8!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;
+}
+
+/* Inventory and Team: lift legacy navy surfaces to consistent DMS green-black cards. */
+body.dark-mode.theme-bnr-lemon-green #appShell #viewInventory :is(
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,.inv-cat-card,
+  .property-card,.luxury-prop-card-horizontal,.extracted-property-card
+),
+body.theme-bnr-lemon-green #appShell #viewInventory :is(
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,.inv-cat-card,
+  .property-card,.luxury-prop-card-horizontal,.extracted-property-card
+),
+body.dark-mode.theme-bnr-lemon-green #appShell #viewTeam :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .attendance-history,.attendance-history-list,.attendance-log-list,.working-hours-card
+),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .attendance-history,.attendance-history-list,.attendance-log-list,.working-hours-card
+){
+  background:linear-gradient(145deg,#171E12 0%,#10150D 100%)!important;
+  background-image:none!important;color:#F4F5EF!important;
+  border-color:#3C4A2A!important;box-shadow:0 6px 18px rgba(0,0,0,.26)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(p,span,small,strong,div),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(p,span,small,strong,div){
+  color:#E8ECE1!important;-webkit-text-fill-color:#E8ECE1!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small){
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
