@@ -1635,7 +1635,7 @@ body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-deta
   flex:0 0 18px!important;
   object-fit:contain!important;
 }
-#modalLeadDetails .modal-box #dossierStatusBadge+div{
+#modalLeadDetails .modal-box > div:nth-child(2) > div:last-child{
   display:flex!important;
   flex:1 1 220px!important;
   flex-wrap:wrap!important;
@@ -1644,7 +1644,7 @@ body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-deta
   min-width:0!important;
 }
 @media(max-width:420px){
-  #modalLeadDetails .modal-box #dossierStatusBadge+div{
+  #modalLeadDetails .modal-box > div:nth-child(2) > div:last-child{
     flex:1 1 100%!important;
     justify-content:stretch!important;
   }
