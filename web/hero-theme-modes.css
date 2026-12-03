@@ -1181,3 +1181,28 @@ body:not(.dark-mode) #appShell .bnr-theme-option.active{
     backdrop-filter:blur(16px) saturate(112%)!important;
   }
 }
+
+
+/* Final restraint pass: suppress legacy decorative halos while retaining normal depth. */
+body.dark-mode #appShell{
+  --obsidian-glow:none!important;
+  --obsidian-aura:transparent!important;
+  --obsidian-aura-soft:transparent!important;
+}
+body.dark-mode #appShell :is(
+  .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date,
+  .team-lux-chart-btn,.team-lux-brand-text
+){
+  box-shadow:var(--bnr-ui-shadow)!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+body.dark-mode #appShell :is(
+  .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date
+)::before,
+body.dark-mode #appShell :is(
+  .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date
+)::after{
+  box-shadow:none!important;
+  filter:none!important;
+}
