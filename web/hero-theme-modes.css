@@ -1500,3 +1500,35 @@ body:not(.dark-mode) #appShell #viewSettings .bnr-theme-option{
 body:not(.dark-mode) #appShell #viewSettings .bnr-theme-option.active{
   background:rgba(198,90,0,.08)!important;border-color:#C65A00!important;
 }
+
+
+/* Final module detail pass: lead cards, controls and dialogs use the same surface language. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.panel-card-v2,.lead-table-container,.mobile-lead-card,.recent-lead-row,.role-intel-card,.activity-filter-grid,.bulk-action-bar){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .act-pill{
+  background:var(--bnr-ui-surface-raised)!important;color:var(--bnr-ui-muted)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .act-pill.active{
+  background:var(--bnr-ui-accent)!important;color:#fff!important;border-color:var(--bnr-ui-accent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .recent-lead-row{border-bottom-color:var(--bnr-ui-border)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-overlay,.modal-box,.modal-content,.modal-dialog,.bc-modal,.bc-connect-modal,.bc-edit-form,.filter-modal,.toast-message){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%)!important;backdrop-filter:blur(14px) saturate(112%)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog) :is(h1,h2,h3,label,p,.modal-title){color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog) :is(input,select,textarea){
+  background:var(--bnr-ui-surface-control)!important;color:var(--bnr-ui-text)!important;border-color:var(--bnr-ui-border)!important;
+}
+body:not(.dark-mode) #appShell #viewLeads :is(.panel-card-v2,.lead-table-container,.mobile-lead-card,.recent-lead-row,.role-intel-card){
+  background:rgba(255,255,255,.84)!important;color:#211d19!important;border-color:rgba(48,41,34,.13)!important;
+  box-shadow:0 4px 12px rgba(44,35,27,.06)!important;
+}
+body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:#211d19!important}
+body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:#655d56!important}
