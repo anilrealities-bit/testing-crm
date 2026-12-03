@@ -187,3 +187,54 @@ body.dark-mode.theme-obsidian-emerald #appShell .sidebar-nav-item.active{border-
    var(--bg-page)!important;
  }
 }
+
+
+/* BNR THEME ROOT-CAUSE OVERRIDES — target legacy hard-coded navy surfaces.
+   Scoped only to the two Obsidian modes; Light and standard Dark are untouched. */
+body.dark-mode.theme-obsidian-orange #appShell #viewTeam,
+body.dark-mode.theme-obsidian-emerald #appShell #viewTeam{
+  background:radial-gradient(ellipse at 90% 0%,var(--obsidian-aura),transparent 38%),#080b09!important;
+}
+body.dark-mode.theme-obsidian-orange #appShell #viewTeam :is(.team-lux-topbar,.team-lux-shell,.team-lux-member-card,.team-member-card,.team-card,.team-lux-stat-card,.team-lux-summary-card),
+body.dark-mode.theme-obsidian-emerald #appShell #viewTeam :is(.team-lux-topbar,.team-lux-shell,.team-lux-member-card,.team-member-card,.team-card,.team-lux-stat-card,.team-lux-summary-card){
+  background:linear-gradient(145deg,var(--obsidian-surface-1),var(--obsidian-surface-2))!important;
+  border-color:var(--obsidian-edge)!important;
+  box-shadow:var(--obsidian-glow)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+  .bnr-settings-panel,.settings-item-box,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-dash-brand,.bnr-dash-date,.bnr-theme-picker,.bc-shell,.bc-directory,.bc-card,
+  .bc-broker-card,.bc-profile-card,.broker-connect-shell,.broker-directory,
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .team-lux-topbar,.team-lux-stat,.team-lux-card,.team-member-row
+){
+  background:linear-gradient(145deg,var(--obsidian-surface-1),var(--obsidian-surface-2))!important;
+  border-color:var(--obsidian-edge)!important;
+  box-shadow:var(--obsidian-glow)!important;
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.bnr-settings-panel,.settings-item-box,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bc-card,.bc-broker-card,.broker-card,.inventory-category-card,.inventory-type-card,.team-lux-card,.team-member-row){
+  --border-subtle:rgba(255,132,57,.42)!important;
+}
+body.dark-mode.theme-obsidian-emerald #appShell :is(.bnr-settings-panel,.settings-item-box,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bc-card,.bc-broker-card,.broker-card,.inventory-category-card,.inventory-type-card,.team-lux-card,.team-member-row){
+  --border-subtle:rgba(69,205,147,.40)!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+  .bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.settings-item-box,
+  .team-lux-topbar,.team-lux-member-card,.team-lux-stat-card,.bc-card,.broker-card,
+  .inventory-category-card,.inventory-type-card
+) :is(h1,h2,h3,h4,strong,.value,.count,.title){
+  color:var(--text-main)!important;
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(
+  .bnr-dash-brand-name,.bnr-dash-brand-sub,.bnr-dash-panel-head button,
+  .bnr-dash-kpi strong,.team-lux-brand-text,.team-lux-chart-btn,.bc-count
+){color:#ff9b52!important}
+body.dark-mode.theme-obsidian-emerald #appShell :is(
+  .bnr-dash-brand-name,.bnr-dash-brand-sub,.bnr-dash-panel-head button,
+  .bnr-dash-kpi strong,.team-lux-brand-text,.team-lux-chart-btn,.bc-count
+){color:#6be2b0!important}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell :is(
+  .bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,
+  .settings-item-box,.team-lux-topbar,.team-lux-member-card,.team-lux-stat-card,
+  .bc-card,.broker-card,.inventory-category-card,.inventory-type-card
+){color:var(--text-main)!important}
