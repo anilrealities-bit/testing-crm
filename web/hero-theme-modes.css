@@ -908,7 +908,7 @@ body:not(.dark-mode) #appShell .bnr-theme-option.active{
   --bnr-ui-radius-control:12px;
   --bnr-ui-radius-pill:999px;
 }
-body.dark-mode #appShell{
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell{
   --bnr-ui-accent:var(--obs-accent,var(--gold-500,#C6A668));
   --bnr-ui-accent-soft:color-mix(in srgb,var(--bnr-ui-accent) 16%,transparent);
   --bnr-ui-canvas:#080808;
@@ -923,7 +923,7 @@ body.dark-mode #appShell{
   background:var(--bnr-ui-canvas)!important;
   color:var(--bnr-ui-text)!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .main-viewport,.dashboard-content-scroll,.view-container,
   #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
 ){
@@ -931,7 +931,7 @@ body.dark-mode #appShell :is(
   background-image:none!important;
   color:var(--bnr-ui-text)!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .desktop-sidebar,.mobile-sidebar,.top-app-bar,.topbar,.mobile-top-bar,
   .mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile,
   .panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,
@@ -960,24 +960,24 @@ body.dark-mode #appShell :is(
   -webkit-backdrop-filter:blur(14px) saturate(112%)!important;
   backdrop-filter:blur(14px) saturate(112%)!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .view-title-main,.page-title,.section-title,.panel-title-v2,
   .panel-title-reference,.team-lux-title,.inv-title,.bc-title,
   .settings-sec-title,.card-title,.metric-value,.kpi-val-v2,
   .team-lux-stat-value,.bnr-theme-picker-title,.bnr-theme-picker-subtitle,
   .settings-item-val,.bnr-dash-panel-head,h1,h2,h3
 ){color:var(--bnr-ui-text)!important}
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,
   .helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
   .field-hint,.form-hint
 ){color:var(--bnr-ui-muted)!important}
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .nav-icon,.header-brand-title span,.sidebar-brand-name span,
   .sidebar-brand-sub,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,
   .settings-sec-icon,.bnr-dash-panel-head button,.accent-text
 ){color:var(--bnr-ui-accent)!important}
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
   .bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,
   .mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,
@@ -990,7 +990,7 @@ body.dark-mode #appShell :is(
   border-radius:var(--bnr-ui-radius-control)!important;
   box-shadow:0 2px 7px rgba(0,0,0,.22)!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
   .filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,
   .view-toggle-btn,.btn-back-nav,.icon-button,
@@ -1003,7 +1003,7 @@ body.dark-mode #appShell :is(
   border-radius:var(--bnr-ui-radius-control)!important;
   box-shadow:none!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   input,select,textarea,.text-input,.select-input,.inv-search-input,
   .inv-select,.search-input,.search-box,.form-control,
   .bc-search-input,.filter-select
@@ -1015,31 +1015,31 @@ body.dark-mode #appShell :is(
   border-radius:var(--bnr-ui-radius-control)!important;
   box-shadow:inset 0 1px 2px rgba(0,0,0,.22)!important;
 }
-body.dark-mode #appShell :is(input,select,textarea):focus{
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(input,select,textarea):focus{
   border-color:var(--bnr-ui-accent)!important;
   box-shadow:0 0 0 2px var(--bnr-ui-accent-soft)!important;
   outline:none!important;
 }
-body.dark-mode #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
   background:var(--bnr-ui-surface-raised)!important;
   color:var(--bnr-ui-accent)!important;
 }
-body.dark-mode #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
   background:transparent!important;
   color:var(--bnr-ui-text)!important;
   border-color:var(--bnr-ui-border)!important;
 }
-body.dark-mode #appShell .bnr-theme-option{
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell .bnr-theme-option{
   background:var(--bnr-ui-surface-raised)!important;
   color:var(--bnr-ui-text)!important;
   border:1px solid var(--bnr-ui-border)!important;
   box-shadow:none!important;
 }
-body.dark-mode #appShell .bnr-theme-option.active{
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell .bnr-theme-option.active{
   border:1px solid var(--bnr-ui-accent)!important;
   box-shadow:inset 0 0 0 1px var(--bnr-ui-accent-soft)!important;
 }
-body.dark-mode #appShell :is(.lead-card,.property-card,.property-luxury-card,.bc-card,.bc-broker-card,.team-card,.team-lux-frame){
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(.lead-card,.property-card,.property-luxury-card,.bc-card,.bc-broker-card,.team-card,.team-lux-frame){
   border-color:var(--bnr-ui-border)!important;
 }
 
@@ -1176,7 +1176,7 @@ body:not(.dark-mode) #appShell .bnr-theme-option.active{
   box-shadow:inset 0 0 0 1px var(--bnr-ui-accent-soft)!important;
 }
 @media(max-width:600px){
-  body.dark-mode #appShell :is(.mobile-bottom-nav,.mobile-nav,.bottom-navigation){
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(.mobile-bottom-nav,.mobile-nav,.bottom-navigation){
     -webkit-backdrop-filter:blur(16px) saturate(112%)!important;
     backdrop-filter:blur(16px) saturate(112%)!important;
   }
@@ -1184,12 +1184,12 @@ body:not(.dark-mode) #appShell .bnr-theme-option.active{
 
 
 /* Final restraint pass: suppress legacy decorative halos while retaining normal depth. */
-body.dark-mode #appShell{
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell{
   --obsidian-glow:none!important;
   --obsidian-aura:transparent!important;
   --obsidian-aura-soft:transparent!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date,
   .team-lux-chart-btn,.team-lux-brand-text
 ){
@@ -1197,12 +1197,505 @@ body.dark-mode #appShell :is(
   text-shadow:none!important;
   filter:none!important;
 }
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date
 )::before,
-body.dark-mode #appShell :is(
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
   .bnr-dash-hero,.bnr-dash-brand,.bnr-dash-date
 )::after{
   box-shadow:none!important;
   filter:none!important;
+}
+
+
+/* VIDEO INSPECTION REPAIR — consistent premium component finish.
+   Only selectable non-original palettes receive the dark treatment.
+   The plain/original BNR Hero dark mode remains outside this scope. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(
+  .top-app-bar,.desktop-sidebar,.mobile-sidebar,.sidebar-header,
+  .header-brand-col,.header-profile-capsule,.header-action-cluster,
+  .btn-header-icon,.sidebar-nav-item,.panel-header-v2,.view-header-row,
+  .emp-subtabs-bar,.team-lux-topbar,.team-lux-mode-nav
+){
+  background:var(--bnr-ui-surface)!important;
+  background-color:var(--bnr-ui-surface)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%)!important;
+  backdrop-filter:blur(14px) saturate(112%)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewDashboard .bnr-dash-hero{
+  background:linear-gradient(145deg,#1b1b1b 0%,#111111 58%,#090909 100%)!important;
+  border:1px solid color-mix(in srgb,var(--bnr-ui-accent) 42%,transparent)!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.045)!important;
+  text-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewDashboard .bnr-dash-hero :is(.bnr-dash-welcome strong,.bnr-dash-greeting-accent,.bnr-dash-date-pill strong){
+  color:var(--bnr-ui-accent)!important;
+  text-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(.mobile-bottom-nav,.mobile-nav,.bottom-navigation){
+  background:rgba(17,17,17,.94)!important;
+  border-top:1px solid var(--bnr-ui-border)!important;
+  box-shadow:0 -5px 18px rgba(0,0,0,.2)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell :is(.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active){
+  background:var(--bnr-ui-accent-soft)!important;
+  color:var(--bnr-ui-accent)!important;
+  border-color:color-mix(in srgb,var(--bnr-ui-accent) 65%,transparent)!important;
+  box-shadow:none!important;
+}
+
+/* Inventory: compact category controls and clearer property result hierarchy. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory :is(.inv-top-nav-bar,.inv-action-row,.inv-title-section,.inv-results-bar){
+  background:transparent!important;
+  color:var(--bnr-ui-text)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-heading-badge{
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-title-gold,
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-search-icon-gold,
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-results-count-title .count-num{
+  color:var(--bnr-ui-accent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-grid-2x2{
+  gap:9px!important;margin-bottom:12px!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-cat-card{
+  min-width:0!important;min-height:118px!important;padding:11px!important;
+  border:1px solid var(--bnr-ui-border)!important;border-radius:14px!important;
+  background:var(--bnr-ui-surface)!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-cat-card.active{
+  background:var(--bnr-ui-accent-soft)!important;
+  border:1px solid var(--bnr-ui-accent)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-cat-title{color:var(--bnr-ui-text)!important;font-size:13px!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-cat-count{color:var(--bnr-ui-accent)!important;font-size:23px!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-cat-desc{color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .btn-cat-view{
+  background:var(--bnr-ui-surface-raised)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-global-search-container{
+  background:var(--bnr-ui-surface-control)!important;
+  border:1px solid var(--bnr-ui-border-strong)!important;
+  border-radius:13px!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-global-search-container:focus-within{
+  border-color:var(--bnr-ui-accent)!important;box-shadow:0 0 0 2px var(--bnr-ui-accent-soft)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-global-search-input{color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-global-search-input::placeholder{color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-results-count-title{color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-sort-select{
+  background:var(--bnr-ui-surface-control)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;border-radius:11px!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-card-horizontal{
+  min-height:88px!important;padding:10px!important;gap:10px!important;
+  background:var(--bnr-ui-surface)!important;border:1px solid var(--bnr-ui-border)!important;
+  border-radius:14px!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-thumb{
+  width:78px!important;height:68px!important;min-width:78px!important;
+  border-radius:10px!important;border:1px solid var(--bnr-ui-border)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-title-row{
+  color:var(--bnr-ui-text)!important;white-space:normal!important;overflow:visible!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-title-text{
+  white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  line-height:1.25!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-loc{color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-specs{color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-specs .spec-price{color:var(--bnr-ui-accent)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .luxury-prop-chevron{
+  background:var(--bnr-ui-surface-raised)!important;color:var(--bnr-ui-accent)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+}
+
+/* Team: align the role vocabulary to the actual three-role model. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam :is(.team-lux-shell,.team-lux-frame,.team-lux-topbar,.team-workload-card,.team-kpi-box,.team-search-box){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-workload-card{
+  min-width:0!important;grid-template-columns:minmax(0,1.2fr) minmax(52px,.55fr) minmax(0,.95fr)!important;
+  gap:8px!important;padding:10px!important;border-radius:14px!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-workload-card .team-member-name{color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-kpi-num{color:var(--bnr-ui-accent)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .bnr-team-role-badge{
+  background:var(--bnr-ui-accent-soft)!important;color:var(--bnr-ui-accent)!important;
+  border:1px solid color-mix(in srgb,var(--bnr-ui-accent) 45%,transparent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-presence-col{color:var(--bnr-ui-muted)!important;min-width:0!important;overflow-wrap:anywhere!important}
+
+/* Broker Connect: compact phonebook cards with direct Call / WhatsApp actions. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-shell{
+  background:transparent!important;color:var(--bnr-ui-text)!important;
+  border:0!important;box-shadow:none!important;padding:8px 8px 22px!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-page-heading{
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;border-radius:15px!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-page-heading :is(h1,p,.bc-kicker){color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-page-heading .bc-count-pill strong{color:var(--bnr-ui-accent)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-search{
+  background:var(--bnr-ui-surface-control)!important;border:1px solid var(--bnr-ui-border)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-search input{color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-filter-chip{
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-card.bc-reference-card{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;min-height:74px!important;padding:11px 12px!important;
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;border-radius:14px!important;
+  box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-info{flex:1 1 auto!important;min-width:0!important;border:0!important;padding:0!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-info h3{
+  color:var(--bnr-ui-text)!important;font-size:14px!important;line-height:1.25!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-location{
+  display:flex!important;align-items:center!important;gap:5px!important;
+  color:var(--bnr-ui-muted)!important;font-size:11px!important;margin-top:4px!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-location svg{width:13px!important;height:13px!important;fill:none!important;stroke:var(--bnr-ui-accent)!important;stroke-width:2!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-actions{display:flex!important;align-items:center!important;gap:6px!important;flex:0 0 auto!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-action{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  min-width:56px!important;min-height:36px!important;padding:0 9px!important;border-radius:10px!important;
+  font-size:11px!important;font-weight:800!important;text-decoration:none!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-call{
+  background:var(--bnr-ui-accent-soft)!important;color:var(--bnr-ui-accent)!important;
+  border:1px solid color-mix(in srgb,var(--bnr-ui-accent) 45%,transparent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-whatsapp{
+  background:rgba(22,163,74,.12)!important;color:#32C76A!important;border:1px solid rgba(22,163,74,.32)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-no-phone{font-size:10px!important;color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-permissions{
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-empty{
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border:1px dashed var(--bnr-ui-border-strong)!important;box-shadow:none!important;
+}
+
+/* Settings and theme picker: valid colour swatches, clear selected state. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings :is(.bnr-settings-tabs,.bnr-theme-picker,.bnr-settings-panel,.settings-item-box){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings .bnr-settings-tab{
+  background:var(--bnr-ui-surface-raised)!important;color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings .bnr-settings-tab[aria-selected="true"],
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings .bnr-settings-tab.active{
+  background:var(--bnr-ui-accent-soft)!important;color:var(--bnr-ui-accent)!important;
+  border-color:var(--bnr-ui-accent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings .bnr-theme-option{
+  min-width:0!important;background:var(--bnr-ui-surface-raised)!important;
+  color:var(--bnr-ui-text)!important;border:1px solid var(--bnr-ui-border)!important;
+  border-radius:12px!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewSettings .bnr-theme-option.active{
+  border:1px solid var(--bnr-ui-accent)!important;background:var(--bnr-ui-accent-soft)!important;
+  box-shadow:inset 0 0 0 1px var(--bnr-ui-accent-soft)!important;
+}
+.bnr-theme-swatch{display:block!important;width:100%!important;min-height:34px!important;border-radius:8px!important;border:1px solid rgba(255,255,255,.16)!important}
+.bnr-swatch-dark{background:linear-gradient(90deg,#071F43 0 70%,#D6A94F 70%)!important}
+.bnr-swatch-light{background:linear-gradient(90deg,#F7F3EC 0 70%,#D6A94F 70%)!important}
+.bnr-swatch-orange{background:linear-gradient(90deg,#111111 0 70%,#C65A00 70%)!important}
+.bnr-swatch-lemon{background:linear-gradient(90deg,#10140D 0 70%,#A3C940 70%)!important}
+.bnr-swatch-turquoise{background:linear-gradient(90deg,#10191C 0 70%,#20C6C7 70%)!important}
+.bnr-swatch-red{background:linear-gradient(90deg,#1A1012 0 70%,#B42332 70%)!important}
+.bnr-swatch-electric{background:linear-gradient(90deg,#111A2B 0 70%,#2674E8 70%)!important}
+.bnr-swatch-purple{background:linear-gradient(90deg,#17111F 0 70%,#7C3AED 70%)!important}
+.bnr-swatch-teal{background:linear-gradient(90deg,#0E1917 0 70%,#0F766E 70%)!important}
+.bnr-swatch-champagne{background:linear-gradient(90deg,#191713 0 70%,#C6A668 70%)!important}
+.bnr-swatch-graphite{background:linear-gradient(90deg,#141719 0 70%,#9CA3AF 70%)!important}
+.bnr-swatch-mono{background:linear-gradient(90deg,#111111 0 70%,#F8FAFC 70%)!important}
+
+/* Refined empty states — useful action, no oversized blank panel. */
+.bnr-empty-state{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;padding:22px 16px!important;text-align:center!important;
+  background:var(--surface-card,rgba(30,30,30,.72))!important;
+  border:1px dashed var(--border-card,rgba(255,255,255,.16))!important;
+  border-radius:14px!important;color:var(--text-main,#fff)!important;
+}
+.bnr-empty-state-mark{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border-radius:10px!important;background:var(--gold-100,rgba(198,90,0,.14))!important;color:var(--gold-500,#C65A00)!important;font-size:20px!important}
+.bnr-empty-state strong{font-size:13px!important;font-weight:800!important;color:var(--text-main,#fff)!important}
+.bnr-empty-state span{font-size:11px!important;line-height:1.4!important;color:var(--text-muted,#aaa)!important;max-width:280px!important}
+.bnr-empty-state-action{
+  min-height:34px!important;padding:0 13px!important;border-radius:10px!important;
+  border:1px solid var(--gold-500,#C65A00)!important;background:var(--gold-500,#C65A00)!important;
+  color:#fff!important;font-size:11px!important;font-weight:800!important;margin-top:4px!important;
+}
+.bnr-empty-state-compact{padding:14px 10px!important;gap:5px!important}
+.bnr-empty-state-table{display:flex!important;align-items:center!important;gap:7px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:600px){
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-results-bar{align-items:flex-start!important;flex-wrap:wrap!important;gap:8px!important}
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewInventory .inv-sort-select{max-width:100%!important}
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-card.bc-reference-card{min-height:70px!important;padding:10px!important}
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewBrokerConnect .bc-reference-action{min-width:48px!important;padding:0 7px!important}
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-workload-card{grid-template-columns:minmax(0,1fr) auto!important}
+  body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewTeam .team-workload-card .team-leads-col{display:none!important}
+  body:not(.dark-mode) #appShell #viewBrokerConnect .bc-card.bc-reference-card{min-height:70px!important}
+}
+
+/* Light Mode receives the same geometry and hierarchy, with the existing ivory palette. */
+body:not(.dark-mode) #appShell :is(.panel-header-v2,.view-header-row){
+  background:rgba(255,255,255,.82)!important;background-image:none!important;
+  border-color:rgba(48,41,34,.13)!important;box-shadow:none!important;
+}
+body:not(.dark-mode) #appShell #viewDashboard .bnr-dash-hero{
+  background:linear-gradient(145deg,#fff 0%,#f6f2eb 100%)!important;
+  border:1px solid rgba(48,41,34,.13)!important;box-shadow:0 5px 16px rgba(44,35,27,.07)!important;
+}
+body:not(.dark-mode) #appShell #viewInventory :is(.inv-cat-card,.luxury-prop-card-horizontal,.inv-global-search-container,.inv-sort-select){
+  background:rgba(255,255,255,.82)!important;color:#211d19!important;
+  border:1px solid rgba(48,41,34,.13)!important;box-shadow:0 5px 16px rgba(44,35,27,.06)!important;
+}
+body:not(.dark-mode) #appShell #viewInventory .inv-cat-card.active{
+  background:rgba(198,90,0,.08)!important;border-color:#C65A00!important;box-shadow:none!important;
+}
+body:not(.dark-mode) #appShell #viewInventory :is(.inv-cat-title,.luxury-prop-title-row,.inv-results-count-title){color:#211d19!important}
+body:not(.dark-mode) #appShell #viewInventory :is(.inv-cat-count,.luxury-prop-specs .spec-price,.inv-title-gold){color:#A94D00!important}
+body:not(.dark-mode) #appShell #viewInventory :is(.inv-cat-desc,.luxury-prop-loc,.luxury-prop-specs){color:#655d56!important}
+body:not(.dark-mode) #appShell #viewBrokerConnect .bc-card.bc-reference-card{
+  background:rgba(255,255,255,.84)!important;color:#211d19!important;border:1px solid rgba(48,41,34,.14)!important;
+  box-shadow:0 4px 12px rgba(44,35,27,.06)!important;
+}
+body:not(.dark-mode) #appShell #viewBrokerConnect .bc-reference-info h3{color:#211d19!important}
+body:not(.dark-mode) #appShell #viewBrokerConnect .bc-reference-location{color:#655d56!important}
+body:not(.dark-mode) #appShell #viewBrokerConnect .bc-reference-action.bc-reference-call{
+  background:rgba(198,90,0,.09)!important;color:#A94D00!important;border:1px solid rgba(198,90,0,.35)!important;
+}
+body:not(.dark-mode) #appShell #viewBrokerConnect .bc-reference-action.bc-reference-whatsapp{
+  background:rgba(22,163,74,.08)!important;color:#15803D!important;border:1px solid rgba(22,163,74,.25)!important;
+}
+body:not(.dark-mode) #appShell #viewSettings .bnr-theme-option{
+  background:rgba(255,255,255,.84)!important;color:#211d19!important;border:1px solid rgba(48,41,34,.14)!important;
+}
+body:not(.dark-mode) #appShell #viewSettings .bnr-theme-option.active{
+  background:rgba(198,90,0,.08)!important;border-color:#C65A00!important;
+}
+
+
+/* Final module detail pass: lead cards, controls and dialogs use the same surface language. */
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.panel-card-v2,.lead-table-container,.mobile-lead-card,.recent-lead-row,.role-intel-card,.activity-filter-grid,.bulk-action-bar){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:var(--bnr-ui-shadow)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .act-pill{
+  background:var(--bnr-ui-surface-raised)!important;color:var(--bnr-ui-muted)!important;
+  border:1px solid var(--bnr-ui-border)!important;box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .act-pill.active{
+  background:var(--bnr-ui-accent)!important;color:#fff!important;border-color:var(--bnr-ui-accent)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:var(--bnr-ui-muted)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .recent-lead-row{border-bottom-color:var(--bnr-ui-border)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog,.bc-modal,.bc-connect-modal,.bc-edit-form,.filter-modal,.toast-message){
+  background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%)!important;backdrop-filter:blur(14px) saturate(112%)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog) :is(h1,h2,h3,label,p,.modal-title){color:var(--bnr-ui-text)!important}
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog) :is(input,select,textarea){
+  background:var(--bnr-ui-surface-control)!important;color:var(--bnr-ui-text)!important;border-color:var(--bnr-ui-border)!important;
+}
+body:not(.dark-mode) #appShell #viewLeads :is(.panel-card-v2,.lead-table-container,.mobile-lead-card,.recent-lead-row,.role-intel-card){
+  background:rgba(255,255,255,.84)!important;color:#211d19!important;border-color:rgba(48,41,34,.13)!important;
+  box-shadow:0 4px 12px rgba(44,35,27,.06)!important;
+}
+body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:#211d19!important}
+body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:#655d56!important}
+
+/* BNR iPhone scroll contract — fixed shared header, sticky per-tab title, natural content scroll. */
+@media (max-width:600px){
+  /* Keep one natural page scroll beneath the shared brand header. */
+  #appShell.active-session:not(.bnr-dashboard-active) .dashboard-content-scroll{
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:visible!important;
+    overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  /* Each module's title/header remains visible; its content below keeps scrolling. */
+  #appShell.active-session #viewInventory > .inv-title-section,
+  #appShell.active-session #viewLeads > .view-header-row,
+  #appShell.active-session #viewSettings > .view-header-row,
+  #appShell.active-session #viewSettings > .bnr-settings-subpage-head,
+  #appShell.active-session #viewBrokerConnect #brokerConnectRoot > .bc-shell > .bc-page-heading,
+  #appShell.active-session #viewTeam .team-lux-topbar{
+    position:-webkit-sticky!important;
+    position:sticky!important;
+    top:110px!important;
+    z-index:1050!important;
+    align-self:stretch!important;
+    background:var(--bg-page,#f3f0eb)!important;
+    background-color:var(--bg-page,#f3f0eb)!important;
+  }
+  /* The settings overview heading and subpage heading are mutually exclusive. */
+  #appShell.active-session #viewSettings .bnr-settings-subpage-head{
+    margin-top:0!important;
+  }
+  /* Avoid title text being hidden behind the fixed bottom navigation. */
+  #appShell.active-session #viewLeads.dashboard-content-scroll,
+  #appShell.active-session #viewInventory.dashboard-content-scroll,
+  #appShell.active-session #viewTeam.dashboard-content-scroll,
+  #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+  #appShell.active-session #viewSettings.dashboard-content-scroll{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom,12px))!important;
+  }
+}
+
+/* Screen-recording repairs: lead cards, dossier controls and property modal contrast. */
+/* Leads: keep the client name, status badge and overflow action in separate lanes. */
+#viewLeads .mobile-lead-card>div:first-child{
+  min-width:0!important;
+  align-items:center!important;
+  gap:9px!important;
+}
+#viewLeads .mobile-lead-card .mobile-lead-card-header{
+  min-width:0!important;
+  gap:8px!important;
+  align-items:flex-start!important;
+}
+#viewLeads .mobile-lead-card .mobile-lead-client-name{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.3!important;
+}
+#viewLeads .mobile-lead-card .badge-status{
+  flex:0 0 auto!important;
+  max-width:42%!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+#viewLeads .mobile-lead-card .btn-item-dots{
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  height:34px!important;
+  padding:4px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+/* Client Dossier: compact contact icons and wrap actions instead of overlapping. */
+#modalLeadDetails .modal-box #dossierBtnWhatsApp,
+#modalLeadDetails .modal-box #dossierBtnCall{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  flex:1 1 112px!important;
+  min-width:0!important;
+  min-height:38px!important;
+  padding:7px 9px!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+#modalLeadDetails .modal-box .bnr-contact-action-icon{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  min-height:18px!important;
+  max-width:18px!important;
+  max-height:18px!important;
+  flex:0 0 18px!important;
+  object-fit:contain!important;
+}
+#modalLeadDetails .modal-box > div:nth-child(2) > div:last-child{
+  display:flex!important;
+  flex:1 1 220px!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-end!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+@media(max-width:420px){
+  #modalLeadDetails .modal-box > div:nth-child(2) > div:last-child{
+    flex:1 1 100%!important;
+    justify-content:stretch!important;
+  }
+  #modalLeadDetails .modal-box #dossierBtnWhatsApp,
+  #modalLeadDetails .modal-box #dossierBtnCall{
+    flex:1 1 0!important;
+  }
+}
+
+/* Property Details: keep its intended navy/gold shell, but make inherited navy text readable on dark surfaces. */
+body.dark-mode #modalPropDetails .modal-box [style*="color: #071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #102b4d"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#102b4d"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #475569"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#475569"]{
+  color:#E8EEF7!important;
+}
+body.dark-mode #modalPropDetails .modal-box [style*="background: #FCF8F0"],
+body.dark-mode #modalPropDetails .modal-box [style*="background:#FCF8F0"],
+body.dark-mode #modalPropDetails .modal-box [style*="background: #F8FAFC"],
+body.dark-mode #modalPropDetails .modal-box [style*="background:#F8FAFC"]{
+  color:#E8EEF7!important;
+}
+body.dark-mode #modalPropDetails .modal-box [style*="background: #FCF8F0"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background:#FCF8F0"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background: #F8FAFC"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background:#F8FAFC"] :is(div,span,strong,label){
+  color:#E8EEF7!important;
+}
+
+/* Edit Property: high-contrast labels; input surfaces and values remain untouched. */
+body.dark-mode #modalEditProp .modal-box h3,
+body.dark-mode #modalEditProp .modal-box p,
+body.dark-mode #modalEditProp .modal-box .input-label,
+body.dark-mode #modalEditProp .modal-box label{
+  color:#DCE5F1!important;
+}
+body.dark-mode #modalEditProp .modal-box .input-label b,
+body.dark-mode #modalEditProp .modal-box label b{
+  color:var(--gold-400,#F3C66A)!important;
+}
+body.dark-mode #modalEditProp .modal-box [style*="color: var(--navy-900)"],
+body.dark-mode #modalEditProp .modal-box [style*="color:var(--navy-900)"]{
+  color:#E8EEF7!important;
+}
+body.dark-mode #modalEditProp .modal-box input:not([type="checkbox"]):not([type="radio"]),
+body.dark-mode #modalEditProp .modal-box select,
+body.dark-mode #modalEditProp .modal-box textarea{
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  color:#10243F!important;
+  border-color:#C9D2DE!important;
 }
