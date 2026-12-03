@@ -12057,7 +12057,7 @@ Owner Direct"></textarea>
         }
 
         // Map role to CRM roleKey
-        const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : ((user.role === 'STAFF') ? 'staff' : 'agent'));
+        const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
         launchStagingSession(roleKey, user, true);
         // Centered luxury welcome replaces the transient success toast.
       })
@@ -12149,7 +12149,7 @@ Owner Direct"></textarea>
 
         const user = pendingForcePasswordUser;
         user.mustChangePassword = false;
-        const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : ((user.role === 'STAFF') ? 'staff' : 'agent'));
+        const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
         loadSecurePropertyBaseline().then(() => { launchStagingSession(roleKey, user, true); }).catch(err => { showLoginScreen(); apiFetch('/api/auth/logout', { method: 'POST' }).catch(() => {}); sessionStorage.removeItem('bnr_session_token'); showToast('Secure property data could not be loaded. Please log in again.', 'error'); console.error(err); });
 
         pendingForcePasswordUser = null;
@@ -12613,23 +12613,23 @@ Owner Direct"></textarea>
         if (sAdmin) sAdmin.style.display = 'none';
       } else if (role === 'staff') {
         if (badge) {
-          badge.innerText = 'Staff';
+          badge.innerText = 'Associate';
           badge.style.background = '#F0FDF4';
           badge.style.color = '#16A34A';
         }
         if (sideName) sideName.innerText = currentAgentName;
-        if (sideRole) sideRole.innerText = 'Operations Staff';
+        if (sideRole) sideRole.innerText = 'Associate';
         if (sideAvatar) sideAvatar.innerText = 'SK';
         const sAdmin = document.getElementById('sidebarAdminItem');
         if (sAdmin) sAdmin.style.display = 'none';
       } else {
         if (badge) {
-          badge.innerText = 'Agent';
+          badge.innerText = 'Associate';
           badge.style.background = '#F1F5F9';
           badge.style.color = '#475569';
         }
         if (sideName) sideName.innerText = currentAgentName;
-        if (sideRole) sideRole.innerText = 'Associate (Worli)';
+        if (sideRole) sideRole.innerText = 'Associate';
         if (sideAvatar) sideAvatar.innerText = 'RM';
         const sAdmin = document.getElementById('sidebarAdminItem');
         if (sAdmin) sAdmin.style.display = 'none';
@@ -13327,7 +13327,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           `;
         } else if (currentRole === 'staff') {
           roleSum.innerHTML = `
-            <p>📋 <strong>Operations Staff Privileges:</strong></p>
+            <p>👤 <strong>Associate Privileges:</strong></p>
             <ul style="margin: 6px 0 0 16px; padding: 0; line-height: 1.6;">
               <li>KYC documentation, registration paperwork, and compliance archives.</li>
               <li>Daily office attendance logging and compliance engine tracking.</li>
@@ -13734,7 +13734,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
       lSelect.innerHTML = displayedLeads.map(l => `<option value="${l.id}">${l.clientName} (${l.req})</option>`).join('');
       pSelect.innerHTML = STAGING_PROPERTIES.map(p => `<option value="${p.id}">${p.title} (${p.location} • ${p.price})</option>`).join('');
-      aSelect.innerHTML = STAGING_TEAM.filter(m => m.status === 'ACTIVE').map(m => `<option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${m.role})</option>`).join('');
+      aSelect.innerHTML = STAGING_TEAM.filter(m => m.status === 'ACTIVE').map(m => `<option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${getTeamRoleDisplayLabel(m.role)})</option>`).join('');
 
       document.getElementById('siteVisitDateTime').value = 'Tomorrow, 3:30 PM';
       document.getElementById('siteVisitLocation').value = 'Samudra Mahal Main Gate, Worli Sea Face';
@@ -17118,7 +17118,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                       <div style="display:flex; align-items:center; gap:8px;">
                         <span class="user-avatar-badge" style="width:24px; height:24px; font-size:10px;">${m.avatar}</span>
                         <div>
-                          <strong>${m.name}</strong> <span style="font-size:10px; color:var(--text-muted);">(${m.role})</span>
+                          <strong>${m.name}</strong> <span style="font-size:10px; color:var(--text-muted);">(${getTeamRoleDisplayLabel(m.role)})</span>
                         </div>
                       </div>
                       <div style="display:flex; align-items:center; gap:8px;">
@@ -18060,7 +18060,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const agentSel = document.getElementById('newPropAgentSelect');
       if (agentSel) {
         agentSel.innerHTML = STAGING_TEAM.filter(m => m.status === 'ACTIVE').map(m => `
-          <option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${m.role})</option>
+          <option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${getTeamRoleDisplayLabel(m.role)})</option>
         `).join('');
       }
 
@@ -19455,7 +19455,7 @@ Contact: +91 98200 18559 Direct Owner`;
       const agentSel = document.getElementById('editPropAgentSelect');
       if (agentSel) {
         agentSel.innerHTML = STAGING_TEAM.filter(m => m.status === 'ACTIVE').map(m => `
-          <option value="${m.id}" ${m.id === prop.agentId ? 'selected' : ''}>${m.name} (${m.role})</option>
+          <option value="${m.id}" ${m.id === prop.agentId ? 'selected' : ''}>${m.name} (${getTeamRoleDisplayLabel(m.role)})</option>
         `).join('');
       }
 
@@ -20357,7 +20357,7 @@ Contact: +91 98200 18559 Direct Owner`;
       const agentSel = document.getElementById('newLeadAgentSelect');
       if (agentSel) {
         agentSel.innerHTML = STAGING_TEAM.filter(m => m.status === 'ACTIVE').map(m => `
-          <option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${m.role})</option>
+          <option value="${m.id}" ${m.id === currentAgentId ? 'selected' : ''}>${m.name} (${getTeamRoleDisplayLabel(m.role)})</option>
         `).join('');
       }
       document.getElementById('modalLead').classList.add('active'); 
