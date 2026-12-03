@@ -1699,3 +1699,129 @@ body.dark-mode #modalEditProp .modal-box textarea{
   color:#10243F!important;
   border-color:#C9D2DE!important;
 }
+
+
+/* ================================================================
+   BNR iPhone page repair — Leads header flow + Inventory dark surfaces.
+   Layout correction applies only to Leads; dark palette correction is
+   limited to selectable non-original themes. BNR Hero remains untouched.
+   ================================================================ */
+
+/* Leads: the page actions must stay in normal document flow.
+   The previous sticky header sat on top of the pipeline filters/cards. */
+#appShell.active-session #viewLeads > .view-header-row{
+  position:relative!important;
+  top:auto!important;
+  z-index:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  width:100%!important;
+  min-height:0!important;
+  margin:0 0 12px!important;
+  padding:0!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  isolation:auto!important;
+}
+#appShell.active-session #viewLeads > .view-header-row::before,
+#appShell.active-session #viewLeads > .view-header-row::after{
+  content:none!important;
+  display:none!important;
+}
+#appShell.active-session #viewLeads > .view-header-row .btn-back-nav,
+#appShell.active-session #viewLeads > .view-header-row .btn-header-action{
+  position:relative!important;
+  z-index:auto!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+}
+#appShell.active-session #viewLeads .panel-card-v2{
+  position:relative!important;
+  z-index:0!important;
+  clear:both!important;
+}
+#appShell.active-session #viewLeads #leadStageFilterGroup{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:6px!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+#appShell.active-session #viewLeads #leadStageFilterGroup .act-pill{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  min-height:38px!important;
+  padding:7px 5px!important;
+}
+@media(max-width:600px){
+  #appShell.active-session #viewLeads > .view-header-row{
+    position:static!important;
+    top:auto!important;
+    z-index:auto!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex-wrap:nowrap!important;
+    gap:8px!important;
+  }
+  #appShell.active-session #viewLeads > .view-header-row .btn-back-nav,
+  #appShell.active-session #viewLeads > .view-header-row .btn-header-action{
+    min-height:38px!important;
+    padding:8px 11px!important;
+    font-size:12px!important;
+  }
+  #appShell.active-session #viewLeads #leadStageFilterGroup{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:5px!important;
+  }
+}
+
+/* Inventory: replace unintended pale/grey category tiles in selectable
+   dark palettes with the intended dark premium surfaces and readable CTAs. */
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-cat-card{
+  background:linear-gradient(145deg,#18212c 0%,#101720 100%)!important;
+  background-color:#141d27!important;
+  color:#f4f6fa!important;
+  border:1px solid var(--bnr-ui-border,var(--border-card,rgba(214,169,79,.28)))!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-cat-card.active{
+  background:linear-gradient(145deg,#202d3a 0%,#152231 100%)!important;
+  border-color:var(--bnr-ui-accent,var(--gold-500,#C65A00))!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-cat-card :is(.inv-cat-title,.inv-cat-desc){
+  color:#f1f4f8!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-cat-card .inv-cat-count{
+  color:var(--bnr-ui-accent,var(--gold-400,#F3C66A))!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-cat-card .btn-cat-view{
+  background:linear-gradient(135deg,#173553 0%,#10263f 100%)!important;
+  background-color:#173553!important;
+  color:#ffffff!important;
+  border:1px solid var(--bnr-ui-border,rgba(214,169,79,.38))!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-title-section{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell #viewInventory .inv-heading-badge{
+  background:#121d29!important;
+  color:#f4f6fa!important;
+  border-color:var(--bnr-ui-border,rgba(214,169,79,.34))!important;
+}
+body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .header-brand-title{
+  opacity:1!important;
+  color:#f7f4ed!important;
+  text-shadow:none!important;
+}
