@@ -15519,7 +15519,11 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       teamDirectoryLoadInFlight = true;
       try {
         const response = await apiFetch('/api/admin/employees', { method: 'GET', cache: 'no-store' });
-        if (!response.ok) throw new Error('Employee directory request failed (' + response.status + ').');
+        if (!response.ok) {
+          if (response.status === 401) throw new Error('Your secure session has expired. Please sign in again.');
+          if (response.status === 403) throw new Error('Only the Root Admin can refresh the full employee directory.');
+          throw new Error('Employee directory request failed (' + response.status + ').');
+        }
         const payload = await response.json();
         if (!payload || payload.ok !== true || !Array.isArray(payload.employees)) {
           throw new Error('Employee directory response was invalid.');
@@ -15554,7 +15558,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const now = Date.now();
         if (now - teamDirectoryLastErrorToastAt >= 15000) {
           teamDirectoryLastErrorToastAt = now;
-          showToast('Team directory could not be refreshed. Please retry.', 'error');
+          showToast(error && error.message ? error.message : 'Team directory could not be refreshed. Please retry.', 'error');
         }
         return false;
       } finally {
