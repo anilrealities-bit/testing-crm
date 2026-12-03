@@ -1573,3 +1573,121 @@ body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-deta
     padding-bottom:calc(150px + env(safe-area-inset-bottom,12px))!important;
   }
 }
+
+/* Screen-recording repairs: lead cards, dossier controls and property modal contrast. */
+/* Leads: keep the client name, status badge and overflow action in separate lanes. */
+#viewLeads .mobile-lead-card>div:first-child{
+  min-width:0!important;
+  align-items:center!important;
+  gap:9px!important;
+}
+#viewLeads .mobile-lead-card .mobile-lead-card-header{
+  min-width:0!important;
+  gap:8px!important;
+  align-items:flex-start!important;
+}
+#viewLeads .mobile-lead-card .mobile-lead-client-name{
+  flex:1 1 auto!important;
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+  line-height:1.3!important;
+}
+#viewLeads .mobile-lead-card .badge-status{
+  flex:0 0 auto!important;
+  max-width:42%!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+#viewLeads .mobile-lead-card .btn-item-dots{
+  flex:0 0 30px!important;
+  width:30px!important;
+  min-width:30px!important;
+  height:34px!important;
+  padding:4px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+/* Client Dossier: compact contact icons and wrap actions instead of overlapping. */
+#modalLeadDetails .modal-box #dossierBtnWhatsApp,
+#modalLeadDetails .modal-box #dossierBtnCall{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  flex:1 1 112px!important;
+  min-width:0!important;
+  min-height:38px!important;
+  padding:7px 9px!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+#modalLeadDetails .modal-box .bnr-contact-action-icon{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  min-width:18px!important;
+  min-height:18px!important;
+  max-width:18px!important;
+  max-height:18px!important;
+  flex:0 0 18px!important;
+  object-fit:contain!important;
+}
+#modalLeadDetails .modal-box #dossierStatusBadge+div{
+  display:flex!important;
+  flex:1 1 220px!important;
+  flex-wrap:wrap!important;
+  justify-content:flex-end!important;
+  gap:6px!important;
+  min-width:0!important;
+}
+@media(max-width:420px){
+  #modalLeadDetails .modal-box #dossierStatusBadge+div{
+    flex:1 1 100%!important;
+    justify-content:stretch!important;
+  }
+  #modalLeadDetails .modal-box #dossierBtnWhatsApp,
+  #modalLeadDetails .modal-box #dossierBtnCall{
+    flex:1 1 0!important;
+  }
+}
+
+/* Property Details: keep its intended navy/gold shell, but make inherited navy text readable on dark surfaces. */
+body.dark-mode #modalPropDetails .modal-box [style*="color: #071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #102b4d"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#102b4d"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #475569"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#475569"]{
+  color:#E8EEF7!important;
+}
+body.dark-mode #modalPropDetails .modal-box [style*="background: #FCF8F0"],
+body.dark-mode #modalPropDetails .modal-box [style*="background:#FCF8F0"],
+body.dark-mode #modalPropDetails .modal-box [style*="background: #F8FAFC"],
+body.dark-mode #modalPropDetails .modal-box [style*="background:#F8FAFC"]{
+  color:#E8EEF7!important;
+}
+body.dark-mode #modalPropDetails .modal-box [style*="background: #FCF8F0"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background:#FCF8F0"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background: #F8FAFC"] :is(div,span,strong,label),
+body.dark-mode #modalPropDetails .modal-box [style*="background:#F8FAFC"] :is(div,span,strong,label){
+  color:#E8EEF7!important;
+}
+
+/* Edit Property: high-contrast labels; input surfaces and values remain untouched. */
+body.dark-mode #modalEditProp .modal-box h3,
+body.dark-mode #modalEditProp .modal-box p,
+body.dark-mode #modalEditProp .modal-box .input-label,
+body.dark-mode #modalEditProp .modal-box label{
+  color:#DCE5F1!important;
+}
+body.dark-mode #modalEditProp .modal-box .input-label b,
+body.dark-mode #modalEditProp .modal-box label b{
+  color:var(--gold-400,#F3C66A)!important;
+}
+body.dark-mode #modalEditProp .modal-box [style*="color: var(--navy-900)"],
+body.dark-mode #modalEditProp .modal-box [style*="color:var(--navy-900)"]{
+  color:#E8EEF7!important;
+}
