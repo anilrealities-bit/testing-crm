@@ -21149,5 +21149,56 @@ Contact: +91 98200 18559 Direct Owner`;
 }
 </style>
 
+
+<style id="bnr-non-original-card-popup-surfaces">
+/* FINAL SURFACE OVERRIDES — must remain after the global glass layer.
+   Apply to every non-original theme. Plain Standard Dark (BNR Navy + Gold) is excluded. */
+body:not(.dark-mode) #appShell :is([class*="card"],[class*="panel"],.bnr-dash-kpi,.inv-cat-card,.activity-card-item,.mobile-lead-card,.bnr-dash-menu,.bnr-notif-panel,.popover-member-item,[role="menu"]),
+body.dark-mode.theme-obsidian-orange #appShell :is([class*="card"],[class*="panel"],.bnr-dash-kpi,.inv-cat-card,.activity-card-item,.mobile-lead-card,.bnr-dash-menu,.bnr-notif-panel,.popover-member-item,[role="menu"]),
+body.dark-mode.theme-obsidian-emerald #appShell :is([class*="card"],[class*="panel"],.bnr-dash-kpi,.inv-cat-card,.activity-card-item,.mobile-lead-card,.bnr-dash-menu,.bnr-notif-panel,.popover-member-item,[role="menu"]),
+body.dark-mode[class*="theme-bnr-"] #appShell :is([class*="card"],[class*="panel"],.bnr-dash-kpi,.inv-cat-card,.activity-card-item,.mobile-lead-card,.bnr-dash-menu,.bnr-notif-panel,.popover-member-item,[role="menu"]) {
+  background:#000000 !important;
+  background-color:#000000 !important;
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+
+/* Dialogs, confirmation boxes, profile/access popups and broker popups. */
+body:not(.dark-mode) :is(.modal-overlay .modal-box,.modal-overlay .modal-box-danger-luxury,.modal-overlay .modal-box-logout-luxury,.modal-overlay .bc-modal,.modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,.bnr-access-success-overlay .bnr-access-success-modal,.logout-toast-card,[role="dialog"] > :is(.modal-box,.modal-box-danger-luxury,.bnr-access-success-modal)),
+body.dark-mode.theme-obsidian-orange :is(.modal-overlay .modal-box,.modal-overlay .modal-box-danger-luxury,.modal-overlay .modal-box-logout-luxury,.modal-overlay .bc-modal,.modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,.bnr-access-success-overlay .bnr-access-success-modal,.logout-toast-card,[role="dialog"] > :is(.modal-box,.modal-box-danger-luxury,.bnr-access-success-modal)),
+body.dark-mode.theme-obsidian-emerald :is(.modal-overlay .modal-box,.modal-overlay .modal-box-danger-luxury,.modal-overlay .modal-box-logout-luxury,.modal-overlay .bc-modal,.modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,.bnr-access-success-overlay .bnr-access-success-modal,.logout-toast-card,[role="dialog"] > :is(.modal-box,.modal-box-danger-luxury,.bnr-access-success-modal)),
+body.dark-mode[class*="theme-bnr-"] :is(.modal-overlay .modal-box,.modal-overlay .modal-box-danger-luxury,.modal-overlay .modal-box-logout-luxury,.modal-overlay .bc-modal,.modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,.bnr-access-success-overlay .bnr-access-success-modal,.logout-toast-card,[role="dialog"] > :is(.modal-box,.modal-box-danger-luxury,.bnr-access-success-modal)) {
+  background:#000000 !important;
+  background-color:#000000 !important;
+  background-image:none !important;
+  border-color:color-mix(in srgb,var(--obs-accent,var(--gold-500,#888888)) 48%,transparent) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+
+/* Remove legacy Navy/Gold inner panels inside popup cards, without recolouring actions. */
+body:not(.dark-mode) :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.bc-modal,.bnr-reset-modal) :is(div,section)[style*="background"],
+body.dark-mode.theme-obsidian-orange :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.bc-modal,.bnr-reset-modal) :is(div,section)[style*="background"],
+body.dark-mode.theme-obsidian-emerald :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.bc-modal,.bnr-reset-modal) :is(div,section)[style*="background"],
+body.dark-mode[class*="theme-bnr-"] :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.bc-modal,.bnr-reset-modal) :is(div,section)[style*="background"] {
+  background:#000000 !important;
+  background-color:#000000 !important;
+  background-image:none !important;
+}
+
+/* Dropdowns, notification trays and contextual popovers use the same black surface. */
+body:not(.dark-mode) #appShell :is([class*="dropdown"],[class*="popover"],[class*="context-menu"],[class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel),
+body.dark-mode.theme-obsidian-orange #appShell :is([class*="dropdown"],[class*="popover"],[class*="context-menu"],[class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel),
+body.dark-mode.theme-obsidian-emerald #appShell :is([class*="dropdown"],[class*="popover"],[class*="context-menu"],[class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel),
+body.dark-mode[class*="theme-bnr-"] #appShell :is([class*="dropdown"],[class*="popover"],[class*="context-menu"],[class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel) {
+  background:#000000 !important;
+  background-color:#000000 !important;
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+</style>
+
 </body>
 </html>
