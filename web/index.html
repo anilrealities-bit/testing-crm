@@ -29,7 +29,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Broker Connect: load its dedicated reference-matched layout and responsive styles -->
   <link rel="stylesheet" href="/broker_connect.css?v=20261201-reference1">
-  <link rel="stylesheet" href="/hero-theme-modes.css?v=20261203-solidblack3">
+  <link rel="stylesheet" href="/hero-theme-modes.css?v=20261204-brokers-settings1">
 
   <style>
     :root {
@@ -21197,6 +21197,126 @@ body.dark-mode[class*="theme-bnr-"] #appShell :is([class*="dropdown"],[class*="p
   background-image:none !important;
   -webkit-backdrop-filter:none !important;
   backdrop-filter:none !important;
+}
+</style>
+
+
+<style id="bnr-non-original-brokers-settings-theme-fix">
+/* Independent theme palette overrides for Broker Connect and Settings.
+   BNR Hero (plain .dark-mode) and Light Mode are deliberately excluded. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(
+  .bc-shell,.bc-card,.bc-reference-card,.bc-results-bar,.bc-search,.bc-search-filter,
+  .bc-suggestions,.bc-suggestion,.bc-empty,.bc-permissions,.bc-modal,.bc-state,
+  .bc-edit-form,.bc-edit-section-head,.bc-edit-field,.bc-selected-location
+){
+  background:var(--surface-card,var(--obs-panel))!important;
+  background-color:var(--surface-card,var(--obs-panel))!important;
+  background-image:none!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border-color:var(--border-subtle,var(--obs-line))!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(
+  .bc-page-heading h1,.bc-page-heading p,.bc-reference-info h3,.bc-reference-location,
+  .bc-reference-connect,.bc-foot,.bc-empty h3,.bc-empty p,.bc-permissions summary,
+  .bc-permissions p,.bc-permission-grid b,.bc-permission-grid small,
+  .bc-edit-heading h1,.bc-edit-heading p,.bc-edit-section-head h2,.bc-edit-section-head p,
+  .bc-edit-field,.bc-edit-footnote,.bc-state h2,.bc-state p,.bc-state small,
+  .bc-modal-head h2,.bc-modal-head p,.bc-form-grid label
+){
+  color:var(--text-main,var(--obs-text))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(
+  .bc-reference-location,.bc-reference-location span,.bc-edit-field span,.bc-empty p,
+  .bc-foot,.bc-state p,.bc-state small,.bc-permissions p,.bc-permission-grid small
+){
+  color:var(--text-muted,var(--obs-muted))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect .bc-reference-card{
+  border:1.5px solid var(--gold-500,var(--obs-accent))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect .bc-reference-divider{
+  background:var(--gold-500,var(--obs-accent))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect .bc-reference-location svg{
+  stroke:var(--gold-400,var(--obs-accent-hi))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(
+  input,select,textarea,.bc-search input,.bc-form-grid input,.bc-form-grid select,.bc-form-grid textarea
+){
+  background:var(--obs-control,var(--surface-subtle))!important;
+  background-color:var(--obs-control,var(--surface-subtle))!important;
+  background-image:none!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border-color:var(--border-subtle,var(--obs-line))!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(.bc-add,.bc-save){
+  background:var(--gold-500,var(--obs-accent))!important;
+  background-image:none!important;
+  color:var(--bg-page,#000)!important;
+  border-color:var(--gold-400,var(--obs-accent-hi))!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewBrokerConnect :is(
+  .bc-kicker,.bc-page-heading .bc-kicker,.bc-results-count strong,.bc-selected-location,
+  .bc-edit-eyebrow,.bc-edit-brandline,.bc-modal-head .bc-kicker
+){
+  color:var(--gold-400,var(--obs-accent-hi))!important;
+}
+
+/* Settings navigation previously used higher-priority hard-coded Navy/Gold declarations. */
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell.active-session #viewSettings .bnr-settings-tabs > :is(.bnr-settings-tab,.bnr-settings-logout-entry){
+  background:var(--surface-card,var(--obs-panel))!important;
+  background-color:var(--surface-card,var(--obs-panel))!important;
+  background-image:none!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border:1px solid var(--border-subtle,var(--obs-line))!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell.active-session #viewSettings .bnr-settings-tabs > :is(.bnr-settings-tab:hover,.bnr-settings-tab:focus,.bnr-settings-tab:focus-visible,.bnr-settings-tab:active,.bnr-settings-tab.active,.bnr-settings-logout-entry:hover,.bnr-settings-logout-entry:focus,.bnr-settings-logout-entry:focus-visible,.bnr-settings-logout-entry:active){
+  background:var(--surface-subtle,var(--obs-bg-raised))!important;
+  background-color:var(--surface-subtle,var(--obs-bg-raised))!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border-color:var(--gold-500,var(--obs-accent))!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewSettings :is(
+  .bnr-settings-panel,.settings-item-box,.bnr-settings-subpage-head,.bnr-theme-picker
+){
+  background:var(--surface-card,var(--obs-panel))!important;
+  background-color:var(--surface-card,var(--obs-panel))!important;
+  background-image:none!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border-color:var(--border-subtle,var(--obs-line))!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewSettings :is(
+  .settings-sec-title,.settings-item-val,.settings-item-lbl,.bnr-theme-picker-title,
+  .bnr-theme-picker-subtitle,.bnr-settings-subpage-head h2,.bnr-settings-panel h1,
+  .bnr-settings-panel h2,.bnr-settings-panel h3,.bnr-settings-panel h4,
+  .bnr-settings-panel p,.bnr-settings-panel label,.bnr-settings-panel small,
+  .bnr-settings-panel strong,.bnr-settings-panel span
+){
+  color:var(--text-main,var(--obs-text))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewSettings .bnr-settings-panel :is(
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea
+){
+  background:var(--obs-control,var(--surface-subtle))!important;
+  background-color:var(--obs-control,var(--surface-subtle))!important;
+  color:var(--text-main,var(--obs-text))!important;
+  border-color:var(--border-subtle,var(--obs-line))!important;
+}
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewSettings .bnr-settings-panel [style*="color:var(--navy-900)"],
+body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-bnr-"]) #appShell #viewSettings .bnr-settings-panel [style*="color: var(--navy-900)"]{
+  color:var(--text-main,var(--obs-text))!important;
 }
 </style>
 
