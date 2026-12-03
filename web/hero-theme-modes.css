@@ -1532,3 +1532,44 @@ body:not(.dark-mode) #appShell #viewLeads :is(.panel-card-v2,.lead-table-contain
 }
 body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:#211d19!important}
 body:not(.dark-mode) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:#655d56!important}
+
+/* BNR iPhone scroll contract — fixed shared header, sticky per-tab title, natural content scroll. */
+@media (max-width:600px){
+  /* Keep one natural page scroll beneath the shared brand header. */
+  #appShell.active-session:not(.bnr-dashboard-active) .dashboard-content-scroll{
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:visible!important;
+    overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  /* Each module's title/header remains visible; its content below keeps scrolling. */
+  #appShell.active-session #viewInventory > .inv-title-section,
+  #appShell.active-session #viewLeads > .view-header-row,
+  #appShell.active-session #viewSettings > .view-header-row,
+  #appShell.active-session #viewSettings > .bnr-settings-subpage-head,
+  #appShell.active-session #viewBrokerConnect #brokerConnectRoot > .bc-shell > .bc-page-heading,
+  #appShell.active-session #viewTeam .team-lux-topbar{
+    position:-webkit-sticky!important;
+    position:sticky!important;
+    top:110px!important;
+    z-index:1050!important;
+    align-self:stretch!important;
+    background:var(--bg-page,#f3f0eb)!important;
+    background-color:var(--bg-page,#f3f0eb)!important;
+  }
+  /* The settings overview heading and subpage heading are mutually exclusive. */
+  #appShell.active-session #viewSettings .bnr-settings-subpage-head{
+    margin-top:0!important;
+  }
+  /* Avoid title text being hidden behind the fixed bottom navigation. */
+  #appShell.active-session #viewLeads.dashboard-content-scroll,
+  #appShell.active-session #viewInventory.dashboard-content-scroll,
+  #appShell.active-session #viewTeam.dashboard-content-scroll,
+  #appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+  #appShell.active-session #viewSettings.dashboard-content-scroll{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom,12px))!important;
+  }
+}
