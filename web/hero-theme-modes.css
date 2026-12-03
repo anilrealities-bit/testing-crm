@@ -2079,3 +2079,80 @@ body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-ora
   overflow-y:auto!important;
   padding-bottom:calc(160px + env(safe-area-inset-bottom,12px))!important;
 }
+
+
+/* Settings header and menu label visual correction — MASTER only.
+   Keep scope isolated to Settings home; do not affect BNR Hero or other views. */
+#appShell.active-session #viewSettings:not(.settings-subpage-open) > .view-header-row.bnr-settings-hero{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:14px!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:13px 18px!important;
+  margin:0 0 14px!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-mark{
+  flex:0 0 46px!important;
+  width:46px!important;
+  height:46px!important;
+  font-size:27px!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-copy{
+  display:flex!important;
+  flex:1 1 auto!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:2px!important;
+  min-width:0!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-copy .view-title-main{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#FFFDF8!important;
+  -webkit-text-fill-color:#FFFDF8!important;
+  font-size:25px!important;
+  font-weight:850!important;
+  line-height:1.15!important;
+  text-shadow:none!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-copy > span{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#E9C66F!important;
+  -webkit-text-fill-color:#E9C66F!important;
+  font-size:13px!important;
+  line-height:1.25!important;
+}
+#appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-card-label{
+  background:transparent!important;
+  background-image:none!important;
+  color:#10233F!important;
+  -webkit-text-fill-color:#10233F!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+@media(max-width:520px){
+  #appShell.active-session #viewSettings:not(.settings-subpage-open) > .view-header-row.bnr-settings-hero{
+    min-height:0!important;
+    height:auto!important;
+    padding:12px 15px!important;
+    gap:12px!important;
+    border-radius:19px!important;
+  }
+  #appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-mark{
+    flex-basis:44px!important;
+    width:44px!important;
+    height:44px!important;
+    font-size:25px!important;
+  }
+  #appShell.active-session #viewSettings:not(.settings-subpage-open) .bnr-settings-hero-copy .view-title-main{
+    font-size:23px!important;
+  }
+}
