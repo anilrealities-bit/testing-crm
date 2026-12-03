@@ -893,3 +893,291 @@ body:not(.dark-mode) #appShell .bnr-theme-option{
 body:not(.dark-mode) #appShell .bnr-theme-option.active{
   border-color:#C65A00!important;box-shadow:0 0 0 1px rgba(198,90,0,.14)!important;
 }
+
+
+/* =====================================================================
+   BNR REFERENCE-LOCKED DESIGN SYSTEM
+   Same component treatment across every selectable colour palette.
+   Palette tokens remain owned by each theme; this layer changes surfaces,
+   typography hierarchy, borders and component finish only.
+   No layout, data, navigation, permissions or workflow changes.
+   No decorative glow, neon outlines or light streaks.
+   ===================================================================== */
+:root{
+  --bnr-ui-radius-card:16px;
+  --bnr-ui-radius-control:12px;
+  --bnr-ui-radius-pill:999px;
+}
+body.dark-mode #appShell{
+  --bnr-ui-accent:var(--obs-accent,var(--gold-500,#C6A668));
+  --bnr-ui-accent-soft:color-mix(in srgb,var(--bnr-ui-accent) 16%,transparent);
+  --bnr-ui-canvas:#080808;
+  --bnr-ui-surface:rgba(29,29,29,.82);
+  --bnr-ui-surface-raised:rgba(38,38,38,.88);
+  --bnr-ui-surface-control:rgba(17,17,17,.94);
+  --bnr-ui-border:rgba(255,255,255,.14);
+  --bnr-ui-border-strong:rgba(255,255,255,.20);
+  --bnr-ui-text:#F5F3F0;
+  --bnr-ui-muted:#BDB8B2;
+  --bnr-ui-shadow:0 6px 18px rgba(0,0,0,.25);
+  background:var(--bnr-ui-canvas)!important;
+  color:var(--bnr-ui-text)!important;
+}
+body.dark-mode #appShell :is(
+  .main-viewport,.dashboard-content-scroll,.view-container,
+  #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
+){
+  background:var(--bnr-ui-canvas)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+}
+body.dark-mode #appShell :is(
+  .desktop-sidebar,.mobile-sidebar,.top-app-bar,.topbar,.mobile-top-bar,
+  .mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile,
+  .panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,
+  .bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,
+  .inventory-summary-card,.lead-card,.property-card,.team-card,
+  .bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,
+  .broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+  .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,
+  .chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,
+  .bc-modal,.bnr-theme-picker,.bnr-theme-options,.filter-tabs,.tab-bar,
+  .tabs,.nav-tabs,.subtab-row,.bnr-dash-menu,.bnr-notif-panel,
+  .view-header-row,.panel-header-v2,.activity-filter-grid,
+  .lead-table-container,.bulk-action-bar,[role="menu"],[role="dialog"]
+){
+  background:var(--bnr-ui-surface)!important;
+  background-color:var(--bnr-ui-surface)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  border-radius:var(--bnr-ui-radius-card)!important;
+  box-shadow:var(--bnr-ui-shadow),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%)!important;
+  backdrop-filter:blur(14px) saturate(112%)!important;
+}
+body.dark-mode #appShell :is(
+  .view-title-main,.page-title,.section-title,.panel-title-v2,
+  .panel-title-reference,.team-lux-title,.inv-title,.bc-title,
+  .settings-sec-title,.card-title,.metric-value,.kpi-val-v2,
+  .team-lux-stat-value,.bnr-theme-picker-title,.bnr-theme-picker-subtitle,
+  .settings-item-val,.bnr-dash-panel-head,h1,h2,h3
+){color:var(--bnr-ui-text)!important}
+body.dark-mode #appShell :is(
+  .view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,
+  .helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .field-hint,.form-hint
+){color:var(--bnr-ui-muted)!important}
+body.dark-mode #appShell :is(
+  .nav-icon,.header-brand-title span,.sidebar-brand-name span,
+  .sidebar-brand-sub,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,
+  .settings-sec-icon,.bnr-dash-panel-head button,.accent-text
+){color:var(--bnr-ui-accent)!important}
+body.dark-mode #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  .bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,
+  .mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,
+  .tab-button.active,.nav-tab.active,.filter-chip.active
+){
+  background:var(--bnr-ui-accent)!important;
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--bnr-ui-accent) 88%,white),var(--bnr-ui-accent))!important;
+  color:#fff!important;
+  border:1px solid var(--bnr-ui-accent)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.22)!important;
+}
+body.dark-mode #appShell :is(
+  .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,
+  .view-toggle-btn,.btn-back-nav,.icon-button,
+  .mobile-nav-btn:not(.active),.act-pill:not(.active)
+){
+  background:var(--bnr-ui-surface-raised)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:none!important;
+}
+body.dark-mode #appShell :is(
+  input,select,textarea,.text-input,.select-input,.inv-search-input,
+  .inv-select,.search-input,.search-box,.form-control,
+  .bc-search-input,.filter-select
+){
+  background:var(--bnr-ui-surface-control)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border-strong)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.22)!important;
+}
+body.dark-mode #appShell :is(input,select,textarea):focus{
+  border-color:var(--bnr-ui-accent)!important;
+  box-shadow:0 0 0 2px var(--bnr-ui-accent-soft)!important;
+  outline:none!important;
+}
+body.dark-mode #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:var(--bnr-ui-surface-raised)!important;
+  color:var(--bnr-ui-accent)!important;
+}
+body.dark-mode #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;
+}
+body.dark-mode #appShell .bnr-theme-option{
+  background:var(--bnr-ui-surface-raised)!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  box-shadow:none!important;
+}
+body.dark-mode #appShell .bnr-theme-option.active{
+  border:1px solid var(--bnr-ui-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--bnr-ui-accent-soft)!important;
+}
+body.dark-mode #appShell :is(.lead-card,.property-card,.property-luxury-card,.bc-card,.bc-broker-card,.team-card,.team-lux-frame){
+  border-color:var(--bnr-ui-border)!important;
+}
+
+/* Light Mode uses the same hierarchy and component geometry with clean ivory glass. */
+body:not(.dark-mode) #appShell{
+  --bnr-ui-accent:var(--gold-500,#B88A43);
+  --bnr-ui-accent-soft:color-mix(in srgb,var(--bnr-ui-accent) 14%,transparent);
+  --bnr-ui-canvas:#F3F0EB;
+  --bnr-ui-surface:rgba(255,255,255,.82);
+  --bnr-ui-surface-raised:rgba(250,248,245,.94);
+  --bnr-ui-surface-control:rgba(255,255,255,.94);
+  --bnr-ui-border:rgba(48,41,34,.13);
+  --bnr-ui-border-strong:rgba(48,41,34,.19);
+  --bnr-ui-text:#211D19;
+  --bnr-ui-muted:#6B625A;
+  --bnr-ui-shadow:0 5px 16px rgba(44,35,27,.07);
+  background:var(--bnr-ui-canvas)!important;
+  color:var(--bnr-ui-text)!important;
+}
+body:not(.dark-mode) #appShell :is(
+  .main-viewport,.dashboard-content-scroll,.view-container,
+  #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
+){
+  background:var(--bnr-ui-canvas)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+}
+body:not(.dark-mode) #appShell :is(
+  .desktop-sidebar,.mobile-sidebar,.top-app-bar,.topbar,.mobile-top-bar,
+  .mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile,
+  .panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,
+  .bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,
+  .inventory-summary-card,.lead-card,.property-card,.team-card,
+  .bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,
+  .broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+  .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,
+  .chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,
+  .bc-modal,.bnr-theme-picker,.bnr-theme-options,.filter-tabs,.tab-bar,
+  .tabs,.nav-tabs,.subtab-row,.bnr-dash-menu,.bnr-notif-panel,
+  .view-header-row,.panel-header-v2,.activity-filter-grid,
+  .lead-table-container,.bulk-action-bar,[role="menu"],[role="dialog"]
+){
+  background:var(--bnr-ui-surface)!important;
+  background-color:var(--bnr-ui-surface)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  border-radius:var(--bnr-ui-radius-card)!important;
+  box-shadow:var(--bnr-ui-shadow),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(112%)!important;
+  backdrop-filter:blur(14px) saturate(112%)!important;
+}
+body:not(.dark-mode) #appShell :is(
+  .view-title-main,.page-title,.section-title,.panel-title-v2,
+  .panel-title-reference,.team-lux-title,.inv-title,.bc-title,
+  .settings-sec-title,.card-title,.metric-value,.kpi-val-v2,
+  .team-lux-stat-value,.bnr-theme-picker-title,.bnr-theme-picker-subtitle,
+  .settings-item-val,.bnr-dash-panel-head,h1,h2,h3
+){color:var(--bnr-ui-text)!important}
+body:not(.dark-mode) #appShell :is(
+  .view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,
+  .helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .field-hint,.form-hint
+){color:var(--bnr-ui-muted)!important}
+body:not(.dark-mode) #appShell :is(
+  .nav-icon,.header-brand-title span,.sidebar-brand-name span,
+  .sidebar-brand-sub,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,
+  .settings-sec-icon,.bnr-dash-panel-head button,.accent-text
+){color:var(--bnr-ui-accent)!important}
+body:not(.dark-mode) #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  .bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,
+  .mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,
+  .tab-button.active,.nav-tab.active,.filter-chip.active
+){
+  background:var(--bnr-ui-accent)!important;
+  background-image:linear-gradient(180deg,color-mix(in srgb,var(--bnr-ui-accent) 88%,white),var(--bnr-ui-accent))!important;
+  color:#fff!important;
+  border:1px solid var(--bnr-ui-accent)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:0 2px 7px rgba(44,35,27,.10)!important;
+}
+body:not(.dark-mode) #appShell :is(
+  .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,
+  .view-toggle-btn,.btn-back-nav,.icon-button,
+  .mobile-nav-btn:not(.active),.act-pill:not(.active)
+){
+  background:var(--bnr-ui-surface-raised)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:none!important;
+}
+body:not(.dark-mode) #appShell :is(
+  input,select,textarea,.text-input,.select-input,.inv-search-input,
+  .inv-select,.search-input,.search-box,.form-control,
+  .bc-search-input,.filter-select
+){
+  background:var(--bnr-ui-surface-control)!important;
+  background-image:none!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border-strong)!important;
+  border-radius:var(--bnr-ui-radius-control)!important;
+  box-shadow:inset 0 1px 2px rgba(44,35,27,.035)!important;
+}
+body:not(.dark-mode) #appShell :is(input,select,textarea):focus{
+  border-color:var(--bnr-ui-accent)!important;
+  box-shadow:0 0 0 2px var(--bnr-ui-accent-soft)!important;
+  outline:none!important;
+}
+body:not(.dark-mode) #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:var(--bnr-ui-surface-raised)!important;
+  color:var(--bnr-ui-accent)!important;
+}
+body:not(.dark-mode) #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:var(--bnr-ui-text)!important;
+  border-color:var(--bnr-ui-border)!important;
+}
+body:not(.dark-mode) #appShell .bnr-theme-option{
+  background:var(--bnr-ui-surface-raised)!important;
+  color:var(--bnr-ui-text)!important;
+  border:1px solid var(--bnr-ui-border)!important;
+  box-shadow:none!important;
+}
+body:not(.dark-mode) #appShell .bnr-theme-option.active{
+  border:1px solid var(--bnr-ui-accent)!important;
+  box-shadow:inset 0 0 0 1px var(--bnr-ui-accent-soft)!important;
+}
+@media(max-width:600px){
+  body.dark-mode #appShell :is(.mobile-bottom-nav,.mobile-nav,.bottom-navigation){
+    -webkit-backdrop-filter:blur(16px) saturate(112%)!important;
+    backdrop-filter:blur(16px) saturate(112%)!important;
+  }
+}
