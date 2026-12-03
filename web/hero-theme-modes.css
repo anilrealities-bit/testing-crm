@@ -1517,7 +1517,7 @@ body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-
 body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-client-name,.recent-lead-name,.panel-title-v2){color:var(--bnr-ui-text)!important}
 body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads :is(.mobile-lead-req,.recent-lead-detail){color:var(--bnr-ui-muted)!important}
 body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #viewLeads .recent-lead-row{border-bottom-color:var(--bnr-ui-border)!important}
-body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-overlay,.modal-box,.modal-content,.modal-dialog,.bc-modal,.bc-connect-modal,.bc-edit-form,.filter-modal,.toast-message){
+body.dark-mode:is([class*="theme-bnr-"],.theme-obsidian-emerald,.theme-obsidian-orange) #appShell #appShell :is(.modal-box,.modal-content,.modal-dialog,.bc-modal,.bc-connect-modal,.bc-edit-form,.filter-modal,.toast-message){
   background:var(--bnr-ui-surface)!important;color:var(--bnr-ui-text)!important;
   border-color:var(--bnr-ui-border)!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;
   -webkit-backdrop-filter:blur(14px) saturate(112%)!important;backdrop-filter:blur(14px) saturate(112%)!important;
