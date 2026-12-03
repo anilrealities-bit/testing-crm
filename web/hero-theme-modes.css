@@ -455,3 +455,80 @@ body.dark-mode[class*="theme-bnr-"] #appShell .bnr-theme-option{background:var(-
 body.dark-mode.theme-bnr-black-white #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.act-pill.active,.tab-button.active,.nav-tab.active){color:#050505!important}
 .bnr-theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bnr-theme-option .bnr-theme-swatch{height:25px}
+
+
+/* Non-original themes: force every page, section and content surface to true solid black.
+   The original Bombay Nest Navy + Gold theme has no selector here and remains untouched.
+   Accent colours stay on controls, active states, borders and icons. */
+body.dark-mode.theme-obsidian-orange #appShell,
+body.dark-mode.theme-obsidian-emerald #appShell,
+body.dark-mode[class*="theme-bnr-"] #appShell {
+  --bg-page:#000000 !important;
+  --obs-bg:#000000 !important;
+  --obs-bg-raised:#000000 !important;
+  --obs-panel:#000000 !important;
+  --obs-panel-hi:#000000 !important;
+  --obs-control:#000000 !important;
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(
+  .main-viewport,.dashboard-content-scroll,.view-container,
+  .desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,
+  .bottom-navigation,.sidebar-footer-profile,
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,
+  .team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,
+  .bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+  .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,
+  .quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal,
+  #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
+),
+body.dark-mode.theme-obsidian-emerald #appShell :is(
+  .main-viewport,.dashboard-content-scroll,.view-container,
+  .desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,
+  .bottom-navigation,.sidebar-footer-profile,
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,
+  .team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,
+  .bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+  .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,
+  .quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal,
+  #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
+),
+body.dark-mode[class*="theme-bnr-"] #appShell :is(
+  .main-viewport,.dashboard-content-scroll,.view-container,
+  .desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,
+  .bottom-navigation,.sidebar-footer-profile,
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,
+  .team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,
+  .bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,
+  .inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,
+  .quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal,
+  #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
+) {
+  background:#000000 !important;
+  background-image:none !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
+body.dark-mode.theme-obsidian-emerald #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
+body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control) {
+  background:#000000 !important;
+  background-image:none !important;
+}
+body.dark-mode.theme-obsidian-orange #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row),
+body.dark-mode.theme-obsidian-emerald #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row),
+body.dark-mode[class*="theme-bnr-"] #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row) {
+  background:#000000 !important;
+  background-image:none !important;
+}
