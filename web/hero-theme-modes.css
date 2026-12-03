@@ -422,7 +422,7 @@ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald) #appShell .div
 
 /* BNR TEN SIGNATURE THEMES — palette tokens and full-surface styling. */
 body.dark-mode.theme-bnr-black-orange{--bg-page:#080909;--surface-white:#101211;--surface-card:#191d1a;--surface-subtle:#191d1a;--border-subtle:#191d1a88;--border-card:#191d1acc;--text-main:#ffad70;--text-muted:#f7f3ed;--text-light:#f7f3ed;--gold-600:#ff7624;--gold-500:#ff7624;--gold-400:#ffad70;--gold-100:#ff762422;--gold-50:#080909;--obs-bg:#080909;--obs-bg-raised:#101211;--obs-panel:#191d1a;--obs-panel-hi:#191d1a;--obs-control:#101211;--obs-line:#ff762466;--obs-text:#ffad70;--obs-muted:#f7f3ed;--obs-accent:#ff7624;--obs-accent-hi:#ffad70;--obs-metal:#ffad70;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
-body.dark-mode.theme-bnr-lemon-green{--bg-page:#090d08;--surface-white:#11170c;--surface-card:#1b2412;--surface-subtle:#1b2412;--border-subtle:#1b241288;--border-card:#1b2412cc;--text-main:#e5ff75;--text-muted:#f6f8ed;--text-light:#f6f8ed;--gold-600:#c8ef35;--gold-500:#c8ef35;--gold-400:#e5ff75;--gold-100:#c8ef3522;--gold-50:#090d08;--obs-bg:#090d08;--obs-bg-raised:#11170c;--obs-panel:#1b2412;--obs-panel-hi:#1b2412;--obs-control:#11170c;--obs-line:#c8ef3566;--obs-text:#e5ff75;--obs-muted:#f6f8ed;--obs-accent:#c8ef35;--obs-accent-hi:#e5ff75;--obs-metal:#e5ff75;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
+body.dark-mode.theme-bnr-lemon-green{color-scheme:dark;--bg-page:#080A08;--surface-white:#151A12;--surface-card:#151A12;--surface-subtle:#151A12;--border-subtle:#303923;--border-card:#303923;--text-main:#F4F5EF;--text-muted:#A5AD9A;--text-light:#A5AD9A;--gold-600:#D7F52B;--gold-500:#D7F52B;--gold-400:#D7F52B;--gold-100:#D7F52B1F;--gold-50:#080A08;--obs-bg:#080A08;--obs-bg-raised:#080A08;--obs-panel:#151A12;--obs-panel-hi:#151A12;--obs-control:#151A12;--obs-line:#303923;--obs-text:#F4F5EF;--obs-muted:#A5AD9A;--obs-accent:#D7F52B;--obs-accent-hi:#D7F52B;--obs-metal:#D7F52B;--obs-shadow:0 12px 28px rgba(0,0,0,.28)}
 body.dark-mode.theme-bnr-turquoise{--bg-page:#061012;--surface-white:#0b191c;--surface-card:#10262a;--surface-subtle:#10262a;--border-subtle:#10262a88;--border-card:#10262acc;--text-main:#7af4e8;--text-muted:#eff9f8;--text-light:#eff9f8;--gold-600:#22d3c5;--gold-500:#22d3c5;--gold-400:#7af4e8;--gold-100:#22d3c522;--gold-50:#061012;--obs-bg:#061012;--obs-bg-raised:#0b191c;--obs-panel:#10262a;--obs-panel-hi:#10262a;--obs-control:#0b191c;--obs-line:#22d3c566;--obs-text:#7af4e8;--obs-muted:#eff9f8;--obs-accent:#22d3c5;--obs-accent-hi:#7af4e8;--obs-metal:#7af4e8;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
 body.dark-mode.theme-bnr-bloody-red{--bg-page:#100809;--surface-white:#190e10;--surface-card:#241316;--surface-subtle:#241316;--border-subtle:#24131688;--border-card:#241316cc;--text-main:#ff5263;--text-muted:#fff2f2;--text-light:#fff2f2;--gold-600:#c82035;--gold-500:#c82035;--gold-400:#ff5263;--gold-100:#c8203522;--gold-50:#100809;--obs-bg:#100809;--obs-bg-raised:#190e10;--obs-panel:#241316;--obs-panel-hi:#241316;--obs-control:#190e10;--obs-line:#c8203566;--obs-text:#ff5263;--obs-muted:#fff2f2;--obs-accent:#c82035;--obs-accent-hi:#ff5263;--obs-metal:#ff5263;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
 body.dark-mode.theme-bnr-electric-blue{--bg-page:#070b15;--surface-white:#0d1423;--surface-card:#151f34;--surface-subtle:#151f34;--border-subtle:#151f3488;--border-card:#151f34cc;--text-main:#82aaff;--text-muted:#f2f5ff;--text-light:#f2f5ff;--gold-600:#367cff;--gold-500:#367cff;--gold-400:#82aaff;--gold-100:#367cff22;--gold-50:#070b15;--obs-bg:#070b15;--obs-bg-raised:#0d1423;--obs-panel:#151f34;--obs-panel-hi:#151f34;--obs-control:#0d1423;--obs-line:#367cff66;--obs-text:#82aaff;--obs-muted:#f2f5ff;--obs-accent:#367cff;--obs-accent-hi:#82aaff;--obs-metal:#82aaff;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
@@ -2706,4 +2706,184 @@ body.theme-bnr-pastel-sky-teal #appShell .bnr-theme-swatch{
 
 @media(max-width:600px){
   #appShell .bnr-theme-collection-label{font-size:9px;letter-spacing:1px}
+}
+
+
+/* BLACK VS LEMON — screenshot-matched visual system.
+   Strictly scoped to the Lemon theme; all other BNR themes remain untouched. */
+body.dark-mode.theme-bnr-lemon-green,
+body.dark-mode.theme-bnr-lemon-green #appShell{
+  --bg-page:#080A08!important;
+  --surface-white:#151A12!important;
+  --surface-card:#151A12!important;
+  --surface-subtle:#151A12!important;
+  --border-subtle:#303923!important;
+  --border-card:#303923!important;
+  --text-main:#F4F5EF!important;
+  --text-muted:#A5AD9A!important;
+  --text-light:#A5AD9A!important;
+  --gold-600:#D7F52B!important;
+  --gold-500:#D7F52B!important;
+  --gold-400:#D7F52B!important;
+  --gold-100:rgba(215,245,43,.12)!important;
+  --gold-50:#10140B!important;
+  --obs-bg:#080A08!important;
+  --obs-bg-raised:#080A08!important;
+  --obs-panel:#151A12!important;
+  --obs-panel-hi:#151A12!important;
+  --obs-control:#151A12!important;
+  --obs-line:#303923!important;
+  --obs-text:#F4F5EF!important;
+  --obs-muted:#A5AD9A!important;
+  --obs-accent:#D7F52B!important;
+  --obs-accent-hi:#D7F52B!important;
+  --obs-metal:#D7F52B!important;
+  background:#080A08!important;
+  color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell,
+body.dark-mode.theme-bnr-lemon-green #appShell .main-viewport,
+body.dark-mode.theme-bnr-lemon-green #appShell .dashboard-content-scroll,
+body.dark-mode.theme-bnr-lemon-green #appShell .view-container{
+  background:#080A08!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){
+  background:#080A08!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,.lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal){
+  background:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  border:1px solid #303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-dash-panel-head h2){
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  text-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(p,small,.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-dash-kpi small){
+  color:#A5AD9A!important;
+  -webkit-text-fill-color:#A5AD9A!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.bnr-dash-hero,.bnr-dash-brand,.bnr-dash-welcome){
+  background:#080A08!important;
+  background-image:none!important;
+  border-color:#303923!important;
+  color:#F4F5EF!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-brand-name,
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-brand-sub{
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-welcome h1,
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-welcome h1 span,
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-welcome .bnr-dash-date{
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-kpi{
+  min-height:150px!important;
+  background:#151A12!important;
+  border:1px solid #303923!important;
+  border-radius:22px!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-kpi strong,
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-kpi>span{
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-dash-panel-head button{
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) > *{
+  background:transparent!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) :is(h3,h4,strong,.lead-name,.client-name){
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) :is(p,small,.lead-meta,.client-meta){
+  color:#A5AD9A!important;
+  -webkit-text-fill-color:#A5AD9A!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-bottom-nav .active,.bottom-navigation .active,.bnr-dash-menu:focus-visible){
+  color:#D7F52B!important;
+  -webkit-text-fill-color:#D7F52B!important;
+  background:#1B2112!important;
+  border-color:#D7F52B!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.act-pill.active,.tab-button.active,.nav-tab.active){
+  background:#D7F52B!important;
+  background-image:none!important;
+  color:#080A08!important;
+  -webkit-text-fill-color:#080A08!important;
+  border:1px solid #D7F52B!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn){
+  background:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  border-color:#303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#151A12!important;
+  background-image:none!important;
+  color:#F4F5EF!important;
+  -webkit-text-fill-color:#F4F5EF!important;
+  border:1px solid #303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea)::placeholder{
+  color:#A5AD9A!important;
+  -webkit-text-fill-color:#A5AD9A!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea):focus{
+  border-color:#D7F52B!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.nav-icon,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon){
+  color:#D7F52B!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#151A12!important;
+  color:#D7F52B!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.bnr-theme-option,.bnr-settings-tab){
+  background:#151A12!important;
+  color:#F4F5EF!important;
+  border-color:#303923!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell .bnr-theme-option.active{
+  border-color:#D7F52B!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.status-badge,.lead-status,.stage-badge,.status-pill){
+  box-shadow:none!important;
 }
