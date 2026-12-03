@@ -8902,14 +8902,14 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
               <div class="bnr-theme-picker-heading">
                 <div>
                   <div class="bnr-theme-picker-title">Visual Theme Mode</div>
-                  <div class="bnr-theme-picker-subtitle">Choose one of four CRM appearances</div>
+                  <div class="bnr-theme-picker-subtitle">Choose your BNR signature look</div>
                 </div>
               </div>
               <div class="bnr-theme-options">
                 <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light"></span><span>Light</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark"></span><span>Dark</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="hero-glass" onclick="setBnrThemeMode('hero-glass')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-glass"></span><span>Hero Glass</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="hero-orange" onclick="setBnrThemeMode('hero-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Hero Orange</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="obsidian-emerald" onclick="setBnrThemeMode('obsidian-emerald')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-emerald"></span><span>Obsidian Emerald</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="obsidian-orange" onclick="setBnrThemeMode('obsidian-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Obsidian Orange</span></button>
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
@@ -11606,7 +11606,7 @@ Owner Direct"></textarea>
     // Initialize the selected appearance without touching authentication or CRM data.
     (function initPersistedSettings() {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      const validThemes = ['light', 'dark', 'hero-glass', 'hero-orange'];
+      const validThemes = ['light', 'dark', 'obsidian-emerald', 'obsidian-orange'];
       setBnrThemeMode(validThemes.includes(savedTheme) ? savedTheme : 'light', false);
     })();
 
@@ -11684,14 +11684,14 @@ Owner Direct"></textarea>
     }
 
     function setBnrThemeMode(mode, persist = true) {
-      const allowed = ['light', 'dark', 'hero-glass', 'hero-orange'];
+      const allowed = ['light', 'dark', 'obsidian-emerald', 'obsidian-orange'];
       const selected = allowed.includes(mode) ? mode : 'light';
       const body = document.body;
-      body.classList.remove('dark-mode', 'theme-hero-glass', 'theme-hero-orange');
+      body.classList.remove('dark-mode', 'theme-obsidian-emerald', 'theme-obsidian-orange');
       isDarkMode = selected !== 'light';
       body.classList.toggle('dark-mode', isDarkMode);
-      if (selected === 'hero-glass') body.classList.add('theme-hero-glass');
-      if (selected === 'hero-orange') body.classList.add('theme-hero-orange');
+      if (selected === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
+      if (selected === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY_THEME, selected); } catch (error) {}
       }
