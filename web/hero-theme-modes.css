@@ -2156,3 +2156,554 @@ body.dark-mode:is([class*="theme-bnr-"]:not(.theme-bnr-hero),.theme-obsidian-ora
     font-size:23px!important;
   }
 }
+
+/* BNR six pastel editions — light, low-contrast surfaces with one consistent hue family.
+   These are additive theme classes; original BNR Hero and existing themes are untouched. */
+.bnr-theme-collection-label{
+  grid-column:1/-1;
+  margin:10px 2px 2px;
+  padding:8px 2px 4px;
+  border-top:1px solid var(--border-subtle,#ddd);
+  color:var(--text-muted,#667085);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.2px;
+}
+
+body.theme-bnr-pastel-ivory #appShell{
+  --bg-page:#F8F4EB;
+  --surface-white:#FFFEFA;
+  --surface-card:#FFFDF8;
+  --surface-subtle:#F4EBDD;
+  --border-subtle:#E8D9B7;
+  --border-card:#E8D9B7;
+  --text-main:#26344A;
+  --text-muted:#7B7163;
+  --text-light:#7B7163;
+  --gold-600:#B98B3D;
+  --gold-500:#B98B3D;
+  --gold-400:#D5B779;
+  --gold-100:#F4E8CF;
+  --gold-50:#F8F4EB;
+  --obs-bg:#F8F4EB;
+  --obs-bg-raised:#FFFEFA;
+  --obs-panel:#FFFDF8;
+  --obs-panel-hi:#FFFEFA;
+  --obs-control:#FFFEFA;
+  --obs-line:#E8D9B7;
+  --obs-text:#26344A;
+  --obs-muted:#7B7163;
+  --obs-accent:#B98B3D;
+  --obs-accent-hi:#D5B779;
+  --obs-metal:#B98B3D;
+  background:#F8F4EB!important;
+  color:#26344A!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#F8F4EB!important;
+  background-image:none!important;
+  color:#26344A!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFEFA!important;
+  background-image:none!important;
+  color:#26344A!important;
+  border-color:#E8D9B7!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#26344A!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#7B7163!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#B98B3D!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #B98B3D!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFEFA!important;
+  background-image:none!important;
+  color:#26344A!important;
+  border:1px solid #E8D9B7!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFEFA!important;
+  background-image:none!important;
+  color:#26344A!important;
+  border:1px solid #E8D9B7!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(input,select,textarea):focus{
+  border-color:#B98B3D!important;
+  box-shadow:0 0 0 2px #F4E8CF!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#F4EBDD!important;
+  color:#26344A!important;
+}
+body.theme-bnr-pastel-ivory #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#26344A!important;
+  border-color:#E8D9B7!important;
+}
+body.theme-bnr-pastel-ivory #appShell .bnr-theme-option.active{
+  border-color:#B98B3D!important;
+  box-shadow:0 0 0 2px #F4E8CF!important;
+}
+body.theme-bnr-pastel-ivory #appShell .bnr-theme-swatch{
+  border-color:#E8D9B7!important;
+}
+
+body.theme-bnr-pastel-powder-blue #appShell{
+  --bg-page:#F1F7FD;
+  --surface-white:#FFFFFF;
+  --surface-card:#FAFCFF;
+  --surface-subtle:#EAF3FC;
+  --border-subtle:#D7E7F7;
+  --border-card:#D7E7F7;
+  --text-main:#1A3553;
+  --text-muted:#657B92;
+  --text-light:#657B92;
+  --gold-600:#5B9BD5;
+  --gold-500:#5B9BD5;
+  --gold-400:#8ABBE8;
+  --gold-100:#E3F1FF;
+  --gold-50:#F1F7FD;
+  --obs-bg:#F1F7FD;
+  --obs-bg-raised:#FFFFFF;
+  --obs-panel:#FAFCFF;
+  --obs-panel-hi:#FFFFFF;
+  --obs-control:#FFFFFF;
+  --obs-line:#D7E7F7;
+  --obs-text:#1A3553;
+  --obs-muted:#657B92;
+  --obs-accent:#5B9BD5;
+  --obs-accent-hi:#8ABBE8;
+  --obs-metal:#5B9BD5;
+  background:#F1F7FD!important;
+  color:#1A3553!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#F1F7FD!important;
+  background-image:none!important;
+  color:#1A3553!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1A3553!important;
+  border-color:#D7E7F7!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#1A3553!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#657B92!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#5B9BD5!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #5B9BD5!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1A3553!important;
+  border:1px solid #D7E7F7!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1A3553!important;
+  border:1px solid #D7E7F7!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(input,select,textarea):focus{
+  border-color:#5B9BD5!important;
+  box-shadow:0 0 0 2px #E3F1FF!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#EAF3FC!important;
+  color:#1A3553!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#1A3553!important;
+  border-color:#D7E7F7!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell .bnr-theme-option.active{
+  border-color:#5B9BD5!important;
+  box-shadow:0 0 0 2px #E3F1FF!important;
+}
+body.theme-bnr-pastel-powder-blue #appShell .bnr-theme-swatch{
+  border-color:#D7E7F7!important;
+}
+
+body.theme-bnr-pastel-sage-mint #appShell{
+  --bg-page:#F1F8F3;
+  --surface-white:#FFFFFF;
+  --surface-card:#FAFDFA;
+  --surface-subtle:#EAF5ED;
+  --border-subtle:#D7E9DC;
+  --border-card:#D7E9DC;
+  --text-main:#1D3C31;
+  --text-muted:#668174;
+  --text-light:#668174;
+  --gold-600:#68A987;
+  --gold-500:#68A987;
+  --gold-400:#91C6A8;
+  --gold-100:#E1F2E7;
+  --gold-50:#F1F8F3;
+  --obs-bg:#F1F8F3;
+  --obs-bg-raised:#FFFFFF;
+  --obs-panel:#FAFDFA;
+  --obs-panel-hi:#FFFFFF;
+  --obs-control:#FFFFFF;
+  --obs-line:#D7E9DC;
+  --obs-text:#1D3C31;
+  --obs-muted:#668174;
+  --obs-accent:#68A987;
+  --obs-accent-hi:#91C6A8;
+  --obs-metal:#68A987;
+  background:#F1F8F3!important;
+  color:#1D3C31!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#F1F8F3!important;
+  background-image:none!important;
+  color:#1D3C31!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3C31!important;
+  border-color:#D7E9DC!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#1D3C31!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#668174!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#68A987!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #68A987!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3C31!important;
+  border:1px solid #D7E9DC!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3C31!important;
+  border:1px solid #D7E9DC!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(input,select,textarea):focus{
+  border-color:#68A987!important;
+  box-shadow:0 0 0 2px #E1F2E7!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#EAF5ED!important;
+  color:#1D3C31!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#1D3C31!important;
+  border-color:#D7E9DC!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell .bnr-theme-option.active{
+  border-color:#68A987!important;
+  box-shadow:0 0 0 2px #E1F2E7!important;
+}
+body.theme-bnr-pastel-sage-mint #appShell .bnr-theme-swatch{
+  border-color:#D7E9DC!important;
+}
+
+body.theme-bnr-pastel-lavender #appShell{
+  --bg-page:#F6F2FC;
+  --surface-white:#FFFFFF;
+  --surface-card:#FCFAFF;
+  --surface-subtle:#F0EAF9;
+  --border-subtle:#E5D9F5;
+  --border-card:#E5D9F5;
+  --text-main:#33254C;
+  --text-muted:#7A6A91;
+  --text-light:#7A6A91;
+  --gold-600:#9A7BD0;
+  --gold-500:#9A7BD0;
+  --gold-400:#B8A0E0;
+  --gold-100:#EEE6FA;
+  --gold-50:#F6F2FC;
+  --obs-bg:#F6F2FC;
+  --obs-bg-raised:#FFFFFF;
+  --obs-panel:#FCFAFF;
+  --obs-panel-hi:#FFFFFF;
+  --obs-control:#FFFFFF;
+  --obs-line:#E5D9F5;
+  --obs-text:#33254C;
+  --obs-muted:#7A6A91;
+  --obs-accent:#9A7BD0;
+  --obs-accent-hi:#B8A0E0;
+  --obs-metal:#9A7BD0;
+  background:#F6F2FC!important;
+  color:#33254C!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#F6F2FC!important;
+  background-image:none!important;
+  color:#33254C!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#33254C!important;
+  border-color:#E5D9F5!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#33254C!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#7A6A91!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#9A7BD0!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #9A7BD0!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#33254C!important;
+  border:1px solid #E5D9F5!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#33254C!important;
+  border:1px solid #E5D9F5!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(input,select,textarea):focus{
+  border-color:#9A7BD0!important;
+  box-shadow:0 0 0 2px #EEE6FA!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#F0EAF9!important;
+  color:#33254C!important;
+}
+body.theme-bnr-pastel-lavender #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#33254C!important;
+  border-color:#E5D9F5!important;
+}
+body.theme-bnr-pastel-lavender #appShell .bnr-theme-option.active{
+  border-color:#9A7BD0!important;
+  box-shadow:0 0 0 2px #EEE6FA!important;
+}
+body.theme-bnr-pastel-lavender #appShell .bnr-theme-swatch{
+  border-color:#E5D9F5!important;
+}
+
+body.theme-bnr-pastel-rose-blush #appShell{
+  --bg-page:#FDF3F5;
+  --surface-white:#FFFFFF;
+  --surface-card:#FFFAFB;
+  --surface-subtle:#F9E9ED;
+  --border-subtle:#F3DCE3;
+  --border-card:#F3DCE3;
+  --text-main:#4A2935;
+  --text-muted:#8A6A74;
+  --text-light:#8A6A74;
+  --gold-600:#C98298;
+  --gold-500:#C98298;
+  --gold-400:#DDA6B6;
+  --gold-100:#F9E5EB;
+  --gold-50:#FDF3F5;
+  --obs-bg:#FDF3F5;
+  --obs-bg-raised:#FFFFFF;
+  --obs-panel:#FFFAFB;
+  --obs-panel-hi:#FFFFFF;
+  --obs-control:#FFFFFF;
+  --obs-line:#F3DCE3;
+  --obs-text:#4A2935;
+  --obs-muted:#8A6A74;
+  --obs-accent:#C98298;
+  --obs-accent-hi:#DDA6B6;
+  --obs-metal:#C98298;
+  background:#FDF3F5!important;
+  color:#4A2935!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#FDF3F5!important;
+  background-image:none!important;
+  color:#4A2935!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#4A2935!important;
+  border-color:#F3DCE3!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#4A2935!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#8A6A74!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#C98298!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #C98298!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#4A2935!important;
+  border:1px solid #F3DCE3!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#4A2935!important;
+  border:1px solid #F3DCE3!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(input,select,textarea):focus{
+  border-color:#C98298!important;
+  box-shadow:0 0 0 2px #F9E5EB!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#F9E9ED!important;
+  color:#4A2935!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#4A2935!important;
+  border-color:#F3DCE3!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell .bnr-theme-option.active{
+  border-color:#C98298!important;
+  box-shadow:0 0 0 2px #F9E5EB!important;
+}
+body.theme-bnr-pastel-rose-blush #appShell .bnr-theme-swatch{
+  border-color:#F3DCE3!important;
+}
+
+body.theme-bnr-pastel-sky-teal #appShell{
+  --bg-page:#F0F9FA;
+  --surface-white:#FFFFFF;
+  --surface-card:#FAFEFE;
+  --surface-subtle:#E7F5F6;
+  --border-subtle:#D4ECEE;
+  --border-card:#D4ECEE;
+  --text-main:#1D3D45;
+  --text-muted:#65868C;
+  --text-light:#65868C;
+  --gold-600:#55AEB7;
+  --gold-500:#55AEB7;
+  --gold-400:#82C6CC;
+  --gold-100:#DDF2F3;
+  --gold-50:#F0F9FA;
+  --obs-bg:#F0F9FA;
+  --obs-bg-raised:#FFFFFF;
+  --obs-panel:#FAFEFE;
+  --obs-panel-hi:#FFFFFF;
+  --obs-control:#FFFFFF;
+  --obs-line:#D4ECEE;
+  --obs-text:#1D3D45;
+  --obs-muted:#65868C;
+  --obs-accent:#55AEB7;
+  --obs-accent-hi:#82C6CC;
+  --obs-metal:#55AEB7;
+  background:#F0F9FA!important;
+  color:#1D3D45!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.main-viewport,.dashboard-content-scroll,.view-container,#viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect){
+  background:#F0F9FA!important;
+  background-image:none!important;
+  color:#1D3D45!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-top-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.panel-card-v2,.panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.bnr-theme-picker,.bnr-theme-option){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3D45!important;
+  border-color:#D4ECEE!important;
+  box-shadow:0 3px 12px rgba(30,45,65,.045)!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-theme-picker-title){
+  color:#1D3D45!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-theme-picker-subtitle){
+  color:#65868C!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,.bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,.filter-chip.active){
+  background:#55AEB7!important;
+  background-image:none!important;
+  color:#FFFFFF!important;
+  border:1px solid #55AEB7!important;
+  box-shadow:0 2px 7px rgba(35,55,75,.10)!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,.btn-back-nav,.icon-button){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3D45!important;
+  border:1px solid #D4ECEE!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#1D3D45!important;
+  border:1px solid #D4ECEE!important;
+  box-shadow:none!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(input,select,textarea):focus{
+  border-color:#55AEB7!important;
+  box-shadow:0 0 0 2px #DDF2F3!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:#E7F5F6!important;
+  color:#1D3D45!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:#1D3D45!important;
+  border-color:#D4ECEE!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell .bnr-theme-option.active{
+  border-color:#55AEB7!important;
+  box-shadow:0 0 0 2px #DDF2F3!important;
+}
+body.theme-bnr-pastel-sky-teal #appShell .bnr-theme-swatch{
+  border-color:#D4ECEE!important;
+}
+
+@media(max-width:600px){
+  #appShell .bnr-theme-collection-label{font-size:9px;letter-spacing:1px}
+}
