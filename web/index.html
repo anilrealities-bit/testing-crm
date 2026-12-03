@@ -16006,7 +16006,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function getTeamRoleDisplayLabel(role) {
-      const r = String(role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+      const r = String(role || '').trim().toUpperCase().replaceAll(' ', '_').replaceAll('-', '_');
       if (r === 'ADMIN' || r === 'ROOT_ADMIN') return 'Admin';
       if (r === 'MANAGER') return 'Manager';
       if (['STAFF','SALES_AGENT','AGENT','ASSOCIATE'].includes(r)) return 'Associate';
@@ -16014,7 +16014,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function getRoleIconAndBadgeHtml(role) {
-      const r = String(role || 'ASSOCIATE').toUpperCase().replace(/[\\s-]+/g, '_');
+      const r = String(role || 'ASSOCIATE').toUpperCase().replaceAll(' ', '_').replaceAll('-', '_');
       if (r === 'ADMIN' || r === 'ROOT_ADMIN') return `<span class="bnr-team-role-badge">👑 ADMIN</span>`;
       if (r === 'MANAGER') return `<span class="bnr-team-role-badge">👥 MANAGER</span>`;
       return `<span class="bnr-team-role-badge">👤 ASSOCIATE</span>`;
@@ -20614,7 +20614,7 @@ Contact: +91 98200 18559 Direct Owner`;
       <div class="logout-toast-progress-bar"></div>
     </div>
   </div>
-  <script src="/broker_connect.js?v=20261125-header2"></script>
+  <script src="/broker_connect.js?v=20261204-broker-actions2"></script>
   <script src="login_intro.js"></script>
 
   
@@ -21335,7 +21335,7 @@ body.dark-mode:is(.theme-obsidian-orange,.theme-obsidian-emerald,[class*="theme-
 }
 </style>
 
-<link rel="stylesheet" href="/hero-theme-modes.css?v=20261204-reference-locked1">
+<link rel="stylesheet" href="/hero-theme-modes.css?v=20261204-video-repair2">
 
 </body>
 </html>
