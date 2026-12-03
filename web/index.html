@@ -13184,11 +13184,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function toggleThemeMode() {
-      toggleDarkMode();
-      const btn = document.getElementById('settingsThemeToggleBtn');
-      if (btn) {
-        btn.innerText = isDarkMode ? '☀️ Switch to Light' : '🌙 Switch to Dark';
-      }
+      setBnrThemeMode(isDarkMode ? 'light' : 'dark');
     }
 
 
