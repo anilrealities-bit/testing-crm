@@ -3320,3 +3320,150 @@ body.dark-mode.theme-bnr-lemon-green #appShell ::selection{
   background:rgba(215,245,43,.28)!important;
   color:#F4F5EF!important;
 }
+
+
+/* BNR DMS — FORCE-WIDE THEME ENFORCEMENT (MASTER)
+   Every CRM module and detached overlay inherits the same Black vs Lemon tokens.
+   Strictly activated only by .theme-bnr-lemon-green. No layout/workflow changes. */
+body.dark-mode.theme-bnr-lemon-green{
+  --dms-bg:#080A08;
+  --dms-surface:#151A12;
+  --dms-surface-raised:#1B2116;
+  --dms-border:#303923;
+  --dms-lemon:#D7F52B;
+  --dms-text:#F4F5EF;
+  --dms-muted:#A5AD9A;
+  color-scheme:dark!important;
+  background:var(--dms-bg)!important;
+  color:var(--dms-text)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell,
+body.dark-mode.theme-bnr-lemon-green #appShell .main-viewport,
+body.dark-mode.theme-bnr-lemon-green #appShell .view-container,
+body.dark-mode.theme-bnr-lemon-green #appShell [id^="view"],
+body.dark-mode.theme-bnr-lemon-green #appShell .module-content,
+body.dark-mode.theme-bnr-lemon-green #appShell .module-shell{
+  background-color:var(--dms-bg)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+}
+/* Catch module-specific/legacy card and panel names, including nested cards. */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  [class*="card"],[class*="panel"],[class*="tile"],[class*="widget"],
+  [class*="summary"],[class*="stat"],[class*="kpi"],[class*="metric"],
+  [class*="list-item"],[class*="member-row"],[class*="property-row"],
+  [class*="lead-row"],[class*="broker-row"],[class*="settings-row"],
+  [class*="directory"],[class*="empty-state"],[class*="table-wrap"],
+  [class*="table-container"],[class*="filter-box"],[class*="search-panel"]
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+}
+/* Keep all module typography consistent, including legacy inline-colour text. */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(h1,h2,h3,h4,h5,h6,strong,b,[class*="title"],[class*="heading"],[class*="name"],[class*="value"],[class*="count"]){
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+  text-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(p,small,label,span,[class*="subtitle"],[class*="caption"],[class*="muted"],[class*="description"],[class*="meta"],[class*="hint"]){
+  color:var(--dms-muted)!important;
+  -webkit-text-fill-color:var(--dms-muted)!important;
+}
+/* Universal control baseline; primary and contact action colours are defined below. */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(button,[role="button"],a,[class*="tab"],[class*="chip"],[class*="pill"],[class*="action"]){
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  button:not(.btn-primary):not(.btn-gold):not(.btn-submit):not(.btn-create):not(.btn-action-primary),
+  [role="button"],.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .filter-chip,.filter-select-sm,.view-toggle-btn,.tab-button,.nav-tab
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  [class*="primary-action"],[class*="add-button"],[class*="save-button"]
+){
+  background:var(--dms-lemon)!important;
+  color:#080A08!important;
+  -webkit-text-fill-color:#080A08!important;
+  border-color:var(--dms-lemon)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell a:not([class*="button"]):not([class*="btn"]){
+  color:var(--dms-lemon)!important;
+  -webkit-text-fill-color:var(--dms-lemon)!important;
+}
+/* Inputs and native form widgets in every module. */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea,option,[contenteditable="true"],[role="textbox"],[role="combobox"]){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+  color-scheme:dark!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,textarea,[contenteditable="true"])::placeholder{
+  color:var(--dms-muted)!important;
+  -webkit-text-fill-color:var(--dms-muted)!important;
+  opacity:1!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+  border-color:var(--dms-lemon)!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.16)!important;
+}
+/* Detached dialogs, portals, dropdowns and toast layers rendered outside #appShell. */
+body.dark-mode.theme-bnr-lemon-green :is(
+  .modal-overlay,.modal-backdrop,.modal-box,.modal-content,.modal-dialog,
+  .dialog,.dialog-content,.popover,.popover-content,.dropdown-menu,
+  .context-menu,.drawer,.offcanvas,.toast,.toast-card,.alert-dialog,
+  [role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"]
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:0 16px 44px rgba(0,0,0,.45)!important;
+}
+body.dark-mode.theme-bnr-lemon-green :is(.modal-overlay,.modal-backdrop){
+  background:rgba(0,0,0,.80)!important;
+}
+body.dark-mode.theme-bnr-lemon-green :is([role="dialog"],[role="alertdialog"],.modal-box,.modal-content,.modal-dialog,.dialog-content) :is(h1,h2,h3,h4,strong){
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+}
+/* Preserve functional contact affordances while keeping the overall palette restrained. */
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-wa-action,.btn-wa-circle,.whatsapp-btn,.whatsapp-action){
+  background:#123B2A!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;border-color:#236B49!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.btn-call-action,.btn-call-circle,.call-btn,.call-action){
+  background:#142B43!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;border-color:#315C82!important;
+}
+/* Restore Brokers entry: visual theming must never remove a navigation destination. */
+@media(max-width:700px){
+  body.dark-mode.theme-bnr-lemon-green #appShell .mobile-bottom-nav #mNavBroker{
+    display:flex!important;
+  }
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,thead,tbody,tr,th,td){
+  border-color:var(--dms-border)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table,th){
+  background-color:var(--dms-surface)!important;
+  color:var(--dms-lemon)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(table td,tr){
+  background-color:transparent!important;
+  color:var(--dms-text)!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell *:focus-visible{
+  outline-color:var(--dms-lemon)!important;
+}
