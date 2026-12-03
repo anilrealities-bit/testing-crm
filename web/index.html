@@ -13043,6 +13043,69 @@ th{background:#eef2f7}
 <tbody>${bodyRows}</tbody>
 </table>
 </div>
+
+  <style id="bnr-independent-theme-isolation">
+    /* Independent palettes must not inherit the original Midnight Estate navy/gold glass treatment. */
+    body.dark-mode[class*="theme-bnr-"] #appShell,
+    body.dark-mode[class*="theme-bnr-"] #appShell .main-viewport,
+    body.dark-mode[class*="theme-bnr-"] #appShell .dashboard-content-scroll,
+    body.dark-mode[class*="theme-bnr-"] #appShell .view-container,
+    body.dark-mode[class*="theme-bnr-"] #appShell #viewDashboard,
+    body.dark-mode[class*="theme-bnr-"] #appShell #viewInventory,
+    body.dark-mode[class*="theme-bnr-"] #appShell #viewTeam,
+    body.dark-mode[class*="theme-bnr-"] #appShell #viewSettings,
+    body.dark-mode[class*="theme-bnr-"] #appShell #viewBrokerConnect {
+      background:var(--bg-page)!important;color:var(--text-main)!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(
+      .desktop-sidebar,.mobile-sidebar,.mobile-bottom-nav,.top-app-bar,.mobile-nav,
+      .bottom-navigation,.sidebar-footer-profile,.header-profile-capsule
+    ){
+      background:var(--surface-white)!important;color:var(--text-main)!important;
+      border-color:var(--border-subtle)!important;box-shadow:none!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(
+      .card,.panel,.content-card,.stat-card,.panel-card,.panel-card-v2,.panel-card-reference,
+      .metric-card,.kpi-card,.role-intel-card,.list-item-card,.lead-card,.property-card,
+      .team-card,.settings-item-box,.bnr-report-card,.bnr-report-kpi,.bc-card,.bc-modal,
+      .modal-box,.modal-content,.bnr-access-member-card,.team-presence-member-card,
+      .team-workload-card,.broker-card,.inventory-card,.lead-list-card,.employee-card,
+      .settings-card,.bnr-settings-panel,.dashboard-card,.quick-action-card,.chart-card,
+      .table-wrap,.data-table-wrap,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+      .bc-shell,.bc-directory,.inventory-category-card,.inventory-type-card,.team-lux-card
+    ){
+      background:var(--surface-card)!important;color:var(--text-main)!important;
+      border-color:var(--border-subtle)!important;box-shadow:var(--shadow-md)!important;
+      -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(
+      .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,
+      .sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,
+      .bottom-nav-item.active,.act-pill.active,.tab-button.active,.nav-tab.active,
+      .bnr-settings-tab.active,.emp-subtab-btn.active,.bnr-access-tab.active
+    ){
+      background:var(--gold-500)!important;color:var(--bg-page)!important;
+      border-color:var(--gold-400)!important;box-shadow:none!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(
+      .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.btn-back-nav,
+      .bc-call,.bc-more,.icon-button,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.bnr-access-tab
+    ){
+      background:var(--surface-subtle)!important;color:var(--text-main)!important;
+      border-color:var(--border-subtle)!important;box-shadow:none!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea,.text-input,.select-input,.search-box,.search-input-wrap){
+      background:var(--obs-control)!important;color:var(--text-main)!important;
+      border-color:var(--border-subtle)!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(h1,h2,h3,h4,p,label,small,.view-title-main,.section-title,.panel-title-v2,.card-title,.page-title){
+      color:var(--text-main)!important;
+    }
+    body.dark-mode[class*="theme-bnr-"] #appShell :is(.nav-icon,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,.section-icon){
+      color:var(--gold-400)!important;
+    }
+  </style>
+
 </body>
 </html>`;
   reportWindow.document.open();
