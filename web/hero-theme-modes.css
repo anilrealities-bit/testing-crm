@@ -1691,3 +1691,11 @@ body.dark-mode #modalEditProp .modal-box [style*="color: var(--navy-900)"],
 body.dark-mode #modalEditProp .modal-box [style*="color:var(--navy-900)"]{
   color:#E8EEF7!important;
 }
+body.dark-mode #modalEditProp .modal-box input:not([type="checkbox"]):not([type="radio"]),
+body.dark-mode #modalEditProp .modal-box select,
+body.dark-mode #modalEditProp .modal-box textarea{
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  color:#10243F!important;
+  border-color:#C9D2DE!important;
+}
