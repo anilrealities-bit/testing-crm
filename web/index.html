@@ -8909,6 +8909,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
                 </div>
               </div>
               <div class="bnr-theme-options">
+                <div class="bnr-theme-collection-label" aria-hidden="true">BNR SIGNATURE</div>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="bnr-hero" onclick="setBnrThemeMode('bnr-hero')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:linear-gradient(90deg,#071B35 0 72%,#D6AE5C 72%);border:1px solid #B99142"></span><span>BNR Hero</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light" style=""></span><span>Light</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark" style=""></span><span>Dark</span></button>
                 <div class="bnr-theme-collection-label" aria-hidden="true">PASTEL COLLECTION</div>
@@ -11716,18 +11718,21 @@ Owner Direct"></textarea>
 
     function setBnrThemeMode(mode, persist = true) {
       const pastelModes = ['pastel-ivory','pastel-powder-blue','pastel-sage-mint','pastel-lavender','pastel-rose-blush','pastel-sky-teal'];
-      const allowed = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange', ...pastelModes];
+      const allowed = ['bnr-hero', 'light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange', ...pastelModes];
       const selected = allowed.includes(mode) ? mode : 'light';
+      // BNR Hero is the original premium navy-and-gold signature appearance.
+      // It intentionally reuses the untouched original Dark implementation.
+      const visualMode = selected === 'bnr-hero' ? 'dark' : selected;
       const body = document.body;
       body.classList.remove('dark-mode', 'theme-obsidian-emerald', 'theme-obsidian-orange');
       Array.from(body.classList).filter(name => name.startsWith('theme-bnr-')).forEach(name => body.classList.remove(name));
       // Pastel themes are light surfaces; keep dark-mode disabled so the original
       // BNR Hero Light/Dark modes remain unchanged.
-      isDarkMode = selected !== 'light' && !pastelModes.includes(selected);
+      isDarkMode = visualMode !== 'light' && !pastelModes.includes(visualMode);
       body.classList.toggle('dark-mode', isDarkMode);
-      if (selected === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
-      if (selected === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
-      if (selected.startsWith('pastel-') || selected.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(selected)) body.classList.add('theme-bnr-' + selected);
+      if (visualMode === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
+      if (visualMode === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
+      if (visualMode.startsWith('pastel-') || visualMode.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(visualMode)) body.classList.add('theme-bnr-' + visualMode);
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY_THEME, selected); } catch (error) {}
       }
@@ -11741,7 +11746,7 @@ Owner Direct"></textarea>
         themeLabel.innerText = isDarkMode ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
       }
       const settingsButton = document.getElementById('settingsThemeToggleBtn');
-      if (settingsButton) settingsButton.innerText = 'Current: ' + selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase());
+      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
     }
 
     function toggleDarkMode() {
