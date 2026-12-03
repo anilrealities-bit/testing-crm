@@ -8906,10 +8906,18 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
                 </div>
               </div>
               <div class="bnr-theme-options">
-                <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light"></span><span>Light</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark"></span><span>Dark</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="obsidian-emerald" onclick="setBnrThemeMode('obsidian-emerald')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-emerald"></span><span>Obsidian Emerald</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="obsidian-orange" onclick="setBnrThemeMode('obsidian-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Obsidian Orange</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light" style=""></span><span>Light</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark" style=""></span><span>Dark</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="black-orange" onclick="setBnrThemeMode('black-orange')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Black + Orange 0 70%,#1b1f1b 70%)"></span><span>Black + Orange</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="lemon-green" onclick="setBnrThemeMode('lemon-green')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Lemon Green 0 70%,#1b2412 70%)"></span><span>Lemon Green</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="turquoise" onclick="setBnrThemeMode('turquoise')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Turquoise 0 70%,#10262a 70%)"></span><span>Turquoise</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="bloody-red" onclick="setBnrThemeMode('bloody-red')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Bloody Red 0 70%,#241316 70%)"></span><span>Bloody Red</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="electric-blue" onclick="setBnrThemeMode('electric-blue')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Electric Blue 0 70%,#151f34 70%)"></span><span>Electric Blue</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="royal-purple" onclick="setBnrThemeMode('royal-purple')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Royal Purple 0 70%,#21172e 70%)"></span><span>Royal Purple</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="deep-teal" onclick="setBnrThemeMode('deep-teal')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Deep Teal 0 70%,#112522 70%)"></span><span>Deep Teal</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="champagne-gold" onclick="setBnrThemeMode('champagne-gold')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Champagne Gold 0 70%,#272116 70%)"></span><span>Champagne Gold</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="graphite-silver" onclick="setBnrThemeMode('graphite-silver')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Graphite Silver 0 70%,#1d232a 70%)"></span><span>Graphite Silver</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="black-white" onclick="setBnrThemeMode('black-white')" aria-pressed="false"><span class="bnr-theme-swatch " style="background:linear-gradient(90deg,Black + White 0 70%,#1b1b1b 70%)"></span><span>Black + White</span></button>
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
@@ -11606,7 +11614,7 @@ Owner Direct"></textarea>
     // Initialize the selected appearance without touching authentication or CRM data.
     (function initPersistedSettings() {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      const validThemes = ['light', 'dark', 'obsidian-emerald', 'obsidian-orange'];
+      const validThemes = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange'];
       setBnrThemeMode(validThemes.includes(savedTheme) ? savedTheme : 'light', false);
     })();
 
@@ -11684,14 +11692,16 @@ Owner Direct"></textarea>
     }
 
     function setBnrThemeMode(mode, persist = true) {
-      const allowed = ['light', 'dark', 'obsidian-emerald', 'obsidian-orange'];
+      const allowed = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange'];
       const selected = allowed.includes(mode) ? mode : 'light';
       const body = document.body;
       body.classList.remove('dark-mode', 'theme-obsidian-emerald', 'theme-obsidian-orange');
+      Array.from(body.classList).filter(name => name.startsWith('theme-bnr-')).forEach(name => body.classList.remove(name));
       isDarkMode = selected !== 'light';
       body.classList.toggle('dark-mode', isDarkMode);
       if (selected === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
       if (selected === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
+      if (selected.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(selected)) body.classList.add('theme-bnr-' + selected);
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY_THEME, selected); } catch (error) {}
       }
