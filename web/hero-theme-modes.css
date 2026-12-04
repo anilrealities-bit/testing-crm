@@ -655,8 +655,8 @@ body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(in
 
 
 /* ================================================================
-   BNR COPPER GLASS — approved Black + Orange reference implementation.
-   Dark Copper Glass is scoped to the Black + Orange theme.
+   BNR COPPER ORANGE — aligned to Black vs Lemon solid global theme system.
+   Copper Orange uses solid charcoal surfaces with copper accents.
    The matching Light Glass presentation applies to Light Mode.
    Original BNR Hero (plain Dark) and all other dark palettes are excluded.
    No decorative glow, light streaks, or neon shadows.
@@ -714,15 +714,13 @@ body.dark-mode.theme-bnr-black-orange #appShell :is(
   .bnr-theme-picker,.bnr-theme-options,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row,
   .bnr-dash-menu,.bnr-notif-panel,[role="menu"],[role="dialog"]
 ){
-  background:rgba(31,31,31,.78)!important;
-  background-color:rgba(31,31,31,.78)!important;
+  background:#1f1f1f!important;
+  background-color:#1f1f1f!important;
   background-image:none!important;
   color:#f4f1ed!important;
   border:1px solid rgba(255,255,255,.13)!important;
   box-shadow:0 7px 20px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important;
-  -webkit-backdrop-filter:blur(14px) saturate(115%)!important;
-  backdrop-filter:blur(14px) saturate(115%)!important;
-}
+    }
 body.dark-mode.theme-bnr-black-orange #appShell :is(
   .view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,
   .team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,
@@ -755,7 +753,7 @@ body.dark-mode.theme-bnr-black-orange #appShell :is(
   .filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn,
   .btn-back-nav,.icon-button
 ){
-  background:rgba(48,48,48,.72)!important;
+  background:#242424!important;
   background-image:none!important;
   color:#f4f1ed!important;
   border:1px solid rgba(255,255,255,.15)!important;
@@ -765,7 +763,7 @@ body.dark-mode.theme-bnr-black-orange #appShell :is(
   input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,
   .search-input,.search-box,.form-control
 ){
-  background:rgba(15,15,15,.92)!important;
+  background:#111111!important;
   background-image:none!important;
   color:#f4f1ed!important;
   border:1px solid rgba(255,255,255,.16)!important;
@@ -782,7 +780,7 @@ body.dark-mode.theme-bnr-black-orange #appShell :is(table,.data-table,.inventory
   background:transparent!important;color:#f4f1ed!important;border-color:rgba(255,255,255,.12)!important;
 }
 body.dark-mode.theme-bnr-black-orange #appShell .bnr-theme-option{
-  background:rgba(24,24,24,.88)!important;color:#f4f1ed!important;border-color:rgba(255,255,255,.15)!important;
+  background:#181818!important;color:#f4f1ed!important;border-color:rgba(255,255,255,.15)!important;
 }
 body.dark-mode.theme-bnr-black-orange #appShell .bnr-theme-option.active{
   border-color:#C65A00!important;box-shadow:0 0 0 1px rgba(198,90,0,.16)!important;
