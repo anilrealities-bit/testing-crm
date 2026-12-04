@@ -45,10 +45,10 @@ async function createForRecipients(event) {
     body: String(event.body || '').slice(0, 1200),
     category: String(event.category || 'GENERAL').slice(0, 60),
     severity: ['INFO','REMINDER','IMPORTANT','CRITICAL'].includes(event.severity) ? event.severity : 'INFO',
-    status: 'GENERATED',
+    status: event.scheduledAt ? 'SCHEDULED' : 'GENERATED',
     action_required: !!event.actionRequired,
     due_at: event.dueAt || null,
-    next_escalation_at: event.nextEscalationAt || null,
+    next_escalation_at: event.scheduledAt || event.nextEscalationAt || null,
     metadata: event.metadata && typeof event.metadata === 'object' ? event.metadata : {}
   })).filter(row => row.recipient_id);
   if (!rows.length) throw new Error('No valid notification recipients were supplied.');
@@ -79,21 +79,40 @@ async function updateForUser(notificationId, userId, action) {
   const patch = allowed[String(action || '').toUpperCase()];
   if (!patch) throw new Error('Unsupported notification action.');
   patch.updated_at = new Date().toISOString();
-  return await dbRequest(
+  const current = await dbRequest('bnr_notifications', 'GET', '?select=id,event_key,metadata&id=eq.' + encodeURIComponent(id) + '&recipient_id=eq.' + encodeURIComponent(recipient) + '&limit=1');
+  if (!current.length) return [];
+  const updated = await dbRequest(
     'bnr_notifications',
     'PATCH',
     '?id=eq.' + encodeURIComponent(id) + '&recipient_id=eq.' + encodeURIComponent(recipient),
     patch
   );
+  if (String(action).toUpperCase() === 'ACTION_COMPLETED') {
+    const lifecycleId = safeId(current[0].metadata && current[0].metadata.lifecycleId);
+    if (lifecycleId) await dbRequest('bnr_notifications', 'PATCH', '?event_key=like.' + encodeURIComponent(lifecycleId + '.*') + '&status=eq.SCHEDULED', { status: 'CLOSED', next_escalation_at: null, updated_at: new Date().toISOString() });
+  }
+  return updated;
 }
 
 async function getDueEscalations(now = new Date()) {
   return await dbRequest(
     'bnr_notifications',
     'GET',
-    '?select=*&action_required=eq.true&action_confirmed_at=is.null&status=neq.CLOSED&next_escalation_at=lte.' +
+    '?select=*&next_escalation_at=lte.' +
       encodeURIComponent(now.toISOString()) + '&order=next_escalation_at.asc&limit=100'
   );
 }
 
-module.exports = { createForRecipients, listForUser, updateForUser, getDueEscalations };
+async function activateDue(now = new Date()) {
+  const due = await getDueEscalations(now);
+  const activated = [];
+  for (const row of due) {
+    const result = await dbRequest('bnr_notifications', 'PATCH',
+      '?id=eq.' + encodeURIComponent(row.id) + '&status=eq.SCHEDULED&next_escalation_at=lte.' + encodeURIComponent(now.toISOString()),
+      { status: 'GENERATED', next_escalation_at: null, updated_at: now.toISOString() });
+    if (result.length) activated.push(result[0]);
+  }
+  return activated;
+}
+
+module.exports = { createForRecipients, listForUser, updateForUser, getDueEscalations, activateDue };
