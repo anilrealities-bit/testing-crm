@@ -8912,7 +8912,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
                 <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-lavender" onclick="setBnrThemeMode('pastel-lavender')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#E9DFFF;border:1px solid #CCB9EC"></span><span>Lavender Luxe</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-rose-blush" onclick="setBnrThemeMode('pastel-rose-blush')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#F8DDE5;border:1px solid #E8BFCB"></span><span>Rose Blush</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-sky-teal" onclick="setBnrThemeMode('pastel-sky-teal')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#D7F0F0;border:1px solid #A9D9DC"></span><span>Sky Teal</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="black-orange" onclick="setBnrThemeMode('black-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Copper Orange Glass</span></button>
+                <button type="button" class="bnr-theme-option" data-bnr-theme="black-orange" onclick="setBnrThemeMode('black-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Copper Orange</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="lemon-green" onclick="setBnrThemeMode('lemon-green')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-lemon"></span><span>Black vs Lemon</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="turquoise" onclick="setBnrThemeMode('turquoise')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-turquoise"></span><span>Turquoise</span></button>
                 <button type="button" class="bnr-theme-option" data-bnr-theme="bloody-red" onclick="setBnrThemeMode('bloody-red')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-red"></span><span>Bloody Red</span></button>
@@ -11738,7 +11738,7 @@ Owner Direct"></textarea>
         themeLabel.innerText = isDarkMode ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
       }
       const settingsButton = document.getElementById('settingsThemeToggleBtn');
-      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected === 'lemon-green' ? 'Black vs Lemon' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
+      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected === 'lemon-green' ? 'Black vs Lemon' : selected === 'black-orange' ? 'Copper Orange' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
     }
 
     function toggleDarkMode() {
