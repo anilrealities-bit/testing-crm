@@ -2610,7 +2610,7 @@ verifyButton.addEventListener('click',async()=>{
     if (pathname === '/api/leads/assignments' && (req.method === 'GET' || req.method === 'POST')) {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
-      const role = String(session.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+      const role = String(session.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
       const actorId = String(session.agentId || session.user?.id || '').trim();
       const actorName = String(session.agentName || session.user?.name || 'Team member').trim();
       const isAdmin = role === 'ADMIN' || role === 'ROOT_ADMIN';
@@ -2679,7 +2679,7 @@ verifyButton.addEventListener('click',async()=>{
               if (!targetId) throw new Error('Choose a Manager or Associate.');
               const target = await authStore.getAccountDurable(targetId);
               if (!target) throw new Error('Selected employee account was not found.');
-              const targetRole = String(target.role || '').trim().toUpperCase();
+              const targetRole = String(target.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
               const targetIsManager = targetRole === 'MANAGER';
               const targetIsAssociate = ['SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(targetRole);
               if (isAdmin && !targetIsManager && !targetIsAssociate) throw new Error('Admin can assign leads only to Managers or Associates.');
