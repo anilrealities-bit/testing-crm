@@ -14051,7 +14051,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const leadStatusEl = document.querySelector('#modalLeadDetails #dossierStatusBadge') || document.getElementById('dossierStatusBadge');
       if (leadStatusEl) leadStatusEl.innerHTML = `<span class="badge-status badge-${lead.status.toLowerCase().replace('_', '-')}">${lead.status}</span>`;
       document.getElementById('dossierPhone').innerText = maskContact(lead.phone);
-      document.getElementById('dossierAgent').innerText = lead.agentName || 'Unassigned';
+      document.getElementById('dossierAgent').innerText = (typeof leadAssignmentDisplayName === 'function') ? leadAssignmentDisplayName(lead) : (lead.agentName || 'Unassigned');
       document.getElementById('dossierBudget').innerText = lead.budget;
       document.getElementById('dossierLocation').innerText = lead.location;
       document.getElementById('dossierReq').innerText = lead.req;
@@ -14944,7 +14944,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
               <td>${escapeHtml(l.req)}</td>
               <td><strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong></td>
               <td>${escapeHtml(l.location)}</td>
-              <td>${escapeHtml((leadAssignmentFor(l.id)?.assignee_name) || l.agentName || 'Unassigned')}${leadAssignmentControl(l)}</td>
+              <td>${escapeHtml(leadAssignmentDisplayName(l))}${leadAssignmentControl(l)}</td>
               <td><span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}">${l.status}</span></td>
               <td><code>${maskContact(l.phone)}</code></td>
               <td>
