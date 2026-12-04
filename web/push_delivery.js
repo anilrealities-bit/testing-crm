@@ -66,12 +66,12 @@ function encryptPayload(subscription, payload) {
   // RFC 8291: authenticate the ECDH secret first, then derive the content
   // encryption input key using the client and server public keys.
   const authPrk = hkdfExtract(authSecret, sharedSecret);
-  const authInfo = Buffer.concat([Buffer.from('WebPush: info\\0'), clientPublic, serverPublic]);
+  const authInfo = Buffer.concat([Buffer.from('WebPush: info\0'), clientPublic, serverPublic]);
   const ikm = hkdfExpand(authPrk, authInfo, 32);
   const salt = crypto.randomBytes(16);
   const saltPrk = hkdfExtract(salt, ikm);
-  const cek = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: aes128gcm\\0'), 16);
-  const nonce = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: nonce\\0'), 12);
+  const cek = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: nonce\0'), 12);
   const plaintext = Buffer.concat([Buffer.from(JSON.stringify(payload)), Buffer.from([2])]);
   const cipher = crypto.createCipheriv('aes-128-gcm', cek, nonce);
   const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final(), cipher.getAuthTag()]);
