@@ -2658,9 +2658,18 @@ verifyButton.addEventListener('click',async()=>{
             role: String(x.role || ''),
             status: String(x.status || 'ACTIVE')
           })).filter(x => x.id && x.name);
-          const history = isAdmin ? await dbRequest('lead_assignment_history', 'GET', '?select=*&order=created_at.desc&limit=100') : [];
+          let history = [];
+          let historyAvailable = true;
+          if (isAdmin) {
+            try {
+              history = await dbRequest('lead_assignment_history', 'GET', '?select=*&order=created_at.desc&limit=100');
+            } catch (historyError) {
+              historyAvailable = false;
+              console.warn('Lead assignments loaded, but assignment history is unavailable:', historyError.message);
+            }
+          }
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, assignments: visible, assignmentLeadIds, employees, history }));
+          res.end(JSON.stringify({ ok: true, assignments: visible, assignmentLeadIds, employees, history, historyAvailable }));
           return;
         }
         let body = '';
@@ -2718,9 +2727,15 @@ verifyButton.addEventListener('click',async()=>{
               // Keep an explicit unassigned row for auditable Admin unassignments.
               await dbRequest('lead_assignments', 'POST', '', next);
             }
-            await dbRequest('lead_assignment_history', 'POST', '', history);
+            let historySaved = true;
+            try {
+              await dbRequest('lead_assignment_history', 'POST', '', history);
+            } catch (historyError) {
+              historySaved = false;
+              console.warn('Lead assignment saved, but history could not be recorded:', historyError.message);
+            }
             res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, assignment: next }));
+            res.end(JSON.stringify({ ok: true, assignment: next, historySaved }));
           } catch (error) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, error: error.message || 'Unable to update lead assignment.' }));

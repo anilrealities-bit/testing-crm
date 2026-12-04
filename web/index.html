@@ -6044,21 +6044,23 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 #viewLeads .panel-card-v2{min-width:0;overflow:hidden}
 #viewLeads #leadStageFilterGroup{display:flex!important;flex-wrap:wrap;gap:6px!important;max-width:100%!important}
 #viewLeads #leadStageFilterGroup .act-pill{flex:1 1 calc(25% - 6px);min-width:68px;white-space:nowrap}
-#viewLeads .bnr-mobile-lead-main{display:flex;align-items:flex-start;gap:11px;width:100%;min-width:0}
-#viewLeads .bnr-mobile-lead-content{flex:1 1 auto;min-width:0}
-#viewLeads .mobile-lead-card{display:flex;flex-direction:column;gap:11px;width:100%;box-sizing:border-box;padding:13px!important;margin:0 0 9px!important;border-radius:14px}
-#viewLeads .mobile-lead-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;margin:0 0 5px!important}
-#viewLeads .mobile-lead-client-name{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25;font-size:14px!important}
-#viewLeads .mobile-lead-card-header .badge-status{flex:0 0 auto;max-width:42%;white-space:normal;text-align:center}
-#viewLeads .mobile-lead-req{font-size:11px!important;line-height:1.4;overflow-wrap:anywhere;color:var(--text-muted)!important}
-#viewLeads .bnr-mobile-lead-budget{margin-top:4px;color:var(--gold-600);font-weight:800;font-size:13px}
+#viewLeads .bnr-mobile-lead-main{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:12px;width:100%;min-width:0;max-width:100%}
+#viewLeads .bnr-mobile-lead-content{flex:1 1 0px!important;width:0!important;min-width:0!important;max-width:100%;box-sizing:border-box}
+#viewLeads .mobile-lead-card{display:flex;flex-direction:column;gap:11px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:14px!important;margin:0 0 9px!important;border-radius:14px}
+#viewLeads .mobile-lead-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;width:100%;min-width:0;margin:0 0 5px!important}
+#viewLeads .mobile-lead-client-name{display:block;flex:1 1 0%;width:0;max-width:100%;min-width:0!important;overflow-wrap:break-word;word-break:normal;hyphens:none;line-height:1.25;font-size:14px!important}
+#viewLeads .mobile-lead-card-header .badge-status{flex:0 0 auto;max-width:40%;white-space:normal;text-align:center;overflow-wrap:anywhere}
+#viewLeads .mobile-lead-req{display:block;width:100%;min-width:0;font-size:11px!important;line-height:1.45;white-space:normal;overflow-wrap:break-word;word-break:normal;color:var(--text-muted)!important}
+#viewLeads .bnr-mobile-lead-budget{margin-top:5px;color:var(--gold-600);font-weight:800;font-size:14px}
 #viewLeads .bnr-mobile-lead-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:10px;color:var(--text-muted)}
 #viewLeads .bnr-mobile-lead-footer .btn-item-dots{flex:0 0 auto;min-height:28px;padding:4px 9px;border-radius:8px}
 #viewLeads .bnr-lead-assignment{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;padding-top:9px;border-top:1px solid var(--border-subtle)}
 #viewLeads .bnr-lead-assignment-label{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--text-muted);overflow-wrap:anywhere}
-#viewLeads .bnr-lead-assignment-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;width:100%;min-width:0}
-#viewLeads .bnr-lead-assignment-actions select{width:100%;min-width:0;max-width:none!important;min-height:36px!important;padding:6px 8px;font-size:11px!important;border:1px solid var(--border-subtle);border-radius:8px;background:var(--surface-white);color:var(--text-main)}
-#viewLeads .bnr-lead-assignment-actions button{min-height:34px;padding:6px 10px!important;font-size:10px!important;white-space:nowrap}
+#viewLeads .bnr-lead-assignment-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;width:100%;min-width:0}
+#viewLeads .bnr-lead-assignment-actions select{flex:1 1 100%;width:100%;min-width:0;max-width:none!important;min-height:40px!important;padding:8px 10px;font-size:12px!important;border:1px solid var(--border-subtle);border-radius:9px;background:var(--surface-white);color:var(--text-main)}
+#viewLeads .bnr-lead-assignment-actions button{flex:1 1 calc(50% - 8px);min-width:0;min-height:38px;padding:7px 10px!important;font-size:11px!important;white-space:nowrap}
+#viewLeads .bnr-lead-assignment-actions button:only-of-type{flex-basis:100%}
+#viewLeads .bnr-mobile-lead-footer span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 #viewLeads .bnr-lead-unassign-btn{border-color:rgba(220,70,70,.45)!important;color:#d65b5b!important}
 #viewLeads .bnr-leads-assignment-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:8px 0;border:1px solid rgba(214,151,55,.45);border-radius:10px;background:var(--surface-subtle);color:var(--text-main);font-size:11px}
 #viewLeads .bnr-leads-assignment-notice[hidden]{display:none}
@@ -14892,6 +14894,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     // Server-backed lead assignment controls — preserve legacy ownership until an explicit assignment exists.
     let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [];
+    let leadAssignmentHistoryAvailable = true;
     let leadAssignmentKnownLeadIds = new Set();
     let leadAssignmentLoadAt = 0, leadAssignmentBusy = false, leadAssignmentLoadAttempted = false, leadAssignmentLoadSucceeded = false, leadAssignmentLoadError = '';
     let leadAssignmentRequestVersion = 0;
@@ -14901,6 +14904,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       leadAssignmentRows = [];
       leadAssignmentEmployees = [];
       leadAssignmentHistory = [];
+      leadAssignmentHistoryAvailable = true;
       leadAssignmentKnownLeadIds = new Set();
       leadAssignmentLoadAt = 0;
       leadAssignmentBusy = false;
@@ -14946,6 +14950,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         leadAssignmentRows=Array.isArray(data.assignments)?data.assignments:[];
         leadAssignmentEmployees=Array.isArray(data.employees)?data.employees:[];
         leadAssignmentHistory=Array.isArray(data.history)?data.history:[];
+        leadAssignmentHistoryAvailable=data.historyAvailable!==false;
         const knownIds=Array.isArray(data.assignmentLeadIds)?data.assignmentLeadIds:leadAssignmentRows.map(r=>r.lead_id);
         leadAssignmentKnownLeadIds=new Set(knownIds.map(id=>String(id)));
         leadAssignmentLoadAt=Date.now();
@@ -15022,11 +15027,17 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
         leadAssignmentLoadAt=0;
         const refreshed=await loadLeadAssignments(true);
-        if(refreshed)showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');
-        else showToast('Assignment saved, but the list could not refresh. Tap Retry.','error');
+        if(!refreshed)showToast('Assignment saved, but the list could not refresh. Tap Retry.','error');
+        else if(data.historySaved===false)showToast('Lead updated, but assignment history could not be recorded.','info');
+        else showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');
       }catch(error){showToast(error.message||'Unable to update assignment.','error');}
     }
-    function openLeadAssignmentHistory(){if(!isLeadAssignmentAdmin())return;const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));alert(lines.length?lines.join('\\n'):'No assignment history yet.');}
+    function openLeadAssignmentHistory(){
+      if(!isLeadAssignmentAdmin())return;
+      if(!leadAssignmentHistoryAvailable){alert('Assignment history is temporarily unavailable. Lead assignments are still working.');return;}
+      const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));
+      alert(lines.length?lines.join('\\n'):'No assignment history yet.');
+    }
 
     function renderFullLeadsView() {
       const filtered = getVisibleLeads();
