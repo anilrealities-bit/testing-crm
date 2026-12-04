@@ -12100,6 +12100,7 @@ Owner Direct"></textarea>
         // Map role to CRM roleKey
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
         launchStagingSession(roleKey, user, true);
+        setTimeout(() => loadLeadAssignments(true), 0);
         // Centered luxury welcome replaces the transient success toast.
       })
       .catch(err => {
@@ -13835,9 +13836,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // Open Activity Scheduler Modal
     function openScheduleActivityModal(presetType = 'CALL') {
       const select = document.getElementById('newActivityLeadSelect');
-      const displayedLeads = typeof getBnrDashboardScope === 'function'
-        ? getBnrDashboardScope().leads
-        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
+      const displayedLeads = leadAssignmentLoadAt > 0
+        ? getAssignmentVisibleLeads()
+        : (typeof getBnrDashboardScope === 'function' ? getBnrDashboardScope().leads : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS));
       
       select.innerHTML = displayedLeads.map(l => `
         <option value="${l.id}">${l.clientName} (${l.req} • ${l.status})</option>
@@ -14803,10 +14804,25 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       showToast(`Permanently deleted ${count} lead${count > 1 ? 's' : ''} from CRM.`, 'success');
     }
 
+    // Server-backed lead assignment controls; no separate Pool screen.
+    let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [], leadAssignmentLoadAt = 0, leadAssignmentBusy = false;
+    function isLeadAssignmentAdmin(){return ['admin','root_admin'].includes(String(currentRole||'').toLowerCase());}
+    function isLeadAssignmentManager(){return String(currentRole||'').toLowerCase()==='manager';}
+    function isLeadAssignmentAssociate(){return ['agent','associate','staff'].includes(String(currentRole||'').toLowerCase());}
+    function leadAssignmentFor(id){return leadAssignmentRows.find(r=>String(r.lead_id)===String(id))||null;}
+    function leadAssignmentCanManage(lead){if(isLeadAssignmentAdmin())return true;if(!isLeadAssignmentManager())return false;const r=leadAssignmentFor(lead.id);return !!r&&(String(r.manager_id)===String(currentAgentId)||String(r.assignee_id)===String(currentAgentId));}
+    async function loadLeadAssignments(force=false){if(leadAssignmentBusy||(!force&&Date.now()-leadAssignmentLoadAt<12000))return;leadAssignmentBusy=true;try{const response=await apiFetch('/api/leads/assignments',{method:'GET',cache:'no-store'});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Could not load assignments');leadAssignmentRows=Array.isArray(data.assignments)?data.assignments:[];leadAssignmentEmployees=Array.isArray(data.employees)?data.employees:[];leadAssignmentHistory=Array.isArray(data.history)?data.history:[];leadAssignmentLoadAt=Date.now();renderFullLeadsView();}catch(e){console.warn('Lead assignment sync:',e);}finally{leadAssignmentBusy=false;}}
+    function getAssignmentVisibleLeads(){if(isLeadAssignmentAdmin())return STAGING_LEADS;if(isLeadAssignmentManager())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&(String(r.manager_id)===String(currentAgentId)||String(r.assignee_id)===String(currentAgentId));});if(isLeadAssignmentAssociate())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&String(r.assignee_id)===String(currentAgentId);});return [];}
+    function leadAssignmentControl(lead){if(!leadAssignmentCanManage(lead))return '';const row=leadAssignmentFor(lead.id);const choices=leadAssignmentEmployees.filter(m=>{const role=String(m.role||'').toUpperCase();return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);});const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(row&&String(row.assignee_id)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' (Inactive)':'')+'</option>').join('');return '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px" onclick="event.stopPropagation()"><select id="leadAssignTarget_'+escapeHtml(lead.id)+'" style="max-width:145px;min-height:29px;font-size:10px"><option value="">Assign to…</option>'+opts+'</select><button type="button" class="btn-header-action" style="padding:5px 7px;font-size:10px" onclick="saveLeadAssignment(\''+escapeHtml(lead.id)+'\')">Assign</button>'+(row&&row.assignee_id?'<button type="button" class="btn-header-action" style="padding:5px 7px;font-size:10px" onclick="unassignLead(\''+escapeHtml(lead.id)+'\')">Unassign</button>':'')+'</div>';}
+    async function saveLeadAssignment(id){const el=document.getElementById('leadAssignTarget_'+id);if(!el||!el.value){showToast('Choose a team member first.','error');return;}await submitLeadAssignment(id,'ASSIGN',el.value);}
+    async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
+    async function submitLeadAssignment(leadId,action,targetId){try{const res=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId})});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'Assignment failed');leadAssignmentLoadAt=0;await loadLeadAssignments(true);showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');}catch(e){showToast(e.message||'Unable to update assignment.','error');}}
+    function openLeadAssignmentHistory(){if(!isLeadAssignmentAdmin())return;const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));alert(lines.length?lines.join('\n'):'No assignment history yet.');}
     function renderFullLeadsView() {
       const filtered = getVisibleLeads();
       const showCheckboxes = (canUserBulkDelete() && leadSelectionMode);
 
+      if (isLeadAssignmentAdmin() && !document.getElementById('bnrLeadAssignmentHistoryButton')) { const b=document.createElement('button'); b.id='bnrLeadAssignmentHistoryButton'; b.type='button'; b.className='btn-header-action'; b.style.cssText='margin-left:8px;padding:6px 10px;font-size:10px'; b.textContent='Assignment History'; b.onclick=openLeadAssignmentHistory; const host=document.getElementById('leadsPipelineCount'); if(host&&host.parentElement)host.parentElement.appendChild(b); }
       const countEl = document.getElementById('leadsPipelineCount');
       if (countEl) countEl.innerText = filtered.length;
 
@@ -14844,7 +14860,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
               <td>${escapeHtml(l.req)}</td>
               <td><strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong></td>
               <td>${escapeHtml(l.location)}</td>
-              <td>${escapeHtml(l.agentName || 'Unassigned')}</td>
+              <td>${escapeHtml((leadAssignmentFor(l.id)?.assignee_name) || l.agentName || 'Unassigned')}${leadAssignmentControl(l)}</td>
               <td><span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}">${l.status}</span></td>
               <td><code>${maskContact(l.phone)}</code></td>
               <td>
@@ -14898,6 +14914,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                     ${escapeHtml(l.location)} • ${escapeHtml(l.req)} • <strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong>
                   </div>
                 </div>
+                ${leadAssignmentControl(l)}
                 <button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">⋮</button>
               </div>
             </div>
