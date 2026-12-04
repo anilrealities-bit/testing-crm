@@ -75,7 +75,6 @@ async function send(subscription, payload) {
       Authorization: 'vapid t=' + auth.token + ', k=' + b64url(auth.publicKey),
       'Content-Encoding': 'aes128gcm',
       'Content-Type': 'application/octet-stream',
-      'Content-Length': String(body.length),
       TTL: '86400',
       Urgency: payload.severity === 'CRITICAL' ? 'high' : 'normal'
     },
