@@ -13,7 +13,7 @@ create table if not exists public.bnr_notifications (
   severity text not null default 'INFO'
     check (severity in ('INFO','REMINDER','IMPORTANT','CRITICAL')),
   status text not null default 'GENERATED'
-    check (status in ('GENERATED','DELIVERED','READ','ACKNOWLEDGED','ACTION_COMPLETED','ESCALATED','CLOSED')),
+    check (status in ('SCHEDULED','GENERATED','DELIVERED','READ','ACKNOWLEDGED','ACTION_COMPLETED','ESCALATED','CLOSED')),
   action_required boolean not null default false,
   action_confirmed_at timestamptz,
   due_at timestamptz,
