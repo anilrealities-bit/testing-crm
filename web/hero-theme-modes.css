@@ -432,26 +432,26 @@ body.dark-mode.theme-bnr-champagne-gold{--bg-page:#100e0a;--surface-white:#1b171
 body.dark-mode.theme-bnr-graphite-silver{--bg-page:#090b0e;--surface-white:#12161b;--surface-card:#1d232a;--surface-subtle:#1d232a;--border-subtle:#1d232a88;--border-card:#1d232acc;--text-main:#e0e6ec;--text-muted:#f4f6f8;--text-light:#f4f6f8;--gold-600:#aeb8c4;--gold-500:#aeb8c4;--gold-400:#e0e6ec;--gold-100:#aeb8c422;--gold-50:#090b0e;--obs-bg:#090b0e;--obs-bg-raised:#12161b;--obs-panel:#1d232a;--obs-panel-hi:#1d232a;--obs-control:#12161b;--obs-line:#aeb8c466;--obs-text:#e0e6ec;--obs-muted:#f4f6f8;--obs-accent:#aeb8c4;--obs-accent-hi:#e0e6ec;--obs-metal:#e0e6ec;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
 body.dark-mode.theme-bnr-black-white{--bg-page:#050505;--surface-white:#101010;--surface-card:#1b1b1b;--surface-subtle:#1b1b1b;--border-subtle:#1b1b1b88;--border-card:#1b1b1bcc;--text-main:#ffffff;--text-muted:#ffffff;--text-light:#ffffff;--gold-600:#f4f4f4;--gold-500:#f4f4f4;--gold-400:#ffffff;--gold-100:#f4f4f422;--gold-50:#050505;--obs-bg:#050505;--obs-bg-raised:#101010;--obs-panel:#1b1b1b;--obs-panel-hi:#1b1b1b;--obs-control:#101010;--obs-line:#f4f4f466;--obs-text:#ffffff;--obs-muted:#ffffff;--obs-accent:#f4f4f4;--obs-accent-hi:#ffffff;--obs-metal:#ffffff;--obs-shadow:0 18px 44px rgba(0,0,0,.46)}
 
-body.dark-mode[class*="theme-bnr-"] #appShell,
-body.dark-mode[class*="theme-bnr-"] #appShell .main-viewport,
-body.dark-mode[class*="theme-bnr-"] #appShell .dashboard-content-scroll,
-body.dark-mode[class*="theme-bnr-"] #appShell .view-container{background-color:var(--obs-bg)!important;color:var(--obs-text)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell .main-viewport{background-image:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--obs-accent) 15%,transparent),transparent 36%),linear-gradient(180deg,var(--obs-bg-raised),var(--obs-bg) 65%)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){background:linear-gradient(155deg,var(--obs-bg),var(--obs-bg-raised) 58%,var(--obs-bg))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;box-shadow:0 12px 32px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.04)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,.property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,.lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal){background:linear-gradient(148deg,var(--obs-panel-hi),var(--obs-panel) 55%,var(--obs-bg-raised))!important;color:var(--obs-text)!important;border:1px solid var(--obs-line)!important;box-shadow:var(--obs-shadow),inset 0 1px 0 rgba(255,255,255,.045)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value){color:var(--obs-text)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle){color:var(--obs-muted)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){background:linear-gradient(180deg,var(--obs-bg),var(--obs-bg-raised))!important;color:var(--obs-text)!important;border:1px solid var(--obs-line)!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.34)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea):focus{border-color:var(--obs-accent-hi)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--obs-accent) 22%,transparent)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.act-pill.active,.tab-button.active,.nav-tab.active){background:linear-gradient(135deg,var(--obs-accent-hi),var(--obs-accent))!important;color:#090b09!important;border-color:var(--obs-accent-hi)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--obs-accent) 25%,transparent)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn){background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.nav-icon,.header-brand-title span,.sidebar-brand-name span,.sidebar-brand-sub,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon){color:var(--obs-accent-hi)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell #viewDashboard .bnr-dash-hero{background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--obs-accent) 32%,transparent),transparent 42%),linear-gradient(128deg,var(--obs-panel-hi),var(--obs-bg-raised) 62%,var(--obs-bg))!important;border:1px solid var(--obs-line)!important;box-shadow:0 22px 52px rgba(0,0,0,.52)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(#viewSettings,#viewBrokerConnect) [style*="background"]{background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(table,.data-table,.inventory-table) :is(th,thead){background:var(--obs-bg-raised)!important;color:var(--obs-accent-hi)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell :is(table,.data-table,.inventory-table) :is(td,tr){background-color:transparent!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell #viewInventory,body.dark-mode[class*="theme-bnr-"] #appShell #viewTeam,body.dark-mode[class*="theme-bnr-"] #appShell #viewSettings,body.dark-mode[class*="theme-bnr-"] #appShell #viewBrokerConnect{background:transparent!important;color:var(--obs-text)!important}
-body.dark-mode[class*="theme-bnr-"] #appShell .bnr-theme-option{background:var(--surface-white)!important;color:var(--text-main)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .main-viewport,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .dashboard-content-scroll,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .view-container{background-color:var(--obs-bg)!important;color:var(--obs-text)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .main-viewport{background-image:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--obs-accent) 15%,transparent),transparent 36%),linear-gradient(180deg,var(--obs-bg-raised),var(--obs-bg) 65%)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){background:linear-gradient(155deg,var(--obs-bg),var(--obs-bg-raised) 58%,var(--obs-bg))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;box-shadow:0 12px 32px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.04)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.total-hours-highlight-box,.property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,.lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal){background:linear-gradient(148deg,var(--obs-panel-hi),var(--obs-panel) 55%,var(--obs-bg-raised))!important;color:var(--obs-text)!important;border:1px solid var(--obs-line)!important;box-shadow:var(--obs-shadow),inset 0 1px 0 rgba(255,255,255,.045)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value){color:var(--obs-text)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle){color:var(--obs-muted)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){background:linear-gradient(180deg,var(--obs-bg),var(--obs-bg-raised))!important;color:var(--obs-text)!important;border:1px solid var(--obs-line)!important;box-shadow:inset 0 2px 7px rgba(0,0,0,.34)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(input,select,textarea):focus{border-color:var(--obs-accent-hi)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--obs-accent) 22%,transparent)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.act-pill.active,.tab-button.active,.nav-tab.active){background:linear-gradient(135deg,var(--obs-accent-hi),var(--obs-accent))!important;color:#090b09!important;border-color:var(--obs-accent-hi)!important;box-shadow:0 8px 24px color-mix(in srgb,var(--obs-accent) 25%,transparent)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn){background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.nav-icon,.header-brand-title span,.sidebar-brand-name span,.sidebar-brand-sub,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon){color:var(--obs-accent-hi)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell #viewDashboard .bnr-dash-hero{background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--obs-accent) 32%,transparent),transparent 42%),linear-gradient(128deg,var(--obs-panel-hi),var(--obs-bg-raised) 62%,var(--obs-bg))!important;border:1px solid var(--obs-line)!important;box-shadow:0 22px 52px rgba(0,0,0,.52)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(#viewSettings,#viewBrokerConnect) [style*="background"]{background:linear-gradient(145deg,var(--obs-panel-hi),var(--obs-panel))!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(table,.data-table,.inventory-table) :is(th,thead){background:var(--obs-bg-raised)!important;color:var(--obs-accent-hi)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(table,.data-table,.inventory-table) :is(td,tr){background-color:transparent!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell #viewInventory,body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell #viewTeam,body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell #viewSettings,body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell #viewBrokerConnect{background:transparent!important;color:var(--obs-text)!important}
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .bnr-theme-option{background:var(--surface-white)!important;color:var(--text-main)!important}
 body.dark-mode.theme-bnr-black-white #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.sidebar-nav-item.active,.mobile-nav-btn.active,.act-pill.active,.tab-button.active,.nav-tab.active){color:#050505!important}
 .bnr-theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 .bnr-theme-option .bnr-theme-swatch{height:25px}
@@ -462,7 +462,7 @@ body.dark-mode.theme-bnr-black-white #appShell :is(.btn-primary,.btn-gold,.btn-s
    Accent colours stay on controls, active states, borders and icons. */
 body.dark-mode.theme-obsidian-orange #appShell,
 body.dark-mode.theme-obsidian-emerald #appShell,
-body.dark-mode[class*="theme-bnr-"] #appShell {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell {
   --bg-page:#000000 !important;
   --obs-bg:#000000 !important;
   --obs-bg-raised:#000000 !important;
@@ -500,7 +500,7 @@ body.dark-mode.theme-obsidian-emerald #appShell :is(
   .quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal,
   #viewDashboard,#viewLeads,#viewInventory,#viewTeam,#viewSettings,#viewBrokerConnect
 ),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(
   .main-viewport,.dashboard-content-scroll,.view-container,
   .desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,
   .bottom-navigation,.sidebar-footer-profile,
@@ -522,13 +522,13 @@ body.dark-mode[class*="theme-bnr-"] #appShell :is(
 }
 body.dark-mode.theme-obsidian-orange #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
 body.dark-mode.theme-obsidian-emerald #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control) {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control) {
   background:#000000 !important;
   background-image:none !important;
 }
 body.dark-mode.theme-obsidian-orange #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row),
 body.dark-mode.theme-obsidian-emerald #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row) {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.bnr-settings-tabs,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row) {
   background:#000000 !important;
   background-image:none !important;
 }
@@ -549,10 +549,10 @@ body.dark-mode.theme-obsidian-emerald #appShell,
 body.dark-mode.theme-obsidian-emerald #appShell .main-viewport,
 body.dark-mode.theme-obsidian-emerald #appShell .dashboard-content-scroll,
 body.dark-mode.theme-obsidian-emerald #appShell .view-container,
-body.dark-mode[class*="theme-bnr-"] #appShell,
-body.dark-mode[class*="theme-bnr-"] #appShell .main-viewport,
-body.dark-mode[class*="theme-bnr-"] #appShell .dashboard-content-scroll,
-body.dark-mode[class*="theme-bnr-"] #appShell .view-container {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .main-viewport,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .dashboard-content-scroll,
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell .view-container {
   --bg-page:#000 !important;
   --surface-white:#000 !important;
   --surface-card:#000 !important;
@@ -613,7 +613,7 @@ body.dark-mode.theme-obsidian-emerald #appShell :is(
   .panel-header-v2,.activity-filter-grid,.lead-table-container,.bulk-action-bar,
   .bnr-theme-picker,.bnr-theme-options,.filter-tabs,.tab-bar,.tabs,.nav-tabs,.subtab-row
 ),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(
   .top-app-bar,.mobile-top-bar,.desktop-sidebar,.mobile-sidebar,.mobile-bottom-nav,
   .mobile-nav,.bottom-navigation,.sidebar-footer-profile,.panel-card-v2,
   .panel-card-reference,.panel-card,.panel,.card,.content-card,.metric-card,.kpi-card,
@@ -639,7 +639,7 @@ body.dark-mode[class*="theme-bnr-"] #appShell :is(
 body:not(.dark-mode) #appShell :is(.mobile-nav-btn:not(.active),.act-pill:not(.active),.bnr-theme-option),
 body.dark-mode.theme-obsidian-orange #appShell :is(.mobile-nav-btn:not(.active),.act-pill:not(.active),.bnr-theme-option),
 body.dark-mode.theme-obsidian-emerald #appShell :is(.mobile-nav-btn:not(.active),.act-pill:not(.active),.bnr-theme-option),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(.mobile-nav-btn:not(.active),.act-pill:not(.active),.bnr-theme-option) {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(.mobile-nav-btn:not(.active),.act-pill:not(.active),.bnr-theme-option) {
   background:#000 !important;
   background-color:#000 !important;
   background-image:none !important;
@@ -647,7 +647,7 @@ body.dark-mode[class*="theme-bnr-"] #appShell :is(.mobile-nav-btn:not(.active),.
 body:not(.dark-mode) #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
 body.dark-mode.theme-obsidian-orange #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
 body.dark-mode.theme-obsidian-emerald #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control),
-body.dark-mode[class*="theme-bnr-"] #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control) {
+body.dark-mode[class*="theme-bnr-"]:not(.theme-bnr-lemon-green) #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control) {
   background:#000 !important;
   background-color:#000 !important;
   background-image:none !important;
@@ -3688,4 +3688,70 @@ body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presenc
 body.dark-mode.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small),
 body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small){
   color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+
+
+
+/* ================================================================
+   BNR DARK MINIMAL SYSTEM — FINAL AUTHORITY
+   Black vs Lemon only. Legacy umbrella theme rules explicitly exclude
+   this mode; this block owns its palette across all CRM surfaces.
+   ================================================================ */
+body.dark-mode.theme-bnr-lemon-green{
+  color-scheme:dark!important;
+  --bg-page:#080A08!important;--surface-white:#151A12!important;
+  --surface-card:#151A12!important;--surface-subtle:#151A12!important;
+  --border-subtle:#303923!important;--border-card:#303923!important;
+  --text-main:#F4F5EF!important;--text-muted:#A5AD9A!important;--text-light:#A5AD9A!important;
+  --gold-600:#D7F52B!important;--gold-500:#D7F52B!important;--gold-400:#D7F52B!important;
+  --obs-bg:#080A08!important;--obs-bg-raised:#080A08!important;
+  --obs-panel:#151A12!important;--obs-panel-hi:#1B2116!important;
+  --obs-control:#151A12!important;--obs-line:#303923!important;
+  --obs-text:#F4F5EF!important;--obs-muted:#A5AD9A!important;
+  --obs-accent:#D7F52B!important;--obs-accent-hi:#D7F52B!important;
+  background:#080A08!important;color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell,
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.main-viewport,.view-container,.dashboard-content-scroll,.content-area,.page-content,.page-shell,.module-content,.module-shell,.view-content,.scroll-content),
+body.dark-mode.theme-bnr-lemon-green #appShell :is(#viewDashboard,#viewInventory,#viewTeam,#viewBrokerConnect,#viewSettings){
+  background:#080A08!important;background-image:none!important;color:#F4F5EF!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){
+  background:#080A08!important;color:#F4F5EF!important;border-color:#303923!important;box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,
+  .bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,
+  .broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,
+  .bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal
+){
+  background:#151A12!important;background-image:none!important;color:#F4F5EF!important;
+  border:1px solid #303923!important;box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  h1,h2,h3,h4,h5,h6,.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,
+  .team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,
+  .team-lux-stat-value,.bnr-dash-panel-head h2,strong
+){color:#F4F5EF!important;-webkit-text-fill-color:#F4F5EF!important;text-shadow:none!important}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,
+  .team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.recent-lead-detail,.activity-details-text
+){color:#A5AD9A!important;-webkit-text-fill-color:#A5AD9A!important}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  input,select,textarea,.text-input,.select-input,.search-box,.search-input-wrap,.form-control
+){
+  background:#080A08!important;color:#F4F5EF!important;border-color:#303923!important;
+  box-shadow:none!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,
+  .sidebar-nav-item.active,.mobile-nav-btn.active,.tab-button.active,.nav-tab.active
+){
+  background:#D7F52B!important;color:#080A08!important;border-color:#D7F52B!important;
+}
+body.dark-mode.theme-bnr-lemon-green #appShell :is(button,a,[role="button"]):focus-visible{
+  outline:2px solid #D7F52B!important;outline-offset:2px!important;
 }
