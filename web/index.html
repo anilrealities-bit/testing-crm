@@ -14889,7 +14889,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if(!leadAssignmentCanManage())return '';
       const row=leadAssignmentFor(lead.id);
       const choices=leadAssignmentEmployees.filter(m=>{
-        const role=String(m.role||'').trim().toUpperCase().replace(/[\\s-]+/g,'_');
+        const role=String(m.role||'').trim().toUpperCase().replace(/[\s-]+/g,'_');
         return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);
       });
       const hasAssignment=leadAssignmentHasAssignee(lead);
