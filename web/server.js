@@ -15,6 +15,7 @@ const employeeCredentialEmail = require('./employee_credential_email.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
 const bnrAiEngine = require('./bnr_ai_engine.js');
 const bnrControl = require('./bnr_control_store.js');
+const notificationEngine = require('./notification_engine.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1069,6 +1070,44 @@ const server = http.createServer(async (req, res) => {
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false })); return; }
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
+    }
+
+    // Central notification inbox. Identity and role always come from the server session.
+    if (pathname === '/api/notifications' && req.method === 'GET') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      try {
+        const notifications = await notificationEngine.listForUser(userId, parsedUrl.query.limit);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, notifications }));
+      } catch (error) {
+        console.warn('Central notification inbox unavailable:', error.message);
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Central notification storage is not ready.' }));
+      }
+      return;
+    }
+
+    if (pathname === '/api/notifications/action' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 6000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const updated = await notificationEngine.updateForUser(payload.notificationId, userId, payload.action);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, notification: updated[0] || null }));
+        } catch (error) {
+          console.warn('Notification action rejected:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Notification action could not be saved.' }));
+        }
+      });
+      return;
     }
 
     // Backend permission enforcement for bulk-delete authorization/audit.
