@@ -11798,7 +11798,7 @@ Owner Direct"></textarea>
         return;
       }
       const clean = phone.replace(/[^0-9+]/g, '');
-      showToast('Initiating phone call to ' + (clientName || clean) + '...', 'info');
+      // Launch the native phone dialer directly without an in-app informational popup.
       window.location.href = 'tel:' + clean;
     }
 
