@@ -5985,6 +5985,22 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 #viewSettings .bnr-settings-logout-copy strong{font-size:13px!important;color:#dbe5f2!important}
 #viewSettings .bnr-settings-logout-copy small{font-size:10px!important;color:#B8C4D5!important}
 </style>
+
+  <style id="bnr-single-appearance-switch">
+    .bnr-appearance-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 12px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-subtle)}
+    .bnr-appearance-copy{min-width:0}
+    .bnr-appearance-title{font-size:13px;font-weight:800;color:var(--text-main,var(--navy-900))}
+    .bnr-appearance-description{margin-top:4px;font-size:11px;color:var(--text-muted)}
+    .bnr-appearance-control{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    .bnr-appearance-mode-label{min-width:38px;text-align:right;font-size:12px;font-weight:800;color:var(--text-main,var(--navy-900))}
+    .bnr-appearance-switch{position:relative;display:inline-flex;align-items:center;width:48px;height:28px;padding:3px;border:1px solid #A9A9A9;border-radius:999px;background:#D7DCE3;cursor:pointer;transition:background .2s ease,border-color .2s ease;appearance:none;-webkit-appearance:none}
+    .bnr-appearance-switch-thumb{display:block;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.25);transform:translateX(0);transition:transform .2s ease}
+    body.dark-mode .bnr-appearance-switch{background:#D6AE5C;border-color:#D6AE5C}
+    body.dark-mode .bnr-appearance-switch-thumb{transform:translateX(20px);background:#071B35}
+    .bnr-appearance-switch:focus-visible{outline:2px solid #D6AE5C;outline-offset:3px}
+    @media(max-width:480px){.bnr-appearance-row{padding:12px 10px}}
+  </style>
+
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -8893,35 +8909,16 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="preferences">
           <div class="settings-sec-title">📱 App Preferences</div>
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <div class="bnr-theme-picker" role="group" aria-label="CRM appearance">
-              <div class="bnr-theme-picker-heading">
-                <div>
-                  <div class="bnr-theme-picker-title">Visual Theme Mode</div>
-                  <div class="bnr-theme-picker-subtitle">Choose your BNR signature look</div>
-                </div>
+            <div class="bnr-appearance-row" role="group" aria-label="Appearance">
+              <div class="bnr-appearance-copy">
+                <div class="bnr-appearance-title">Appearance</div>
+                <div class="bnr-appearance-description">BNR Hero Dark or Ivory Light</div>
               </div>
-              <div class="bnr-theme-options">
-                <div class="bnr-theme-collection-label" aria-hidden="true">BNR SIGNATURE</div>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="bnr-hero" onclick="setBnrThemeMode('bnr-hero')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:linear-gradient(90deg,#071B35 0 72%,#D6AE5C 72%);border:1px solid #B99142"></span><span>BNR Hero</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="light" onclick="setBnrThemeMode('light')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-light" style=""></span><span>Light</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="dark" onclick="setBnrThemeMode('dark')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-dark" style=""></span><span>Dark</span></button>
-                <div class="bnr-theme-collection-label" aria-hidden="true">PASTEL COLLECTION</div>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-ivory" onclick="setBnrThemeMode('pastel-ivory')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#F7E8CB;border:1px solid #D8BC82"></span><span>Ivory Classic</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-powder-blue" onclick="setBnrThemeMode('pastel-powder-blue')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#DCEEFF;border:1px solid #AFCFEF"></span><span>Powder Blue</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-sage-mint" onclick="setBnrThemeMode('pastel-sage-mint')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#DDEEE3;border:1px solid #B8D9C3"></span><span>Sage Mint</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-lavender" onclick="setBnrThemeMode('pastel-lavender')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#E9DFFF;border:1px solid #CCB9EC"></span><span>Lavender Luxe</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-rose-blush" onclick="setBnrThemeMode('pastel-rose-blush')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#F8DDE5;border:1px solid #E8BFCB"></span><span>Rose Blush</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="pastel-sky-teal" onclick="setBnrThemeMode('pastel-sky-teal')" aria-pressed="false"><span class="bnr-theme-swatch" style="background:#D7F0F0;border:1px solid #A9D9DC"></span><span>Sky Teal</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="black-orange" onclick="setBnrThemeMode('black-orange')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-orange"></span><span>Copper Orange</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="lemon-green" onclick="setBnrThemeMode('lemon-green')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-lemon"></span><span>Black vs Lemon</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="turquoise" onclick="setBnrThemeMode('turquoise')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-turquoise"></span><span>Turquoise</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="bloody-red" onclick="setBnrThemeMode('bloody-red')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-red"></span><span>Bloody Red</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="electric-blue" onclick="setBnrThemeMode('electric-blue')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-electric"></span><span>Electric Blue</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="royal-purple" onclick="setBnrThemeMode('royal-purple')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-purple"></span><span>Royal Purple</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="deep-teal" onclick="setBnrThemeMode('deep-teal')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-teal"></span><span>Deep Teal</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="champagne-gold" onclick="setBnrThemeMode('champagne-gold')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-champagne"></span><span>Champagne Gold</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="graphite-silver" onclick="setBnrThemeMode('graphite-silver')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-graphite"></span><span>Graphite Silver</span></button>
-                <button type="button" class="bnr-theme-option" data-bnr-theme="black-white" onclick="setBnrThemeMode('black-white')" aria-pressed="false"><span class="bnr-theme-swatch bnr-swatch-mono"></span><span>Black + White</span></button>
+              <div class="bnr-appearance-control">
+                <span id="bnrAppearanceModeLabel" class="bnr-appearance-mode-label">Light</span>
+                <button type="button" id="bnrAppearanceSwitch" class="bnr-appearance-switch" role="switch" aria-checked="false" aria-label="Toggle Dark or Light Mode" onclick="toggleDarkMode()">
+                  <span class="bnr-appearance-switch-thumb"></span>
+                </button>
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
@@ -9277,17 +9274,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
         <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
           These UI settings persist only in this local browser and never modify cloud records or security rules.
         </p>
-
-        <!-- Theme Toggle -->
-        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
-          <div>
-            <div style="font-size: 13px; font-weight: 700; color: var(--navy-900);">Visual Theme</div>
-            <div style="font-size: 11px; color: var(--text-muted);">Crisp South Mumbai Light vs Luxury Dark</div>
-          </div>
-          <button class="btn-header-action" onclick="toggleDarkMode()">
-            <span id="themeToggleLabel">🌙 Switch to Luxury Dark Mode</span>
-          </button>
-        </div>
 
         <!-- Audio Alert Preference -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
@@ -11631,8 +11617,12 @@ Owner Direct"></textarea>
     // Initialize the selected appearance without touching authentication or CRM data.
     (function initPersistedSettings() {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
-      const validThemes = ['light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange'];
-      setBnrThemeMode(validThemes.includes(savedTheme) ? savedTheme : 'light', false);
+      // Migrate every legacy/custom theme to one of the two supported modes.
+      // Legacy light/pastel modes become Light; all legacy dark modes become BNR Hero.
+      const normalizedTheme = savedTheme === 'light' || (savedTheme && savedTheme.startsWith('pastel-'))
+        ? 'light'
+        : (savedTheme ? 'dark' : 'light');
+      setBnrThemeMode(normalizedTheme, true);
     })();
 
     // Toggle Who's Online Popover (PART 2)
@@ -11709,36 +11699,35 @@ Owner Direct"></textarea>
     }
 
     function setBnrThemeMode(mode, persist = true) {
-      const pastelModes = ['pastel-ivory','pastel-powder-blue','pastel-sage-mint','pastel-lavender','pastel-rose-blush','pastel-sky-teal'];
-      const allowed = ['bnr-hero', 'light', 'dark', 'black-orange', 'lemon-green', 'turquoise', 'bloody-red', 'electric-blue', 'royal-purple', 'deep-teal', 'champagne-gold', 'graphite-silver', 'black-white', 'obsidian-emerald', 'obsidian-orange', ...pastelModes];
-      const selected = allowed.includes(mode) ? mode : 'light';
-      // BNR Hero is the original premium navy-and-gold signature appearance.
-      // It intentionally reuses the untouched original Dark implementation.
-      const visualMode = selected === 'bnr-hero' ? 'dark' : selected;
+      // Only two appearance states are supported:
+      // Dark is the original, unchanged BNR Hero navy-and-gold theme.
+      // Light is the existing ivory light appearance.
+      const selected = mode === 'dark' || mode === 'bnr-hero' ? 'dark' : 'light';
       const body = document.body;
+
+      // Remove all legacy custom-theme classes so old saved modes cannot leak through.
       body.classList.remove('dark-mode', 'theme-obsidian-emerald', 'theme-obsidian-orange');
-      Array.from(body.classList).filter(name => name.startsWith('theme-bnr-')).forEach(name => body.classList.remove(name));
-      // Pastel themes are light surfaces; keep dark-mode disabled so the original
-      // BNR Hero Light/Dark modes remain unchanged.
-      isDarkMode = visualMode !== 'light' && !pastelModes.includes(visualMode);
+      Array.from(body.classList)
+        .filter(name => name.startsWith('theme-bnr-'))
+        .forEach(name => body.classList.remove(name));
+
+      isDarkMode = selected === 'dark';
       body.classList.toggle('dark-mode', isDarkMode);
-      if (visualMode === 'obsidian-emerald') body.classList.add('theme-obsidian-emerald');
-      if (visualMode === 'obsidian-orange') body.classList.add('theme-obsidian-orange');
-      if (visualMode.startsWith('pastel-') || visualMode.startsWith('black-') || ['lemon-green','turquoise','bloody-red','electric-blue','royal-purple','deep-teal','champagne-gold','graphite-silver'].includes(visualMode)) body.classList.add('theme-bnr-' + visualMode);
+
       if (persist) {
         try { localStorage.setItem(STORAGE_KEY_THEME, selected); } catch (error) {}
       }
-      document.querySelectorAll('[data-bnr-theme]').forEach(button => {
-        const active = button.getAttribute('data-bnr-theme') === selected;
-        button.setAttribute('aria-pressed', active ? 'true' : 'false');
-        button.classList.toggle('active', active);
-      });
-      const themeLabel = document.getElementById('themeToggleLabel');
-      if (themeLabel) {
-        themeLabel.innerText = isDarkMode ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
+
+      const appearanceSwitch = document.getElementById('bnrAppearanceSwitch');
+      if (appearanceSwitch) {
+        appearanceSwitch.setAttribute('aria-checked', isDarkMode ? 'true' : 'false');
+        appearanceSwitch.setAttribute('aria-label', isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode');
       }
-      const settingsButton = document.getElementById('settingsThemeToggleBtn');
-      if (settingsButton) settingsButton.innerText = 'Current: ' + (selected === 'bnr-hero' ? 'BNR Hero' : selected === 'lemon-green' ? 'Black vs Lemon' : selected === 'black-orange' ? 'Copper Orange' : selected.replace('-', ' ').replace(/\\b\\w/g, c => c.toUpperCase()));
+      const appearanceLabel = document.getElementById('bnrAppearanceModeLabel');
+      if (appearanceLabel) appearanceLabel.textContent = isDarkMode ? 'Dark' : 'Light';
+
+      const legacyLabel = document.getElementById('themeToggleLabel');
+      if (legacyLabel) legacyLabel.textContent = isDarkMode ? '☀️ Switch to Light Mode' : '🌙 Switch to Dark Mode';
     }
 
     function toggleDarkMode() {
