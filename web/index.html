@@ -10793,23 +10793,8 @@ Owner Direct"></textarea>
   </div>
 
   <!-- MODAL 6: BNR SIGNATURE CONTINUOUS LEAD DOSSIER -->
-  <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails">
-    <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead dossier">
-      <header class="bnr-dossier-header">
-        <button type="button" class="bnr-dossier-back" onclick="closeModal('modalLeadDetails')" aria-label="Back to leads">‹</button>
-        <div class="bnr-dossier-brand">
-          <div class="bnr-dossier-mark">⌂</div>
-          <div class="bnr-dossier-brand-name">BOMBAY NEST <span>REALITIES</span></div>
-        </div>
-        <div class="bnr-dossier-title-row">
-          <div>
-            <h2>Lead Dossier</h2>
-            <div class="bnr-dossier-id" id="dossierLeadId">Lead ID: —</div>
-          </div>
-          <span class="bnr-dossier-status" id="dossierStatusBadge">Active</span>
-        </div>
-      </header>
-
+  <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails" onclick="if(event.target===this) closeModal('modalLeadDetails')">
+    <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
       <main class="bnr-dossier-sheet">
         <div class="bnr-dossier-actions">
           <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button>
@@ -14193,10 +14178,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       activeDossierLeadId = leadId;
 
       document.getElementById('dossierClientName').innerText = lead.clientName;
-      const dossierIdEl = document.getElementById('dossierLeadId');
-      if (dossierIdEl) dossierIdEl.innerText = 'Lead ID: ' + String(lead.id || '—');
-      const leadStatusEl = document.getElementById('dossierStatusBadge');
-      if (leadStatusEl) leadStatusEl.innerText = (lead.status || 'ACTIVE').replace(/_/g, ' ');
+      // Dossier header removed by design; lead ID and status remain in the Leads list.
       document.getElementById('dossierPhone').innerText = maskContact(lead.phone);
       document.getElementById('dossierAgent').innerText = (typeof leadAssignmentDisplayName === 'function') ? leadAssignmentDisplayName(lead) : (lead.agentName || 'Unassigned');
       const dossierRole = document.querySelector('#dossierAgent + .bnr-dossier-role');
