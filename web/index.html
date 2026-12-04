@@ -13174,6 +13174,43 @@ th{background:#eef2f7}
 }
 </style>
 
+
+<style id="bnr-settings-natural-smooth-scroll">
+/* Settings stays in the CRM's normal document flow; only the shared app header
+   and bottom navigation remain anchored. Avoid a nested scroll container on iOS. */
+@media (max-width: 600px) {
+  #appShell.active-session .main-viewport {
+    height:auto!important;
+    min-height:100dvh!important;
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+  }
+  #appShell.active-session #viewSettings.dashboard-content-scroll {
+    position:relative!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-self:stretch!important;
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-x:clip!important;
+    overflow-y:visible!important;
+    overscroll-behavior-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+    scroll-behavior:smooth!important;
+    scroll-padding-top:16px!important;
+    scroll-padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #appShell.active-session #viewSettings .bnr-settings-tabs,
+  #appShell.active-session #viewSettings .bnr-settings-panel {
+    overflow:visible!important;
+    touch-action:pan-y!important;
+  }
+}
+</style>
+
 </body>
 </html>`;
   reportWindow.document.open();
