@@ -98,7 +98,7 @@ async function getDueEscalations(now = new Date()) {
   return await dbRequest(
     'bnr_notifications',
     'GET',
-    '?select=*&next_escalation_at=lte.' +
+    '?select=*&status=eq.SCHEDULED&next_escalation_at=lte.' +
       encodeURIComponent(now.toISOString()) + '&order=next_escalation_at.asc&limit=100'
   );
 }
