@@ -13289,6 +13289,77 @@ body:not(.dark-mode) #appShell.active-session .main-viewport > #viewSettings.das
 }
 </style>
 
+
+<style id="bnr-settings-ivory-specificity-fix">
+/* Settings-only Light Mode exception: override the later global ivory !important palette. */
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll{
+  background:#04152b!important;
+  background-color:#04152b!important;
+  background-image:linear-gradient(180deg,#061a33 0%,#04152b 48%,#020f21 100%)!important;
+  color:#f5f7fb!important;
+}
+/* The global Light Mode selector targets every class containing card/panel/box/shell/etc.
+   Match and out-specify it only inside Settings. */
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll :is(
+  [class*="card"],[class*="shell"],[class*="frame"],[class*="panel"],
+  [class*="box"],[class*="compartment"],[class*="surface"]
+){
+  background-color:#0b2542!important;
+  background-image:linear-gradient(145deg,rgba(17,48,79,.98),rgba(4,18,36,.99))!important;
+  color:#f5f7fb!important;
+  border-color:rgba(222,190,126,.34)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 7px 20px rgba(0,0,0,.22)!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-overview-heading,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-tabs,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-subpage-head{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-tab,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-logout-entry{
+  background:linear-gradient(115deg,rgba(13,43,73,.98),rgba(5,24,47,.99))!important;
+  background-color:#0b2948!important;color:#f6f8fc!important;
+  border:1px solid rgba(183,205,229,.46)!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-tab.active{
+  background:linear-gradient(115deg,#14395e,#071b34)!important;
+  background-color:#102f50!important;color:#ffe09a!important;border-color:#e9bd57!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-panel{
+  background:linear-gradient(145deg,rgba(13,38,65,.97),rgba(4,18,36,.99))!important;
+  background-color:#0b2542!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .settings-item-box,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-appearance-row,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-report-kpi,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll [style*="background: var(--surface-subtle)"],
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll [style*="background:var(--surface-subtle)"]{
+  background:linear-gradient(145deg,rgba(24,55,87,.94),rgba(7,25,47,.98))!important;
+  background-color:#102b49!important;color:#f5f7fb!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-card-label,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .settings-item-val,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-appearance-title{
+  color:#f7f9ff!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .settings-item-lbl,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-appearance-description,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .settings-item-box :is(span,div,p,label,strong,small){
+  color:#dce6f3!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .settings-sec-title,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll .bnr-settings-subpage-head h2{
+  color:#f4d18a!important;
+}
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll input:not([type="checkbox"]):not([type="radio"]),
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll select,
+body:not(.dark-mode) #appShell .main-viewport > #viewSettings.dashboard-content-scroll textarea{
+  background:#061a33!important;background-color:#061a33!important;color:#f5f7fb!important;
+  border-color:rgba(222,190,126,.42)!important;
+}
+</style>
+
 </body>
 </html>`;
   reportWindow.document.open();
