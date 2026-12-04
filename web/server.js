@@ -1072,6 +1072,83 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
     }
 
+    // Schedule site-visit reminders centrally; recipients are resolved from trusted server-side accounts.
+    if (pathname === '/api/notifications/site-visit' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 12000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const visitAt = new Date(payload.visitAt);
+          const agentId = String(payload.agentId || '').trim();
+          const lifecycleId = 'visit_' + crypto.randomUUID();
+          if (!agentId || !Number.isFinite(visitAt.getTime()) || visitAt.getTime() <= Date.now()) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'Select an associate and a future visit date/time.' }));
+            return;
+          }
+          const employees = await authStore.listEmployeeAccountsDurable();
+          const associate = employees.find(x => String(x.id) === agentId && String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+          if (!associate) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active CRM account.' }));
+            return;
+          }
+          const management = employees.filter(x => {
+            const role = String(x.role || '').toUpperCase().replace(/[\s-]+/g, '_');
+            return ['ADMIN','ROOT_ADMIN','MANAGER'].includes(role) && String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+          });
+          const associateRecipient = { id: associate.id, role: associate.role || 'ASSOCIATE' };
+          const managerRecipients = management.map(x => ({ id: x.id, role: x.role }));
+          const steps = [
+            { key: '24h', offset: 24 * 60 * 60 * 1000, severity: 'REMINDER', title: 'Site visit tomorrow', body: 'Please review and confirm the scheduled site visit.' },
+            { key: '3h', offset: 3 * 60 * 60 * 1000, severity: 'REMINDER', title: 'Site visit in 3 hours', body: 'Please confirm you are prepared for the site visit.' },
+            { key: '1h', offset: 60 * 60 * 1000, severity: 'IMPORTANT', title: 'Site visit in 1 hour', body: 'Confirmation is required. Management will be notified if this remains pending.' },
+            { key: 'visit', offset: 0, severity: 'CRITICAL', title: 'Site visit is due now', body: 'Update the visit status now. This reminder remains open until action is submitted.' }
+          ];
+          let scheduled = 0;
+          for (const step of steps) {
+            const scheduledAt = new Date(visitAt.getTime() - step.offset);
+            if (scheduledAt.getTime() <= Date.now()) continue;
+            const recipients = step.key === '1h' || step.key === 'visit'
+              ? [associateRecipient, ...managerRecipients]
+              : [associateRecipient];
+            const uniqueRecipients = Array.from(new Map(recipients.map(x => [String(x.id), x])).values());
+            const rows = await notificationEngine.createForRecipients({
+              eventKey: lifecycleId + '.' + step.key,
+              recipients: uniqueRecipients,
+              title: step.title,
+              body: step.body,
+              category: 'SITE_VISIT',
+              severity: step.severity,
+              actionRequired: true,
+              scheduledAt: scheduledAt.toISOString(),
+              dueAt: visitAt.toISOString(),
+              metadata: {
+                lifecycleId,
+                targetTab: 'dashboard',
+                leadId: String(payload.leadId || ''),
+                visitAt: visitAt.toISOString(),
+                step: step.key,
+                associateId: agentId,
+                associateName: String(associate.name || '')
+              }
+            });
+            scheduled += rows.length;
+          }
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, lifecycleId, scheduled }));
+        } catch (error) {
+          console.warn('Site visit reminder scheduling failed:', error.message);
+          res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Reminder scheduling is unavailable until central notification storage is configured.' }));
+        }
+      });
+      return;
+    }
+
     // Central notification inbox. Identity and role always come from the server session.
     if (pathname === '/api/notifications' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
