@@ -5920,6 +5920,24 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       }
     }
 
+    /* BNR Hero mobile sizing: compact 300–320px cinematic banner; dashboard content remains visible sooner. */
+    @media (max-width: 600px) {
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero {
+        height: clamp(300px, 60vw, 320px) !important;
+        min-height: clamp(300px, 60vw, 320px) !important;
+        max-height: 320px !important;
+        padding-top: max(40px, calc(env(safe-area-inset-top, 0px) + 14px)) !important;
+        padding-bottom: 18px !important;
+        background-position: center 53% !important;
+      }
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero .bnr-dash-brand {
+        min-height: 58px !important;
+      }
+      body.bnr-dashboard-active #appShell.active-session #viewDashboard > .bnr-dash-hero .bnr-dash-welcome {
+        margin-top: 18px !important;
+      }
+    }
+
     /* Dashboard scroll contract: hero stays sticky; all following sections scroll as one page. */
     body.bnr-dashboard-active #appShell.active-session .main-viewport {
       min-height: 100dvh !important;
