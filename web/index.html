@@ -8085,6 +8085,12 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             </div>
           </div>
 
+          <div class="bnr-leads-search-wrap">
+            <span class="bnr-leads-search-icon" aria-hidden="true">⌕</span>
+            <input id="leadSearchInput" type="search" autocomplete="off" placeholder="Search client, location, requirement, budget or phone…"
+              aria-label="Search leads" oninput="handleLeadSearchInput(this.value)">
+            <button id="leadSearchClear" type="button" aria-label="Clear search" onclick="clearLeadSearch()" style="display:none;">×</button>
+          </div>
           <div id="leadsAssignmentNotice" class="bnr-leads-assignment-notice" hidden></div>
 
           <!-- ADMIN BULK ACTION TOOLBAR (LEADS - STRICTLY ROOT ADMIN ONLY) -->
@@ -12138,6 +12144,7 @@ Owner Direct"></textarea>
 
         // Map role to CRM roleKey
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
+        resetLeadAssignmentState();
         launchStagingSession(roleKey, user, true);
         setTimeout(() => loadLeadAssignments(true), 0);
         // Centered luxury welcome replaces the transient success toast.
@@ -13029,6 +13036,7 @@ Owner Direct"></textarea>
       if (tabId === 'settings') {
         renderSettingsView();
       } else if (tabId === 'leads') {
+        loadLeadAssignments(false);
         renderFullLeadsView();
       } else if (tabId === 'inventory') {
         renderInventoryModule();
@@ -13179,6 +13187,15 @@ th{background:#eef2f7}
 @page{size:landscape}
 @media print{body{padding:0}.report-toolbar{display:none}}
 </style>
+
+<style id="bnr-leads-search-only">
+#viewLeads .bnr-leads-search-wrap{display:flex;align-items:center;gap:9px;width:100%;min-width:0;margin:10px 0 13px;padding:0 12px;min-height:46px;box-sizing:border-box;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-subtle);color:var(--text-main)}
+#viewLeads .bnr-leads-search-icon{font-size:22px;color:var(--gold-600)}
+#viewLeads .bnr-leads-search-wrap input{flex:1;min-width:0;width:100%;min-height:44px;border:0;outline:0;background:transparent;color:var(--text-main);font-size:13px}
+#viewLeads .bnr-leads-search-wrap input::placeholder{color:var(--text-muted)}
+#viewLeads .bnr-leads-search-wrap button{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:8px;background:rgba(217,164,65,.14);color:var(--gold-600);font-size:21px}
+</style>
+
 </head>
 <body>
 <div class="report-toolbar">
@@ -14424,6 +14441,24 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     let attendanceSelectionMode = false;
     let currentTeamViewFilter = 'ALL';
 
+    let leadSearchQuery = '';
+
+    function handleLeadSearchInput(value) {
+      leadSearchQuery = String(value || '').trim().toLowerCase();
+      const clearButton = document.getElementById('leadSearchClear');
+      if (clearButton) clearButton.style.display = leadSearchQuery ? 'inline-flex' : 'none';
+      renderFullLeadsView();
+    }
+
+    function clearLeadSearch() {
+      leadSearchQuery = '';
+      const input = document.getElementById('leadSearchInput');
+      if (input) input.value = '';
+      const clearButton = document.getElementById('leadSearchClear');
+      if (clearButton) clearButton.style.display = 'none';
+      renderFullLeadsView();
+    }
+
     function filterLeadsView(stage) {
       currentLeadsViewFilter = stage;
       ['ALL', 'ACTIVE', 'NEW', 'CONTACTED', 'INTERESTED', 'NEGOTIATION', 'SITE_VISIT', 'CONVERTED'].forEach(st => {
@@ -14452,7 +14487,13 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       return !!(
         event.target.closest('.bulk-cb-custom') ||
         event.target.closest('.bulk-item-cb-wrap') ||
+        event.target.closest('.bnr-lead-assignment') ||
+        event.target.closest('select') ||
+        event.target.closest('input') ||
+        event.target.closest('textarea') ||
+        event.target.closest('label') ||
         event.target.closest('button') ||
+        event.target.closest('a') ||
         event.target.closest('.luxury-prop-chevron') ||
         event.target.closest('.btn-item-dots') ||
         event.target.closest('.btn-circle-action') ||
@@ -14620,20 +14661,22 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // ADMIN BULK SELECTION & DELETE ENGINE — LEADS (700MS LONG PRESS)
     // ====================================================================
     function getVisibleLeads() {
-      // Only apply assignment-based filtering after a successful server response.
-      // A failed assignment request must never make the whole Leads directory disappear.
-      const displayedLeads = (typeof leadAssignmentLoadSucceeded !== 'undefined' && leadAssignmentLoadSucceeded)
-        ? getAssignmentVisibleLeads()
-        : (typeof getBnrDashboardScope === 'function'
-          ? getBnrDashboardScope().leads
-          : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS));
-
-      if (currentLeadsViewFilter === 'ACTIVE') {
-        return displayedLeads.filter(l => l.status !== 'CONVERTED');
-      } else if (currentLeadsViewFilter !== 'ALL') {
-        return displayedLeads.filter(l => l.status === currentLeadsViewFilter);
-      }
-      return displayedLeads;
+      const assignmentReady = typeof leadAssignmentLoadSucceeded !== 'undefined' && leadAssignmentLoadSucceeded;
+      let displayedLeads;
+      if (assignmentReady) displayedLeads = getAssignmentVisibleLeads();
+      else if (['admin', 'root_admin', 'manager'].includes(String(currentRole || '').toLowerCase())) displayedLeads = STAGING_LEADS;
+      else displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
+      let filtered = displayedLeads;
+      if (currentLeadsViewFilter === 'ACTIVE') filtered = filtered.filter(l => l.status !== 'CONVERTED');
+      else if (currentLeadsViewFilter !== 'ALL') filtered = filtered.filter(l => l.status === currentLeadsViewFilter);
+      const query = String(leadSearchQuery || '').trim().toLowerCase();
+      if (query) filtered = filtered.filter(lead => [
+        lead.clientName, lead.req, lead.budget, lead.location, lead.agentName, lead.phone, lead.id,
+        leadAssignmentDisplayName(lead)
+      ].some(value => String(value || '').toLowerCase().includes(query)));
+      return filtered;
     }
 
     function activateLeadSelectionMode(initialLeadId) {
@@ -14847,61 +14890,144 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       showToast(`Permanently deleted ${count} lead${count > 1 ? 's' : ''} from CRM.`, 'success');
     }
 
-    // Server-backed lead assignment controls; no separate Pool screen.
-    let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [], leadAssignmentLoadAt = 0, leadAssignmentBusy = false, leadAssignmentLoadAttempted = false, leadAssignmentLoadSucceeded = false, leadAssignmentLoadError = '';
+    // Server-backed lead assignment controls — preserve legacy ownership until an explicit assignment exists.
+    let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [];
+    let leadAssignmentKnownLeadIds = new Set();
+    let leadAssignmentLoadAt = 0, leadAssignmentBusy = false, leadAssignmentLoadAttempted = false, leadAssignmentLoadSucceeded = false, leadAssignmentLoadError = '';
+    let leadAssignmentRequestVersion = 0;
+
+    function resetLeadAssignmentState() {
+      leadAssignmentRequestVersion++;
+      leadAssignmentRows = [];
+      leadAssignmentEmployees = [];
+      leadAssignmentHistory = [];
+      leadAssignmentKnownLeadIds = new Set();
+      leadAssignmentLoadAt = 0;
+      leadAssignmentBusy = false;
+      leadAssignmentLoadAttempted = false;
+      leadAssignmentLoadSucceeded = false;
+      leadAssignmentLoadError = '';
+      if (typeof leadSearchQuery !== 'undefined') leadSearchQuery = '';
+      const searchInput = document.getElementById('leadSearchInput');
+      if (searchInput) searchInput.value = '';
+      updateLeadAssignmentNotice();
+    }
+
     function isLeadAssignmentAdmin(){return ['admin','root_admin'].includes(String(currentRole||'').toLowerCase());}
     function isLeadAssignmentManager(){return String(currentRole||'').toLowerCase()==='manager';}
     function isLeadAssignmentAssociate(){return ['agent','associate','staff'].includes(String(currentRole||'').toLowerCase());}
     function leadAssignmentFor(id){return leadAssignmentRows.find(r=>String(r.lead_id)===String(id))||null;}
     function leadAssignmentDisplayName(lead){const row=leadAssignmentFor(lead.id);return row?(row.assignee_name||'Unassigned'):(lead.agentName||'Unassigned');}
-    function leadAssignmentHasAssignee(lead){const row=leadAssignmentFor(lead.id);return row?!!row.assignee_id:!!lead.agentId;}
+    function leadAssignmentHasAssignee(lead){const row=leadAssignmentFor(lead.id);return row?!!row.assignee_id:!!(lead.agentId||lead.employeeId||lead.userId);}
     function leadAssignmentCanManage(){return isLeadAssignmentAdmin()||isLeadAssignmentManager();}
+
     function updateLeadAssignmentNotice(){
       const notice=document.getElementById('leadsAssignmentNotice');
       if(!notice)return;
       if(!leadAssignmentLoadError){notice.hidden=true;notice.innerHTML='';return;}
       notice.hidden=false;
-      notice.innerHTML='<span>Assignment sync is unavailable. Your leads are still shown using the last available CRM scope.</span><button type="button" onclick="loadLeadAssignments(true)">Retry</button>';
+      notice.innerHTML='<span>Assignment sync is unavailable. Leads remain visible; assignment actions are paused until sync recovers.</span><button type="button" onclick="loadLeadAssignments(true)">Retry</button>';
     }
+
     async function loadLeadAssignments(force=false){
-      if(leadAssignmentBusy||(!force&&Date.now()-leadAssignmentLoadAt<12000))return;
-      leadAssignmentBusy=true;leadAssignmentLoadAttempted=true;leadAssignmentLoadSucceeded=false;leadAssignmentLoadError='';
+      if(leadAssignmentBusy)return false;
+      if(!force&&leadAssignmentLoadSucceeded&&Date.now()-leadAssignmentLoadAt<12000)return true;
+      const requestVersion=leadAssignmentRequestVersion;
+      leadAssignmentBusy=true;
+      leadAssignmentLoadAttempted=true;
+      leadAssignmentLoadSucceeded=false;
+      leadAssignmentLoadError='';
+      updateLeadAssignmentNotice();
       try{
         const response=await apiFetch('/api/leads/assignments',{method:'GET',cache:'no-store'});
         const data=await response.json();
         if(!response.ok||!data.ok)throw new Error(data.error||'Could not load assignments');
+        if(requestVersion!==leadAssignmentRequestVersion)return false;
         leadAssignmentRows=Array.isArray(data.assignments)?data.assignments:[];
         leadAssignmentEmployees=Array.isArray(data.employees)?data.employees:[];
         leadAssignmentHistory=Array.isArray(data.history)?data.history:[];
-        leadAssignmentLoadAt=Date.now();leadAssignmentLoadSucceeded=true;
-        updateLeadAssignmentNotice();renderFullLeadsView();
-      }catch(e){
-        leadAssignmentLoadError=e.message||'Could not load assignments';
-        console.warn('Lead assignment sync:',e);updateLeadAssignmentNotice();
-      }finally{leadAssignmentBusy=false;}
+        const knownIds=Array.isArray(data.assignmentLeadIds)?data.assignmentLeadIds:leadAssignmentRows.map(r=>r.lead_id);
+        leadAssignmentKnownLeadIds=new Set(knownIds.map(id=>String(id)));
+        leadAssignmentLoadAt=Date.now();
+        leadAssignmentLoadSucceeded=true;
+        leadAssignmentLoadError='';
+        updateLeadAssignmentNotice();
+        renderFullLeadsView();
+        return true;
+      }catch(error){
+        if(requestVersion===leadAssignmentRequestVersion){
+          leadAssignmentLoadError=error.message||'Could not load assignments';
+          console.warn('Lead assignment sync:',error);
+          updateLeadAssignmentNotice();
+        }
+        return false;
+      }finally{
+        if(requestVersion===leadAssignmentRequestVersion){
+          leadAssignmentBusy=false;
+          if(!leadAssignmentLoadSucceeded)renderFullLeadsView();
+        }
+      }
     }
+
     function getAssignmentVisibleLeads(){
       if(isLeadAssignmentAdmin()||isLeadAssignmentManager())return STAGING_LEADS;
-      if(isLeadAssignmentAssociate())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&String(r.assignee_id)===String(currentAgentId);});
-      return [];
-    }
-    function leadAssignmentControl(lead){
-      if(!leadAssignmentCanManage())return '';
-      const row=leadAssignmentFor(lead.id);
-      const choices=leadAssignmentEmployees.filter(m=>{
-        const role=String(m.role||'').trim().toUpperCase().replace(/[\s-]+/g,'_');
-        return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);
+      if(!isLeadAssignmentAssociate())return [];
+      return STAGING_LEADS.filter(lead=>{
+        const id=String(lead.id);
+        const row=leadAssignmentFor(id);
+        if(row)return String(row.assignee_id||'')===String(currentAgentId);
+        if(leadAssignmentKnownLeadIds.has(id))return false;
+        const legacyOwner=String(lead.agentId||lead.employeeId||lead.userId||'');
+        return legacyOwner===String(currentAgentId);
       });
+    }
+
+    function leadAssignmentControl(lead,surface='desktop'){
+      if(!leadAssignmentCanManage())return '';
+      const suffix=surface==='mobile'?'mobile':'desktop';
+      if(!leadAssignmentLoadSucceeded){
+        const status=leadAssignmentBusy?'Loading assignment options…':'Assignment sync unavailable';
+        const retry=leadAssignmentBusy?'':'<button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="loadLeadAssignments(true)">Retry</button>';
+        return '<div class="bnr-lead-assignment"><span class="bnr-lead-assignment-label">'+status+'</span>'+retry+'</div>';
+      }
+      const row=leadAssignmentFor(lead.id);
+      const choices=leadAssignmentEmployees.filter(member=>{
+        const role=String(member.role||'').trim().toUpperCase().replace(/[\s-]+/g,'_');
+        const manager=role==='MANAGER';
+        const associate=['STAFF','SALES_AGENT','AGENT','ASSOCIATE'].includes(role);
+        return isLeadAssignmentAdmin()?(manager||associate):associate;
+      });
+      const selectedAssigneeId=row?row.assignee_id:(lead.agentId||lead.employeeId||lead.userId);
       const hasAssignment=leadAssignmentHasAssignee(lead);
       const assignedName=leadAssignmentDisplayName(lead);
-      const selectedAssigneeId=row?row.assignee_id:lead.agentId;
-      const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(selectedAssigneeId&&String(selectedAssigneeId)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active')+'</option>').join('');
-      return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose associate…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(\''+escapeHtml(lead.id)+'\')">Assign</button>'+(hasAssignment?'<button type="button" class="btn-header-action bnr-lead-unassign-btn" onclick="unassignLead(\''+escapeHtml(lead.id)+'\')">Unassign</button>':'')+'</div></div>';
+      const opts=choices.map(member=>{
+        const role=String(member.role||'').trim().toUpperCase();
+        const roleLabel=role==='MANAGER'?' · Manager':' · Associate';
+        const statusLabel=String(member.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active';
+        return '<option value="'+escapeHtml(member.id)+'"'+(selectedAssigneeId&&String(selectedAssigneeId)===String(member.id)?' selected':'')+'>'+escapeHtml(member.name||member.id)+roleLabel+statusLabel+'</option>';
+      }).join('');
+      return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+suffix+'_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose '+(isLeadAssignmentAdmin()?'Manager / Associate':'Associate')+'…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(\\''+escapeHtml(lead.id)+'\\',\\''+suffix+'\\')">Assign</button>'+(hasAssignment?'<button type="button" class="btn-header-action bnr-lead-unassign-btn" onclick="unassignLead(\\''+escapeHtml(lead.id)+'\\')">Unassign</button>':'')+'</div></div>';
     }
-    async function saveLeadAssignment(id){const el=document.getElementById('leadAssignTarget_'+id);if(!el||!el.value){showToast('Choose a team member first.','error');return;}await submitLeadAssignment(id,'ASSIGN',el.value);}
+
+    async function saveLeadAssignment(id,surface='desktop'){
+      const el=document.getElementById('leadAssignTarget_'+(surface==='mobile'?'mobile':'desktop')+'_'+id);
+      if(!el||!el.value){showToast('Choose a team member first.','error');return;}
+      await submitLeadAssignment(id,'ASSIGN',el.value);
+    }
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
-    async function submitLeadAssignment(leadId,action,targetId){try{const res=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId})});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'Assignment failed');leadAssignmentLoadAt=0;await loadLeadAssignments(true);showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');}catch(e){showToast(e.message||'Unable to update assignment.','error');}}
-    function openLeadAssignmentHistory(){if(!isLeadAssignmentAdmin())return;const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));alert(lines.length?lines.join('\n'):'No assignment history yet.');}
+    async function submitLeadAssignment(leadId,action,targetId){
+      try{
+        const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId})});
+        const data=await response.json();
+        if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
+        leadAssignmentLoadAt=0;
+        const refreshed=await loadLeadAssignments(true);
+        if(refreshed)showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');
+        else showToast('Assignment saved, but the list could not refresh. Tap Retry.','error');
+      }catch(error){showToast(error.message||'Unable to update assignment.','error');}
+    }
+    function openLeadAssignmentHistory(){if(!isLeadAssignmentAdmin())return;const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));alert(lines.length?lines.join('\\n'):'No assignment history yet.');}
+
     function renderFullLeadsView() {
       const filtered = getVisibleLeads();
       const showCheckboxes = (canUserBulkDelete() && leadSelectionMode);
@@ -14917,7 +15043,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const fullLeadBody = document.getElementById('fullLeadTableBody');
       if (fullLeadBody) {
         if (filtered.length === 0) {
-          fullLeadBody.innerHTML = `<tr><td colspan="${showCheckboxes ? 9 : 8}" style="text-align:center;padding:24px;color:var(--text-muted);"><div class="bnr-empty-state bnr-empty-state-table"><strong>No leads in this stage</strong><span>Try another filter or add a new enquiry.</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">＋ Add New Lead</button></div></td></tr>`;
+          fullLeadBody.innerHTML = `<tr><td colspan="${showCheckboxes ? 9 : 8}" style="text-align:center;padding:24px;color:var(--text-muted);"><div class="bnr-empty-state bnr-empty-state-table"><strong>${leadSearchQuery ? 'No matching leads' : 'No leads in this stage'}</strong><span>${leadSearchQuery ? 'Try another client name, location or requirement.' : 'Try another filter or add a new enquiry.'}</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">＋ Add New Lead</button></div></td></tr>`;
         } else {
           fullLeadBody.innerHTML = filtered.map(l => {
             const isSelected = showCheckboxes && selectedLeadIds.has(l.id);
@@ -14944,7 +15070,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
               <td>${escapeHtml(l.req)}</td>
               <td><strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong></td>
               <td>${escapeHtml(l.location)}</td>
-              <td>${escapeHtml(leadAssignmentDisplayName(l))}${leadAssignmentControl(l)}</td>
+              <td>${escapeHtml(leadAssignmentDisplayName(l))}${leadAssignmentControl(l, 'desktop')}</td>
               <td><span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}">${l.status}</span></td>
               <td><code>${maskContact(l.phone)}</code></td>
               <td>
@@ -14962,7 +15088,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const mobileLeadContainer = document.getElementById('mobileFullLeadCards');
       if (mobileLeadContainer) {
         if (filtered.length === 0) {
-          mobileLeadContainer.innerHTML = `<div class="bnr-empty-state"><div class="bnr-empty-state-mark">⌕</div><strong>No leads in this stage</strong><span>Try another stage filter or add a new enquiry.</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">＋ Add New Lead</button></div>`;
+          mobileLeadContainer.innerHTML = `<div class="bnr-empty-state"><div class="bnr-empty-state-mark">⌕</div><strong>${leadSearchQuery ? 'No matching leads' : (isLeadAssignmentAssociate() ? 'No leads assigned to you yet' : 'No leads in this stage')}</strong><span>${leadSearchQuery ? 'Try another client name, location or requirement.' : 'Try another stage filter or add a new enquiry.'}</span><button type="button" class="bnr-empty-state-action" onclick="${leadSearchQuery ? 'clearLeadSearch()' : 'openNewLeadModal()'}">${leadSearchQuery ? 'Clear Search' : '＋ Add New Lead'}</button></div>`;
         } else {
           mobileLeadContainer.innerHTML = filtered.map(l => {
             const isSelected = showCheckboxes && selectedLeadIds.has(l.id);
@@ -14997,7 +15123,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml(leadAssignmentDisplayName(l))}</span><button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">Dossier ↗</button></div>
                 </div>
               </div>
-              ${leadAssignmentControl(l)}
+              ${leadAssignmentControl(l, 'mobile')}
             </div>
           `;
           }).join('');

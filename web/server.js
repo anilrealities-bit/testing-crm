@@ -2615,7 +2615,7 @@ verifyButton.addEventListener('click',async()=>{
       const actorName = String(session.agentName || session.user?.name || 'Team member').trim();
       const isAdmin = role === 'ADMIN' || role === 'ROOT_ADMIN';
       const isManager = role === 'MANAGER';
-      const isAssociate = ['SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(role);
+      const isAssociate = ['STAFF', 'SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(role);
       if (!isAdmin && !isManager && !isAssociate) {
         res.writeHead(403, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ ok: false, error: 'Your role cannot access lead assignments.' }));
@@ -2649,6 +2649,7 @@ verifyButton.addEventListener('click',async()=>{
           const rows = await dbRequest('lead_assignments', 'GET', '?select=*&order=updated_at.desc');
           // Managers can work across the complete lead directory; no manager-team partition is used.
           const visible = (isAdmin || isManager) ? rows : rows.filter(x => x.assignee_id === actorId);
+          const assignmentLeadIds = rows.map(row => String(row.lead_id || '')).filter(Boolean);
           // Return only fields required by the assignment picker; never expose employee contact details here.
           const employeeRows = (isAdmin || isManager) ? await authStore.listEmployeeAccountsDurable() : [];
           const employees = employeeRows.map(x => ({
@@ -2659,7 +2660,7 @@ verifyButton.addEventListener('click',async()=>{
           })).filter(x => x.id && x.name);
           const history = isAdmin ? await dbRequest('lead_assignment_history', 'GET', '?select=*&order=created_at.desc&limit=100') : [];
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, assignments: visible, employees, history }));
+          res.end(JSON.stringify({ ok: true, assignments: visible, assignmentLeadIds, employees, history }));
           return;
         }
         let body = '';
@@ -2681,7 +2682,7 @@ verifyButton.addEventListener('click',async()=>{
               if (!target) throw new Error('Selected employee account was not found.');
               const targetRole = String(target.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
               const targetIsManager = targetRole === 'MANAGER';
-              const targetIsAssociate = ['SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(targetRole);
+              const targetIsAssociate = ['STAFF', 'SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(targetRole);
               if (isAdmin && !targetIsManager && !targetIsAssociate) throw new Error('Admin can assign leads only to Managers or Associates.');
               if (isManager && !targetIsAssociate) throw new Error('Managers can assign leads only to Associates.');
               if (isAssociate) {
