@@ -855,3 +855,30 @@
   transform:translateY(3px)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 0 rgba(4,15,30,.72),0 4px 9px rgba(0,0,0,.22)!important;
 }
+
+
+/* Approved reference: remove only the second blue content-layer behind Broker Connect.
+   Keep the app/header canvas, Back button, controls, permission strip and broker cards intact. */
+#appShell.active-session #viewBrokerConnect.dashboard-content-scroll,
+#appShell.active-session #viewBrokerConnect.dashboard-content-scroll::before,
+#appShell.active-session #viewBrokerConnect.dashboard-content-scroll::after,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot::before,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot::after,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot > .bc-shell:not(.bc-edit-page),
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot > .bc-shell:not(.bc-edit-page)::before,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot > .bc-shell:not(.bc-edit-page)::after{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#appShell.active-session #viewBrokerConnect.dashboard-content-scroll::before,
+#appShell.active-session #viewBrokerConnect.dashboard-content-scroll::after,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot::before,
+#appShell.active-session #viewBrokerConnect #brokerConnectRoot::after{
+  content:none!important;
+  display:none!important;
+}
