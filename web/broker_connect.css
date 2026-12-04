@@ -796,3 +796,27 @@
   padding:0!important;
   color:inherit!important;
 }
+
+
+/* Definitive removal: the dark rectangle is the directory shell, not the heading */
+#viewBrokerConnect .bc-shell:not(.bc-edit-page){
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+#viewBrokerConnect .bc-shell:not(.bc-edit-page)::before,
+#viewBrokerConnect .bc-shell:not(.bc-edit-page)::after{
+  content:none!important;
+  display:none!important;
+}
+#viewBrokerConnect .bc-page-heading,
+#viewBrokerConnect .bc-loading-heading{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
