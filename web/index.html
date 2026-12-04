@@ -14853,6 +14853,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     function isLeadAssignmentManager(){return String(currentRole||'').toLowerCase()==='manager';}
     function isLeadAssignmentAssociate(){return ['agent','associate','staff'].includes(String(currentRole||'').toLowerCase());}
     function leadAssignmentFor(id){return leadAssignmentRows.find(r=>String(r.lead_id)===String(id))||null;}
+    function leadAssignmentDisplayName(lead){const row=leadAssignmentFor(lead.id);return row?(row.assignee_name||'Unassigned'):(lead.agentName||'Unassigned');}
+    function leadAssignmentHasAssignee(lead){const row=leadAssignmentFor(lead.id);return row?!!row.assignee_id:!!lead.agentId;}
     function leadAssignmentCanManage(){return isLeadAssignmentAdmin()||isLeadAssignmentManager();}
     function updateLeadAssignmentNotice(){
       const notice=document.getElementById('leadsAssignmentNotice');
@@ -14890,9 +14892,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const role=String(m.role||'').trim().toUpperCase().replace(/[\\s-]+/g,'_');
         return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);
       });
-      const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(row&&String(row.assignee_id)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active')+'</option>').join('');
-      const hasAssignment=!!((row&&row.assignee_id)||lead.agentId);
-      const assignedName=(row&&row.assignee_name)||lead.agentName||'Unassigned';
+      const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(selectedAssigneeId&&String(selectedAssigneeId)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active')+'</option>').join('');
+      const hasAssignment=leadAssignmentHasAssignee(lead);
+      const assignedName=leadAssignmentDisplayName(lead);
+      const selectedAssigneeId=row?row.assignee_id:lead.agentId;
       return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose associate…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(\''+escapeHtml(lead.id)+'\')">Assign</button>'+(hasAssignment?'<button type="button" class="btn-header-action bnr-lead-unassign-btn" onclick="unassignLead(\''+escapeHtml(lead.id)+'\')">Unassign</button>':'')+'</div></div>';
     }
     async function saveLeadAssignment(id){const el=document.getElementById('leadAssignTarget_'+id);if(!el||!el.value){showToast('Choose a team member first.','error');return;}await submitLeadAssignment(id,'ASSIGN',el.value);}
@@ -14991,7 +14994,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   </div>
                   <div class="mobile-lead-req">${escapeHtml(l.location)} · ${escapeHtml(l.req)}</div>
                   <div class="bnr-mobile-lead-budget">${escapeHtml(l.budget)}</div>
-                  <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml((leadAssignmentFor(l.id)?.assignee_name)||l.agentName||'Unassigned')}</span><button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">Dossier ↗</button></div>
+                  <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml(leadAssignmentDisplayName(l))}</span><button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">Dossier ↗</button></div>
                 </div>
               </div>
               ${leadAssignmentControl(l)}
