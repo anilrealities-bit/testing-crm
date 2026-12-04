@@ -8185,7 +8185,6 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
                   <th>Agent</th>
                   <th>Status</th>
                   <th>Contact (Vault)</th>
-                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="fullLeadTableBody"></tbody>
@@ -15168,7 +15167,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const fullLeadBody = document.getElementById('fullLeadTableBody');
       if (fullLeadBody) {
         if (filtered.length === 0) {
-          fullLeadBody.innerHTML = `<tr><td colspan="${showCheckboxes ? 9 : 8}" style="text-align:center;padding:24px;color:var(--text-muted);"><div class="bnr-empty-state bnr-empty-state-table"><strong>${leadSearchQuery ? 'No matching leads' : 'No leads in this stage'}</strong><span>${leadSearchQuery ? 'Try another client name, location or requirement.' : 'Try another filter or add a new enquiry.'}</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">＋ Add New Lead</button></div></td></tr>`;
+          fullLeadBody.innerHTML = `<tr><td colspan="${showCheckboxes ? 8 : 7}" style="text-align:center;padding:24px;color:var(--text-muted);"><div class="bnr-empty-state bnr-empty-state-table"><strong>${leadSearchQuery ? 'No matching leads' : 'No leads in this stage'}</strong><span>${leadSearchQuery ? 'Try another client name, location or requirement.' : 'Try another filter or add a new enquiry.'}</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">＋ Add New Lead</button></div></td></tr>`;
         } else {
           fullLeadBody.innerHTML = filtered.map(l => {
             const isSelected = showCheckboxes && selectedLeadIds.has(l.id);
