@@ -1150,6 +1150,39 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Central notification inbox. Identity and role always come from the server session.
+    if (pathname === '/api/notifications/push-key' && req.method === 'GET') {
+      try {
+        const keys = notificationEngine.pushDelivery.vapidKeys();
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, publicKey: keys.publicKey.toString('base64').replace(/=/g, '').replace(/\\+/g, '-').replace(/\\//g, '_') }));
+      } catch (error) {
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Phone push is not configured on the server yet.' }));
+      }
+      return;
+    }
+
+    if (pathname === '/api/notifications/push-subscription' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 16000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          await notificationEngine.savePushSubscription(userId, payload.subscription, payload.deviceLabel);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true }));
+        } catch (error) {
+          console.warn('Push subscription could not be saved:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Phone notification registration could not be saved.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/notifications' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
