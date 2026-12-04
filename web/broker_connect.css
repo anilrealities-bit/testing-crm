@@ -820,3 +820,17 @@
   outline:0!important;
   box-shadow:none!important;
 }
+
+
+/* Broker Connect: clean heading and Back control inside the directory page. */
+#viewBrokerConnect .bc-shell:not(.bc-edit-page){background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0 auto!important}
+#viewBrokerConnect .bc-directory-top{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important;width:100%!important;box-sizing:border-box!important;margin:0 0 22px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#viewBrokerConnect .bc-page-back{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;padding:8px 18px!important;margin:0!important;border:1px solid rgba(176,198,222,.48)!important;border-radius:12px!important;background:rgba(8,29,54,.72)!important;color:#f4d58d!important;font-family:inherit!important;font-size:15px!important;font-weight:700!important;line-height:1.2!important;box-shadow:none!important}
+#viewBrokerConnect .bc-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important}
+#viewBrokerConnect .bc-page-brand,#viewBrokerConnect .bc-broker-mark{display:none!important}
+#viewBrokerConnect .bc-page-title{flex:1 1 auto!important;min-width:0!important}
+#viewBrokerConnect .bc-page-title h1{margin:0!important;color:#fff!important;font-size:clamp(22px,5vw,28px)!important;line-height:1.15!important;white-space:normal!important}
+#viewBrokerConnect .bc-page-title p{margin:5px 0 0!important;color:#c4d2e3!important;font-size:13px!important}
+#viewBrokerConnect .bc-count-pill{border:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+#viewBrokerConnect .bc-shell:not(.bc-edit-page)::before,#viewBrokerConnect .bc-shell:not(.bc-edit-page)::after,#viewBrokerConnect .bc-page-heading::before,#viewBrokerConnect .bc-page-heading::after{content:none!important;display:none!important}
+@media(max-width:600px){#viewBrokerConnect .bc-directory-top{gap:14px!important;margin-bottom:20px!important}}
