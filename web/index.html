@@ -12967,8 +12967,57 @@ Owner Direct"></textarea>
         if (window.renderBrokerConnect) window.renderBrokerConnect();
       }
 
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      requestAnimationFrame(syncBnrDashboardFixedHero);
+      // Keep the bottom navigation state in sync with the visible view.
+      // Reapply after layout as Safari can otherwise retain the previous tab's active style.
+      const mobileNavByTab = {
+        dashboard: 'mNavDash',
+        leads: 'mNavLeads',
+        inventory: 'mNavProps',
+        team: 'mNavTeam',
+        brokerConnect: 'mNavBroker',
+        settings: 'mNavSettings'
+      };
+      const syncMobileNavSelection = () => {
+        const selectedNavId = mobileNavByTab[tabId] || '';
+        document.querySelectorAll('#appShell .mobile-bottom-nav .mobile-nav-btn').forEach(btn => {
+          const selected = !!selectedNavId && btn.id === selectedNavId;
+          btn.classList.toggle('active', selected);
+          if (selected) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+      };
+
+      // iOS Safari may keep the scroll offset on a parent rather than window.
+      // Reset every page-level scrolling surface, plus the newly selected view.
+      const resetActiveViewScroll = () => {
+        const appShell = document.getElementById('appShell');
+        const mainViewport = appShell && appShell.querySelector('.main-viewport');
+        const activeView = document.getElementById('view' + tabId.charAt(0).toUpperCase() + tabId.slice(1));
+        const scrollingElement = document.scrollingElement;
+        [scrollingElement, document.documentElement, document.body, appShell, mainViewport, activeView]
+          .filter(Boolean)
+          .forEach(node => {
+            node.scrollTop = 0;
+            node.scrollLeft = 0;
+          });
+        try {
+          window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+        } catch (error) {
+          window.scrollTo(0, 0);
+        }
+      };
+
+      syncMobileNavSelection();
+      resetActiveViewScroll();
+      requestAnimationFrame(() => {
+        syncMobileNavSelection();
+        resetActiveViewScroll();
+        requestAnimationFrame(() => {
+          syncMobileNavSelection();
+          resetActiveViewScroll();
+          syncBnrDashboardFixedHero();
+        });
+      });
     }
 
 
