@@ -90,7 +90,15 @@ async function updateForUser(notificationId, userId, action) {
   );
   if (String(action).toUpperCase() === 'ACTION_COMPLETED') {
     const lifecycleId = safeId(current[0].metadata && current[0].metadata.lifecycleId);
-    if (lifecycleId) await dbRequest('bnr_notifications', 'PATCH', '?event_key=like.' + encodeURIComponent(lifecycleId + '.*') + '&status=eq.SCHEDULED', { status: 'CLOSED', next_escalation_at: null, updated_at: new Date().toISOString() });
+    if (lifecycleId) {
+      // Completing the underlying action closes every reminder/escalation in
+      // this lifecycle, including already delivered or read management copies.
+      await dbRequest('bnr_notifications', 'PATCH',
+        '?metadata->>lifecycleId=eq.' + encodeURIComponent(lifecycleId) +
+        '&id=neq.' + encodeURIComponent(id) +
+        '&status=not.in.(ACTION_COMPLETED,CLOSED)',
+        { status: 'CLOSED', next_escalation_at: null, updated_at: new Date().toISOString() });
+    }
   }
   return updated;
 }
@@ -145,24 +153,101 @@ async function sendPushToRecipient(employeeId, notification) {
 }
 
 async function getDueEscalations(now = new Date()) {
+  const dueAt = encodeURIComponent(now.toISOString());
   return await dbRequest(
     'bnr_notifications',
     'GET',
-    '?select=*&status=eq.SCHEDULED&next_escalation_at=lte.' +
-      encodeURIComponent(now.toISOString()) + '&order=next_escalation_at.asc&limit=100'
+    '?select=*&status=eq.SCHEDULED&next_escalation_at=lte.' + dueAt +
+      '&order=next_escalation_at.asc&limit=100'
   );
 }
 
-async function activateDue(now = new Date()) {
+async function getPendingActionEscalations(now = new Date()) {
+  const dueAt = encodeURIComponent(now.toISOString());
+  return await dbRequest(
+    'bnr_notifications',
+    'GET',
+    '?select=*&action_required=eq.true&action_confirmed_at=is.null' +
+      '&status=in.(GENERATED,DELIVERED,READ,ACKNOWLEDGED,ESCALATED)' +
+      '&next_escalation_at=lte.' + dueAt +
+      '&order=next_escalation_at.asc&limit=100'
+  );
+}
+
+function escalationDelayMinutes(level) {
+  return level <= 1 ? 30 : 15;
+}
+
+function escalationSeverity(level, current) {
+  if (level >= 3 || current === 'CRITICAL') return 'CRITICAL';
+  if (level >= 2 || current === 'IMPORTANT') return 'IMPORTANT';
+  return 'REMINDER';
+}
+
+async function activateDue(now = new Date(), managementRecipients = []) {
   const due = await getDueEscalations(now);
   const activated = [];
   for (const row of due) {
+    const nextAt = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
     const result = await dbRequest('bnr_notifications', 'PATCH',
       '?id=eq.' + encodeURIComponent(row.id) + '&status=eq.SCHEDULED&next_escalation_at=lte.' + encodeURIComponent(now.toISOString()),
-      { status: 'GENERATED', next_escalation_at: null, updated_at: now.toISOString() });
+      {
+        status: 'GENERATED',
+        next_escalation_at: row.action_required ? nextAt : null,
+        updated_at: now.toISOString()
+      });
     if (result.length) {
       activated.push(result[0]);
       await sendPushToRecipient(result[0].recipient_id, result[0]);
+    }
+  }
+
+  // READ and ACKNOWLEDGED are deliberately still eligible. Only ACTION_COMPLETED
+  // closes the lifecycle and removes the next escalation deadline.
+  const pending = await getPendingActionEscalations(now);
+  for (const row of pending) {
+    const nextLevel = (Number(row.escalation_level) || 0) + 1;
+    const nextAt = new Date(now.getTime() + escalationDelayMinutes(nextLevel) * 60 * 1000).toISOString();
+    const severity = escalationSeverity(nextLevel, row.severity);
+    const result = await dbRequest('bnr_notifications', 'PATCH',
+      '?id=eq.' + encodeURIComponent(row.id) +
+      '&action_confirmed_at=is.null&next_escalation_at=lte.' + encodeURIComponent(now.toISOString()) +
+      '&status=in.(GENERATED,DELIVERED,READ,ACKNOWLEDGED,ESCALATED)',
+      {
+        status: 'ESCALATED',
+        severity,
+        escalation_level: nextLevel,
+        next_escalation_at: nextAt,
+        updated_at: now.toISOString()
+      });
+    if (!result.length) continue;
+    const escalated = result[0];
+    activated.push(escalated);
+    await sendPushToRecipient(escalated.recipient_id, escalated);
+
+    const lifecycleId = safeId(escalated.metadata && escalated.metadata.lifecycleId);
+    const management = (Array.isArray(managementRecipients) ? managementRecipients : [])
+      .filter(x => x && safeId(x.id) && safeId(x.id) !== escalated.recipient_id);
+    if (management.length && lifecycleId) {
+      const managementRows = await createForRecipients({
+        eventKey: escalated.event_key + '.escalation.' + nextLevel,
+        recipients: management,
+        title: 'Escalation: ' + escalated.title,
+        body: 'Action is still pending after reminder. Please follow up with the assigned associate.',
+        category: escalated.category,
+        severity,
+        actionRequired: false,
+        metadata: {
+          ...(escalated.metadata || {}),
+          lifecycleId,
+          escalationLevel: nextLevel,
+          escalatedRecipientId: escalated.recipient_id,
+          escalatedNotificationId: escalated.id
+        }
+      });
+      for (const managementRow of managementRows) {
+        await sendPushToRecipient(managementRow.recipient_id, managementRow);
+      }
     }
   }
   return activated;
