@@ -2995,8 +2995,19 @@ async function processDueCentralNotifications() {
   if (notificationSchedulerRunning) return;
   notificationSchedulerRunning = true;
   try {
-    const activated = await notificationEngine.activateDue(new Date());
-    if (activated.length) console.log('Central notification scheduler activated', activated.length, 'due reminder(s).');
+    const now = new Date();
+    // Resolve management recipients from the trusted employee store on each
+    // scheduler pass so role/status changes take effect without a redeploy.
+    const employees = await authStore.listEmployeeAccountsDurable();
+    const managementRecipients = employees
+      .filter(employee => {
+        const role = String(employee.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+        return ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(role) &&
+          String(employee.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+      })
+      .map(employee => ({ id: employee.id, role: employee.role }));
+    const activated = await notificationEngine.activateDue(now, managementRecipients);
+    if (activated.length) console.log('Central notification scheduler processed', activated.length, 'due/escalated notification(s).');
   } catch (error) {
     // A missing migration/configuration must never interrupt CRM requests.
     console.warn('Central notification scheduler is waiting for database setup:', error.message);
