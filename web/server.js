@@ -2647,10 +2647,16 @@ verifyButton.addEventListener('click',async()=>{
       try {
         if (req.method === 'GET') {
           const rows = await dbRequest('lead_assignments', 'GET', '?select=*&order=updated_at.desc');
-          const visible = isAdmin ? rows : isManager
-            ? rows.filter(x => x.manager_id === actorId || x.assignee_id === actorId)
-            : rows.filter(x => x.assignee_id === actorId);
-          const employees = (isAdmin || isManager) ? await authStore.listEmployeeAccountsDurable() : [];
+          // Managers can work across the complete lead directory; no manager-team partition is used.
+          const visible = (isAdmin || isManager) ? rows : rows.filter(x => x.assignee_id === actorId);
+          // Return only fields required by the assignment picker; never expose employee contact details here.
+          const employeeRows = (isAdmin || isManager) ? await authStore.listEmployeeAccountsDurable() : [];
+          const employees = employeeRows.map(x => ({
+            id: String(x.id || ''),
+            name: String(x.name || ''),
+            role: String(x.role || ''),
+            status: String(x.status || 'ACTIVE')
+          })).filter(x => x.id && x.name);
           const history = isAdmin ? await dbRequest('lead_assignment_history', 'GET', '?select=*&order=created_at.desc&limit=100') : [];
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: true, assignments: visible, employees, history }));
@@ -2666,11 +2672,7 @@ verifyButton.addEventListener('click',async()=>{
             if (!leadId || !['ASSIGN', 'UNASSIGN'].includes(action)) throw new Error('Valid lead and action are required.');
             const existingRows = await dbRequest('lead_assignments', 'GET', '?lead_id=eq.' + encodeURIComponent(leadId) + '&select=*');
             const existing = existingRows[0] || null;
-            if (isManager && existing && existing.manager_id !== actorId && existing.assignee_id !== actorId) {
-              res.writeHead(403, { 'Content-Type': 'application/json' });
-              res.end(JSON.stringify({ ok: false, error: 'You can only manage leads assigned to you or your managed associates.' }));
-              return;
-            }
+            // Managers may assign or unassign any lead; associate-to-manager team partitioning is intentionally disabled.
             let next = { lead_id: leadId, manager_id: null, assignee_id: null, assignee_name: null, assignee_role: null, updated_by: actorId, updated_by_name: actorName, updated_at: new Date().toISOString() };
             if (action === 'ASSIGN') {
               const targetId = String(payload.targetId || '').trim();
@@ -2697,12 +2699,7 @@ verifyButton.addEventListener('click',async()=>{
                 res.end(JSON.stringify({ ok: false, error: 'Associates cannot unassign leads.' }));
                 return;
               }
-              if (isManager) {
-                next.manager_id = actorId;
-                next.assignee_id = actorId;
-                next.assignee_name = actorName;
-                next.assignee_role = 'MANAGER';
-              }
+              // A true unassign clears the assignee for both Admin and Manager.
             }
             const history = {
               lead_id: leadId, action: action === 'ASSIGN' ? 'ASSIGNED' : 'UNASSIGNED',
