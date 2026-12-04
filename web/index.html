@@ -13811,6 +13811,29 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     const BNR_DISMISSED_NOTIFICATIONS_KEY = 'bnr_dashboard_dismissed_notifications_v1';
     let BNR_CENTRAL_NOTIFICATIONS = [];
 
+    function bnrBase64UrlToBytes(value) {
+      const normalized = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+      const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
+      return Uint8Array.from(atob(padded), ch => ch.charCodeAt(0));
+    }
+    async function enableBnrPhoneNotifications() {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) { showToast('This browser does not support phone push notifications.', 'error'); return; }
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.matchMedia('(display-mode: standalone)').matches) { showToast('On iPhone, add BNR CRM to Home Screen and open it from its icon first.', 'error'); return; }
+        if (await Notification.requestPermission() !== 'granted') { showToast('Notification permission was not granted.', 'error'); return; }
+        const keyResponse = await fetch('/api/notifications/push-key', { credentials: 'same-origin', cache: 'no-store' });
+        const keyPayload = await keyResponse.json();
+        if (!keyResponse.ok || !keyPayload.publicKey) throw new Error(keyPayload.error || 'Push server is not configured.');
+        const registration = await navigator.serviceWorker.ready;
+        let subscription = await registration.pushManager.getSubscription();
+        if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bnrBase64UrlToBytes(keyPayload.publicKey) });
+        const saveResponse = await fetch('/api/notifications/push-subscription', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subscription: subscription.toJSON(), deviceLabel: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone / iPad' : 'CRM browser' }) });
+        const savePayload = await saveResponse.json();
+        if (!saveResponse.ok || !savePayload.ok) throw new Error(savePayload.error || 'Subscription could not be saved.');
+        showToast('Phone notifications enabled on this device.', 'success');
+      } catch (error) { console.warn('Phone push setup failed:', error.message); showToast(error.message || 'Could not enable phone notifications.', 'error'); }
+    }
+
     async function loadBnrCentralNotifications() {
       try {
         const response = await fetch('/api/notifications?limit=60', { credentials: 'same-origin', cache: 'no-store' });
@@ -13970,7 +13993,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         </div>` : '').join('');
       panel.innerHTML = `
         <div class="bnr-notif-panel-head">
-          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Swipe a notification left or right to dismiss</p></div>
+          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Swipe a notification left or right to dismiss</p><button type="button" id="bnrEnablePhonePush" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(232,201,130,.45);border-radius:9px;background:rgba(232,201,130,.12);color:inherit;font-size:11px;font-weight:800">Enable phone notifications</button></div>
           <button type="button" class="bnr-notif-close" aria-label="Close notifications" onclick="closeBnrNotificationPanel()">×</button>
         </div>
         <div class="bnr-notif-list" id="bnrNotifScrollableList">
@@ -13978,6 +14001,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         </div>
         <div class="bnr-notif-panel-foot"><span>${items.length} active notification${items.length === 1 ? '' : 's'}</span><button type="button" onclick="closeBnrNotificationPanel()">Done</button></div>`;
       updateBnrNotificationBadges();
+      const pushButton = panel.querySelector('#bnrEnablePhonePush');
+      if (pushButton) pushButton.addEventListener('click', enableBnrPhoneNotifications);
       panel.querySelectorAll('[data-notification-open]').forEach(button => {
         button.addEventListener('click', () => {
           const item = items.find(entry => entry.id === button.getAttribute('data-notification-open'));
