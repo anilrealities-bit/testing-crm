@@ -25,3 +25,37 @@
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Leads tab: remove the additional wrappers highlighted in the supplied screenshot.
+   The main Leads page canvas, pipeline controls and individual lead cards remain. */
+#appShell.active-session #viewLeads > .panel-card-v2{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#appShell.active-session #viewLeads > .panel-card-v2::before,
+#appShell.active-session #viewLeads > .panel-card-v2::after,
+#appShell.active-session #viewLeads > .panel-card-v2 > .panel-header-v2::before,
+#appShell.active-session #viewLeads > .panel-card-v2 > .panel-header-v2::after{
+  content:none!important;
+  display:none!important;
+}
+#appShell.active-session #viewLeads > .panel-card-v2 > .panel-header-v2{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
