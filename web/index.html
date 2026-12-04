@@ -12923,7 +12923,21 @@ Owner Direct"></textarea>
       const views = ['dashboard', 'leads', 'inventory', 'team', 'attendance', 'brokerConnect', 'connect', 'studio', 'admin', 'adminManage', 'adminBackup', 'settings'];
       views.forEach(v => {
         const el = document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1));
-        if (el) el.style.display = (v === tabId) ? 'flex' : 'none';
+        if (!el) return;
+        const isActiveView = v === tabId;
+
+        // View roots must be mutually exclusive. Inline !important wins over
+        // legacy/theme CSS that may set a root view to display:flex!important.
+        el.style.setProperty('display', isActiveView ? 'flex' : 'none', 'important');
+        el.hidden = !isActiveView;
+        el.setAttribute('aria-hidden', isActiveView ? 'false' : 'true');
+        if ('inert' in el) el.inert = !isActiveView;
+
+        // Do not carry a previous tab's scroll offset into its next visit.
+        if (!isActiveView) {
+          el.scrollTop = 0;
+          el.scrollLeft = 0;
+        }
       });
 
       // Keep the current main CRM destination highlighted in sidebar and mobile navigation.
@@ -13236,7 +13250,6 @@ th{background:#eef2f7}
   }
   #appShell.active-session #viewSettings.dashboard-content-scroll {
     position:relative!important;
-    display:flex!important;
     flex:0 0 auto!important;
     align-self:stretch!important;
     width:100%!important;
