@@ -3946,3 +3946,1215 @@ body.dark-mode:is(
  color:var(--text-main)!important;
  border-color:var(--bnr-signature-edge)!important;
 }
+
+
+/* BNR SIGNATURE THEMES — shared Black vs Lemon component system.
+   Same component coverage and responsive layout; palette supplied by each theme token set. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .main-viewport,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .dashboard-content-scroll,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .view-container{
+  background:var(--obs-bg)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){
+  background:var(--obs-bg)!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,.team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,.property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,.lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,.bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal){
+  background:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  border:1px solid var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-dash-panel-head h2){
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  text-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(p,small,.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.bnr-dash-kpi small){
+  color:var(--obs-muted)!important;
+  -webkit-text-fill-color:var(--obs-muted)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.bnr-dash-hero,.bnr-dash-brand,.bnr-dash-welcome){
+  background:var(--obs-bg)!important;
+  background-image:none!important;
+  border-color:var(--obs-line)!important;
+  color:var(--obs-text)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand-name,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand-sub{
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome h1,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome h1 span,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome .bnr-dash-date{
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi{
+  min-height:150px!important;
+  background:var(--obs-panel)!important;
+  border:1px solid var(--obs-line)!important;
+  border-radius:22px!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi strong,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi>span{
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-panel-head button{
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) > *{
+  background:transparent!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) :is(h3,h4,strong,.lead-name,.client-name){
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.bnr-dash-recent-list,.reference-recent-leads-list) :is(p,small,.lead-meta,.client-meta){
+  color:var(--obs-muted)!important;
+  -webkit-text-fill-color:var(--obs-muted)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-bottom-nav .active,.bottom-navigation .active,.bnr-dash-menu:focus-visible){
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+  background:color-mix(in srgb,var(--obs-accent) 9%,var(--obs-panel))!important;
+  border-color:var(--obs-accent)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,.act-pill.active,.tab-button.active,.nav-tab.active){
+  background:var(--obs-accent)!important;
+  background-image:none!important;
+  color:var(--obs-bg)!important;
+  -webkit-text-fill-color:var(--obs-bg)!important;
+  border:1px solid var(--obs-accent)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.filter-chip,.bnr-settings-tab,.emp-subtab-btn,.team-mode-pill,.view-toggle-btn){
+  background:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-select,.search-input,.search-box,.form-control){
+  background:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  border:1px solid var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea)::placeholder{
+  color:var(--obs-muted)!important;
+  -webkit-text-fill-color:var(--obs-muted)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea):focus{
+  border-color:var(--obs-accent)!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.nav-icon,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon){
+  color:var(--obs-accent)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,.data-table,.inventory-table) :is(th,thead){
+  background:var(--obs-panel)!important;
+  color:var(--obs-accent)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,.data-table,.inventory-table) :is(td,tr){
+  background:transparent!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.bnr-theme-option,.bnr-settings-tab){
+  background:var(--obs-panel)!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-theme-option.active{
+  border-color:var(--obs-accent)!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.status-badge,.lead-status,.stage-badge,.status-pill){
+  box-shadow:none!important;
+}
+
+
+/* BLACK VS LEMON — dashboard reference-match pass (MASTER only).
+   Scoped exclusively to the Lemon theme; no other theme or CRM workflow is changed. */
+@media (max-width: 700px) {
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-hero,
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand,
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome {
+    background: var(--obs-bg) !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-hero {
+    padding: 10px 18px 22px !important;
+    border-bottom: 1px solid var(--obs-line) !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand {
+    min-height: 68px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    padding: 0 2px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand > div:not(.bnr-dash-actions) {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%,-50%) !important;
+    width: max-content !important;
+    max-width: 52% !important;
+    text-align: center !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand-name {
+    font-size: 12px !important;
+    letter-spacing: .5px !important;
+    white-space: nowrap !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-brand-sub {
+    font-size: 10px !important;
+    letter-spacing: 4px !important;
+    border-top: 1px solid var(--obs-accent) !important;
+    border-bottom: 1px solid var(--obs-accent) !important;
+    display: inline-block !important;
+    padding: 2px 18px !important;
+    margin-top: 4px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome {
+    display: block !important;
+    margin: 22px 0 0 !important;
+    padding: 0 !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome h1,
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome h1 span {
+    color: var(--obs-accent) !important;
+    font-size: clamp(22px, 6vw, 29px) !important;
+    line-height: 1.2 !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-welcome p {
+    color: var(--obs-muted) !important;
+    font-size: 14px !important;
+    margin-top: 7px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-date {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+    padding: 8px 12px !important;
+    border: 1px solid var(--obs-line) !important;
+    border-radius: 999px !important;
+    background: var(--obs-bg) !important;
+    color: var(--obs-accent) !important;
+    font-size: 11px !important;
+    text-align: left !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-date small {
+    color: var(--obs-muted) !important;
+    display: inline !important;
+    margin: 0 !important;
+    font-size: 11px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpis {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 10px !important;
+    padding: 14px 16px 18px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi {
+    min-height: 92px !important;
+    height: auto !important;
+    border-radius: 17px !important;
+    display: grid !important;
+    grid-template-columns: 34px 1fr !important;
+    grid-template-rows: auto auto !important;
+    column-gap: 8px !important;
+    row-gap: 1px !important;
+    align-content: center !important;
+    justify-content: start !important;
+    justify-items: start !important;
+    padding: 12px 14px !important;
+    text-align: left !important;
+    background: var(--obs-panel) !important;
+    border: 1px solid var(--obs-line) !important;
+    box-shadow: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi > span {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    align-self: center !important;
+    font-size: 22px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi strong {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    font-size: 23px !important;
+    line-height: 1.05 !important;
+    color: var(--obs-accent) !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-kpi small {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    font-size: 10px !important;
+    color: var(--obs-muted) !important;
+    white-space: nowrap !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-panel {
+    margin: 0 16px !important;
+    padding: 14px 14px 4px !important;
+    border-radius: 19px !important;
+    background: var(--obs-bg) !important;
+    border: 1px solid var(--obs-line) !important;
+    box-shadow: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-panel-head {
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+    border-color: var(--obs-line) !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-panel-head h2 {
+    color: var(--obs-text) !important;
+    font-size: 19px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-panel-head button {
+    color: var(--obs-accent) !important;
+    font-size: 12px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-row {
+    min-height: 74px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 12px 2px !important;
+    border-bottom: 1px solid var(--obs-line) !important;
+    background: transparent !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-left {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-thumb {
+    display: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-left::before {
+    content: "⌂" !important;
+    width: 42px !important;
+    height: 42px !important;
+    flex: 0 0 42px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--obs-line) !important;
+    border-radius: 12px !important;
+    background: var(--obs-panel) !important;
+    color: var(--obs-accent) !important;
+    font-size: 22px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-meta {
+    min-width: 0 !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-name {
+    color: var(--obs-text) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-detail {
+    color: var(--obs-muted) !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 44vw !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-right {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-stage-pill {
+    background: color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel)) !important;
+    color: var(--obs-accent) !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    padding: 5px 8px !important;
+    font-size: 9px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .bnr-lead-action {
+    width: 28px !important;
+    height: 28px !important;
+    background: var(--obs-panel) !important;
+    border: 1px solid var(--obs-line) !important;
+    box-shadow: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .bnr-contact-action-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .bnr-dash-recent-list .recent-lead-chevron {
+    color: var(--obs-muted) !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .mobile-bottom-nav {
+    background: var(--obs-bg) !important;
+    border-top: 1px solid var(--obs-line) !important;
+    box-shadow: none !important;
+    padding: 0 4px env(safe-area-inset-bottom, 12px) !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .mobile-bottom-nav #mNavBroker {
+    display: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .mobile-bottom-nav .mobile-nav-btn {
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--obs-muted) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .mobile-bottom-nav .mobile-nav-btn.active {
+    color: var(--obs-accent) !important;
+    background: transparent !important;
+    border-bottom: 2px solid var(--obs-accent) !important;
+  }
+}
+
+
+/* BNR DARK MINIMAL SYSTEM — GLOBAL APPLICATION LAYER
+   Applies to every CRM module only while Black vs Lemon is selected.
+   No markup, workflows, data, permissions, or other theme palettes are changed. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white){
+  color-scheme:dark;
+  background:var(--obs-bg)!important;
+  color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.main-viewport,.view-container,.dashboard-content-scroll,.content-area,.page-content,.page-shell,.module-content,.module-shell,.view-content,.scroll-content){
+  background-color:var(--obs-bg)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+}
+/* Shared surfaces across Leads, Inventory, Team, Brokers, Reports and Settings */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,
+  .metric-card,.kpi-card,.stat-card,.bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,
+  .bnr-settings-panel,.settings-item-box,.settings-grid-row,.bnr-settings-hero,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .inv-cat-card,.extracted-property-card,.luxury-prop-card-horizontal,
+  .lead-card,.mobile-lead-card,.property-card,.team-card,.activity-card-item,.followup-item-row,
+  .bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,.broker-card,
+  .broker-connect-shell,.broker-directory,.bnr-report-card,.bnr-report-kpi,.report-wrap,
+  .chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,
+  .modal-box-danger-luxury,.modal-box-logout-luxury,.bnr-reset-modal,.bnr-access-success-modal,
+  .logout-toast-card,.toast,.toast-card,.dropdown-menu,.popover,.context-menu,
+  .filter-panel,.search-panel,.activity-filter-grid,.activity-meta-pills-row
+){
+  background-color:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+/* Typography hierarchy */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  h1,h2,h3,h4,h5,h6,.view-title-main,.page-title,.section-title,.panel-title-v2,
+  .panel-title-reference,.team-lux-title,.inv-title,.bc-title,.settings-sec-title,
+  .card-title,.metric-value,.kpi-val-v2,.team-lux-stat-value,.bnr-dash-panel-head h2,
+  .mobile-lead-client-name,.recent-lead-name,.luxury-prop-title-row,.bnr-report-heading
+){
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  text-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.settings-item-val,
+  .text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .recent-lead-detail,.activity-details-text,.activity-meta-pills-row,.team-presence-member-meta,
+  .team-presence-member-leads,.activity-type-label,.activity-title-text,.activity-due-chip,
+  .bnr-report-note,.bnr-report-kicker,.logout-modal-sub,.logout-toast-subtitle
+){
+  color:var(--obs-muted)!important;
+  -webkit-text-fill-color:var(--obs-muted)!important;
+}
+/* Accent colour: reserved for key actions, selected states, numbers and icons */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .section-eyebrow,.eyebrow,.metric-icon,.card-icon,.settings-sec-icon,
+  .inv-title-eyebrow,.inv-heading-badge,.bnr-report-kicker,.team-kpi-icon,
+  .activity-icon-badge,.bnr-settings-card-icon
+){
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+}
+/* Buttons, action controls and pills */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  .btn-add-prop-gold,.btn-outline-gold,.btn-all-inventory,.bnr-empty-state-action,
+  .bnr-report-refresh,.bnr-settings-card-arrow,.team-kpi-action
+){
+  background:var(--obs-accent)!important;
+  background-image:none!important;
+  color:var(--obs-bg)!important;
+  -webkit-text-fill-color:var(--obs-bg)!important;
+  border:1px solid var(--obs-accent)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  button,.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .btn-back-nav,.btn-dash-back,.btn-circle-action,.btn-item-dots,.btn-bulk-clear,
+  .btn-bulk-upload-white,.btn-call-action,.btn-wa-action,.btn-call-circle,.btn-wa-circle,
+  .btn-schedule-sm,.btn-cat-view,.btn-act-chip,.act-pill,.emp-subtab-btn,.team-mode-pill,
+  .team-lux-back-btn,.team-lux-chart-btn,.filter-chip,.filter-select-sm,.bnr-settings-tab,
+  .bnr-access-tab,.view-toggle-btn,.bnr-access-tabs button,.activity-filter-grid button
+){
+  background-color:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-bottom-nav .active,
+  .bottom-navigation .active,.bnr-settings-tab.active,.bnr-access-tab.active,
+  .emp-subtab-btn.active,.team-mode-pill.active,.filter-chip.active,
+  .act-pill.active,.view-toggle-btn.active,.tab-button.active,.nav-tab.active,
+  .bnr-theme-option.active
+){
+  background:color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel))!important;
+  color:var(--obs-accent)!important;
+  -webkit-text-fill-color:var(--obs-accent)!important;
+  border-color:var(--obs-accent)!important;
+  box-shadow:none!important;
+}
+/* Inputs, selectors, search and editable controls */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  input,select,textarea,.text-input,.select-input,.inv-search-input,.inv-sort-select,
+  .inv-global-search-input,.team-search-box,.bnr-reset-input,.filter-select-sm,
+  .search-input,.search-box,.form-control,[contenteditable="true"]
+){
+  background:var(--obs-panel)!important;
+  background-image:none!important;
+  color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  border:1px solid var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea)::placeholder{
+  color:var(--obs-muted)!important;
+  -webkit-text-fill-color:var(--obs-muted)!important;
+  opacity:1!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+  border-color:var(--obs-accent)!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.14)!important;
+}
+/* Tables, lists, separators and empty states */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,.desktop-only-table) :is(th,thead){
+  background:var(--obs-panel)!important;
+  color:var(--obs-accent)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,.desktop-only-table) :is(td,tr,tbody){
+  background:transparent!important;
+  color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .recent-lead-row,.activity-main-row,.activity-card-item,.followup-item-row,
+  .bnr-report-row,.bnr-team-compact-row,.team-compact-row,.team-presence-member-card,
+  .settings-grid-row,.settings-item-box,.luxury-prop-card-horizontal
+){
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .bnr-empty-state,.bnr-empty-state-compact,.bnr-empty-state-table,.bnr-report-empty,
+  .team-directory-empty,.bnr-access-empty,.bnr-notif-empty
+){
+  background:var(--obs-panel)!important;
+  color:var(--obs-muted)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+/* Status and activity badges: neutral dark surface with lemon for selected/positive emphasis */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .badge-status,.status-badge,.lead-status,.stage-badge,.status-pill,.tag-badge,
+  .priority-tag-pill,.role-badge-pill,.role-badge,.team-status-pill,.team-emp-role-pill,
+  .bnr-team-role-badge,.activity-due-chip,.activity-meta-pills-row span
+){
+  background:color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel))!important;
+  color:var(--obs-accent)!important;
+  border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+/* Modal backdrops remain legible; the modal itself uses the shared panel surface */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.modal-overlay,.bnr-mobile-nav-backdrop){
+  background:rgba(0,0,0,.78)!important;
+  backdrop-filter:blur(3px)!important;
+}
+/* Scrollbars and focus states */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell *:focus-visible{
+  outline:2px solid var(--obs-accent)!important;
+  outline-offset:2px!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell ::selection{
+  background:rgba(215,245,43,.28)!important;
+  color:var(--obs-text)!important;
+}
+
+
+/* BNR DMS — FORCE-WIDE THEME ENFORCEMENT (MASTER)
+   Every CRM module and detached overlay inherits the same Black vs Lemon tokens.
+   Strictly activated only by .theme-bnr-lemon-green. No layout/workflow changes. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white){
+  --dms-bg:var(--obs-bg);
+  --dms-surface:var(--obs-panel);
+  --dms-surface-raised:color-mix(in srgb,var(--obs-accent) 8%,var(--obs-panel));
+  --dms-border:var(--obs-line);
+  --dms-lemon:var(--obs-accent);
+  --dms-text:var(--obs-text);
+  --dms-muted:var(--obs-muted);
+  color-scheme:dark!important;
+  background:var(--dms-bg)!important;
+  color:var(--dms-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .main-viewport,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .view-container,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell [id^="view"],
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .module-content,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .module-shell{
+  background-color:var(--dms-bg)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+}
+/* Catch module-specific/legacy card and panel names, including nested cards. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  [class*="card"],[class*="panel"],[class*="tile"],[class*="widget"],
+  [class*="summary"],[class*="stat"],[class*="kpi"],[class*="metric"],
+  [class*="list-item"],[class*="member-row"],[class*="property-row"],
+  [class*="lead-row"],[class*="broker-row"],[class*="settings-row"],
+  [class*="directory"],[class*="empty-state"],[class*="table-wrap"],
+  [class*="table-container"],[class*="filter-box"],[class*="search-panel"]
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+}
+/* Keep all module typography consistent, including legacy inline-colour text. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(h1,h2,h3,h4,h5,h6,strong,b,[class*="title"],[class*="heading"],[class*="name"],[class*="value"],[class*="count"]){
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+  text-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(p,small,label,span,[class*="subtitle"],[class*="caption"],[class*="muted"],[class*="description"],[class*="meta"],[class*="hint"]){
+  color:var(--dms-muted)!important;
+  -webkit-text-fill-color:var(--dms-muted)!important;
+}
+/* Universal control baseline; primary and contact action colours are defined below. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(button,[role="button"],a,[class*="tab"],[class*="chip"],[class*="pill"],[class*="action"]){
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  button:not(.btn-primary):not(.btn-gold):not(.btn-submit):not(.btn-create):not(.btn-action-primary),
+  [role="button"],.btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,
+  .filter-chip,.filter-select-sm,.view-toggle-btn,.tab-button,.nav-tab
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,
+  [class*="primary-action"],[class*="add-button"],[class*="save-button"]
+){
+  background:var(--dms-lemon)!important;
+  color:var(--obs-bg)!important;
+  -webkit-text-fill-color:var(--obs-bg)!important;
+  border-color:var(--dms-lemon)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell a:not([class*="button"]):not([class*="btn"]){
+  color:var(--dms-lemon)!important;
+  -webkit-text-fill-color:var(--dms-lemon)!important;
+}
+/* Inputs and native form widgets in every module. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea,option,[contenteditable="true"],[role="textbox"],[role="combobox"]){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:none!important;
+  color-scheme:dark!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,textarea,[contenteditable="true"])::placeholder{
+  color:var(--dms-muted)!important;
+  -webkit-text-fill-color:var(--dms-muted)!important;
+  opacity:1!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+  border-color:var(--dms-lemon)!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(215,245,43,.16)!important;
+}
+/* Detached dialogs, portals, dropdowns and toast layers rendered outside #appShell. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) :is(
+  .modal-overlay,.modal-backdrop,.modal-box,.modal-content,.modal-dialog,
+  .dialog,.dialog-content,.popover,.popover-content,.dropdown-menu,
+  .context-menu,.drawer,.offcanvas,.toast,.toast-card,.alert-dialog,
+  [role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"]
+){
+  background-color:var(--dms-surface)!important;
+  background-image:none!important;
+  color:var(--dms-text)!important;
+  border-color:var(--dms-border)!important;
+  box-shadow:0 16px 44px rgba(0,0,0,.45)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) :is(.modal-overlay,.modal-backdrop){
+  background:rgba(0,0,0,.80)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) :is([role="dialog"],[role="alertdialog"],.modal-box,.modal-content,.modal-dialog,.dialog-content) :is(h1,h2,h3,h4,strong){
+  color:var(--dms-text)!important;
+  -webkit-text-fill-color:var(--dms-text)!important;
+}
+/* Preserve functional contact affordances while keeping the overall palette restrained. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-wa-action,.btn-wa-circle,.whatsapp-btn,.whatsapp-action){
+  background:#123B2A!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;border-color:#236B49!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-call-action,.btn-call-circle,.call-btn,.call-action){
+  background:#142B43!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;border-color:#315C82!important;
+}
+/* Restore Brokers entry: visual theming must never remove a navigation destination. */
+@media(max-width:700px){
+  body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell .mobile-bottom-nav #mNavBroker{
+    display:flex!important;
+  }
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,thead,tbody,tr,th,td){
+  border-color:var(--dms-border)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table,th){
+  background-color:var(--dms-surface)!important;
+  color:var(--dms-lemon)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(table td,tr){
+  background-color:transparent!important;
+  color:var(--dms-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell *:focus-visible{
+  outline-color:var(--dms-lemon)!important;
+}
+
+
+/* BNR DMS — screenshot-led contrast and legacy-blue cleanup.
+   Scoped exclusively to Black vs Lemon; preserve component structure and actions. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell *:not(svg):not(path):not(img):not(video){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;text-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.settings-item-val,
+  .text-muted,.muted,.helper-text,.team-lux-subtitle,.bc-subtitle,.inventory-subtitle,
+  .recent-lead-detail,.activity-details-text,.team-presence-member-meta,
+  .team-presence-member-leads,.activity-type-label,.activity-title-text,
+  .bnr-report-note,.bnr-report-kicker,.logout-modal-sub,.logout-toast-subtitle
+){color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .settings-item-lbl,.settings-item-val,.lead-detail-label,.lead-detail-value,
+  .client-detail-label,.client-detail-value,.profile-field-label,.profile-field-value,
+  .property-detail-label,.property-detail-value,.requirement-label,.requirement-value,
+  .assigned-associate,.phone-number,.client-phone,.client-assignee,
+  [class*="field-label"],[class*="detail-label"],[class*="info-label"]
+){color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-compact-row,.team-presence-member-card,.role-intel-card,
+  .role-intel-row,.property-luxury-card,.inventory-category-card,.inventory-type-card,
+  .inventory-summary-card,.inv-cat-card,.extracted-property-card,
+  .luxury-prop-card-horizontal,.lead-card,.mobile-lead-card,.property-card,.team-card,
+  .activity-card-item,.followup-item-row,.settings-grid-row,.settings-item-box,
+  .client-profile-card,.client-dossier-card,.contact-assignment-card,
+  .property-requirement-card,.pipeline-stage-card,.attendance-history,
+  .attendance-history-list,.attendance-log-list,.working-hours-card
+){
+  background:var(--obs-panel)!important;background-image:none!important;color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,
+  .emp-profile-hero,.team-presence-member-card,.property-luxury-card,
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.mobile-lead-card,.property-card,.team-card,.client-profile-card,
+  .client-dossier-card,.contact-assignment-card,.property-requirement-card,
+  .pipeline-stage-card,.attendance-history,.attendance-history-list,.attendance-log-list
+) :is(.inner-card,.info-card,.detail-card,.history-card,.history-list,.log-list,.stat-card,.kpi-card){
+  background:color-mix(in srgb,var(--obs-accent) 8%,var(--obs-panel))!important;background-image:none!important;color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.online,.status-online,.success,.text-success,.active-status){
+  color:#7BE495!important;-webkit-text-fill-color:#7BE495!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-wa-action,.btn-wa-circle,.whatsapp-btn,.whatsapp-action){
+  background:#123B2A!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;border-color:#236B49!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.btn-call-action,.btn-call-circle,.call-btn,.call-action){
+  background:#142B43!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;border-color:#315C82!important;
+}
+
+
+/* BNR DMS — precise component pass from iPhone screenshots.
+   The Settings navigation uses .bnr-settings-tab (not generic card selectors).
+   Every rule below is isolated to the Black vs Lemon body theme class. */
+
+/* SETTINGS: directly target the real Settings view and its actual tab markup. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings,
+body.theme-bnr-lemon-green #appShell #viewSettings{
+  background:var(--obs-bg)!important;color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-hero,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--obs-accent) 7%,var(--obs-panel)) 0%,var(--obs-bg) 100%)!important;
+  border:1px solid var(--obs-accent-hi)!important;border-radius:22px!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-hero :is(h1,h2,span),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero :is(h1,h2,span){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-hero span,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-hero span{
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tabs,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tabs{
+  display:flex!important;flex-direction:column!important;gap:10px!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-height:68px!important;padding:12px 14px!important;
+  gap:13px!important;border-radius:17px!important;
+  background:linear-gradient(135deg,var(--obs-panel) 0%,var(--obs-bg) 100%)!important;
+  border:1px solid var(--obs-line)!important;color:var(--obs-text)!important;
+  -webkit-text-fill-color:var(--obs-text)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab :is(span),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab :is(span){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;opacity:1!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-icon,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 46px!important;width:46px!important;height:46px!important;
+  border-radius:13px!important;background:color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel))!important;
+  border:1px solid var(--obs-accent-hi)!important;font-size:23px!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-label,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-label{
+  flex:1 1 auto!important;font-size:15px!important;font-weight:750!important;
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-arrow,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab .bnr-settings-card-arrow{
+  flex:0 0 28px!important;width:28px!important;height:28px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:9px!important;background:color-mix(in srgb,var(--obs-accent) 14%,var(--obs-panel))!important;
+  color:var(--obs-accent)!important;-webkit-text-fill-color:var(--obs-accent)!important;font-size:24px!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab.active,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab[aria-selected="true"],
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--obs-accent) 14%,var(--obs-panel)) 0%,color-mix(in srgb,var(--obs-accent) 10%,var(--obs-panel)) 100%)!important;
+  border:1.5px solid var(--obs-accent)!important;
+  box-shadow:0 0 0 1px rgba(215,245,43,.12),0 8px 20px rgba(0,0,0,.3)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-tab.active .bnr-settings-card-label,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-tab.active .bnr-settings-card-label{
+  color:var(--obs-accent-hi)!important;-webkit-text-fill-color:var(--obs-accent-hi)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-panel,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel{
+  background:linear-gradient(145deg,var(--obs-panel) 0%,var(--obs-bg) 100%)!important;
+  border:1px solid var(--obs-accent-hi)!important;border-radius:20px!important;
+  color:var(--obs-text)!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-panel .settings-item-box,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-box{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel)) 0%,var(--obs-panel) 100%)!important;
+  border:1px solid var(--obs-line)!important;border-radius:14px!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-panel :is(.settings-sec-title,.settings-item-val),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel :is(.settings-sec-title,.settings-item-val){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-panel .settings-item-lbl,
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-panel .settings-item-lbl{
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewSettings .bnr-settings-subpage-head :is(h2,button),
+body.theme-bnr-lemon-green #appShell #viewSettings .bnr-settings-subpage-head :is(h2,button){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+
+/* CLIENT DOSSIER: replace pale/legacy navy text and white cards with layered dark surfaces. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier,
+body.theme-bnr-lemon-green .bnr-client-dossier{
+  background:var(--obs-bg)!important;border:1.5px solid var(--obs-accent)!important;
+  color:var(--obs-text)!important;box-shadow:0 20px 55px rgba(0,0,0,.62)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier > div:first-child,
+body.theme-bnr-lemon-green .bnr-client-dossier > div:first-child{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--obs-accent) 10%,var(--obs-panel)),var(--obs-bg))!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier section,
+body.theme-bnr-lemon-green .bnr-client-dossier section{
+  background:var(--obs-panel)!important;border:1px solid var(--obs-accent-hi)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier section > div:first-child,
+body.theme-bnr-lemon-green .bnr-client-dossier section > div:first-child{
+  background:color-mix(in srgb,var(--obs-accent) 12%,var(--obs-panel))!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier :is(strong,div,span,h3),
+body.theme-bnr-lemon-green .bnr-client-dossier :is(strong,div,span,h3){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier :is(button,.btn-wa-action,.btn-call-action),
+body.theme-bnr-lemon-green .bnr-client-dossier :is(button,.btn-wa-action,.btn-call-action){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier .btn-wa-action,
+body.theme-bnr-lemon-green .bnr-client-dossier .btn-wa-action{
+  background:#123B2A!important;border-color:#39835B!important;color:#D8FBE8!important;-webkit-text-fill-color:#D8FBE8!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) .bnr-client-dossier .btn-call-action,
+body.theme-bnr-lemon-green .bnr-client-dossier .btn-call-action{
+  background:#142B43!important;border-color:#4778A8!important;color:#DCEEFF!important;-webkit-text-fill-color:#DCEEFF!important;
+}
+
+/* Inventory and Team: lift legacy navy surfaces to consistent DMS green-black cards. */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewInventory :is(
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,.inv-cat-card,
+  .property-card,.luxury-prop-card-horizontal,.extracted-property-card
+),
+body.theme-bnr-lemon-green #appShell #viewInventory :is(
+  .inventory-category-card,.inventory-type-card,.inventory-summary-card,.inv-cat-card,
+  .property-card,.luxury-prop-card-horizontal,.extracted-property-card
+),
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewTeam :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .attendance-history,.attendance-history-list,.attendance-log-list,.working-hours-card
+),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,
+  .team-compact-row,.team-presence-member-card,.role-intel-card,.role-intel-row,
+  .attendance-history,.attendance-history-list,.attendance-log-list,.working-hours-card
+){
+  background:linear-gradient(145deg,var(--obs-panel) 0%,var(--obs-bg) 100%)!important;
+  background-image:none!important;color:var(--obs-text)!important;
+  border-color:var(--obs-line)!important;box-shadow:0 6px 18px rgba(0,0,0,.26)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(p,span,small,strong,div),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(p,span,small,strong,div){
+  color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small),
+body.theme-bnr-lemon-green #appShell #viewTeam :is(.team-lux-frame,.team-presence-member-card,.attendance-history,.attendance-history-list,.attendance-log-list) :is(.muted,.text-muted,small){
+  color:#B9C2B0!important;-webkit-text-fill-color:#B9C2B0!important;
+}
+
+
+
+/* ================================================================
+   BNR DARK MINIMAL SYSTEM — FINAL AUTHORITY
+   Black vs Lemon only. Legacy umbrella theme rules explicitly exclude
+   this mode; this block owns its palette across all CRM surfaces.
+   ================================================================ */
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white){
+  color-scheme:dark!important;
+  --bg-page:var(--obs-bg)!important;--surface-white:var(--obs-panel)!important;
+  --surface-card:var(--obs-panel)!important;--surface-subtle:var(--obs-panel)!important;
+  --border-subtle:var(--obs-line)!important;--border-card:var(--obs-line)!important;
+  --text-main:var(--obs-text)!important;--text-muted:var(--obs-muted)!important;--text-light:var(--obs-muted)!important;
+  --gold-600:var(--obs-accent)!important;--gold-500:var(--obs-accent)!important;--gold-400:var(--obs-accent)!important;
+  --obs-bg:var(--obs-bg)!important;--obs-bg-raised:var(--obs-bg)!important;
+  --obs-panel:var(--obs-panel)!important;--obs-panel-hi:color-mix(in srgb,var(--obs-accent) 8%,var(--obs-panel))!important;
+  --obs-control:var(--obs-panel)!important;--obs-line:var(--obs-line)!important;
+  --obs-text:var(--obs-text)!important;--obs-muted:var(--obs-muted)!important;
+  --obs-accent:var(--obs-accent)!important;--obs-accent-hi:var(--obs-accent)!important;
+  background:var(--obs-bg)!important;color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell,
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.main-viewport,.view-container,.dashboard-content-scroll,.content-area,.page-content,.page-shell,.module-content,.module-shell,.view-content,.scroll-content),
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(#viewDashboard,#viewInventory,#viewTeam,#viewBrokerConnect,#viewSettings){
+  background:var(--obs-bg)!important;background-image:none!important;color:var(--obs-text)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(.desktop-sidebar,.mobile-sidebar,.top-app-bar,.mobile-bottom-nav,.mobile-nav,.bottom-navigation,.sidebar-footer-profile){
+  background:var(--obs-bg)!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .panel-card-v2,.panel-card-reference,.panel-card,.card,.panel,.content-card,.metric-card,.kpi-card,.stat-card,
+  .bnr-dash-kpi,.bnr-dash-panel,.bnr-dash-intelligence,.bnr-settings-panel,.settings-item-box,
+  .team-lux-frame,.team-lux-topbar,.team-kpi-box,.team-workload-card,.emp-profile-hero,.team-compact-row,
+  .property-luxury-card,.inventory-category-card,.inventory-type-card,.inventory-summary-card,
+  .lead-card,.property-card,.team-card,.bc-shell,.bc-directory,.bc-card,.bc-broker-card,.bc-profile-card,
+  .broker-card,.broker-connect-shell,.broker-directory,.table-wrap,.inventory-table-wrap,.data-table-wrap,
+  .bnr-report-card,.bnr-report-kpi,.chart-card,.quick-action-card,.dashboard-card,.modal-box,.modal-content,.bc-modal
+){
+  background:var(--obs-panel)!important;background-image:none!important;color:var(--obs-text)!important;
+  border:1px solid var(--obs-line)!important;box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  h1,h2,h3,h4,h5,h6,.view-title-main,.page-title,.section-title,.panel-title-v2,.panel-title-reference,
+  .team-lux-title,.inv-title,.bc-title,.settings-sec-title,.card-title,.metric-value,.kpi-val-v2,
+  .team-lux-stat-value,.bnr-dash-panel-head h2,strong
+){color:var(--obs-text)!important;-webkit-text-fill-color:var(--obs-text)!important;text-shadow:none!important}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  p,small,label,.view-subtitle,.section-subtitle,.settings-item-lbl,.text-muted,.muted,.helper-text,
+  .team-lux-subtitle,.bc-subtitle,.inventory-subtitle,.recent-lead-detail,.activity-details-text
+){color:var(--obs-muted)!important;-webkit-text-fill-color:var(--obs-muted)!important}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  input,select,textarea,.text-input,.select-input,.search-box,.search-input-wrap,.form-control
+){
+  background:var(--obs-bg)!important;color:var(--obs-text)!important;border-color:var(--obs-line)!important;
+  box-shadow:none!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(
+  .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save,
+  .sidebar-nav-item.active,.mobile-nav-btn.active,.tab-button.active,.nav-tab.active
+){
+  background:var(--obs-accent)!important;color:var(--obs-bg)!important;border-color:var(--obs-accent)!important;
+}
+body.dark-mode:is(.theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,.theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,.theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,.theme-bnr-black-white) #appShell :is(button,a,[role="button"]):focus-visible{
+  outline:2px solid var(--obs-accent)!important;outline-offset:2px!important;
+}
+
+
+/* =====================================================================
+   BNR SIGNATURE THEMES — SHARED BLACK VS LEMON GLOBAL SYSTEM
+   One consistent app-wide surface system; each mode keeps its own palette.
+   Scoped only to the ten signature colour-combination themes.
+   BNR Hero, Light/Dark and all six pastel themes are intentionally excluded.
+   ===================================================================== */
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell{
+ --bnr-signature-bg:var(--bg-page);
+ --bnr-signature-surface:var(--surface-card);
+ --bnr-signature-raised:var(--surface-white);
+ --bnr-signature-control:var(--surface-subtle);
+ --bnr-signature-edge:var(--border-subtle);
+ --bnr-signature-accent:var(--gold-500);
+ --bnr-signature-accent-hi:var(--gold-400);
+ color:var(--text-main)!important;
+ background:var(--bnr-signature-bg)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .main-viewport,.dashboard-content-scroll,.view-container,.content-area,
+ .page-content,.page-shell,.module-content,.module-shell,.view-content,
+ .scroll-content,[id^="view"]
+){
+ background:var(--bnr-signature-bg)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .desktop-sidebar,.mobile-sidebar,.mobile-bottom-nav,.top-app-bar,.mobile-nav,
+ .bottom-navigation,.sidebar-footer-profile,.header-profile-capsule
+){
+ background:var(--bnr-signature-raised)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ [class*="card"],[class*="panel"],[class*="tile"],[class*="kpi"],
+ [class*="stat"],[class*="row-card"],[class*="member-card"],
+ [class*="lead-card"],[class*="property-card"],[class*="broker-card"],
+ [class*="inventory-card"],[class*="report-card"],[class*="quick-action"],
+ [role="menu"],[role="listitem"],.table-wrap,.data-table-wrap
+){
+ background:var(--bnr-signature-surface)!important;
+ background-color:var(--bnr-signature-surface)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) :is(
+ .modal-overlay .modal-box,.modal-overlay .modal-content,
+ .modal-overlay .modal-dialog,.modal-overlay .bc-modal,
+ .modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,
+ [role="dialog"],[role="alertdialog"],.logout-toast-card,
+ [class*="dropdown"],[class*="popover"],[class*="context-menu"],
+ [class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel
+){
+ background:var(--surface-card)!important;
+ background-color:var(--surface-card)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ input,select,textarea,.text-input,.select-input,.search-box,.search-input-wrap,
+ .form-control,[contenteditable="true"],[role="textbox"],[role="combobox"]
+){
+ background:var(--bnr-signature-control)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+ border-color:var(--bnr-signature-accent-hi)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--bnr-signature-accent) 20%,transparent)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,
+ .bottom-nav-item.active,.bnr-settings-tab.active,.emp-subtab-btn.active,
+ .bnr-access-tab.active,.tab-button.active,.nav-tab.active,.filter-chip.active,
+ .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save
+){
+ background:var(--bnr-signature-accent)!important;
+ color:var(--bg-page)!important;
+ border-color:var(--bnr-signature-accent-hi)!important;
+ box-shadow:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.btn-back-nav,
+ .bc-call,.bc-more,.icon-button,.filter-chip,.bnr-settings-tab,
+ .emp-subtab-btn,.bnr-access-tab,.team-mode-pill,.view-toggle-btn
+){
+ background:var(--bnr-signature-control)!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(h1,h2,h3,h4,h5,h6,strong,b,.view-title-main,.section-title,
+ .panel-title-v2,.card-title,.page-title,.metric-value,.stat-value){
+ color:var(--text-main)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(.nav-icon,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,
+ .section-icon,.settings-sec-icon){
+ color:var(--bnr-signature-accent-hi)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,
+ .desktop-only-table) :is(th,thead){
+ background:var(--bnr-signature-control)!important;
+ color:var(--bnr-signature-accent-hi)!important;
+ border-color:var(--bnr-signature-edge)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,
+ .desktop-only-table) :is(td,tr,tbody){
+ background:transparent!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+}
+
