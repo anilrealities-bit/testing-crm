@@ -10768,6 +10768,14 @@ Owner Direct"></textarea>
           </div>
         </section>
 
+        <section id="dossierAssignmentSection" style="background:#FFFDF8;border:1px solid #E6DED2;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(7,31,67,.07);display:none;">
+          <div style="padding:12px 16px;background:#F3EDE4;display:flex;align-items:center;gap:10px;">
+            <span style="font-size:22px;">👥</span>
+            <strong style="font-size:17px;color:#071F43;">Manage Lead Assignment</strong>
+          </div>
+          <div id="dossierAssignmentManagement" style="padding:12px 14px 14px;"></div>
+        </section>
+
         <!-- Property Requirement -->
         <section style="background:#FFFDF8; border:1px solid #E6DED2; border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(7,31,67,.07);">
           <div style="padding:12px 16px; background:#F3EDE4; display:flex; align-items:center; gap:10px;">
@@ -14174,6 +14182,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('dossierNewStageSelect').value = lead.status;
       document.getElementById('dossierVaultRoleBadge').innerText = (currentRole === 'admin') ? 'Unmasked Access' : 'Protected Vault';
 
+      const assignmentSection = document.getElementById('dossierAssignmentSection');
+      const assignmentManagement = document.getElementById('dossierAssignmentManagement');
+      if (assignmentSection && assignmentManagement) {
+        const canManageAssignment = typeof leadAssignmentCanManage === 'function' && leadAssignmentCanManage();
+        assignmentSection.style.display = canManageAssignment ? 'block' : 'none';
+        assignmentManagement.innerHTML = canManageAssignment ? leadAssignmentControl(lead, 'dossier') : '';
+      }
+
       const btnWA = document.getElementById('dossierBtnWhatsApp');
       btnWA.onclick = () => initiateWhatsAppChat(lead.phone, lead.clientName, lead.req);
 
@@ -15084,7 +15100,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     function leadAssignmentControl(lead,surface='desktop'){
       if(!leadAssignmentCanManage())return '';
-      const suffix=surface==='mobile'?'mobile':'desktop';
+      const suffix=surface==='mobile'?'mobile':(surface==='dossier'?'dossier':'desktop');
       if(!leadAssignmentLoadSucceeded){
         const status=leadAssignmentBusy?'Loading assignment options…':'Assignment sync unavailable';
         const retry=leadAssignmentBusy?'':'<button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="loadLeadAssignments(true)">Retry</button>';
@@ -15110,7 +15126,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     async function saveLeadAssignment(id,surface='desktop'){
-      const el=document.getElementById('leadAssignTarget_'+(surface==='mobile'?'mobile':'desktop')+'_'+id);
+      const el=document.getElementById('leadAssignTarget_'+(surface==='mobile'?'mobile':(surface==='dossier'?'dossier':'desktop'))+'_'+id);
       if(!el||!el.value){showToast('Choose a team member first.','error');return;}
       await submitLeadAssignment(id,'ASSIGN',el.value);
     }
@@ -15122,9 +15138,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
         leadAssignmentLoadAt=0;
         const refreshed=await loadLeadAssignments(true);
-        if(!refreshed)showToast('Assignment saved, but the list could not refresh. Tap Retry.','error');
-        else if(data.historySaved===false)showToast('Lead updated, but assignment history could not be recorded.','info');
-        else showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');
+        if(!refreshed)showToast('Assignment was saved, but the latest assignment list could not be loaded. Tap Retry.','error');
+        else {
+          if (activeDossierLeadId === leadId) openLeadDetailsModal(leadId);
+          showToast(action==='ASSIGN'?'Lead assignment saved successfully.':'Lead unassigned successfully.','success');
+          if(data.historySaved===false) setTimeout(()=>showToast('Assignment history could not be recorded; the lead change itself was saved.','info'), 2100);
+        }
       }catch(error){showToast(error.message||'Unable to update assignment.','error');}
     }
     function openLeadAssignmentHistory(){
@@ -15176,14 +15195,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
               <td>${escapeHtml(l.req)}</td>
               <td><strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong></td>
               <td>${escapeHtml(l.location)}</td>
-              <td>${escapeHtml(leadAssignmentDisplayName(l))}${leadAssignmentControl(l, 'desktop')}</td>
+              <td>${escapeHtml(leadAssignmentDisplayName(l))}</td>
               <td><span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}">${l.status}</span></td>
               <td><code>${maskContact(l.phone)}</code></td>
-              <td>
-                <button onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" class="btn-header-action" style="padding:4px 8px; font-size:11px;">
-                  👁️ Dossier
-                </button>
-              </td>
             </tr>
           `;
           }).join('');
@@ -15226,10 +15240,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   </div>
                   <div class="mobile-lead-req">${escapeHtml(l.location)} · ${escapeHtml(l.req)}</div>
                   <div class="bnr-mobile-lead-budget">${escapeHtml(l.budget)}</div>
-                  <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml(leadAssignmentDisplayName(l))}</span><button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">Dossier ↗</button></div>
+                  <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml(leadAssignmentDisplayName(l))}</span></div>
                 </div>
               </div>
-              ${leadAssignmentControl(l, 'mobile')}
             </div>
           `;
           }).join('');
