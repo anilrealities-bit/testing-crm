@@ -1,0 +1,99 @@
+'use strict';
+
+// Central notification persistence adapter. All database access stays server-side.
+const crypto = require('crypto');
+
+function getConfig() {
+  const baseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+  const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!baseUrl || !serviceKey) throw new Error('Central notification storage is not configured.');
+  return { baseUrl, serviceKey };
+}
+
+async function dbRequest(table, method, query, payload) {
+  const { baseUrl, serviceKey } = getConfig();
+  const response = await fetch(baseUrl + '/rest/v1/' + table + (query || ''), {
+    method,
+    headers: {
+      apikey: serviceKey,
+      Authorization: 'Bearer ' + serviceKey,
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Prefer: 'return=representation'
+    },
+    ...(payload ? { body: JSON.stringify(payload) } : {})
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error('Notification storage failed (' + response.status + '): ' + raw.slice(0, 240));
+  return raw ? JSON.parse(raw) : [];
+}
+
+function safeId(value) {
+  return String(value || '').trim().replace(/[^a-zA-Z0-9_.:-]/g, '').slice(0, 160);
+}
+
+async function createForRecipients(event) {
+  const eventKey = safeId(event.eventKey);
+  const recipients = Array.isArray(event.recipients) ? event.recipients : [];
+  if (!eventKey || !recipients.length) throw new Error('An event key and at least one recipient are required.');
+  const rows = recipients.map(recipient => ({
+    id: 'ntf_' + crypto.randomUUID(),
+    event_key: eventKey,
+    recipient_id: safeId(recipient.id),
+    recipient_role: String(recipient.role || 'ASSOCIATE').toUpperCase(),
+    title: String(event.title || 'CRM Notification').slice(0, 180),
+    body: String(event.body || '').slice(0, 1200),
+    category: String(event.category || 'GENERAL').slice(0, 60),
+    severity: ['INFO','REMINDER','IMPORTANT','CRITICAL'].includes(event.severity) ? event.severity : 'INFO',
+    status: 'GENERATED',
+    action_required: !!event.actionRequired,
+    due_at: event.dueAt || null,
+    next_escalation_at: event.nextEscalationAt || null,
+    metadata: event.metadata && typeof event.metadata === 'object' ? event.metadata : {}
+  })).filter(row => row.recipient_id);
+  if (!rows.length) throw new Error('No valid notification recipients were supplied.');
+  return await dbRequest('bnr_notifications', 'POST', '?on_conflict=event_key,recipient_id', rows);
+}
+
+async function listForUser(userId, limit = 60) {
+  const id = safeId(userId);
+  if (!id) throw new Error('A valid recipient ID is required.');
+  const boundedLimit = Math.max(1, Math.min(100, Number(limit) || 60));
+  return await dbRequest(
+    'bnr_notifications',
+    'GET',
+    '?select=*&recipient_id=eq.' + encodeURIComponent(id) + '&order=created_at.desc&limit=' + boundedLimit
+  );
+}
+
+async function updateForUser(notificationId, userId, action) {
+  const id = safeId(notificationId);
+  const recipient = safeId(userId);
+  if (!id || !recipient) throw new Error('Notification and recipient IDs are required.');
+  const allowed = {
+    READ: { status: 'READ' },
+    ACKNOWLEDGED: { status: 'ACKNOWLEDGED' },
+    ACTION_COMPLETED: { status: 'ACTION_COMPLETED', action_confirmed_at: new Date().toISOString(), next_escalation_at: null },
+    CLOSED: { status: 'CLOSED', next_escalation_at: null }
+  };
+  const patch = allowed[String(action || '').toUpperCase()];
+  if (!patch) throw new Error('Unsupported notification action.');
+  patch.updated_at = new Date().toISOString();
+  return await dbRequest(
+    'bnr_notifications',
+    'PATCH',
+    '?id=eq.' + encodeURIComponent(id) + '&recipient_id=eq.' + encodeURIComponent(recipient),
+    patch
+  );
+}
+
+async function getDueEscalations(now = new Date()) {
+  return await dbRequest(
+    'bnr_notifications',
+    'GET',
+    '?select=*&action_required=eq.true&action_confirmed_at=is.null&status=neq.CLOSED&next_escalation_at=lte.' +
+      encodeURIComponent(now.toISOString()) + '&order=next_escalation_at.asc&limit=100'
+  );
+}
+
+module.exports = { createForRecipients, listForUser, updateForUser, getDueEscalations };
