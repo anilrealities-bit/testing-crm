@@ -15788,6 +15788,26 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     function getVisibleTeamMembers() {
       sweepExpiredTeamSessions();
       let list = getActiveTeamMembersBase();
+      const viewerRole = String(currentRole || '').toLowerCase().replace(/[\\s-]+/g, '_');
+      const associateRoles = new Set(['staff','sales_agent','agent','associate']);
+      if (viewerRole === 'manager') {
+        // Managers can view Associate cards across the organization.
+        list = list.filter(member =>
+          String(member.id) === String(currentAgentId) ||
+          associateRoles.has(String(member.role || '').toLowerCase().replace(/[\\s-]+/g, '_'))
+        );
+      } else if (associateRoles.has(viewerRole)) {
+        // Associates see themselves and only Associates linked to the same manager/team.
+        const viewer = list.find(member => String(member.id) === String(currentAgentId)) ||
+          (Array.isArray(STAGING_TEAM) ? STAGING_TEAM.find(member => String(member.id) === String(currentAgentId)) : null);
+        const viewerTeam = getEmployeeManagerKey(viewer);
+        list = list.filter(member => {
+          if (String(member.id) === String(currentAgentId)) return true;
+          if (!associateRoles.has(String(member.role || '').toLowerCase().replace(/[\\s-]+/g, '_'))) return false;
+          const memberTeam = getEmployeeManagerKey(member);
+          return !!viewerTeam && viewerTeam === memberTeam;
+        });
+      }
 
       if (currentTeamViewFilter === 'ADMIN') {
         list = list.filter(t => t.role === 'ADMIN');
