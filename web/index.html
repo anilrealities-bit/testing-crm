@@ -6039,6 +6039,43 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     @media(max-width:480px){.bnr-appearance-row{padding:12px 10px}}
   </style>
 
+<style id="bnr-leads-polish-v1">
+/* Leads-only responsive polish. Scoped to this module; does not alter global themes. */
+#viewLeads .panel-card-v2{min-width:0;overflow:hidden}
+#viewLeads #leadStageFilterGroup{display:flex!important;flex-wrap:wrap;gap:6px!important;max-width:100%!important}
+#viewLeads #leadStageFilterGroup .act-pill{flex:1 1 calc(25% - 6px);min-width:68px;white-space:nowrap}
+#viewLeads .bnr-mobile-lead-main{display:flex;align-items:flex-start;gap:11px;width:100%;min-width:0}
+#viewLeads .bnr-mobile-lead-content{flex:1 1 auto;min-width:0}
+#viewLeads .mobile-lead-card{display:flex;flex-direction:column;gap:11px;width:100%;box-sizing:border-box;padding:13px!important;margin:0 0 9px!important;border-radius:14px}
+#viewLeads .mobile-lead-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0;margin:0 0 5px!important}
+#viewLeads .mobile-lead-client-name{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;line-height:1.25;font-size:14px!important}
+#viewLeads .mobile-lead-card-header .badge-status{flex:0 0 auto;max-width:42%;white-space:normal;text-align:center}
+#viewLeads .mobile-lead-req{font-size:11px!important;line-height:1.4;overflow-wrap:anywhere;color:var(--text-muted)!important}
+#viewLeads .bnr-mobile-lead-budget{margin-top:4px;color:var(--gold-600);font-weight:800;font-size:13px}
+#viewLeads .bnr-mobile-lead-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:10px;color:var(--text-muted)}
+#viewLeads .bnr-mobile-lead-footer .btn-item-dots{flex:0 0 auto;min-height:28px;padding:4px 9px;border-radius:8px}
+#viewLeads .bnr-lead-assignment{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;padding-top:9px;border-top:1px solid var(--border-subtle)}
+#viewLeads .bnr-lead-assignment-label{font-size:9px;font-weight:800;letter-spacing:.7px;color:var(--text-muted);overflow-wrap:anywhere}
+#viewLeads .bnr-lead-assignment-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;width:100%;min-width:0}
+#viewLeads .bnr-lead-assignment-actions select{width:100%;min-width:0;max-width:none!important;min-height:36px!important;padding:6px 8px;font-size:11px!important;border:1px solid var(--border-subtle);border-radius:8px;background:var(--surface-white);color:var(--text-main)}
+#viewLeads .bnr-lead-assignment-actions button{min-height:34px;padding:6px 10px!important;font-size:10px!important;white-space:nowrap}
+#viewLeads .bnr-lead-unassign-btn{border-color:rgba(220,70,70,.45)!important;color:#d65b5b!important}
+#viewLeads .bnr-leads-assignment-notice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:8px 0;border:1px solid rgba(214,151,55,.45);border-radius:10px;background:var(--surface-subtle);color:var(--text-main);font-size:11px}
+#viewLeads .bnr-leads-assignment-notice[hidden]{display:none}
+#viewLeads .bnr-leads-assignment-notice button{flex:0 0 auto;border:1px solid var(--gold-600);border-radius:8px;padding:6px 10px;background:transparent;color:var(--gold-600);font-weight:800}
+@media(max-width:600px){
+ #viewLeads{padding-left:10px!important;padding-right:10px!important}
+ #viewLeads .panel-card-v2{padding:11px!important}
+ #viewLeads #leadStageFilterGroup .act-pill{flex:1 1 calc(50% - 6px);min-width:0;font-size:10px;padding:7px 5px}
+ #viewLeads .mobile-lead-thumb{width:48px!important;height:48px!important;flex:0 0 48px;object-fit:cover;border-radius:10px}
+ #viewLeads .bnr-lead-assignment-actions{grid-template-columns:minmax(0,1fr) auto auto}
+ #viewLeads .bnr-lead-assignment-actions button{padding:6px 8px!important}
+}
+@media(max-width:360px){
+ #viewLeads .bnr-lead-assignment-actions{grid-template-columns:minmax(0,1fr) auto}
+ #viewLeads .bnr-lead-unassign-btn{grid-column:2}
+}
+</style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -8047,6 +8084,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
               </div>
             </div>
           </div>
+
+          <div id="leadsAssignmentNotice" class="bnr-leads-assignment-notice" hidden></div>
 
           <!-- ADMIN BULK ACTION TOOLBAR (LEADS - STRICTLY ROOT ADMIN ONLY) -->
           <div class="bulk-action-bar" id="leadsBulkActionBar" style="display: none;">
@@ -14581,7 +14620,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // ADMIN BULK SELECTION & DELETE ENGINE — LEADS (700MS LONG PRESS)
     // ====================================================================
     function getVisibleLeads() {
-      const displayedLeads = (typeof leadAssignmentLoadAttempted !== 'undefined' && leadAssignmentLoadAttempted)
+      // Only apply assignment-based filtering after a successful server response.
+      // A failed assignment request must never make the whole Leads directory disappear.
+      const displayedLeads = (typeof leadAssignmentLoadSucceeded !== 'undefined' && leadAssignmentLoadSucceeded)
         ? getAssignmentVisibleLeads()
         : (typeof getBnrDashboardScope === 'function'
           ? getBnrDashboardScope().leads
@@ -14807,15 +14848,53 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     // Server-backed lead assignment controls; no separate Pool screen.
-    let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [], leadAssignmentLoadAt = 0, leadAssignmentBusy = false, leadAssignmentLoadAttempted = false;
+    let leadAssignmentRows = [], leadAssignmentEmployees = [], leadAssignmentHistory = [], leadAssignmentLoadAt = 0, leadAssignmentBusy = false, leadAssignmentLoadAttempted = false, leadAssignmentLoadSucceeded = false, leadAssignmentLoadError = '';
     function isLeadAssignmentAdmin(){return ['admin','root_admin'].includes(String(currentRole||'').toLowerCase());}
     function isLeadAssignmentManager(){return String(currentRole||'').toLowerCase()==='manager';}
     function isLeadAssignmentAssociate(){return ['agent','associate','staff'].includes(String(currentRole||'').toLowerCase());}
     function leadAssignmentFor(id){return leadAssignmentRows.find(r=>String(r.lead_id)===String(id))||null;}
-    function leadAssignmentCanManage(lead){if(isLeadAssignmentAdmin())return true;if(!isLeadAssignmentManager())return false;const r=leadAssignmentFor(lead.id);return !!r&&(String(r.manager_id)===String(currentAgentId)||String(r.assignee_id)===String(currentAgentId));}
-    async function loadLeadAssignments(force=false){if(leadAssignmentBusy||(!force&&Date.now()-leadAssignmentLoadAt<12000))return;leadAssignmentBusy=true;leadAssignmentLoadAttempted=true;try{const response=await apiFetch('/api/leads/assignments',{method:'GET',cache:'no-store'});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'Could not load assignments');leadAssignmentRows=Array.isArray(data.assignments)?data.assignments:[];leadAssignmentEmployees=Array.isArray(data.employees)?data.employees:[];leadAssignmentHistory=Array.isArray(data.history)?data.history:[];leadAssignmentLoadAt=Date.now();renderFullLeadsView();}catch(e){console.warn('Lead assignment sync:',e);}finally{leadAssignmentBusy=false;}}
-    function getAssignmentVisibleLeads(){if(isLeadAssignmentAdmin())return STAGING_LEADS;if(isLeadAssignmentManager())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&(String(r.manager_id)===String(currentAgentId)||String(r.assignee_id)===String(currentAgentId));});if(isLeadAssignmentAssociate())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&String(r.assignee_id)===String(currentAgentId);});return [];}
-    function leadAssignmentControl(lead){if(!leadAssignmentCanManage(lead))return '';const row=leadAssignmentFor(lead.id);const choices=leadAssignmentEmployees.filter(m=>{const role=String(m.role||'').toUpperCase();return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);});const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(row&&String(row.assignee_id)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' (Inactive)':'')+'</option>').join('');return '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px" onclick="event.stopPropagation()"><select id="leadAssignTarget_'+escapeHtml(lead.id)+'" style="max-width:145px;min-height:29px;font-size:10px"><option value="">Assign to…</option>'+opts+'</select><button type="button" class="btn-header-action" style="padding:5px 7px;font-size:10px" onclick="saveLeadAssignment(\''+escapeHtml(lead.id)+'\')">Assign</button>'+(row&&row.assignee_id?'<button type="button" class="btn-header-action" style="padding:5px 7px;font-size:10px" onclick="unassignLead(\''+escapeHtml(lead.id)+'\')">Unassign</button>':'')+'</div>';}
+    function leadAssignmentCanManage(){return isLeadAssignmentAdmin()||isLeadAssignmentManager();}
+    function updateLeadAssignmentNotice(){
+      const notice=document.getElementById('leadsAssignmentNotice');
+      if(!notice)return;
+      if(!leadAssignmentLoadError){notice.hidden=true;notice.innerHTML='';return;}
+      notice.hidden=false;
+      notice.innerHTML='<span>Assignment sync is unavailable. Your leads are still shown using the last available CRM scope.</span><button type="button" onclick="loadLeadAssignments(true)">Retry</button>';
+    }
+    async function loadLeadAssignments(force=false){
+      if(leadAssignmentBusy||(!force&&Date.now()-leadAssignmentLoadAt<12000))return;
+      leadAssignmentBusy=true;leadAssignmentLoadAttempted=true;leadAssignmentLoadSucceeded=false;leadAssignmentLoadError='';
+      try{
+        const response=await apiFetch('/api/leads/assignments',{method:'GET',cache:'no-store'});
+        const data=await response.json();
+        if(!response.ok||!data.ok)throw new Error(data.error||'Could not load assignments');
+        leadAssignmentRows=Array.isArray(data.assignments)?data.assignments:[];
+        leadAssignmentEmployees=Array.isArray(data.employees)?data.employees:[];
+        leadAssignmentHistory=Array.isArray(data.history)?data.history:[];
+        leadAssignmentLoadAt=Date.now();leadAssignmentLoadSucceeded=true;
+        updateLeadAssignmentNotice();renderFullLeadsView();
+      }catch(e){
+        leadAssignmentLoadError=e.message||'Could not load assignments';
+        console.warn('Lead assignment sync:',e);updateLeadAssignmentNotice();
+      }finally{leadAssignmentBusy=false;}
+    }
+    function getAssignmentVisibleLeads(){
+      if(isLeadAssignmentAdmin()||isLeadAssignmentManager())return STAGING_LEADS;
+      if(isLeadAssignmentAssociate())return STAGING_LEADS.filter(l=>{const r=leadAssignmentFor(l.id);return !!r&&String(r.assignee_id)===String(currentAgentId);});
+      return [];
+    }
+    function leadAssignmentControl(lead){
+      if(!leadAssignmentCanManage())return '';
+      const row=leadAssignmentFor(lead.id);
+      const choices=leadAssignmentEmployees.filter(m=>{
+        const role=String(m.role||'').trim().toUpperCase().replace(/[\\s-]+/g,'_');
+        return isLeadAssignmentAdmin()?['MANAGER','SALES_AGENT','AGENT','ASSOCIATE'].includes(role):['SALES_AGENT','AGENT','ASSOCIATE'].includes(role);
+      });
+      const opts=choices.map(m=>'<option value="'+escapeHtml(m.id)+'"'+(row&&String(row.assignee_id)===String(m.id)?' selected':'')+'>'+escapeHtml(m.name||m.id)+(String(m.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active')+'</option>').join('');
+      const hasAssignment=!!((row&&row.assignee_id)||lead.agentId);
+      const assignedName=(row&&row.assignee_name)||lead.agentName||'Unassigned';
+      return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose associate…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(\''+escapeHtml(lead.id)+'\')">Assign</button>'+(hasAssignment?'<button type="button" class="btn-header-action bnr-lead-unassign-btn" onclick="unassignLead(\''+escapeHtml(lead.id)+'\')">Unassign</button>':'')+'</div></div>';
+    }
     async function saveLeadAssignment(id){const el=document.getElementById('leadAssignTarget_'+id);if(!el||!el.value){showToast('Choose a team member first.','error');return;}await submitLeadAssignment(id,'ASSIGN',el.value);}
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
     async function submitLeadAssignment(leadId,action,targetId){try{const res=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId})});const data=await res.json();if(!res.ok||!data.ok)throw new Error(data.error||'Assignment failed');leadAssignmentLoadAt=0;await loadLeadAssignments(true);showToast(action==='ASSIGN'?'Lead assigned successfully.':'Lead unassigned successfully.','success');}catch(e){showToast(e.message||'Unable to update assignment.','error');}}
@@ -14897,28 +14976,25 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                  onmouseup="handleLeadCardPressEnd(event)"
                  onmouseleave="handleLeadCardPressEnd(event)"
                  oncontextmenu="if(canUserBulkDelete()){ event.preventDefault(); }"
-                 style="padding:10px 12px; margin-bottom:8px; cursor:pointer;"
                  title="Tap to view dossier (Hold 0.7s for bulk selection)">
-              <div style="display:flex; align-items:center; gap:10px; width:100%;">
+              <div class="bnr-mobile-lead-main">
                 ${canUserBulkDelete() ? `
                   <div class="bulk-item-cb-wrap lead-cb-wrap" style="display: ${showCheckboxes ? 'flex' : 'none'};" onclick="event.stopPropagation();">
-                    <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${l.id}" 
-                           ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${l.id}', this.checked)">
+                    <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${l.id}" ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${l.id}', this.checked)">
                   </div>
                 ` : ''}
                 <img src="${leadImg}" class="mobile-lead-thumb" alt="${escapeHtml(l.clientName)}" onerror="this.src='${BRAND_CARD_DIRECT_OWNER}'">
-                <div style="flex:1; min-width:0;">
-                  <div class="mobile-lead-card-header" style="margin-bottom:2px; display:flex; justify-content:space-between; align-items:center;">
-                    <span class="mobile-lead-client-name" style="font-size:14px; font-weight:700;">${escapeHtml(l.clientName)}</span>
-                    <span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}" style="font-size:10px;">${l.status}</span>
+                <div class="bnr-mobile-lead-content">
+                  <div class="mobile-lead-card-header">
+                    <span class="mobile-lead-client-name">${escapeHtml(l.clientName)}</span>
+                    <span class="badge-status badge-${l.status.toLowerCase().replace('_', '-')}" style="font-size:10px;">${escapeHtml(l.status.replace('_',' '))}</span>
                   </div>
-                  <div class="mobile-lead-req" style="font-size:11px; color:#94A3B8;">
-                    ${escapeHtml(l.location)} • ${escapeHtml(l.req)} • <strong style="color:var(--gold-600);">${escapeHtml(l.budget)}</strong>
-                  </div>
+                  <div class="mobile-lead-req">${escapeHtml(l.location)} · ${escapeHtml(l.req)}</div>
+                  <div class="bnr-mobile-lead-budget">${escapeHtml(l.budget)}</div>
+                  <div class="bnr-mobile-lead-footer"><span>Agent: ${escapeHtml((leadAssignmentFor(l.id)?.assignee_name)||l.agentName||'Unassigned')}</span><button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">Dossier ↗</button></div>
                 </div>
-                ${leadAssignmentControl(l)}
-                <button class="btn-item-dots" onclick="event.stopPropagation(); openLeadDetailsModal('${l.id}')" title="View Dossier">⋮</button>
               </div>
+              ${leadAssignmentControl(l)}
             </div>
           `;
           }).join('');
