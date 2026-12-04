@@ -13835,9 +13835,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // Open Activity Scheduler Modal
     function openScheduleActivityModal(presetType = 'CALL') {
       const select = document.getElementById('newActivityLeadSelect');
-      const displayedLeads = (currentRole === 'agent') 
-        ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
-        : STAGING_LEADS;
+      const displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
       
       select.innerHTML = displayedLeads.map(l => `
         <option value="${l.id}">${l.clientName} (${l.req} • ${l.status})</option>
@@ -13893,9 +13893,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // Quick Action 2: Schedule Follow-up
     function openScheduleFollowupModal() {
       const select = document.getElementById('followupLeadSelect');
-      const displayedLeads = (currentRole === 'agent') 
-        ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
-        : STAGING_LEADS;
+      const displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
 
       select.innerHTML = displayedLeads.map(l => `
         <option value="${l.id}">${l.clientName} (${l.req} • ${l.status})</option>
@@ -13944,9 +13944,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const pSelect = document.getElementById('siteVisitPropSelect');
       const aSelect = document.getElementById('siteVisitAgentSelect');
 
-      const displayedLeads = (currentRole === 'agent') 
-        ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
-        : STAGING_LEADS;
+      const displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
 
       lSelect.innerHTML = displayedLeads.map(l => `<option value="${l.id}">${l.clientName} (${l.req})</option>`).join('');
       pSelect.innerHTML = STAGING_PROPERTIES.map(p => `<option value="${p.id}">${p.title} (${p.location} • ${p.price})</option>`).join('');
@@ -14580,9 +14580,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     // ADMIN BULK SELECTION & DELETE ENGINE — LEADS (700MS LONG PRESS)
     // ====================================================================
     function getVisibleLeads() {
-      const displayedLeads = (currentRole === 'agent') 
-        ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
-        : STAGING_LEADS;
+      const displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
 
       if (currentLeadsViewFilter === 'ACTIVE') {
         return displayedLeads.filter(l => l.status !== 'CONVERTED');
@@ -15816,7 +15816,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     function getVisibleTeamMembers() {
       sweepExpiredTeamSessions();
       let list = getActiveTeamMembersBase();
-      const viewerRole = String(currentRole || '').toLowerCase().replace(/[\\s-]+/g, '_');
+      const viewerRole = String(currentRole || '').toLowerCase().replace(/[\s-]+/g, '_');
       const associateRoles = new Set(['staff','sales_agent','agent','associate']);
       if (viewerRole === 'manager') {
         // Managers can view Associate cards across the organization.
@@ -17462,9 +17462,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     // Update KPI Cards from actual records (Matching Reference Screenshot: 28, 12, 6, 15)
     function updateKPICards() {
-      const displayedLeads = (currentRole === 'agent') 
-        ? STAGING_LEADS.filter(l => l.agentId === currentAgentId)
-        : STAGING_LEADS;
+      const displayedLeads = typeof getBnrDashboardScope === 'function'
+        ? getBnrDashboardScope().leads
+        : (currentRole === 'agent' ? STAGING_LEADS.filter(l => l.agentId === currentAgentId) : STAGING_LEADS);
 
       const userActivities = (currentRole === 'agent')
         ? STAGING_ACTIVITIES.filter(a => a.agentId === currentAgentId)
