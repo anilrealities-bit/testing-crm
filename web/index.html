@@ -15068,6 +15068,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         leadAssignmentLoadError='';
         updateLeadAssignmentNotice();
         renderFullLeadsView();
+        const dossierModal = document.getElementById('modalLeadDetails');
+        if (activeDossierLeadId && dossierModal && dossierModal.classList.contains('active')) {
+          openLeadDetailsModal(activeDossierLeadId);
+        }
         return true;
       }catch(error){
         if(requestVersion===leadAssignmentRequestVersion){
