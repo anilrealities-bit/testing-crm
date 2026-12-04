@@ -1,0 +1,27 @@
+/* BNR approved Layer-2 cleanup — tab page canvases only.
+   Preserve all first-level cards, panels, controls, hero sections and navigation. */
+#appShell.active-session #viewDashboard.dashboard-content-scroll,
+#appShell.active-session #viewLeads.dashboard-content-scroll,
+#appShell.active-session #viewInventory.dashboard-content-scroll,
+#appShell.active-session #viewTeam.dashboard-content-scroll,
+#appShell.active-session #viewSettings.dashboard-content-scroll{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+#appShell.active-session #viewDashboard.dashboard-content-scroll::before,
+#appShell.active-session #viewDashboard.dashboard-content-scroll::after,
+#appShell.active-session #viewLeads.dashboard-content-scroll::before,
+#appShell.active-session #viewLeads.dashboard-content-scroll::after,
+#appShell.active-session #viewInventory.dashboard-content-scroll::before,
+#appShell.active-session #viewInventory.dashboard-content-scroll::after,
+#appShell.active-session #viewTeam.dashboard-content-scroll::before,
+#appShell.active-session #viewTeam.dashboard-content-scroll::after,
+#appShell.active-session #viewSettings.dashboard-content-scroll::before,
+#appShell.active-session #viewSettings.dashboard-content-scroll::after{
+  content:none!important;
+  display:none!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
