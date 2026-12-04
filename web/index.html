@@ -2127,6 +2127,66 @@
       overflow-y: auto;
     }
 
+    /* BNR Signature Lead Dossier — single continuous luxury layout */
+    .bnr-dossier-overlay{padding:0!important;align-items:center!important;background:rgba(3,13,30,.82)!important;backdrop-filter:blur(8px)!important}
+    .bnr-client-dossier{width:min(100%,560px)!important;max-width:560px!important;height:min(96dvh,980px)!important;max-height:96dvh!important;overflow-y:auto!important;overscroll-behavior:contain;background:#071b36!important;border:1px solid rgba(217,164,65,.72)!important;border-radius:28px!important;padding:0!important;box-shadow:0 24px 70px rgba(0,0,0,.48)!important;color:#071f43;scrollbar-width:none}
+    .bnr-client-dossier::-webkit-scrollbar{display:none}
+    .bnr-dossier-header{position:relative;background:linear-gradient(155deg,#06162d,#102c50);color:#fff;padding:22px 22px 24px;border-bottom:2px solid #c99a3b}
+    .bnr-dossier-back{position:absolute;top:22px;left:16px;border:0;background:transparent;color:#e8c77d;font-size:42px;line-height:32px;padding:0 8px;cursor:pointer}
+    .bnr-dossier-brand{display:flex;justify-content:center;align-items:center;gap:9px;padding:2px 0 16px}
+    .bnr-dossier-mark{font-family:Georgia,serif;font-size:44px;line-height:38px;color:#d9aa4b;text-shadow:0 2px 10px rgba(217,164,65,.3)}
+    .bnr-dossier-brand-name{font-size:17px;letter-spacing:1.2px;font-weight:800;text-align:center;color:#f4e5c2}
+    .bnr-dossier-brand-name span{display:block;font-size:11px;letter-spacing:4px;font-weight:500;margin-top:2px}
+    .bnr-dossier-title-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}
+    .bnr-dossier-title-row h2{font:700 29px/1.12 Georgia,serif;margin:0 0 6px;color:#fff}
+    .bnr-dossier-id{font-size:13px;color:#d7deea;overflow-wrap:anywhere}
+    .bnr-dossier-status{flex:0 0 auto;background:linear-gradient(135deg,#f8df9b,#d7a63f);color:#18243a;padding:9px 16px;border-radius:22px;font-size:13px;font-weight:800}
+    .bnr-dossier-sheet{background:linear-gradient(180deg,#fffaf0,#fff7e9);margin:0;border-radius:26px 26px 0 0;padding:20px 20px 28px;min-height:65%}
+    .bnr-dossier-actions{display:flex;gap:12px;padding-bottom:18px;border-bottom:1px solid #e8ddc9}
+    .bnr-dossier-actions button{flex:1;min-width:0;min-height:52px;display:flex;justify-content:center;align-items:center;gap:8px;border-radius:18px;font-size:15px;font-weight:800}
+    .bnr-dossier-contact{display:grid;grid-template-columns:54px minmax(0,1fr) minmax(130px,.95fr);gap:12px;align-items:center;padding:22px 0 20px;border-bottom:1px solid #e5d8c2}
+    .bnr-dossier-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#102a4b,#06162d);border:2px solid #c99a3b;color:#e8c36f;font-size:26px}
+    .bnr-dossier-client{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .bnr-dossier-client strong{font-size:19px;color:#071f43;overflow-wrap:anywhere}
+    .bnr-dossier-client span{font-size:13px;color:#26364c;overflow-wrap:anywhere}
+    .bnr-dossier-assignee{display:flex;align-items:center;gap:8px;border-left:1px solid #d9bd83;padding-left:12px;min-width:0}
+    .bnr-dossier-section-icon{font-size:23px;color:#a9781c}
+    .bnr-dossier-assignee div{display:flex;flex-direction:column;gap:3px;min-width:0}
+    .bnr-dossier-assignee small{font-size:11px;color:#667085}
+    .bnr-dossier-assignee strong{font-size:14px;color:#071f43;overflow-wrap:anywhere}
+    .bnr-dossier-role{font-size:10px;color:#64543a;background:#f1e7d5;border-radius:14px;padding:3px 8px;width:max-content}
+    .bnr-dossier-assignment{padding:12px 0;border-bottom:1px solid #e5d8c2}
+    .bnr-dossier-section{padding:20px 0 8px}
+    .bnr-dossier-section h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#071f43;font-size:20px;font-weight:850;white-space:nowrap}
+    .bnr-dossier-section h3 span{color:#a9781c;font-size:25px}
+    .bnr-dossier-section h3 i{height:2px;background:#b8872b;flex:1;min-width:12px}
+    .bnr-dossier-data-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #e5d8c2}
+    .bnr-dossier-data-row:last-child{border-bottom:0}
+    .bnr-dossier-data-row>span{font-size:15px;color:#172033;flex:1;min-width:0}
+    .bnr-dossier-data-row>strong{font-size:16px;line-height:1.3;color:#071f43;text-align:right;max-width:58%;overflow-wrap:anywhere}
+    .bnr-dossier-data-row:first-of-type>strong{color:#a87516;font-size:19px}
+    .bnr-dossier-pipeline{padding-top:18px;border-top:1px solid #d9c7a6;margin-top:10px}
+    .bnr-dossier-pipeline select{width:100%;min-height:54px;margin:8px 0 14px;padding:12px 14px;border:1px solid #d6d0c6;border-radius:17px;background:#fff;color:#071f43;font-size:17px;font-weight:800}
+    .bnr-dossier-pipeline .btn-gold{width:100%;min-height:58px;border-radius:18px;font-size:19px;font-weight:850;background:linear-gradient(110deg,#f5d477,#d39b26);color:#071f43;border:1px solid #c9942d;box-shadow:0 8px 18px rgba(169,120,28,.2)}
+    @media(max-width:600px){
+      .bnr-dossier-overlay{padding:0!important}
+      .bnr-client-dossier{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;border:0!important}
+      .bnr-dossier-header{padding-top:max(22px,env(safe-area-inset-top))}
+      .bnr-dossier-sheet{padding:18px 18px calc(26px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+      .bnr-dossier-contact{grid-template-columns:48px minmax(0,1fr) minmax(112px,.9fr);gap:9px}
+      .bnr-dossier-avatar{width:46px;height:46px}
+      .bnr-dossier-client strong{font-size:17px}
+      .bnr-dossier-client span{font-size:12px}
+      .bnr-dossier-assignee{padding-left:9px}
+      .bnr-dossier-section h3{font-size:18px}
+      .bnr-dossier-data-row>span{font-size:14px}
+      .bnr-dossier-data-row>strong{font-size:15px}
+    }
+    @media(max-width:380px){
+      .bnr-dossier-contact{grid-template-columns:42px minmax(0,1fr);row-gap:14px}
+      .bnr-dossier-assignee{grid-column:2;border-left:0;padding-left:0}
+    }
+
     /* Mobile Bottom Navigation (iPhone Safe-Area & Zero Overflow) */
     .mobile-bottom-nav {
       display: none;
@@ -10732,100 +10792,67 @@ Owner Direct"></textarea>
     </div>
   </div>
 
-  <!-- MODAL 6: CLIENT PROFILE DOSSIER (REFERENCE DESIGN — PRESERVE EXACT LAYOUT) -->
-  <div class="modal-overlay" id="modalLeadDetails">
-    <div class="modal-box bnr-client-dossier" style="max-width:560px; max-height:92vh; overflow-y:auto; padding:0; background:#FFF9F0; border:2px solid #D9A441; border-radius:24px; box-shadow:0 18px 48px rgba(0,0,0,.28);">
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:18px 20px 14px; background:#071F43; border-radius:20px 20px 0 0; border-bottom:1px solid rgba(217,164,65,.45);">
-        <div style="border-left:4px solid #D9A441; padding-left:12px;">
-          <span style="font-size:12px; font-weight:800; color:#D9A441; text-transform:uppercase; letter-spacing:.6px;">CLIENT PROFILE DOSSIER</span>
-          <h3 style="font-size:23px; line-height:1.2; font-weight:800; color:#FFFFFF; margin:4px 0 0;" id="dossierClientName">Client Dossier</h3>
+  <!-- MODAL 6: BNR SIGNATURE CONTINUOUS LEAD DOSSIER -->
+  <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails">
+    <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead dossier">
+      <header class="bnr-dossier-header">
+        <button type="button" class="bnr-dossier-back" onclick="closeModal('modalLeadDetails')" aria-label="Back to leads">‹</button>
+        <div class="bnr-dossier-brand">
+          <div class="bnr-dossier-mark">⌂</div>
+          <div class="bnr-dossier-brand-name">BOMBAY NEST <span>REALITIES</span></div>
         </div>
-        
-      </div>
-
-      <div style="padding:14px 16px 18px; display:flex; flex-direction:column; gap:12px;">
-        <!-- Contact & Assignment -->
-        <section style="background:#FFFDF8; border:1px solid #E6DED2; border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(7,31,67,.07);">
-          <div style="padding:12px 16px; background:#F3EDE4; display:flex; align-items:center; gap:10px;">
-            <span style="font-size:22px;">👤</span>
-            <strong style="font-size:17px; color:#071F43;">Contact &amp; Assignment</strong>
+        <div class="bnr-dossier-title-row">
+          <div>
+            <h2>Lead Dossier</h2>
+            <div class="bnr-dossier-id" id="dossierLeadId">Lead ID: —</div>
           </div>
-          <div style="padding:12px 14px 14px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-              <div style="min-width:0;">
-                <div style="font-size:12px; color:#64748B;">Phone Number</div>
-                <div id="dossierPhone" style="font-size:17px; font-weight:800; color:#071F43; font-family:monospace; overflow-wrap:anywhere;">+91 99999 •••••</div>
-              </div>
-              <span id="dossierVaultRoleBadge" style="flex:0 0 auto; font-size:11px; font-weight:800; color:#166534; background:#E8F5E9; border:1px solid #B9DFC0; border-radius:20px; padding:7px 9px;">Protected</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
-              <span style="font-size:20px;">👥</span>
-              <div>
-                <div style="font-size:12px; color:#64748B;">Assigned Associate</div>
-                <div id="dossierAgent" style="font-size:16px; font-weight:800; color:#071F43;">Unassigned</div>
-              </div>
-            </div>
-            <div style="display:flex; gap:10px;">
-              <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp" style="flex:1; min-height:42px; justify-content:center; background:#E8F7EC; color:#166534; border:1px solid #9AD4AD; border-radius:12px; font-weight:800;"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button>
-              <button class="btn-act-chip btn-call-action" id="dossierBtnCall" style="flex:1; min-height:42px; justify-content:center; background:#E7F0FF; color:#174EA6; border:1px solid #9ABAF5; border-radius:12px; font-weight:800;"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button>
-            </div>
+          <span class="bnr-dossier-status" id="dossierStatusBadge">Active</span>
+        </div>
+      </header>
+
+      <main class="bnr-dossier-sheet">
+        <div class="bnr-dossier-actions">
+          <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button>
+          <button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button>
+        </div>
+
+        <section class="bnr-dossier-contact">
+          <div class="bnr-dossier-avatar">●</div>
+          <div class="bnr-dossier-client">
+            <strong id="dossierClientName">Client</strong>
+            <span id="dossierPhone">••••••••••</span>
+          </div>
+          <div class="bnr-dossier-assignee">
+            <span class="bnr-dossier-section-icon">👥</span>
+            <div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div>
           </div>
         </section>
 
-        <section id="dossierAssignmentSection" style="background:#FFFDF8;border:1px solid #E6DED2;border-radius:20px;overflow:hidden;box-shadow:0 4px 12px rgba(7,31,67,.07);display:none;">
-          <div style="padding:12px 16px;background:#F3EDE4;display:flex;align-items:center;gap:10px;">
-            <span style="font-size:22px;">👥</span>
-            <strong style="font-size:17px;color:#071F43;">Manage Lead Assignment</strong>
-          </div>
-          <div id="dossierAssignmentManagement" style="padding:12px 14px 14px;"></div>
+        <section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;">
+          <div id="dossierAssignmentManagement"></div>
         </section>
 
-        <!-- Property Requirement -->
-        <section style="background:#FFFDF8; border:1px solid #E6DED2; border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(7,31,67,.07);">
-          <div style="padding:12px 16px; background:#F3EDE4; display:flex; align-items:center; gap:10px;">
-            <span style="font-size:22px;">🏙️</span>
-            <strong style="font-size:17px; color:#071F43;">Property Requirement</strong>
-          </div>
-          <div style="padding:6px 14px 8px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid #E6DED2;">
-              <span style="font-size:15px; color:#172033;">🪙 &nbsp;Budget</span>
-              <strong id="dossierBudget" style="font-size:17px; color:#A87516; text-align:right;">—</strong>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid #E6DED2;">
-              <span style="font-size:15px; color:#172033;">📍 &nbsp;Preferred Suburb</span>
-              <strong id="dossierLocation" style="font-size:15px; color:#071F43; text-align:right;">—</strong>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid #E6DED2;">
-              <span style="font-size:15px; color:#172033;">🏠 &nbsp;Requirement</span>
-              <strong id="dossierReq" style="font-size:15px; color:#071F43; text-align:right; max-width:62%; line-height:1.35;">—</strong>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 2px;">
-              <span style="font-size:15px; color:#172033;">📐 &nbsp;Carpet Area</span>
-              <strong id="dossierCarpetArea" style="font-size:15px; color:#071F43; text-align:right;">Not specified</strong>
-            </div>
-          </div>
+        <section class="bnr-dossier-section">
+          <h3><span>▥</span> Property Requirement <i></i></h3>
+          <div class="bnr-dossier-data-row"><span><b>₹</b> Budget</span><strong id="dossierBudget">—</strong></div>
+          <div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div>
+          <div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div>
+          <div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div>
         </section>
 
-        <!-- Update Pipeline Stage -->
-        <section style="background:#FFFDF8; border:1px solid #E6DED2; border-radius:20px; overflow:hidden; box-shadow:0 4px 12px rgba(7,31,67,.07);">
-          <div style="padding:12px 16px; background:#F3EDE4; display:flex; align-items:center; gap:10px;">
-            <span style="font-size:22px; color:#8A5B13;">🔄</span>
-            <strong style="font-size:17px; color:#071F43;">Update Pipeline Stage</strong>
-          </div>
-          <div style="padding:12px 14px 14px;">
-            <select id="dossierNewStageSelect" class="select-input" style="width:100%; min-height:48px; margin-bottom:10px; background:#FFFFFF; border:1px solid #D8D8D8; border-radius:14px; color:#071F43; font-size:16px; font-weight:700; padding:10px 14px;">
-              <option value="NEW">📥 New Lead</option>
-              <option value="CONTACTED">📞 Contacted</option>
-              <option value="INTERESTED">⭐ Interested</option>
-              <option value="NEGOTIATION">🤝 Negotiation</option>
-              <option value="SITE_VISIT">🚗 Site Visit Scheduled</option>
-              <option value="CONVERTED">🏆 Converted / Closed Deal</option>
-            </select>
-            <button class="btn-gold" style="width:100%; min-height:48px; border-radius:14px; font-size:16px; font-weight:800;" onclick="saveDossierStageUpdate()">🔄 &nbsp;Update Stage</button>
-          </div>
+        <section class="bnr-dossier-section bnr-dossier-pipeline">
+          <h3><span>⟳</span> Pipeline Stage <i></i></h3>
+          <select id="dossierNewStageSelect" class="select-input">
+            <option value="NEW">📥 New Lead</option>
+            <option value="CONTACTED">📞 Contacted</option>
+            <option value="INTERESTED">⭐ Interested</option>
+            <option value="NEGOTIATION">🤝 Negotiation</option>
+            <option value="SITE_VISIT">🚗 Site Visit Scheduled</option>
+            <option value="CONVERTED">🏆 Converted / Closed Deal</option>
+          </select>
+          <button class="btn-gold" onclick="saveDossierStageUpdate()">⟳ &nbsp; Update Stage</button>
         </section>
-
-      </div>
+      </main>
     </div>
   </div>
 
@@ -14166,10 +14193,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       activeDossierLeadId = leadId;
 
       document.getElementById('dossierClientName').innerText = lead.clientName;
-      const leadStatusEl = document.querySelector('#modalLeadDetails #dossierStatusBadge') || document.getElementById('dossierStatusBadge');
-      if (leadStatusEl) leadStatusEl.innerHTML = `<span class="badge-status badge-${lead.status.toLowerCase().replace('_', '-')}">${lead.status}</span>`;
+      const dossierIdEl = document.getElementById('dossierLeadId');
+      if (dossierIdEl) dossierIdEl.innerText = 'Lead ID: ' + String(lead.id || '—');
+      const leadStatusEl = document.getElementById('dossierStatusBadge');
+      if (leadStatusEl) leadStatusEl.innerText = (lead.status || 'ACTIVE').replace(/_/g, ' ');
       document.getElementById('dossierPhone').innerText = maskContact(lead.phone);
       document.getElementById('dossierAgent').innerText = (typeof leadAssignmentDisplayName === 'function') ? leadAssignmentDisplayName(lead) : (lead.agentName || 'Unassigned');
+      const dossierRole = document.querySelector('#dossierAgent + .bnr-dossier-role');
+      if (dossierRole) dossierRole.innerText = (typeof leadAssignmentFor === 'function' && leadAssignmentFor(lead.id) ? 'Assigned' : (lead.agentName ? 'Associate' : 'Unassigned'));
       document.getElementById('dossierBudget').innerText = lead.budget;
       document.getElementById('dossierLocation').innerText = lead.location;
       document.getElementById('dossierReq').innerText = lead.req;
