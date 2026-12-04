@@ -882,3 +882,62 @@
   content:none!important;
   display:none!important;
 }
+
+/* BNR Brokers Phone Book — approved reference layout */
+#viewBrokerConnect .bc-shell:not(.bc-edit-page){padding:12px 14px 30px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#viewBrokerConnect .bc-directory-top{gap:15px!important;margin:0 0 18px!important}
+#viewBrokerConnect .bc-page-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#viewBrokerConnect .bc-page-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;flex:1 1 auto!important}
+#viewBrokerConnect .bc-broker-mark{display:grid!important;place-items:center!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:52px!important;line-height:1!important}
+#viewBrokerConnect .bc-page-title h1{font-size:clamp(20px,5vw,27px)!important;color:#f8f9ff!important;white-space:normal!important}
+#viewBrokerConnect .bc-page-title p{font-size:13px!important;color:#d2dcec!important}
+#viewBrokerConnect .bc-count-pill{border:0!important;padding:0!important;gap:5px!important}
+#viewBrokerConnect .bc-count-pill strong{font-size:25px!important}
+#viewBrokerConnect .bc-count-pill small{font-size:12px!important;color:#f0f3f9!important}
+#viewBrokerConnect .bc-search-line{margin:0 0 14px!important}
+#viewBrokerConnect .bc-search{min-height:52px!important;border:1px solid rgba(190,213,239,.62)!important;border-radius:28px!important;background:linear-gradient(110deg,rgba(12,43,76,.94),rgba(3,22,45,.98))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.18)!important}
+#viewBrokerConnect .bc-results-bar{margin:0 0 13px!important;padding:0!important}
+#viewBrokerConnect .bc-results-actions{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 48px!important;gap:9px!important;width:100%!important}
+#viewBrokerConnect .bc-results-actions .bc-add,#viewBrokerConnect .bc-results-actions .bc-import{min-width:0!important;min-height:52px!important;border-radius:16px!important;font-size:15px!important;font-weight:800!important}
+#viewBrokerConnect .bc-results-actions .bc-add{background:linear-gradient(145deg,#ffdf82,#d99a19)!important;color:#09172a!important;border:1px solid #ffe39a!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 9px rgba(0,0,0,.2)!important}
+#viewBrokerConnect .bc-results-actions .bc-import{background:linear-gradient(145deg,#14385e,#071b34)!important;color:#fff!important;border:1px solid rgba(177,202,232,.45)!important}
+#viewBrokerConnect .bc-results-actions .bc-overflow{width:48px!important;min-width:48px!important;min-height:52px!important;border-radius:16px!important;border:1px solid #e7b93f!important;background:#061a32!important;color:#f4c44d!important}
+#viewBrokerConnect .bc-filter-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;margin:0 0 17px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#viewBrokerConnect .bc-filter-chip{min-width:0!important;min-height:48px!important;padding:0 12px!important;border:1px solid rgba(184,207,234,.56)!important;border-radius:26px!important;background:linear-gradient(145deg,#0d2b4e,#06182f)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 8px rgba(0,0,0,.18)!important}
+#viewBrokerConnect .bc-filter-chip select{min-width:0!important;font-size:13px!important;font-weight:750!important;color:#f5f7fb!important}
+#viewBrokerConnect .bc-card.bc-reference-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:100%!important;min-height:112px!important;height:auto!important;max-height:none!important;margin:0!important;padding:12px 14px!important;overflow:hidden!important;border:1.5px solid #edc65f!important;border-radius:23px!important;background:linear-gradient(112deg,#06172d 0%,#092442 52%,#03152a 100%)!important;box-shadow:inset 0 1px 0 rgba(255,239,190,.19),0 5px 14px rgba(0,0,0,.24),0 0 8px rgba(237,198,95,.1)!important;cursor:pointer!important}
+#viewBrokerConnect .bc-reference-avatar{display:flex!important;flex:0 0 76px!important;width:76px!important;height:76px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;border:3px solid #dcae39!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#5b4a28,#171a1a 58%,#050b14)!important;box-shadow:inset 0 1px 5px rgba(255,255,255,.28),0 0 0 2px rgba(255,220,128,.25),0 4px 10px rgba(0,0,0,.38)!important;color:#ffe08b!important;text-align:center!important}
+#viewBrokerConnect .bc-reference-avatar span{font-family:Georgia,serif!important;font-size:16px!important;font-weight:900!important;letter-spacing:1px!important;text-shadow:0 1px 3px #000!important}
+#viewBrokerConnect .bc-reference-avatar small{font-family:Georgia,serif!important;font-size:8px!important;font-weight:700!important;line-height:1.05!important}
+#viewBrokerConnect .bc-reference-divider{display:block!important;align-self:stretch!important;flex:0 0 1px!important;width:1px!important;margin:0 14px!important;background:linear-gradient(transparent,rgba(241,202,119,.9),transparent)!important}
+#viewBrokerConnect .bc-reference-info{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important;padding:0!important}
+#viewBrokerConnect .bc-reference-info h3{width:100%!important;margin:0 0 6px!important;color:#fff!important;font-size:17px!important;font-weight:850!important;line-height:1.15!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#viewBrokerConnect .bc-reference-location{display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 7px!important;color:#edf2fa!important;font-size:14px!important}
+#viewBrokerConnect .bc-reference-location svg{width:19px!important;height:19px!important;flex:0 0 19px!important;fill:#f3bd36!important;stroke:#f3bd36!important;stroke-width:1.8!important}
+#viewBrokerConnect .bc-reference-kind{display:inline-flex!important;align-items:center!important;min-height:25px!important;padding:2px 13px!important;border:1.5px solid #e9b83c!important;border-radius:18px!important;color:#ffdc78!important;font-size:13px!important;font-weight:800!important;line-height:1.1!important;white-space:nowrap!important}
+#viewBrokerConnect .bc-reference-card .bc-card-actions{display:none!important}
+#viewBrokerConnect .bc-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:13px!important}
+#viewBrokerConnect .bc-card.bc-reference-card:active{transform:scale(.994)!important}
+#viewBrokerConnect .bc-foot{display:none!important}
+#viewBrokerConnect.dashboard-content-scroll{-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;scroll-behavior:smooth!important;touch-action:pan-y!important}
+#viewBrokerConnect #brokerConnectRoot{-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
+#viewBrokerConnect .bc-shell{overflow:visible!important;touch-action:pan-y!important}
+@media(max-width:420px){
+ #viewBrokerConnect .bc-shell:not(.bc-edit-page){padding:10px 10px 26px!important}
+ #viewBrokerConnect .bc-broker-mark{flex-basis:54px!important;width:54px!important;height:54px!important;font-size:44px!important}
+ #viewBrokerConnect .bc-page-title h1{font-size:20px!important}
+ #viewBrokerConnect .bc-page-title p{font-size:11px!important}
+ #viewBrokerConnect .bc-count-pill strong{font-size:22px!important}
+ #viewBrokerConnect .bc-count-pill small{font-size:10px!important}
+ #viewBrokerConnect .bc-results-actions{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) 44px!important;gap:7px!important}
+ #viewBrokerConnect .bc-results-actions .bc-add,#viewBrokerConnect .bc-results-actions .bc-import{min-height:49px!important;font-size:13px!important;padding:0 6px!important}
+ #viewBrokerConnect .bc-results-actions .bc-overflow{width:44px!important;min-width:44px!important;min-height:49px!important}
+ #viewBrokerConnect .bc-filter-chip{min-height:45px!important;padding:0 9px!important}
+ #viewBrokerConnect .bc-filter-chip select{font-size:11px!important}
+ #viewBrokerConnect .bc-card.bc-reference-card{min-height:104px!important;padding:10px!important;border-radius:20px!important}
+ #viewBrokerConnect .bc-reference-avatar{flex-basis:68px!important;width:68px!important;height:68px!important}
+ #viewBrokerConnect .bc-reference-divider{margin:0 11px!important}
+ #viewBrokerConnect .bc-reference-info h3{font-size:15px!important}
+ #viewBrokerConnect .bc-reference-location{font-size:12px!important}
+ #viewBrokerConnect .bc-reference-kind{font-size:11px!important;min-height:23px!important}
+}
