@@ -6,7 +6,7 @@
 const crypto = require('crypto');
 
 function b64url(buffer) {
-  return Buffer.from(buffer).toString('base64').replace(/=/g, '').replace(/\\+/g, '-').replace(/\\//g, '_');
+  return Buffer.from(buffer).toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
 }
 function fromB64url(value) {
   const normalized = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
@@ -51,11 +51,11 @@ function encryptPayload(subscription, payload) {
   ephemeral.generateKeys();
   const serverPublic = ephemeral.getPublicKey();
   const sharedSecret = ephemeral.computeSecret(clientPublic);
-  const authInfo = Buffer.concat([Buffer.from('WebPush: info\\0'), clientPublic, serverPublic]);
+  const authInfo = Buffer.concat([Buffer.from('WebPush: info\0'), clientPublic, serverPublic]);
   const ikm = hkdf(sharedSecret, authSecret, authInfo, 32);
   const salt = crypto.randomBytes(16);
-  const cek = hkdf(ikm, salt, Buffer.from('Content-Encoding: aes128gcm\\0'), 16);
-  const nonce = hkdf(ikm, salt, Buffer.from('Content-Encoding: nonce\\0'), 12);
+  const cek = hkdf(ikm, salt, Buffer.from('Content-Encoding: aes128gcm\0'), 16);
+  const nonce = hkdf(ikm, salt, Buffer.from('Content-Encoding: nonce\0'), 12);
   const plaintext = Buffer.concat([Buffer.from(JSON.stringify(payload)), Buffer.from([2])]);
   const cipher = crypto.createCipheriv('aes-128-gcm', cek, nonce);
   const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final(), cipher.getAuthTag()]);
