@@ -832,7 +832,7 @@ function calculateDayWorkingStats(sessionsForDay, nowMs = Date.now()) {
 }
 
 async function canViewPrivateEmployeeData(requesterRole, requesterId, targetAgentId) {
-  const normalizeRole = value => String(value || '').trim().toLowerCase().replace(/[\\s-]+/g, '_');
+  const normalizeRole = value => String(value || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
   const r = normalizeRole(requesterRole);
   if (r === 'root_admin' || r === 'admin') return true;
   const requester = String(requesterId || '').trim();
@@ -849,11 +849,11 @@ async function canViewPrivateEmployeeData(requesterRole, requesterId, targetAgen
   if (!viewerAccount || !targetAccount || viewerAccount.status !== 'ACTIVE' || targetAccount.status !== 'ACTIVE') return false;
 
   const associateRoles = new Set(['STAFF','SALES_AGENT','AGENT','ASSOCIATE']);
-  const targetRole = String(targetAccount.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+  const targetRole = String(targetAccount.role || '').toUpperCase().replace(/[\s-]+/g, '_');
   if (!associateRoles.has(targetRole)) return false;
   if (r === 'manager') return String(viewerAccount.role || '').toUpperCase() === 'MANAGER';
 
-  const viewerRole = String(viewerAccount.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+  const viewerRole = String(viewerAccount.role || '').toUpperCase().replace(/[\s-]+/g, '_');
   if (!associateRoles.has(viewerRole)) return false;
 
   const managerRefs = ['managerId','manager_id','reportingManagerId','reportingToId','supervisorId','teamLeadId','assignedManagerId','managerEmployeeId'];
@@ -1079,7 +1079,7 @@ const server = http.createServer(async (req, res) => {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
 
-      const role = String(session.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+      const role = String(session.role || '').toUpperCase().replace(/[\s-]+/g, '_');
       const isAllowed = role === 'ADMIN' || role === 'ROOT_ADMIN';
       if (!isAllowed) {
         res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
