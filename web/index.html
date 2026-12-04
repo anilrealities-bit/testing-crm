@@ -8800,6 +8800,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       </div>
 
       <div class="dashboard-content-scroll" id="viewSettings" style="display: none;">
+        <div class="bnr-settings-overview-heading"><span class="bnr-settings-overview-gear" aria-hidden="true">⚙</span><div><h1>Settings</h1><p>Manage your account, app and preferences</p></div></div>
         <div class="bnr-settings-tabs" role="tablist" aria-label="Settings sections">
           <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="profile" onclick="switchSettingsTab('profile')"><span class="bnr-settings-card-icon" aria-hidden="true">👤</span><span class="bnr-settings-card-label">My Profile</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
           <button type="button" class="bnr-settings-tab" role="tab" aria-selected="false" data-settings-tab="account" onclick="switchSettingsTab('account')"><span class="bnr-settings-card-icon" aria-hidden="true">🏢</span><span class="bnr-settings-card-label">Account Information</span><span class="bnr-settings-card-arrow" aria-hidden="true">›</span></button>
@@ -13123,6 +13124,55 @@ th{background:#eef2f7}
   </style>
 
 
+
+
+<style id="bnr-settings-approved-navy-redesign">
+/* Approved Settings overview: remove all ivory layers; retain existing tab actions and panels. */
+#appShell.active-session #viewSettings.dashboard-content-scroll{
+  background:linear-gradient(180deg,#061a33 0%,#04152b 48%,#020f21 100%)!important;
+  background-color:#04152b!important;
+  color:#f5f7fb!important;
+  padding:18px 16px 30px!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+}
+#viewSettings::before,#viewSettings::after{background:transparent!important;box-shadow:none!important}
+#viewSettings .bnr-settings-overview-heading{display:flex!important;align-items:center!important;gap:16px!important;margin:2px 4px 22px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#viewSettings .bnr-settings-overview-gear{display:grid!important;place-items:center!important;flex:0 0 58px!important;width:58px!important;height:58px!important;color:#f4c34e!important;font-size:48px!important;line-height:1!important;text-shadow:0 2px 8px rgba(226,170,45,.32)!important}
+#viewSettings .bnr-settings-overview-heading h1{margin:0!important;color:#f7f9ff!important;font-size:clamp(25px,6vw,31px)!important;font-weight:850!important;line-height:1.15!important}
+#viewSettings .bnr-settings-overview-heading p{margin:5px 0 0!important;color:#c1cede!important;font-size:14px!important;line-height:1.35!important}
+#viewSettings .bnr-settings-tabs{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;margin:0 0 18px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+#viewSettings .bnr-settings-tab,#viewSettings .bnr-settings-logout-entry{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;width:100%!important;min-width:0!important;min-height:94px!important;height:auto!important;padding:13px 18px!important;
+ border:1px solid rgba(183,205,229,.46)!important;border-radius:25px!important;
+ background:linear-gradient(115deg,rgba(13,43,73,.98) 0%,rgba(5,24,47,.99) 100%)!important;
+ color:#f6f8fc!important;text-align:left!important;white-space:normal!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 15px rgba(0,0,0,.25),0 1px 0 rgba(226,184,91,.3)!important;
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+#viewSettings .bnr-settings-tab:active,#viewSettings .bnr-settings-logout-entry:active{transform:scale(.99)!important}
+#viewSettings .bnr-settings-tab.active{border-color:#e9bd57!important;background:linear-gradient(115deg,#14395e,#071b34)!important;color:#ffe09a!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 15px rgba(231,185,74,.14)!important}
+#viewSettings .bnr-settings-card-icon{display:grid!important;place-items:center!important;flex:0 0 62px!important;width:62px!important;height:62px!important;margin:0!important;border:1px solid rgba(190,211,233,.58)!important;border-radius:19px!important;background:linear-gradient(145deg,#193c60,#06172d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 4px 9px rgba(0,0,0,.32)!important;font-size:30px!important}
+#viewSettings .bnr-settings-card-label{flex:1 1 auto!important;min-width:0!important;color:#f7f8fc!important;font-size:clamp(16px,4.2vw,20px)!important;font-weight:800!important;line-height:1.25!important}
+#viewSettings .bnr-settings-card-arrow{flex:0 0 auto!important;margin-left:auto!important;color:#efbd4c!important;font-size:34px!important;font-weight:400!important;line-height:1!important}
+#viewSettings .bnr-settings-logout-entry{border-color:rgba(195,145,74,.48)!important}
+#viewSettings .bnr-settings-logout-entry .bnr-settings-card-label{color:#f7d58d!important}
+#viewSettings .bnr-settings-panel,#viewSettings .bnr-settings-subpage-head{color:#f5f7fb!important}
+#viewSettings .bnr-settings-subpage-head{background:transparent!important;border-color:rgba(222,190,126,.25)!important}
+#viewSettings .bnr-settings-subpage-head h2{color:#f4d18a!important}
+@media(max-width:520px){
+ #appShell.active-session #viewSettings.dashboard-content-scroll{padding:16px 14px 28px!important}
+ #viewSettings .bnr-settings-overview-heading{gap:12px!important;margin:2px 2px 19px!important}
+ #viewSettings .bnr-settings-overview-gear{flex-basis:50px!important;width:50px!important;height:50px!important;font-size:42px!important}
+ #viewSettings .bnr-settings-overview-heading h1{font-size:27px!important}
+ #viewSettings .bnr-settings-overview-heading p{font-size:12px!important}
+ #viewSettings .bnr-settings-tabs{gap:12px!important}
+ #viewSettings .bnr-settings-tab,#viewSettings .bnr-settings-logout-entry{min-height:84px!important;padding:11px 14px!important;gap:13px!important;border-radius:22px!important}
+ #viewSettings .bnr-settings-card-icon{flex-basis:56px!important;width:56px!important;height:56px!important;border-radius:17px!important;font-size:27px!important}
+ #viewSettings .bnr-settings-card-label{font-size:17px!important}
+ #viewSettings .bnr-settings-card-arrow{font-size:31px!important}
+}
+</style>
 
 </body>
 </html>`;
