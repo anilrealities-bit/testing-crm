@@ -10825,16 +10825,6 @@ Owner Direct"></textarea>
           </div>
         </section>
 
-        <!-- Recent Activity & History -->
-        <section style="padding:2px 2px 4px; border-top:1px solid #E2D9CB;">
-          <div style="display:flex; align-items:center; gap:10px; padding:10px 2px 8px;">
-            <span style="font-size:22px; color:#8A5B13;">◷</span>
-            <strong style="font-size:17px; color:#071F43;">Recent Activity &amp; History</strong>
-          </div>
-          <div id="dossierTimelineList" style="display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto; font-size:13px; color:#475569;">
-            <!-- Populated dynamically -->
-          </div>
-        </section>
       </div>
     </div>
   </div>
@@ -14219,19 +14209,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const btnCall = document.getElementById('dossierBtnCall');
       btnCall.onclick = () => initiatePhoneCall(lead.phone, lead.clientName);
 
-      // Render timeline history for this lead
-      const timelineList = document.getElementById('dossierTimelineList');
-      const leadActs = STAGING_ACTIVITIES.filter(a => a.leadId === lead.id);
-      timelineList.innerHTML = `
-        <div style="padding:4px 0; border-bottom:1px dashed var(--border-subtle);">
-          <span style="color:var(--gold-600); font-weight:700;">● Lead Captured:</span> High-priority mandate created in South Mumbai CRM.
-        </div>
-        ${leadActs.map(a => `
-          <div style="padding:4px 0; border-bottom:1px dashed var(--border-subtle);">
-            <span style="font-weight:700; color:var(--navy-900);">● ${a.type}:</span> ${a.title} (${a.time}) • <em>Status: ${a.status}</em>
-          </div>
-        `).join('')}
-      `;
+      // Lead dossier intentionally excludes the Recent Activity & History panel.
 
       document.getElementById('modalLeadDetails').classList.add('active');
     }
