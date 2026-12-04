@@ -2,6 +2,7 @@
 
 // Central notification persistence adapter. All database access stays server-side.
 const crypto = require('crypto');
+const pushDelivery = require('./push_delivery.js');
 
 function getConfig() {
   const baseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
@@ -94,6 +95,55 @@ async function updateForUser(notificationId, userId, action) {
   return updated;
 }
 
+async function savePushSubscription(employeeId, subscription, deviceLabel) {
+  const id = safeId(employeeId);
+  const endpoint = String(subscription && subscription.endpoint || '').trim();
+  const p256dh = String(subscription && subscription.keys && subscription.keys.p256dh || '').trim();
+  const auth = String(subscription && subscription.keys && subscription.keys.auth || '').trim();
+  if (!id || !endpoint.startsWith('https://') || !p256dh || !auth) throw new Error('A valid authenticated push subscription is required.');
+  const row = {
+    id: 'push_' + crypto.createHash('sha256').update(id + '|' + endpoint).digest('hex').slice(0, 40),
+    employee_id: id, endpoint, p256dh, auth,
+    device_label: String(deviceLabel || 'CRM device').slice(0, 100),
+    updated_at: new Date().toISOString()
+  };
+  return await dbRequest('bnr_push_subscriptions', 'POST', '?on_conflict=employee_id,endpoint', [row]);
+}
+
+async function listPushSubscriptions(employeeId) {
+  const id = safeId(employeeId);
+  if (!id) return [];
+  return await dbRequest('bnr_push_subscriptions', 'GET', '?select=id,employee_id,endpoint,p256dh,auth,device_label&employee_id=eq.' + encodeURIComponent(id));
+}
+
+async function removePushSubscription(id) {
+  const safe = safeId(id);
+  if (!safe) return;
+  await dbRequest('bnr_push_subscriptions', 'DELETE', '?id=eq.' + encodeURIComponent(safe));
+}
+
+async function sendPushToRecipient(employeeId, notification) {
+  const subscriptions = await listPushSubscriptions(employeeId);
+  let delivered = 0;
+  for (const subscription of subscriptions) {
+    try {
+      const result = await pushDelivery.send(subscription, {
+        title: notification.title,
+        body: notification.body,
+        severity: notification.severity,
+        notificationId: notification.id,
+        tag: notification.event_key,
+        url: '/'
+      });
+      if (result.expired) await removePushSubscription(subscription.id);
+      else delivered++;
+    } catch (error) {
+      console.warn('Push delivery failed for subscription:', error.message);
+    }
+  }
+  return delivered;
+}
+
 async function getDueEscalations(now = new Date()) {
   return await dbRequest(
     'bnr_notifications',
@@ -110,9 +160,9 @@ async function activateDue(now = new Date()) {
     const result = await dbRequest('bnr_notifications', 'PATCH',
       '?id=eq.' + encodeURIComponent(row.id) + '&status=eq.SCHEDULED&next_escalation_at=lte.' + encodeURIComponent(now.toISOString()),
       { status: 'GENERATED', next_escalation_at: null, updated_at: now.toISOString() });
-    if (result.length) activated.push(result[0]);
+    if (result.length) {\n      activated.push(result[0]);\n      await sendPushToRecipient(result[0].recipient_id, result[0]);\n    }
   }
   return activated;
 }
 
-module.exports = { createForRecipients, listForUser, updateForUser, getDueEscalations, activateDue };
+module.exports = { createForRecipients, listForUser, updateForUser, getDueEscalations, activateDue, savePushSubscription, pushDelivery };
