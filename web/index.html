@@ -2187,6 +2187,58 @@
       .bnr-dossier-assignee{grid-column:2;border-left:0;padding-left:0}
     }
 
+    /* Compact Lead Dossier — preserve the current structure and ivory/navy-gold styling */
+    .bnr-client-dossier{
+      width:min(calc(100% - 28px),560px)!important;
+      height:auto!important;max-height:92dvh!important;overflow-y:auto!important;
+      background:#fff8ed!important;border:1px solid rgba(201,153,59,.65)!important;
+      border-radius:26px!important;padding:0!important;
+      box-shadow:0 18px 54px rgba(0,0,0,.38)!important;
+    }
+    .bnr-dossier-sheet{min-height:0!important;padding:12px 18px 18px!important;border-radius:25px!important}
+    .bnr-dossier-actions{gap:10px;padding-bottom:10px}
+    .bnr-dossier-actions button{min-height:46px;border-radius:16px;font-size:14px}
+    .bnr-dossier-contact{padding:12px 0 12px;gap:9px;grid-template-columns:48px minmax(0,1fr) minmax(112px,.9fr)}
+    .bnr-dossier-avatar{width:46px;height:46px;font-size:23px}
+    .bnr-dossier-client{gap:3px}
+    .bnr-dossier-client strong{font-size:17px}
+    .bnr-dossier-client span{font-size:12px}
+    .bnr-dossier-assignee{gap:6px;padding-left:9px}
+    .bnr-dossier-assignee small{font-size:10px}
+    .bnr-dossier-assignee strong{font-size:13px}
+    .bnr-dossier-role{font-size:9px;padding:2px 7px}
+    .bnr-dossier-assignment{padding:8px 0;border-bottom:1px solid #e5d8c2}
+    .bnr-client-dossier .bnr-lead-assignment{padding-top:6px;gap:5px;border-top:0}
+    .bnr-client-dossier .bnr-lead-assignment-label{font-size:11px;letter-spacing:.2px;color:#071f43}
+    .bnr-client-dossier .bnr-lead-assignment-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+    .bnr-client-dossier .bnr-lead-assignment-actions select{width:100%;min-width:0;min-height:40px!important;padding:7px 10px;font-size:14px!important;border-radius:12px}
+    .bnr-client-dossier .bnr-lead-assignment-actions button{min-height:38px;padding:6px 12px!important;font-size:12px!important;border-radius:12px;flex:0 0 auto}
+    .bnr-client-dossier .bnr-lead-unassign-btn{grid-column:1/-1;justify-self:start}
+    .bnr-dossier-section{padding:12px 0 4px}
+    .bnr-dossier-section h3{font-size:18px;margin:0 0 7px;gap:8px}
+    .bnr-dossier-section h3 span{font-size:21px}
+    .bnr-dossier-data-row{padding:9px 2px;gap:9px}
+    .bnr-dossier-data-row>span{font-size:14px}
+    .bnr-dossier-data-row>strong{font-size:15px;max-width:58%}
+    .bnr-dossier-data-row:first-of-type>strong{font-size:17px}
+    .bnr-dossier-pipeline{padding-top:12px;margin-top:7px}
+    .bnr-dossier-pipeline select{min-height:46px;margin:5px 0 9px;padding:9px 12px;font-size:15px;border-radius:14px}
+    .bnr-dossier-pipeline .btn-gold{min-height:50px;border-radius:15px;font-size:17px}
+    @media(max-width:600px){
+      .bnr-client-dossier{width:calc(100% - 18px)!important;height:auto!important;max-height:92dvh!important;border-radius:24px!important;border:1px solid rgba(201,153,59,.65)!important}
+      .bnr-dossier-sheet{padding:10px 14px calc(14px + env(safe-area-inset-bottom))!important;border-radius:23px!important}
+      .bnr-dossier-contact{grid-template-columns:44px minmax(0,1fr) minmax(104px,.88fr);gap:7px;padding:10px 0}
+      .bnr-dossier-avatar{width:42px;height:42px}
+      .bnr-dossier-client strong{font-size:16px}
+      .bnr-dossier-client span{font-size:11px}
+      .bnr-dossier-assignee{padding-left:7px}
+      .bnr-dossier-section h3{font-size:17px}
+      .bnr-dossier-data-row{padding:8px 1px}
+      .bnr-dossier-data-row>span{font-size:13px}
+      .bnr-dossier-data-row>strong{font-size:14px}
+      .bnr-dossier-data-row:first-of-type>strong{font-size:16px}
+    }
+
     /* Mobile Bottom Navigation (iPhone Safe-Area & Zero Overflow) */
     .mobile-bottom-nav {
       display: none;
@@ -14227,7 +14279,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
       // Lead dossier intentionally excludes the Recent Activity & History panel.
 
-      document.getElementById('modalLeadDetails').classList.add('active');
+      const dossierModal = document.getElementById('modalLeadDetails');
+      dossierModal.classList.add('active');
+      const dossierPanel = dossierModal.querySelector('.bnr-client-dossier');
+      if (dossierPanel) dossierPanel.scrollTop = 0;
     }
 
     function saveDossierStageUpdate() {
