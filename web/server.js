@@ -2605,6 +2605,135 @@ verifyButton.addEventListener('click',async()=>{
       }
     }
 
+
+    // Lead assignment workflow — assignment metadata is stored separately from lead records.
+    if (pathname === '/api/leads/assignments' && (req.method === 'GET' || req.method === 'POST')) {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const role = String(session.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+      const actorId = String(session.agentId || session.user?.id || '').trim();
+      const actorName = String(session.agentName || session.user?.name || 'Team member').trim();
+      const isAdmin = role === 'ADMIN' || role === 'ROOT_ADMIN';
+      const isManager = role === 'MANAGER';
+      const isAssociate = ['SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(role);
+      if (!isAdmin && !isManager && !isAssociate) {
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: 'Your role cannot access lead assignments.' }));
+        return;
+      }
+      const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\\/$/, '');
+      const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+      if (!supabaseUrl || !serviceKey) {
+        res.writeHead(503, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: 'Lead assignment storage is not configured.' }));
+        return;
+      }
+      const dbRequest = async (table, method, query, payload) => {
+        const response = await fetch(supabaseUrl + '/rest/v1/' + table + (query || ''), {
+          method,
+          headers: {
+            apikey: serviceKey,
+            Authorization: 'Bearer ' + serviceKey,
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            Prefer: method === 'POST' ? 'return=representation' : 'return=representation'
+          },
+          ...(payload ? { body: JSON.stringify(payload) } : {})
+        });
+        const raw = await response.text();
+        if (!response.ok) throw new Error('Assignment storage failed (' + response.status + '): ' + raw.slice(0, 220));
+        return raw ? JSON.parse(raw) : [];
+      };
+      try {
+        if (req.method === 'GET') {
+          const rows = await dbRequest('lead_assignments', 'GET', '?select=*&order=updated_at.desc');
+          const visible = isAdmin ? rows : isManager
+            ? rows.filter(x => x.manager_id === actorId || x.assignee_id === actorId)
+            : rows.filter(x => x.assignee_id === actorId);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, assignments: visible }));
+          return;
+        }
+        let body = '';
+        req.on('data', chunk => { body += chunk; if (body.length > 12000) req.destroy(); });
+        req.on('end', async () => {
+          try {
+            const payload = JSON.parse(body || '{}');
+            const leadId = String(payload.leadId || '').trim();
+            const action = String(payload.action || '').toUpperCase();
+            if (!leadId || !['ASSIGN', 'UNASSIGN'].includes(action)) throw new Error('Valid lead and action are required.');
+            const existingRows = await dbRequest('lead_assignments', 'GET', '?lead_id=eq.' + encodeURIComponent(leadId) + '&select=*');
+            const existing = existingRows[0] || null;
+            if (isManager && existing && existing.manager_id !== actorId && existing.assignee_id !== actorId) {
+              res.writeHead(403, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: false, error: 'You can only manage leads assigned to you or your managed associates.' }));
+              return;
+            }
+            let next = { lead_id: leadId, manager_id: null, assignee_id: null, assignee_name: null, assignee_role: null, updated_by: actorId, updated_by_name: actorName, updated_at: new Date().toISOString() };
+            if (action === 'ASSIGN') {
+              const targetId = String(payload.targetId || '').trim();
+              if (!targetId) throw new Error('Choose a Manager or Associate.');
+              const target = await authStore.getAccountDurable(targetId);
+              if (!target) throw new Error('Selected employee account was not found.');
+              const targetRole = String(target.role || '').trim().toUpperCase();
+              const targetIsManager = targetRole === 'MANAGER';
+              const targetIsAssociate = ['SALES_AGENT', 'AGENT', 'ASSOCIATE'].includes(targetRole);
+              if (isAdmin && !targetIsManager && !targetIsAssociate) throw new Error('Admin can assign leads only to Managers or Associates.');
+              if (isManager && !targetIsAssociate) throw new Error('Managers can assign leads only to Associates.');
+              if (isAssociate) {
+                res.writeHead(403, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ ok: false, error: 'Associates cannot reassign leads.' }));
+                return;
+              }
+              next.manager_id = isManager ? actorId : (targetIsManager ? target.id : null);
+              next.assignee_id = target.id;
+              next.assignee_name = target.name;
+              next.assignee_role = targetRole;
+            } else {
+              if (isAssociate) {
+                res.writeHead(403, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ ok: false, error: 'Associates cannot unassign leads.' }));
+                return;
+              }
+              if (isManager) {
+                next.manager_id = actorId;
+                next.assignee_id = actorId;
+                next.assignee_name = actorName;
+                next.assignee_role = 'MANAGER';
+              }
+            }
+            const history = {
+              lead_id: leadId, action: action === 'ASSIGN' ? 'ASSIGNED' : 'UNASSIGNED',
+              previous_manager_id: existing?.manager_id || null,
+              previous_assignee_id: existing?.assignee_id || null,
+              previous_assignee_name: existing?.assignee_name || null,
+              new_manager_id: next.manager_id, new_assignee_id: next.assignee_id,
+              new_assignee_name: next.assignee_name, actor_id: actorId, actor_name: actorName
+            };
+            if (existing) {
+              await dbRequest('lead_assignments', 'PATCH', '?lead_id=eq.' + encodeURIComponent(leadId), next);
+            } else if (next.assignee_id) {
+              await dbRequest('lead_assignments', 'POST', '', next);
+            } else {
+              // Keep an explicit unassigned row for auditable Admin unassignments.
+              await dbRequest('lead_assignments', 'POST', '', next);
+            }
+            await dbRequest('lead_assignment_history', 'POST', '', history);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, assignment: next }));
+          } catch (error) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: error.message || 'Unable to update lead assignment.' }));
+          }
+        });
+        return;
+      } catch (error) {
+        res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: error.message || 'Unable to load lead assignments.' }));
+        return;
+      }
+    }
+
     // Handle assets from /assets/ or /public/assets/ (with HTTP Range support for iOS Safari video)
     if (pathname.startsWith('/assets/')) {
       const relativeAsset = pathname.replace(/^\/assets\//, '');
