@@ -10819,7 +10819,7 @@ Owner Direct"></textarea>
       <div class="settings-grid-row">
         <div class="input-field-group">
           <label class="input-label">Visit Date & Time *</label>
-          <input type="text" id="siteVisitDateTime" class="text-input" placeholder="e.g. Tomorrow, 3:30 PM">
+          <input type="datetime-local" id="siteVisitDateTime" class="text-input" required>
         </div>
         <div class="input-field-group">
           <label class="input-label">Assigned Chaperone</label>
@@ -14137,8 +14137,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         'RESPONSE': 'Pending Client Response'
       };
 
+      const activityId = 'act_' + Date.now();
       STAGING_ACTIVITIES.unshift({
-        id: 'act_' + Date.now(),
+        id: activityId,
         type: type,
         title: `${typeTitles[type] || 'Activity'}: ${focus}`,
         clientName: lead.clientName,
@@ -14186,8 +14187,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         title: `Follow-up: ${notes}`,
         clientName: lead.clientName,
         req: lead.req,
-        time: dt,
-        dueCategory: dt.toLowerCase().includes('today') ? 'TODAY' : 'UPCOMING',
+        time: new Date(visitAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        visitAt,
+        dueCategory: new Date(visitAt).toDateString() === new Date().toDateString() ? 'TODAY' : 'UPCOMING',
         status: 'PENDING',
         leadId: lead.id,
         phone: lead.phone,
@@ -14225,11 +14227,16 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalAddSiteVisit').classList.add('active');
     }
 
-    function submitAddSiteVisit() {
+    async function submitAddSiteVisit() {
       const leadId = document.getElementById('siteVisitLeadSelect').value;
       const propId = document.getElementById('siteVisitPropSelect').value;
       const agentId = document.getElementById('siteVisitAgentSelect').value;
-      const dt = document.getElementById('siteVisitDateTime').value.trim() || 'Tomorrow, 3:30 PM';
+      const dt = document.getElementById('siteVisitDateTime').value;
+      const visitAt = dt ? new Date(dt).toISOString() : '';
+      if (!visitAt || !Number.isFinite(new Date(visitAt).getTime()) || new Date(visitAt).getTime() <= Date.now()) {
+        showToast('Please select a future site visit date and time.', 'error');
+        return;
+      }
       const loc = document.getElementById('siteVisitLocation').value.trim() || 'Worli Prime Gate';
       const notes = document.getElementById('siteVisitNotes').value.trim() || 'Physical property walk';
 
@@ -14260,9 +14267,24 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         recordTeamCrmActivity(agent.id, agent.name, 'Scheduled Site Visit', `${lead.clientName} at ${prop.title}`);
       }
       persistAllData();
+      try {
+        const scheduleResponse = await fetch('/api/notifications/site-visit', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ leadId: lead.id, agentId: agent.id, visitAt })
+        });
+        const scheduleResult = await scheduleResponse.json();
+        if (!scheduleResponse.ok || !scheduleResult.ok) {
+          showToast(scheduleResult.error || 'Visit saved, but reminder scheduling needs setup.', 'error');
+        } else {
+          showToast(`Site visit scheduled with ${scheduleResult.scheduled} reminder deliveries.`, 'success');
+        }
+      } catch (error) {
+        showToast('Visit saved, but reminder scheduling is temporarily unavailable.', 'error');
+      }
       closeModal('modalAddSiteVisit');
       renderAllViews();
-      showToast(`Site visit scheduled for ${lead.clientName} at ${prop.title}!`, 'success');
     }
 
     // Lead Profile Dossier Logic
