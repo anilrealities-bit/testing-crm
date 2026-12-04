@@ -2957,8 +2957,24 @@ process.on('unhandledRejection', (err) => {
   console.warn('Unhandled rejection handled safely:', err);
 });
 
+let notificationSchedulerRunning = false;
+async function processDueCentralNotifications() {
+  if (notificationSchedulerRunning) return;
+  notificationSchedulerRunning = true;
+  try {
+    const activated = await notificationEngine.activateDue(new Date());
+    if (activated.length) console.log('Central notification scheduler activated', activated.length, 'due reminder(s).');
+  } catch (error) {
+    // A missing migration/configuration must never interrupt CRM requests.
+    console.warn('Central notification scheduler is waiting for database setup:', error.message);
+  } finally {
+    notificationSchedulerRunning = false;
+  }
+}
+
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
-
+  processDueCentralNotifications();
+  setInterval(processDueCentralNotifications, 60 * 1000).unref();
   // No automatic email test on server startup.
 });
