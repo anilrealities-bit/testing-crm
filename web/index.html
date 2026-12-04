@@ -13809,6 +13809,34 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     // Dashboard notification centre: dismissing a notice never changes its source CRM record.
     const BNR_DISMISSED_NOTIFICATIONS_KEY = 'bnr_dashboard_dismissed_notifications_v1';
+    let BNR_CENTRAL_NOTIFICATIONS = [];
+
+    async function loadBnrCentralNotifications() {
+      try {
+        const response = await fetch('/api/notifications?limit=60', { credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok) return;
+        const payload = await response.json();
+        BNR_CENTRAL_NOTIFICATIONS = Array.isArray(payload.notifications) ? payload.notifications : [];
+        updateBnrNotificationBadges();
+        if (document.getElementById('bnrLuxuryNotificationPanel')) renderBnrNotificationPanel();
+      } catch (error) {
+        console.warn('Central notifications could not be refreshed:', error.message);
+      }
+    }
+
+    async function markBnrCentralNotificationRead(notificationId) {
+      try {
+        await fetch('/api/notifications/action', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ notificationId, action: 'READ' })
+        });
+        await loadBnrCentralNotifications();
+      } catch (error) {
+        console.warn('Notification read state could not be saved:', error.message);
+      }
+    }
 
     function getBnrDismissedNotifications() {
       try {
@@ -13867,7 +13895,23 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
             filterLeadsView('NEW');
           }
         }));
-      return activityItems.concat(leadItems).sort((a,b) => a.priority - b.priority);
+      const centralItems = BNR_CENTRAL_NOTIFICATIONS
+        .filter(n => !['CLOSED','ACTION_COMPLETED'].includes(String(n.status || '').toUpperCase()))
+        .map(n => ({
+          id: 'central:' + String(n.id),
+          kind: 'central',
+          priority: String(n.severity || '').toUpperCase() === 'CRITICAL' ? 0 : (String(n.severity || '').toUpperCase() === 'IMPORTANT' ? 1 : 2),
+          icon: String(n.category || '').toUpperCase() === 'SITE_VISIT' ? '🚗' : '🔔',
+          title: n.title || 'CRM Notification',
+          detail: n.body || n.category || 'Open notification',
+          action: () => {
+            markBnrCentralNotificationRead(n.id);
+            closeBnrNotificationPanel();
+            const target = n.metadata && n.metadata.targetTab;
+            if (target && typeof navigateTab === 'function') navigateTab(target);
+          }
+        }));
+      return activityItems.concat(leadItems, centralItems).sort((a,b) => a.priority - b.priority);
     }
 
     function updateBnrNotificationBadges() {
@@ -13965,6 +14009,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function openNotificationsOrPriorityActivities() {
+      loadBnrCentralNotifications();
       const dashboard = document.getElementById('viewDashboard');
       if (!dashboard) return;
       const existing = document.getElementById('bnrLuxuryNotificationPanel');
