@@ -64,7 +64,9 @@ function encryptPayload(subscription, payload) {
 }
 async function send(subscription, payload) {
   const endpoint = new URL(subscription.endpoint);
-  if (!['https:'].includes(endpoint.protocol)) throw new Error('Push endpoint must use HTTPS.');
+  const host = endpoint.hostname.toLowerCase();
+  const allowedHost = host === 'fcm.googleapis.com' || host.endsWith('.push.apple.com') || host === 'updates.push.services.mozilla.com' || host.endsWith('.push.services.mozilla.com');
+  if (endpoint.protocol !== 'https:' || !allowedHost) throw new Error('Untrusted push service endpoint.');
   const auth = vapidToken(endpoint.origin);
   const body = encryptPayload(subscription, payload);
   const response = await fetch(subscription.endpoint, {
