@@ -12,8 +12,20 @@ function fromB64url(value) {
   const normalized = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
   return Buffer.from(normalized + '='.repeat((4 - normalized.length % 4) % 4), 'base64');
 }
-function hkdf(ikm, salt, info, length) {
-  return Buffer.from(crypto.hkdfSync('sha256', ikm, salt, info, length));
+function hkdfExtract(salt, ikm) {
+  return crypto.createHmac('sha256', salt).update(ikm).digest();
+}
+function hkdfExpand(prk, info, length) {
+  const blocks = [];
+  let previous = Buffer.alloc(0);
+  let size = 0;
+  for (let counter = 1; size < length; counter++) {
+    previous = crypto.createHmac('sha256', prk)
+      .update(Buffer.concat([previous, info, Buffer.from([counter])])).digest();
+    blocks.push(previous);
+    size += previous.length;
+  }
+  return Buffer.concat(blocks).subarray(0, length);
 }
 function vapidKeys() {
   const publicKey = fromB64url(process.env.BNR_VAPID_PUBLIC_KEY);
@@ -51,11 +63,15 @@ function encryptPayload(subscription, payload) {
   ephemeral.generateKeys();
   const serverPublic = ephemeral.getPublicKey();
   const sharedSecret = ephemeral.computeSecret(clientPublic);
-  const authInfo = Buffer.concat([Buffer.from('WebPush: info\0'), clientPublic, serverPublic]);
-  const ikm = hkdf(sharedSecret, authSecret, authInfo, 32);
+  // RFC 8291: authenticate the ECDH secret first, then derive the content
+  // encryption input key using the client and server public keys.
+  const authPrk = hkdfExtract(authSecret, sharedSecret);
+  const authInfo = Buffer.concat([Buffer.from('WebPush: info\\0'), clientPublic, serverPublic]);
+  const ikm = hkdfExpand(authPrk, authInfo, 32);
   const salt = crypto.randomBytes(16);
-  const cek = hkdf(ikm, salt, Buffer.from('Content-Encoding: aes128gcm\0'), 16);
-  const nonce = hkdf(ikm, salt, Buffer.from('Content-Encoding: nonce\0'), 12);
+  const saltPrk = hkdfExtract(salt, ikm);
+  const cek = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: aes128gcm\\0'), 16);
+  const nonce = hkdfExpand(saltPrk, Buffer.from('Content-Encoding: nonce\\0'), 12);
   const plaintext = Buffer.concat([Buffer.from(JSON.stringify(payload)), Buffer.from([2])]);
   const cipher = crypto.createCipheriv('aes-128-gcm', cek, nonce);
   const encrypted = Buffer.concat([cipher.update(plaintext), cipher.final(), cipher.getAuthTag()]);
