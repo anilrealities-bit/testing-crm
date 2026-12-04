@@ -2650,8 +2650,10 @@ verifyButton.addEventListener('click',async()=>{
           const visible = isAdmin ? rows : isManager
             ? rows.filter(x => x.manager_id === actorId || x.assignee_id === actorId)
             : rows.filter(x => x.assignee_id === actorId);
+          const employees = (isAdmin || isManager) ? await authStore.listEmployeeAccountsDurable() : [];
+          const history = isAdmin ? await dbRequest('lead_assignment_history', 'GET', '?select=*&order=created_at.desc&limit=100') : [];
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, assignments: visible }));
+          res.end(JSON.stringify({ ok: true, assignments: visible, employees, history }));
           return;
         }
         let body = '';
