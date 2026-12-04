@@ -10740,7 +10740,7 @@ Owner Direct"></textarea>
           <span style="font-size:12px; font-weight:800; color:#D9A441; text-transform:uppercase; letter-spacing:.6px;">CLIENT PROFILE DOSSIER</span>
           <h3 style="font-size:23px; line-height:1.2; font-weight:800; color:#FFFFFF; margin:4px 0 0;" id="dossierClientName">Client Dossier</h3>
         </div>
-        <button type="button" onclick="closeModal('modalLeadDetails')" aria-label="Close dossier" style="flex:0 0 42px; width:42px; height:42px; background:transparent; border:1.5px solid #D9A441; border-radius:12px; color:#E5B64D; font-size:27px; line-height:1; cursor:pointer;">×</button>
+        
       </div>
 
       <div style="padding:14px 16px 18px; display:flex; flex-direction:column; gap:12px;">
@@ -14184,7 +14184,24 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('dossierLocation').innerText = lead.location;
       document.getElementById('dossierReq').innerText = lead.req;
       const carpetAreaEl = document.getElementById('dossierCarpetArea');
-      if (carpetAreaEl) carpetAreaEl.innerText = lead.carpetArea || lead.carpetSize || 'Not specified';
+      if (carpetAreaEl) {
+        const actualCarpetArea = String(lead.carpetArea || lead.carpetSize || '').trim();
+        if (actualCarpetArea) {
+          carpetAreaEl.innerText = actualCarpetArea;
+          carpetAreaEl.title = 'Carpet area supplied in the lead record';
+          carpetAreaEl.style.color = '#071F43';
+        } else {
+          const requirementText = String(lead.req || '').toUpperCase();
+          const bhkMatch = requirementText.match(/(\d+)\s*BHK/);
+          const bhk = bhkMatch ? Number(bhkMatch[1]) : 0;
+          const sampleArea = bhk > 0
+            ? ({1: 600, 2: 900, 3: 1400, 4: 2200, 5: 3200}[bhk] || Math.round(650 + (bhk * 650)))
+            : (/COMMERCIAL|OFFICE|RETAIL|WAREHOUSE/.test(requirementText) ? 1000 : 1000);
+          carpetAreaEl.innerText = 'Sample: ' + sampleArea.toLocaleString('en-IN') + ' sq.ft (confirm)';
+          carpetAreaEl.title = 'Illustrative placeholder only — confirm actual carpet area with the client';
+          carpetAreaEl.style.color = '#A87516';
+        }
+      }
       document.getElementById('dossierNewStageSelect').value = lead.status;
       document.getElementById('dossierVaultRoleBadge').innerText = (currentRole === 'admin') ? 'Unmasked Access' : 'Protected Vault';
 
@@ -14248,8 +14265,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         recordTeamCrmActivity(currentAgentId, currentAgentName, 'Updated Lead Stage', `Updated ${lead.clientName} from ${oldStage} to ${newStage}`);
       }
       persistAllData();
-      document.getElementById('dossierStatusBadge').innerHTML = `<span class="badge-status badge-${newStage.toLowerCase().replace('_', '-')}">${newStage}</span>`;
       renderAllViews();
+      // Return to the Leads list immediately after a successful stage save.
+      closeModal('modalLeadDetails');
+      activeDossierLeadId = null;
       showToast(`Lead stage updated to ${newStage}!`, 'success');
     }
 
