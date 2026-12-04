@@ -160,7 +160,10 @@ async function activateDue(now = new Date()) {
     const result = await dbRequest('bnr_notifications', 'PATCH',
       '?id=eq.' + encodeURIComponent(row.id) + '&status=eq.SCHEDULED&next_escalation_at=lte.' + encodeURIComponent(now.toISOString()),
       { status: 'GENERATED', next_escalation_at: null, updated_at: now.toISOString() });
-    if (result.length) {\n      activated.push(result[0]);\n      await sendPushToRecipient(result[0].recipient_id, result[0]);\n    }
+    if (result.length) {
+      activated.push(result[0]);
+      await sendPushToRecipient(result[0].recipient_id, result[0]);
+    }
   }
   return activated;
 }
