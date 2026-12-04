@@ -14224,7 +14224,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         }
       }
       document.getElementById('dossierNewStageSelect').value = lead.status;
-      document.getElementById('dossierVaultRoleBadge').innerText = (currentRole === 'admin') ? 'Unmasked Access' : 'Protected Vault';
+      const dossierVaultRoleBadge = document.getElementById('dossierVaultRoleBadge');
+      if (dossierVaultRoleBadge) {
+        dossierVaultRoleBadge.innerText = (currentRole === 'admin') ? 'Unmasked Access' : 'Protected Vault';
+      }
 
       const assignmentSection = document.getElementById('dossierAssignmentSection');
       const assignmentManagement = document.getElementById('dossierAssignmentManagement');
