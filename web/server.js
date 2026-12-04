@@ -831,13 +831,47 @@ function calculateDayWorkingStats(sessionsForDay, nowMs = Date.now()) {
   };
 }
 
-function canViewPrivateEmployeeData(requesterRole, requesterId, targetAgentId) {
-  const r = String(requesterRole || '').toLowerCase().trim();
+async function canViewPrivateEmployeeData(requesterRole, requesterId, targetAgentId) {
+  const normalizeRole = value => String(value || '').trim().toLowerCase().replace(/[\\s-]+/g, '_');
+  const r = normalizeRole(requesterRole);
   if (r === 'root_admin' || r === 'admin') return true;
-  if (requesterId && targetAgentId && String(requesterId).trim() === String(targetAgentId).trim()) {
-    return true;
-  }
-  return false;
+  const requester = String(requesterId || '').trim();
+  const target = String(targetAgentId || '').trim();
+  if (!requester || !target) return false;
+  if (requester === target) return true;
+
+  // Resolve both identities from the durable employee store; never trust
+  // client-supplied role/team fields for private attendance authorization.
+  const [viewerAccount, targetAccount] = await Promise.all([
+    authStore.getAccountDurable(requester),
+    authStore.getAccountDurable(target)
+  ]);
+  if (!viewerAccount || !targetAccount || viewerAccount.status !== 'ACTIVE' || targetAccount.status !== 'ACTIVE') return false;
+
+  const associateRoles = new Set(['STAFF','SALES_AGENT','AGENT','ASSOCIATE']);
+  const targetRole = String(targetAccount.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+  if (!associateRoles.has(targetRole)) return false;
+  if (r === 'manager') return String(viewerAccount.role || '').toUpperCase() === 'MANAGER';
+
+  const viewerRole = String(viewerAccount.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+  if (!associateRoles.has(viewerRole)) return false;
+
+  const managerRefs = ['managerId','manager_id','reportingManagerId','reportingToId','supervisorId','teamLeadId','assignedManagerId','managerEmployeeId'];
+  const managerNameRefs = ['managerName','reportingManager','reportingTo','supervisorName'];
+  const teamKey = account => {
+    for (const key of managerRefs) {
+      const value = String(account[key] || '').trim().toLowerCase();
+      if (value) return value;
+    }
+    for (const key of managerNameRefs) {
+      const value = String(account[key] || '').trim().toLowerCase();
+      if (value) return value;
+    }
+    return '';
+  };
+  const viewerTeam = teamKey(viewerAccount);
+  const targetTeam = teamKey(targetAccount);
+  return !!viewerTeam && viewerTeam === targetTeam;
 }
 
 function safeServeFile(filePath, res, headers) {
@@ -2454,7 +2488,7 @@ verifyButton.addEventListener('click',async()=>{
       const targetAgentId = String(q.targetAgentId || userSess.agentId).trim();
       const dateKey = String(q.dateKey || formatISTDateKey()).trim();
 
-      if (!canViewPrivateEmployeeData(userSess.role, userSess.agentId, targetAgentId)) {
+      if (!(await canViewPrivateEmployeeData(userSess.role, userSess.agentId, targetAgentId))) {
         res.writeHead(403, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
           ok: false,
