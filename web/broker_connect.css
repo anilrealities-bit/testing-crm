@@ -778,3 +778,21 @@
 .bc-loading-card{height:105px!important;margin-top:12px!important;border-radius:18px!important}
 @keyframes bcLoadingPulse{0%{background-position:100% 0}100%{background-position:-120% 0}}
 @media(max-width:390px){.bc-loading-heading{padding:12px 10px!important;gap:9px!important}.bc-loading-title strong{font-size:18px!important}.bc-loading-title small{font-size:10px!important}}
+
+
+/* User-approved final adjustment: keep Broker Connect heading, remove its black panel */
+#viewBrokerConnect .bc-page-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 0 16px!important;
+}
+.bc-loading-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  color:inherit!important;
+}
