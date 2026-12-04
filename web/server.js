@@ -2621,7 +2621,7 @@ verifyButton.addEventListener('click',async()=>{
         res.end(JSON.stringify({ ok: false, error: 'Your role cannot access lead assignments.' }));
         return;
       }
-      const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\\/$/, '');
+      const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
       const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
       if (!supabaseUrl || !serviceKey) {
         res.writeHead(503, { 'Content-Type': 'application/json' });
