@@ -3753,3 +3753,196 @@ body.dark-mode.theme-bnr-lemon-green #appShell :is(
 body.dark-mode.theme-bnr-lemon-green #appShell :is(button,a,[role="button"]):focus-visible{
   outline:2px solid #D7F52B!important;outline-offset:2px!important;
 }
+
+
+/* =====================================================================
+   BNR SIGNATURE THEMES — SHARED BLACK VS LEMON GLOBAL SYSTEM
+   One consistent app-wide surface system; each mode keeps its own palette.
+   Scoped only to the ten signature colour-combination themes.
+   BNR Hero, Light/Dark and all six pastel themes are intentionally excluded.
+   ===================================================================== */
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell{
+ --bnr-signature-bg:var(--bg-page);
+ --bnr-signature-surface:var(--surface-card);
+ --bnr-signature-raised:var(--surface-white);
+ --bnr-signature-control:var(--surface-subtle);
+ --bnr-signature-edge:var(--border-subtle);
+ --bnr-signature-accent:var(--gold-500);
+ --bnr-signature-accent-hi:var(--gold-400);
+ color:var(--text-main)!important;
+ background:var(--bnr-signature-bg)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .main-viewport,.dashboard-content-scroll,.view-container,.content-area,
+ .page-content,.page-shell,.module-content,.module-shell,.view-content,
+ .scroll-content,[id^="view"]
+){
+ background:var(--bnr-signature-bg)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .desktop-sidebar,.mobile-sidebar,.mobile-bottom-nav,.top-app-bar,.mobile-nav,
+ .bottom-navigation,.sidebar-footer-profile,.header-profile-capsule
+){
+ background:var(--bnr-signature-raised)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ [class*="card"],[class*="panel"],[class*="tile"],[class*="kpi"],
+ [class*="stat"],[class*="row-card"],[class*="member-card"],
+ [class*="lead-card"],[class*="property-card"],[class*="broker-card"],
+ [class*="inventory-card"],[class*="report-card"],[class*="quick-action"],
+ [role="menu"],[role="listitem"],.table-wrap,.data-table-wrap
+){
+ background:var(--bnr-signature-surface)!important;
+ background-color:var(--bnr-signature-surface)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) :is(
+ .modal-overlay .modal-box,.modal-overlay .modal-content,
+ .modal-overlay .modal-dialog,.modal-overlay .bc-modal,
+ .modal-overlay .bnr-reset-modal,.modal-overlay .bnr-access-success-modal,
+ [role="dialog"],[role="alertdialog"],.logout-toast-card,
+ [class*="dropdown"],[class*="popover"],[class*="context-menu"],
+ [class*="menu-panel"],.bnr-dash-menu,.bnr-notif-panel
+){
+ background:var(--surface-card)!important;
+ background-color:var(--surface-card)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ input,select,textarea,.text-input,.select-input,.search-box,.search-input-wrap,
+ .form-control,[contenteditable="true"],[role="textbox"],[role="combobox"]
+){
+ background:var(--bnr-signature-control)!important;
+ background-image:none!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(input,select,textarea,[contenteditable="true"]):focus{
+ border-color:var(--bnr-signature-accent-hi)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--bnr-signature-accent) 20%,transparent)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .sidebar-nav-item.active,.mobile-nav-btn.active,.mobile-nav-item.active,
+ .bottom-nav-item.active,.bnr-settings-tab.active,.emp-subtab-btn.active,
+ .bnr-access-tab.active,.tab-button.active,.nav-tab.active,.filter-chip.active,
+ .btn-primary,.btn-gold,.btn-submit,.btn-create,.btn-action-primary,.bc-add,.bc-save
+){
+ background:var(--bnr-signature-accent)!important;
+ color:var(--bg-page)!important;
+ border-color:var(--bnr-signature-accent-hi)!important;
+ box-shadow:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(
+ .btn-secondary,.btn-outline,.btn-header-icon,.btn-header-action,.btn-back-nav,
+ .bc-call,.bc-more,.icon-button,.filter-chip,.bnr-settings-tab,
+ .emp-subtab-btn,.bnr-access-tab,.team-mode-pill,.view-toggle-btn
+){
+ background:var(--bnr-signature-control)!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+ box-shadow:none!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(h1,h2,h3,h4,h5,h6,strong,b,.view-title-main,.section-title,
+ .panel-title-v2,.card-title,.page-title,.metric-value,.stat-value){
+ color:var(--text-main)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(.nav-icon,.section-eyebrow,.eyebrow,.metric-icon,.card-icon,
+ .section-icon,.settings-sec-icon){
+ color:var(--bnr-signature-accent-hi)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,
+ .desktop-only-table) :is(th,thead){
+ background:var(--bnr-signature-control)!important;
+ color:var(--bnr-signature-accent-hi)!important;
+ border-color:var(--bnr-signature-edge)!important;
+}
+body.dark-mode:is(
+ .theme-bnr-black-orange,.theme-bnr-lemon-green,.theme-bnr-turquoise,
+ .theme-bnr-bloody-red,.theme-bnr-electric-blue,.theme-bnr-royal-purple,
+ .theme-bnr-deep-teal,.theme-bnr-champagne-gold,.theme-bnr-graphite-silver,
+ .theme-bnr-black-white
+) #appShell :is(table,.data-table,.inventory-table,.bnr-report-table,
+ .desktop-only-table) :is(td,tr,tbody){
+ background:transparent!important;
+ color:var(--text-main)!important;
+ border-color:var(--bnr-signature-edge)!important;
+}
