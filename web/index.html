@@ -7921,7 +7921,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
       <div class="login-card">
         <!-- SINGLE LOGIN: ADMIN AND EMPLOYEES USE THEIR REGISTERED CREDENTIALS -->
         <div id="formEmployeeLogin">
-          <form onsubmit="if (typeof window.handleEmployeeLogin === 'function') { window.handleEmployeeLogin(); } else { console.error('BNR login handler is unavailable'); alert('Login module did not load. Please refresh once and retry.'); } return false;">
+          <form onsubmit="if (typeof window.handleEmployeeLogin === 'function') { window.handleEmployeeLogin(); } else { console.error('BNR login handler is unavailable'); showToast('Login module did not load. Please refresh once and retry.', 'error'); } return false;">
             <h2 class="bnr-login-heading">LOG IN</h2>
             <div class="input-field-group">
               <input type="text" id="employeeIdentInput" class="text-input" placeholder="Email / Mobile" value="" autocomplete="username" aria-label="Email or mobile number" required>
@@ -11384,12 +11384,14 @@ Owner Direct"></textarea>
       const container = document.getElementById('toastContainer');
       if (!container) return;
 
-      const kind = type === 'success' ? 'success' : (type === 'error' ? 'error' : 'info');
-      const isAccessDenied = kind === 'error' && /Access Restricted/i.test(String(message || ''));
-      const title = isAccessDenied ? 'ACCESS DENIED' : (kind === 'success' ? 'SUCCESSFULLY SAVED' : (kind === 'error' ? 'UNABLE TO COMPLETE' : 'NOTICE'));
-      const symbolText = kind === 'success' ? '✓' : (kind === 'error' ? '×' : 'i');
-      const copyText = String(message == null ? '' : message)
-        .replace(/^[🔒🔐🛡️✓✔️×✕✖️\uFE0F\s]+/u, '')
+      const kind = ['success', 'error', 'warning', 'info'].includes(String(type).toLowerCase()) ? String(type).toLowerCase() : 'info';
+      const messageText = String(message == null ? '' : message);
+      const isAccessDenied = kind === 'error' && /(access denied|access restricted|security policy|vault restricted|root admin access only|privilege revoked)/i.test(messageText);
+      const isCompletion = kind === 'success' && /(copied|downloaded|exported|opened|initiating|clock in|clock out|signed in|logged in|password reset|otp sent|follow-up scheduled|site visit scheduled|rescheduled|marked completed|restored)/i.test(messageText);
+      const title = isAccessDenied ? 'ACCESS DENIED' : (kind === 'success' ? (isCompletion ? 'SUCCESSFULLY COMPLETED' : 'SUCCESSFULLY SAVED') : (kind === 'error' ? 'UNABLE TO COMPLETE' : (kind === 'warning' ? 'ACTION REQUIRED' : 'INFORMATION')));
+      const symbolText = kind === 'success' ? '✓' : (kind === 'error' ? '×' : (kind === 'warning' ? '!' : 'i'));
+      const copyText = messageText
+        .replace(/^[🔒🔐🛡️✓✔️×✕✖️⚠️\uFE0F\s]+/u, '')
         .replace(/^Access Restricted:\s*/i, '')
         .replace(/^Successfully Saved:\s*/i, '');
 
@@ -11481,9 +11483,9 @@ Owner Direct"></textarea>
       container._dismissToastNotice = dismissToastNotice;
       container.addEventListener('click', dismissToastNotice);
 
-      // Restriction and error notices remain until acknowledged; success/info auto-dismiss.
+      // Restriction/error notices remain until acknowledged; success/info/warnings auto-dismiss.
       if (!isAccessDenied && kind !== 'error') {
-        bnrToastDismissTimer = setTimeout(dismissToastNotice, kind === 'success' ? 1900 : 2400);
+        bnrToastDismissTimer = setTimeout(dismissToastNotice, kind === 'success' ? 1900 : (kind === 'warning' ? 3200 : 2400));
       }
     }
 
@@ -11949,7 +11951,7 @@ Owner Direct"></textarea>
       else if (role === 'staff') launchStagingSession('staff', null, true);
       else if (role === 'agent') launchStagingSession('agent', null, true);
       else if (role === 'inactive') {
-        alert("❌ ACCESS DENIED: Account BNR-DIS-999 (Amit Verma) is suspended/inactive. Privilege revoked.");
+        showToast("ACCESS DENIED: Account is suspended or inactive. Privilege revoked.", 'error');
       }
     }
 
@@ -13242,13 +13244,13 @@ async function exportControlAccessPDF() {
   await loadControlAccessHistory();
   const rows = controlAccessExportRows();
   if (!rows.length) {
-    alert('No audit records available to export yet.');
+    showToast('No audit records available to export yet.', 'info');
     return;
   }
 
   const reportWindow = window.open('', '_blank');
   if (!reportWindow) {
-    alert('Allow pop-ups to generate the PDF report.');
+    showToast('Allow pop-ups to generate the PDF report.', 'warning');
     return;
   }
 
@@ -13482,7 +13484,7 @@ th{background:#eef2f7}
     }
   }, 250);
 }
-async function exportControlAccessExcel(){await loadControlAccessHistory();const rows=controlAccessExportRows();if(!rows.length){alert('No audit records available to export yet.');return;}if(typeof XLSX==='undefined'){alert('Excel export library is unavailable.');return;}const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Access Audit');XLSX.writeFile(wb,'BNR_Control_Access_Audit_'+new Date().toISOString().slice(0,10)+'.xlsx');}
+async function exportControlAccessExcel(){await loadControlAccessHistory();const rows=controlAccessExportRows();if(!rows.length){showToast('No audit records available to export yet.', 'info');return;}if(typeof XLSX==='undefined'){showToast('Excel export library is unavailable. Please retry later.', 'error');return;}const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Access Audit');XLSX.writeFile(wb,'BNR_Control_Access_Audit_'+new Date().toISOString().slice(0,10)+'.xlsx');}
 
     function switchSettingsTab(tab) {
       const allowed = ['profile','account','notifications','security','preferences','roles','reports'];
@@ -15151,9 +15153,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
     function openLeadAssignmentHistory(){
       if(!isLeadAssignmentAdmin())return;
-      if(!leadAssignmentHistoryAvailable){alert('Assignment history is temporarily unavailable. Lead assignments are still working.');return;}
+      if(!leadAssignmentHistoryAvailable){showToast('Assignment history is temporarily unavailable. Lead assignments are still working.', 'warning');return;}
       const lines=leadAssignmentHistory.slice(0,30).map(x=>(x.created_at?new Date(x.created_at).toLocaleString():'')+' — '+x.lead_id+' — '+x.action+' — '+(x.previous_assignee_name||'Unassigned')+' → '+(x.new_assignee_name||'Unassigned')+' — by '+(x.actor_name||'Admin'));
-      alert(lines.length?lines.join('\\n'):'No assignment history yet.');
+      showToast(lines.length?lines.join('\\n'):'No assignment history yet.', 'info');
     }
 
     function renderFullLeadsView() {
@@ -20986,7 +20988,7 @@ Contact: +91 98200 18559 Direct Owner`;
 
     // Team Connect
     function switchChatChannel(ch) {
-      alert(`Switched to channel: ${ch}`);
+      showToast(`Switched to channel: ${ch}`, 'success');
     }
 
     function sendQuickChat() {
@@ -21041,7 +21043,7 @@ Contact: +91 98200 18559 Direct Owner`;
     function copyStudioPresentation() {
       const text = document.getElementById('studioPreviewBox').innerText;
       navigator.clipboard.writeText(text).then(() => {
-        alert("✅ Formatted WhatsApp presentation copied to clipboard!");
+        showToast("Formatted WhatsApp presentation copied to clipboard!", 'success');
       });
     }
 
