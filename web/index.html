@@ -6078,6 +6078,67 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
  #viewLeads .bnr-lead-unassign-btn{grid-column:2}
 }
 </style>
+
+  <style id="bnr-centred-feedback-system">
+    body.bnr-toast-modal-open { overflow: hidden !important; overscroll-behavior: none !important; }
+    #toastContainer.toast-center-active {
+      position: fixed !important; inset: auto !important; transform: none !important;
+      display: grid !important; place-items: center !important;
+      width: 100vw; height: 100dvh; max-width: none !important;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+      box-sizing: border-box; z-index: 100100; pointer-events: auto;
+      background: rgba(3, 12, 28, .34);
+      -webkit-backdrop-filter: blur(7px) saturate(125%);
+      backdrop-filter: blur(7px) saturate(125%);
+      overflow: hidden;
+    }
+    #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback {
+      width: min(64vw, 420px); max-width: calc(100vw - 32px);
+      min-height: min(64vw, 300px); max-height: calc(100% - 24px);
+      aspect-ratio: 1 / 1; height: auto; box-sizing: border-box;
+      padding: clamp(16px, 4vw, 28px); border-radius: 25px;
+      border: 1px solid rgba(232, 204, 145, .82);
+      background: linear-gradient(145deg, rgba(210,222,236,.34), rgba(42,65,91,.60) 42%, rgba(12,31,57,.78));
+      color: #fff; -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 18px 48px rgba(0,0,0,.38), 0 0 24px rgba(217,164,65,.18), inset 0 1px 0 rgba(255,255,255,.42);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 10px; text-align: center; pointer-events: none; overflow: auto;
+      animation: toastCenterPop .24s cubic-bezier(.16,1,.3,1);
+    }
+    #toastContainer .bnr-feedback-symbol {
+      width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center;
+      border-radius: 50%; font-size: 43px; font-weight: 400; line-height: 1;
+      background: rgba(255,255,255,.06);
+    }
+    #toastContainer .bnr-feedback-success .bnr-feedback-symbol {
+      border: 2px solid #42DB91; color: #42DB91;
+      box-shadow: 0 0 16px rgba(57,217,138,.38), inset 0 0 12px rgba(57,217,138,.14);
+    }
+    #toastContainer .bnr-feedback-error .bnr-feedback-symbol {
+      border: 2px solid #FF5B58; color: #FF514D;
+      box-shadow: 0 0 14px rgba(255,50,54,.48), inset 0 0 12px rgba(255,70,70,.15);
+    }
+    #toastContainer .bnr-feedback-info .bnr-feedback-symbol {
+      border: 2px solid #E8C16D; color: #E8C16D;
+    }
+    #toastContainer .bnr-feedback-success .access-denied-title { color: #42DB91; }
+    #toastContainer .bnr-feedback-error .access-denied-title { color: #FF625B; }
+    #toastContainer .bnr-feedback-info .access-denied-title { color: #E8C16D; }
+    #toastContainer .access-denied-laurel { color: #E8C16D; font-size: 17px; letter-spacing: 8px; line-height: 1; }
+    #toastContainer .access-denied-divider { width: 82%; color: #E8C16D; font-size: 16px; line-height: 1; }
+    #toastContainer .access-denied-copy {
+      color: rgba(255,255,255,.97); font-size: clamp(12px, 3.4vw, 16px);
+      font-weight: 500; line-height: 1.45; max-width: 100%; text-wrap: balance;
+    }
+    @media (max-width: 360px) {
+      #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback { width: min(76vw, 280px); min-height: min(76vw, 280px); padding: 15px; gap: 8px; }
+      #toastContainer .bnr-feedback-symbol { width: 54px; height: 54px; flex-basis: 54px; font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback { animation: none; }
+    }
+  </style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -11309,80 +11370,114 @@ Owner Direct"></textarea>
       return firebaseCompatPromise;
     }
 
-    // Interactive Toast Component
+    // Unified premium, viewport-centred feedback modal (success / restriction / error / info).
+    let bnrToastDismissTimer = null;
+    let bnrToastViewportSync = null;
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
-      const isAccessDenied = type === 'error' && String(message || '').includes('Access Restricted');
-      if (isAccessDenied) {
-        // Replace any prior access-denied notice so rapid permission checks never stack.
-        if (container._dismissAccessNotice) {
-          container.removeEventListener('click', container._dismissAccessNotice);
-          container.removeEventListener('touchstart', container._dismissAccessNotice);
-        }
-        container.replaceChildren();
-        container.classList.add('toast-center-active');
-        const pill = document.createElement('div');
-        pill.className = 'toast-pill access-denied-glass';
-        pill.setAttribute('role', 'alertdialog');
-        pill.setAttribute('aria-modal', 'true');
 
-        const symbol = document.createElement('span');
-        symbol.className = 'access-denied-symbol';
-        symbol.setAttribute('aria-hidden', 'true');
-        symbol.textContent = '×';
+      const kind = type === 'success' ? 'success' : (type === 'error' ? 'error' : 'info');
+      const isAccessDenied = kind === 'error' && /Access Restricted/i.test(String(message || ''));
+      const title = isAccessDenied ? 'ACCESS DENIED' : (kind === 'success' ? 'SUCCESSFULLY SAVED' : (kind === 'error' ? 'UNABLE TO COMPLETE' : 'NOTICE'));
+      const symbolText = kind === 'success' ? '✓' : (kind === 'error' ? '×' : 'i');
+      const copyText = String(message == null ? '' : message)
+        .replace(/^[🔒🔐🛡️✓✔️×✕✖️\uFE0F\s]+/u, '')
+        .replace(/^Access Restricted:\s*/i, '')
+        .replace(/^Successfully Saved:\s*/i, '');
 
-        const laurel = document.createElement('span');
-        laurel.className = 'access-denied-laurel';
-        laurel.setAttribute('aria-hidden', 'true');
-        laurel.textContent = '✦   ✦';
-
-        const heading = document.createElement('strong');
-        heading.className = 'access-denied-title';
-        heading.textContent = 'ACCESS DENIED';
-
-        const divider = document.createElement('span');
-        divider.className = 'access-denied-divider';
-        divider.setAttribute('aria-hidden', 'true');
-        divider.textContent = '◆';
-
-        const copy = document.createElement('span');
-        copy.className = 'access-denied-copy';
-        copy.textContent = String(message).replace(/^[🔒🔐🛡️\\uFE0F\\s]+/u, '').replace(/^Access Restricted:\\s*/i, '');
-
-        pill.append(symbol, laurel, heading, divider, copy);
-        container.appendChild(pill);
-
-        // A tap anywhere on the full-screen overlay dismisses the single notice.
-        const dismissAccessNotice = () => {
-          container.classList.remove('toast-center-active');
-          container.replaceChildren();
-          container.removeEventListener('click', dismissAccessNotice);
-          container.removeEventListener('touchstart', dismissAccessNotice);
-          container._dismissAccessNotice = null;
-        };
-        container._dismissAccessNotice = dismissAccessNotice;
-        container.addEventListener('click', dismissAccessNotice, { once: true });
-        container.addEventListener('touchstart', dismissAccessNotice, { once: true, passive: true });
-        return;
+      // One active message only: newer feedback replaces the previous message.
+      if (bnrToastDismissTimer) clearTimeout(bnrToastDismissTimer);
+      if (container._dismissToastNotice) {
+        container.removeEventListener('click', container._dismissToastNotice);
+        container._dismissToastNotice = null;
       }
+      if (bnrToastViewportSync && window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', bnrToastViewportSync);
+        window.visualViewport.removeEventListener('scroll', bnrToastViewportSync);
+      }
+      container.replaceChildren();
+      container.classList.add('toast-center-active');
+      container.setAttribute('role', 'presentation');
+      document.body.classList.add('bnr-toast-modal-open');
+
+      const syncToVisibleViewport = () => {
+        const vv = window.visualViewport;
+        if (!vv) {
+          container.style.top = '0px';
+          container.style.left = '0px';
+          container.style.width = '100vw';
+          container.style.height = '100dvh';
+          return;
+        }
+        container.style.top = Math.max(0, vv.offsetTop) + 'px';
+        container.style.left = Math.max(0, vv.offsetLeft) + 'px';
+        container.style.width = vv.width + 'px';
+        container.style.height = vv.height + 'px';
+      };
+      bnrToastViewportSync = syncToVisibleViewport;
+      syncToVisibleViewport();
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncToVisibleViewport, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncToVisibleViewport, { passive: true });
+      }
+
       const pill = document.createElement('div');
-      pill.className = 'toast-pill toast-pill-' + (type === 'success' || type === 'error' ? type : 'info');
-      const icon = type === 'error' ? '×' : (type === 'success' ? '✓' : '•');
-      const iconEl = document.createElement('span');
-      iconEl.className = 'toast-status-icon';
-      iconEl.setAttribute('aria-hidden', 'true');
-      iconEl.textContent = icon;
-      const messageEl = document.createElement('span');
-      messageEl.textContent = String(message == null ? '' : message);
-      pill.append(iconEl, messageEl);
+      pill.className = 'toast-pill bnr-centred-feedback bnr-feedback-' + kind;
+      pill.setAttribute('role', isAccessDenied ? 'alertdialog' : 'status');
+      if (isAccessDenied) pill.setAttribute('aria-modal', 'true');
+
+      const symbol = document.createElement('span');
+      symbol.className = 'access-denied-symbol bnr-feedback-symbol';
+      symbol.setAttribute('aria-hidden', 'true');
+      symbol.textContent = symbolText;
+
+      const laurel = document.createElement('span');
+      laurel.className = 'access-denied-laurel';
+      laurel.setAttribute('aria-hidden', 'true');
+      laurel.textContent = '✦   ✦';
+
+      const heading = document.createElement('strong');
+      heading.className = 'access-denied-title';
+      heading.textContent = title;
+
+      const divider = document.createElement('span');
+      divider.className = 'access-denied-divider';
+      divider.setAttribute('aria-hidden', 'true');
+      divider.textContent = '◆';
+
+      const copy = document.createElement('span');
+      copy.className = 'access-denied-copy';
+      copy.textContent = copyText;
+
+      pill.append(symbol, laurel, heading, divider, copy);
       container.appendChild(pill);
-      setTimeout(() => {
-        pill.style.opacity = '0';
-        pill.style.transform = 'translateY(-10px)';
-        pill.style.transition = 'all 0.25s ease';
-        setTimeout(() => pill.remove(), 250);
-      }, 2600);
+
+      const dismissToastNotice = () => {
+        if (bnrToastDismissTimer) clearTimeout(bnrToastDismissTimer);
+        bnrToastDismissTimer = null;
+        container.classList.remove('toast-center-active');
+        container.replaceChildren();
+        container.style.top = '';
+        container.style.left = '';
+        container.style.width = '';
+        container.style.height = '';
+        document.body.classList.remove('bnr-toast-modal-open');
+        container.removeEventListener('click', dismissToastNotice);
+        container._dismissToastNotice = null;
+        if (bnrToastViewportSync && window.visualViewport) {
+          window.visualViewport.removeEventListener('resize', bnrToastViewportSync);
+          window.visualViewport.removeEventListener('scroll', bnrToastViewportSync);
+        }
+        bnrToastViewportSync = null;
+      };
+      container._dismissToastNotice = dismissToastNotice;
+      container.addEventListener('click', dismissToastNotice);
+
+      // Restriction and error notices remain until acknowledged; success/info auto-dismiss.
+      if (!isAccessDenied && kind !== 'error') {
+        bnrToastDismissTimer = setTimeout(dismissToastNotice, kind === 'success' ? 1900 : 2400);
+      }
     }
 
     // Persistence Engine
