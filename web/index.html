@@ -12966,7 +12966,10 @@ Owner Direct"></textarea>
         renderTeamModule();
         // The full employee directory endpoint is Root Admin-only. Managers and
         // Associates must not call it; they retain the already-hydrated safe view.
-        if (isRootAdminUser() && sessionStorage.getItem('bnr_session_token')) {
+        // The HttpOnly bnr_session cookie is the authoritative session credential.
+        // A restored iOS/PWA session may not have a sessionStorage bearer token,
+        // but apiFetch sends same-origin cookies and the server revalidates Root Admin.
+        if (isRootAdminUser()) {
           loadTeamMembersFromServer(true).then(loaded => {
             if (loaded && tabId === 'team') {
               renderTeamModule();
