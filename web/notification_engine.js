@@ -109,6 +109,19 @@ async function updateForUser(notificationId, userId, action) {
   return updated;
 }
 
+async function createLeadActionRecord(action) {
+  const id = safeId(action && action.id);
+  if (!id) throw new Error('A valid lead action ID is required.');
+  const existing = await dbRequest('bnr_lead_actions', 'GET',
+    '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
+  if (existing.length) return existing[0];
+  const rows = await dbRequest('bnr_lead_actions', 'POST', '', {
+    ...action, id, status: 'PENDING', created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  });
+  return rows[0] || null;
+}
+
 async function completeLeadActionLifecycle(leadActionId, completedAt = new Date()) {
   const actionId = safeId(leadActionId);
   if (!actionId) throw new Error('A valid lead action ID is required.');
@@ -275,4 +288,4 @@ async function activateDue(now = new Date(), managementRecipients = []) {
   return activated;
 }
 
-module.exports = { createForRecipients, listForUser, updateForUser, completeLeadActionLifecycle, getDueEscalations, activateDue, savePushSubscription, pushDelivery };
+module.exports = { createForRecipients, listForUser, updateForUser, createLeadActionRecord, completeLeadActionLifecycle, getDueEscalations, activateDue, savePushSubscription, pushDelivery };
