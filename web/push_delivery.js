@@ -97,7 +97,11 @@ async function send(subscription, payload) {
     body
   });
   if (response.status === 404 || response.status === 410) return { expired: true };
-  if (!response.ok) throw new Error('Push provider rejected delivery (' + response.status + ').');
+  if (!response.ok) {
+    const providerMessage = (await response.text()).replace(/[\\r\\n\\t]+/g, ' ').slice(0, 180);
+    throw new Error('Push provider rejected delivery (' + response.status + ')' +
+      (providerMessage ? ': ' + providerMessage : '.'));
+  }
   return { delivered: true };
 }
 module.exports = { send, vapidKeys };
