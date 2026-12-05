@@ -12944,6 +12944,9 @@ Owner Direct"></textarea>
           catch (introErr) { console.warn("Login intro fallback:", introErr); showWelcomeAfterIntro(); }
         } else { showWelcomeAfterIntro(); }
       }
+      window.setTimeout(() => {
+        if (typeof window.bnrCheckNotificationOnboarding === 'function') window.bnrCheckNotificationOnboarding();
+      }, isFreshLogin === true ? 6500 : 500);
     }
 
     function showBnrLuxuryWelcome() {
@@ -13856,6 +13859,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const savePayload = await saveResponse.json();
         if (!saveResponse.ok || !savePayload.ok) throw new Error(savePayload.error || 'Subscription could not be saved.');
         showToast('Phone notifications enabled on this device.', 'success');
+        if (typeof window.bnrHideNotificationGate === 'function') window.bnrHideNotificationGate();
       } catch (error) { console.warn('Phone push setup failed:', error.message); showToast(error.message || 'Could not enable phone notifications.', 'error'); }
     }
 
@@ -22534,7 +22538,68 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
   #appShell.active-session #viewSettings .bnr-settings-tabs,
   #appShell.active-session #viewSettings .bnr-settings-panel{overflow:visible!important;touch-action:pan-y!important}
 }
+
+/* BNR mandatory notification onboarding — compact approved ivory/gold modal */
+#bnrNotificationGate{position:fixed;inset:0;z-index:100500;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(2,8,20,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#bnrNotificationGate.is-visible{display:flex}
+#bnrNotificationGate .bnr-gate-card{width:min(88vw,360px);max-height:calc(100dvh - 36px);overflow:auto;border:1.5px solid #D9A441;border-radius:24px;padding:20px 20px 18px;background:linear-gradient(145deg,#FFFDF8 0%,#F5E9D4 100%);box-shadow:0 18px 60px rgba(0,0,0,.48),0 0 24px rgba(217,164,65,.22);color:#071F43;text-align:center}
+#bnrNotificationGate .bnr-gate-bell{width:58px;height:58px;margin:0 auto 10px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#FFD96B,#B97912);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 5px 12px rgba(157,102,10,.25);font-size:31px}
+#bnrNotificationGate h2{font-size:clamp(19px,5vw,22px);line-height:1.2;font-weight:800;margin:0 0 5px;color:#071F43}
+#bnrNotificationGate .bnr-gate-required{font-size:12px;font-weight:800;color:#98640E;margin-bottom:8px}
+#bnrNotificationGate .bnr-gate-copy{font-size:13px;line-height:1.45;color:#334155;margin:0 auto 13px;max-width:290px}
+#bnrNotificationGate .bnr-gate-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 15px;padding:10px 0;border-top:1px solid rgba(169,119,36,.24);border-bottom:1px solid rgba(169,119,36,.24)}
+#bnrNotificationGate .bnr-gate-benefit{font-size:10px;line-height:1.25;font-weight:700;color:#17243A;display:flex;flex-direction:column;align-items:center;gap:5px}
+#bnrNotificationGate .bnr-gate-benefit span:first-child{font-size:22px;color:#B97912}
+#bnrNotificationGate .bnr-gate-enable{width:100%;min-height:48px;border:1px solid #F4D36B;border-radius:14px;background:linear-gradient(135deg,#F9C744,#C88913);color:#111827;font-size:14px;font-weight:900;box-shadow:0 5px 13px rgba(153,99,8,.22);cursor:pointer}
+#bnrNotificationGate .bnr-gate-status{display:none;margin-top:10px;font-size:11px;line-height:1.4;color:#7C2D12}
+#bnrNotificationGate .bnr-gate-status.is-visible{display:block}
+@media(max-height:650px){#bnrNotificationGate .bnr-gate-card{padding:15px 17px}#bnrNotificationGate .bnr-gate-bell{width:48px;height:48px;font-size:26px;margin-bottom:7px}#bnrNotificationGate .bnr-gate-benefits{margin-bottom:10px;padding:7px 0}}
+
 </style>
+
+
+<div id="bnrNotificationGate" aria-modal="true" role="dialog" aria-labelledby="bnrGateTitle">
+  <section class="bnr-gate-card">
+    <div class="bnr-gate-bell" aria-hidden="true">🔔</div>
+    <h2 id="bnrGateTitle">Enable Notifications</h2>
+    <div class="bnr-gate-required">Required to use BNR CRM</div>
+    <p class="bnr-gate-copy">Stay updated on new leads, site visits and important alerts.</p>
+    <div class="bnr-gate-benefits">
+      <div class="bnr-gate-benefit"><span>ϟ</span><span>New Leads</span></div>
+      <div class="bnr-gate-benefit"><span>▦</span><span>Site Visits</span></div>
+      <div class="bnr-gate-benefit"><span>♧</span><span>Follow-ups</span></div>
+    </div>
+    <button type="button" class="bnr-gate-enable" id="bnrGateEnableButton">♧ &nbsp; Enable Notifications</button>
+    <div class="bnr-gate-status" id="bnrGateStatus" role="status"></div>
+  </section>
+</div>
+<script>
+(function(){
+  const gate=document.getElementById('bnrNotificationGate'),status=document.getElementById('bnrGateStatus'),button=document.getElementById('bnrGateEnableButton');
+  window.bnrHideNotificationGate=function(){if(gate)gate.classList.remove('is-visible');};
+  function show(){if(gate)gate.classList.add('is-visible');}
+  function message(value){if(status){status.textContent=value;status.classList.add('is-visible');}}
+  async function saveExistingSubscription(subscription){
+    const response=await fetch('/api/notifications/push-subscription',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:subscription.toJSON(),deviceLabel:/iPhone|iPad|iPod/i.test(navigator.userAgent)?'iPhone / iPad':'CRM browser'})});
+    const payload=await response.json().catch(()=>({}));
+    if(!response.ok||!payload.ok)throw new Error(payload.error||'Device registration could not be saved.');
+  }
+  window.bnrCheckNotificationOnboarding=async function(){
+    if(!document.getElementById('appShell')?.classList.contains('active-session'))return;
+    if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){show();message('This browser cannot receive push notifications. Open BNR CRM in a supported browser or installed app.');return;}
+    if(Notification.permission==='granted'){
+      try{const registration=await navigator.serviceWorker.ready;const subscription=await registration.pushManager.getSubscription();if(subscription){await saveExistingSubscription(subscription);window.bnrHideNotificationGate();return;}}catch(error){console.warn('Existing notification subscription refresh failed:',error);}
+    }
+    show();
+    if(Notification.permission==='denied')message('Notifications are blocked in device settings. Allow notifications for BNR CRM in your browser or phone settings, then return here.');
+  };
+  if(button)button.addEventListener('click',async()=>{
+    button.disabled=true;button.textContent='Setting up…';
+    if(Notification.permission==='denied'){message('Notifications are blocked. Open your phone/browser Settings, allow notifications for BNR CRM, then reopen the app.');button.disabled=false;button.textContent='♧  Enable Notifications';return;}
+    try{await window.enableBnrPhoneNotifications?.();}finally{button.disabled=false;button.textContent='♧  Enable Notifications';}
+  });
+})();
+</script>
 
 </body>
 </html>
