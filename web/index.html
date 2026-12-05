@@ -13837,8 +13837,21 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const keyPayload = await keyResponse.json();
         if (!keyResponse.ok || !keyPayload.publicKey) throw new Error(keyPayload.error || 'Push server is not configured.');
         const registration = await navigator.serviceWorker.ready;
+        const expectedApplicationKey = bnrBase64UrlToBytes(keyPayload.publicKey);
         let subscription = await registration.pushManager.getSubscription();
-        if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bnrBase64UrlToBytes(keyPayload.publicKey) });
+        if (subscription) {
+          const currentApplicationKey = subscription.options && subscription.options.applicationServerKey;
+          const sameApplicationKey = currentApplicationKey &&
+            currentApplicationKey.byteLength === expectedApplicationKey.byteLength &&
+            expectedApplicationKey.every((byte, index) => byte === new Uint8Array(currentApplicationKey)[index]);
+          // A subscription created with a previous VAPID public key cannot be
+          // used by the current server key. Replace it before saving.
+          if (!sameApplicationKey) {
+            await subscription.unsubscribe();
+            subscription = null;
+          }
+        }
+        if (!subscription) subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: expectedApplicationKey });
         const saveResponse = await fetch('/api/notifications/push-subscription', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subscription: subscription.toJSON(), deviceLabel: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone / iPad' : 'CRM browser' }) });
         const savePayload = await saveResponse.json();
         if (!saveResponse.ok || !savePayload.ok) throw new Error(savePayload.error || 'Subscription could not be saved.');
