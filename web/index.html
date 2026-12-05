@@ -8272,6 +8272,9 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <button id="leadSearchClear" type="button" aria-label="Clear search" onclick="clearLeadSearch()" style="display:none;">×</button>
           </div>
           <div id="leadsAssignmentNotice" class="bnr-leads-assignment-notice" hidden></div>
+          <div id="bnrMyLeadsOverviewSummary" class="bnr-my-leads-overview-summary" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:10px 0 12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--surface-subtle);color:var(--text-muted);font-size:11px;">
+            <span>Loading your lead overview…</span>
+          </div>
 
           <!-- ADMIN BULK ACTION TOOLBAR (LEADS - STRICTLY ROOT ADMIN ONLY) -->
           <div class="bulk-action-bar" id="leadsBulkActionBar" style="display: none;">
@@ -14742,18 +14745,18 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const miniTrack = document.getElementById('pipelineMiniTrack');
 
       const stages = [
-        { key: 'NEW', name: 'New', cls: 'stage-new', fallback: 5 },
-        { key: 'CONTACTED', name: 'Contacted', cls: 'stage-contacted', fallback: 7 },
-        { key: 'INTERESTED', name: 'Interested', cls: 'stage-interested', fallback: 6 },
-        { key: 'NEGOTIATION', name: 'Negotiation', cls: 'stage-negotiation', fallback: 4 },
-        { key: 'SITE_VISIT', name: 'Site Visit', cls: 'stage-site-visit', fallback: 3 },
-        { key: 'CONVERTED', name: 'Converted', cls: 'stage-converted', fallback: 3 }
+        { key: 'NEW', name: 'New', cls: 'stage-new' },
+        { key: 'CONTACTED', name: 'Contacted', cls: 'stage-contacted' },
+        { key: 'INTERESTED', name: 'Interested', cls: 'stage-interested' },
+        { key: 'NEGOTIATION', name: 'Negotiation', cls: 'stage-negotiation' },
+        { key: 'SITE_VISIT', name: 'Site Visit', cls: 'stage-site-visit' },
+        { key: 'CONVERTED', name: 'Converted', cls: 'stage-converted' }
       ];
 
+      // Always show live stage counts. Never substitute demo/fallback numbers.
       const counts = {};
       stages.forEach(s => {
-        const liveCnt = leads.filter(l => l.status === s.key).length;
-        counts[s.key] = liveCnt > 0 ? liveCnt : s.fallback;
+        counts[s.key] = leads.filter(l => String(l.status || '').toUpperCase() === s.key).length;
       });
 
       if (track) {
@@ -14891,6 +14894,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const clearButton = document.getElementById('leadSearchClear');
       if (clearButton) clearButton.style.display = 'none';
       renderFullLeadsView();
+    }
+
+    function openMyLeadsOverview() {
+      navigateTab('leads');
+      if (typeof clearLeadSearch === 'function') clearLeadSearch();
+      filterLeadsView('ALL');
     }
 
     function filterLeadsView(stage) {
@@ -15493,6 +15502,20 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (isLeadAssignmentAdmin() && !document.getElementById('bnrLeadAssignmentHistoryButton')) { const b=document.createElement('button'); b.id='bnrLeadAssignmentHistoryButton'; b.type='button'; b.className='btn-header-action'; b.style.cssText='margin-left:8px;padding:6px 10px;font-size:10px'; b.textContent='Assignment History'; b.onclick=openLeadAssignmentHistory; const host=document.getElementById('leadsPipelineCount'); if(host&&host.parentElement)host.parentElement.appendChild(b); }
       const countEl = document.getElementById('leadsPipelineCount');
       if (countEl) countEl.innerText = filtered.length;
+
+      // Persistent overview: total visible/assigned leads plus the New leads still awaiting first action.
+      const overviewLeads = (typeof leadAssignmentLoadSucceeded !== 'undefined' && leadAssignmentLoadSucceeded)
+        ? getAssignmentVisibleLeads()
+        : getBnrDashboardScope().leads;
+      const pendingActionCount = overviewLeads.filter(lead => String(lead.status || '').toUpperCase() === 'NEW').length;
+      const overviewSummary = document.getElementById('bnrMyLeadsOverviewSummary');
+      if (overviewSummary) {
+        const roleKey = String(currentRole || '').toLowerCase();
+        const scopeLabel = ['admin', 'root_admin'].includes(roleKey) ? 'Organisation leads'
+          : roleKey === 'manager' ? 'Team leads' : 'Assigned to you';
+        overviewSummary.innerHTML = '<span><strong>' + overviewLeads.length + '</strong> ' + scopeLabel
+          + '</span><span><strong>' + pendingActionCount + '</strong> New · Pending action</span>';
+      }
 
       // Update bulk action bar state according to role and selection
       updateLeadsBulkActionBar();
@@ -18120,15 +18143,16 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         ];
       } else {
         title = 'My Performance'; icon = '👤';
+        const pendingActionLeads = leads.filter(lead => String(lead.status || '').toUpperCase() === 'NEW');
         metrics = [
-          ['🎯','My Leads',leads.length,"leads"],
+          ['🎯','My Leads',pendingActionLeads.length,"leads"],
           ['📍','Site Visits',siteVisits.length,"visits"],
           ['🤝','In Negotiation',negotiations.length,"negotiation"],
           ['✅','Follow-ups',followups.length,"followups"]
         ];
         actions = [
           ['＋','Add Lead',"openNewLeadModal()"],
-          ['☷','My Leads',"navigateTab('leads')"],
+          ['☷','My Leads',"openMyLeadsOverview()"],
           ['🔔','Follow-ups',"openScheduleFollowupModal()"],
           ['📅','Schedule Visit',"openScheduleActivityModal('SITE_VISIT')"]
         ];
@@ -18138,6 +18162,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           : key==='inventory' ? "navigateTab('inventory')"
           : key==='negotiation' ? "navigateTab('leads'); filterLeadsView('NEGOTIATION')"
           : key==='visits' || key==='followups' ? "navigateTab('attendance')"
+          : key==='leads' ? "openMyLeadsOverview()"
           : "navigateTab('leads')";
         return '<button type="button" class="bnr-role-metric" onclick="'+action+'"><span>'+emoji+'</span><span class="bnr-role-metric-label">'+esc(label)+'</span><strong>'+Number(value||0)+'</strong><span class="bnr-role-metric-arrow">›</span></button>';
       }).join('');
