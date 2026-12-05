@@ -12314,7 +12314,7 @@ Owner Direct"></textarea>
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
         resetLeadAssignmentState();
         launchStagingSession(roleKey, user, true);
-        setTimeout(() => loadLeadAssignments(true), 0);
+        // launchStagingSession now owns assignment hydration for every login/restore path.
         // Centered luxury welcome replaces the transient success toast.
       })
       .catch(err => {
@@ -12927,6 +12927,14 @@ Owner Direct"></textarea>
         renderAllViews();
       } catch (err) {
         console.error("Dashboard render error caught safely:", err);
+      }
+
+      // Hydrate assignment-backed lead scope for every session entry, including
+      // restored sessions and alternate login methods. The loader performs one
+      // complete dashboard render when the request settles, so tab clicks are
+      // never needed to reveal the signed-in user's numbers.
+      if (typeof loadLeadAssignments === 'function' && currentAgentId) {
+        loadLeadAssignments(true).catch(error => console.warn('Initial dashboard assignment hydration:', error));
       }
 
       if (isFreshLogin === true) {
@@ -15398,15 +15406,6 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         leadAssignmentLoadSucceeded=true;
         leadAssignmentLoadError='';
         updateLeadAssignmentNotice();
-        // Refresh the complete dashboard after the durable assignment list loads.
-        // A stage update already calls renderAllViews(); assignment hydration must use
-        // the same path so My Leads/KPI/pipeline cards never remain on pre-assignment data.
-        if (typeof renderAllViews === 'function' && currentAgentId) {
-          renderAllViews();
-        } else {
-          if (typeof renderRoleIntelligence === 'function') renderRoleIntelligence();
-          if (typeof renderRecentLeads === 'function') renderRecentLeads();
-        }
         const dossierModal = document.getElementById('modalLeadDetails');
         if (activeDossierLeadId && dossierModal && dossierModal.classList.contains('active')) {
           openLeadDetailsModal(activeDossierLeadId);
@@ -15422,7 +15421,15 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       }finally{
         if(requestVersion===leadAssignmentRequestVersion){
           leadAssignmentBusy=false;
-          if(!leadAssignmentLoadSucceeded)renderFullLeadsView();
+          // One authoritative refresh after assignment hydration settles, on both
+          // success and failure. This covers fresh login, restored sessions and retries.
+          const appShell = document.getElementById('appShell');
+          if(appShell && appShell.classList.contains('active-session') && currentAgentId && typeof renderAllViews === 'function'){
+            try { renderAllViews(); }
+            catch(renderError) { console.error('Dashboard refresh after assignment hydration failed:', renderError); }
+          } else if(!leadAssignmentLoadSucceeded && typeof renderFullLeadsView === 'function') {
+            renderFullLeadsView();
+          }
         }
       }
     }
