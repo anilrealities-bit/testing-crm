@@ -1265,6 +1265,51 @@ const server = http.createServer(async (req, res) => {
             return;
           }
 
+          if (String(payload.action || '').toUpperCase() === 'CONFIRM_LEAD_UPDATE') {
+            const leadId = String(payload.leadId || '').trim();
+            const oldStage = String(payload.oldStage || '').trim().slice(0, 60);
+            const newStage = String(payload.newStage || '').trim().slice(0, 60);
+            const clientName = String(payload.clientName || '').trim().slice(0, 180);
+            if (!leadId || !newStage) throw new Error('Lead and updated stage are required.');
+            const completedAt = new Date();
+            const pending = await dbRequest('bnr_lead_actions', 'GET',
+              '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&assigned_to=eq.' +
+              encodeURIComponent(actorId) + '&status=eq.PENDING&limit=100');
+            let completedActions = 0;
+            for (const action of pending) {
+              const updated = await dbRequest('bnr_lead_actions', 'PATCH',
+                '?id=eq.' + encodeURIComponent(action.id) + '&assigned_to=eq.' +
+                encodeURIComponent(actorId) + '&status=eq.PENDING',
+                { status: 'COMPLETED',
+                  completion_note: ('Lead action confirmed by stage update: ' + oldStage + ' → ' + newStage).slice(0, 1000),
+                  completed_at: completedAt.toISOString(), completed_by: actorId,
+                  updated_at: completedAt.toISOString() });
+              if (updated.length) {
+                completedActions++;
+                await notificationEngine.completeLeadActionLifecycle(action.id, completedAt);
+              }
+            }
+            const stageActionId = 'la_stage_' + crypto.randomUUID();
+            const stageAction = {
+              id: stageActionId, lead_id: leadId, activity_type: 'STAGE_UPDATE',
+              title: 'Lead stage updated: ' + (oldStage || 'Previous stage') + ' → ' + newStage,
+              assigned_to: actorId, assigned_name: actorName,
+              created_by: actorId, created_by_name: actorName,
+              due_at: completedAt.toISOString(), status: 'COMPLETED',
+              completion_note: 'Lead Action Update confirmed by the assigned user.',
+              completed_at: completedAt.toISOString(), completed_by: actorId,
+              activity_data: { clientName, oldStage, newStage, source: 'LEAD_DOSSIER_STAGE_UPDATE' },
+              created_at: completedAt.toISOString(), updated_at: completedAt.toISOString()
+            };
+            const savedStageAction = await dbRequest('bnr_lead_actions', 'POST', '', stageAction);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: true, action: savedStageAction[0] || stageAction,
+              completedActions, notificationsCompleted: true
+            }));
+            return;
+          }
+
           if (String(payload.action || '').toUpperCase() === 'COMPLETE') {
             const actionId = String(payload.id || '').trim();
             const note = String(payload.completionNote || '').trim().slice(0, 1000);
@@ -3037,8 +3082,72 @@ verifyButton.addEventListener('click',async()=>{
               historySaved = false;
               console.warn('Lead assignment saved, but history could not be recorded:', historyError.message);
             }
+
+            // A lead assignment creates one server-authoritative first-action task.
+            // Reassignment/unassignment cancels the previous assignee's open task
+            // and closes every reminder tied to that task before a new lifecycle starts.
+            let leadActionNotificationCreated = false;
+            let leadActionWorkflowWarning = '';
+            const assignmentChanged = action === 'UNASSIGN' ||
+              String(existing?.assignee_id || '') !== String(next.assignee_id || '');
+            if (assignmentChanged) {
+              try {
+                const pendingActions = await dbRequest('bnr_lead_actions', 'GET',
+                  '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&status=eq.PENDING&limit=100');
+                for (const pendingAction of pendingActions) {
+                  const cancelledAt = new Date();
+                  await dbRequest('bnr_lead_actions', 'PATCH',
+                    '?id=eq.' + encodeURIComponent(pendingAction.id) + '&status=eq.PENDING',
+                    { status: 'CANCELLED', completion_note: action === 'UNASSIGN'
+                      ? 'Lead was unassigned by management.'
+                      : 'Lead was reassigned by management.',
+                      completed_at: cancelledAt.toISOString(), completed_by: actorId,
+                      updated_at: cancelledAt.toISOString() });
+                  await dbRequest('bnr_notifications', 'PATCH',
+                    '?metadata->>leadActionId=eq.' + encodeURIComponent(pendingAction.id) +
+                    '&status=not.in.(ACTION_COMPLETED,CLOSED)',
+                    { status: 'CLOSED', next_escalation_at: null, updated_at: cancelledAt.toISOString() });
+                }
+
+                if (action === 'ASSIGN' && next.assignee_id) {
+                  const actionId = 'la_assign_' + crypto.randomUUID();
+                  const createdAt = new Date();
+                  const dueAt = new Date(createdAt.getTime() + 30 * 60 * 1000);
+                  const leadName = String(payload.leadName || 'Assigned lead').trim().slice(0, 180);
+                  const leadAction = {
+                    id: actionId, lead_id: leadId, activity_type: 'FIRST_CONTACT',
+                    title: 'First contact required: ' + leadName,
+                    assigned_to: next.assignee_id, assigned_name: next.assignee_name || '',
+                    created_by: actorId, created_by_name: actorName,
+                    due_at: dueAt.toISOString(), status: 'PENDING',
+                    activity_data: { clientName: leadName, source: 'LEAD_ASSIGNMENT', assignedBy: actorName },
+                    created_at: createdAt.toISOString(), updated_at: createdAt.toISOString()
+                  };
+                  await dbRequest('bnr_lead_actions', 'POST', '', leadAction);
+                  const notifications = await notificationEngine.createForRecipients({
+                    eventKey: 'lead-assigned-' + actionId,
+                    recipients: [{ id: next.assignee_id, role: next.assignee_role || 'ASSOCIATE' }],
+                    title: 'New Lead Assigned: ' + leadName,
+                    body: 'Contact the client and update the lead stage in the CRM to confirm your action. Management will be notified if this remains pending.',
+                    category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
+                    dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
+                    metadata: { lifecycleId: 'lead-assignment-' + actionId,
+                      leadActionId: actionId, leadId, targetTab: 'leads',
+                      assignedTo: next.assignee_id, assignedName: next.assignee_name || '',
+                      source: 'LEAD_ASSIGNMENT' }
+                  });
+                  leadActionNotificationCreated = notifications.length > 0;
+                }
+              } catch (workflowError) {
+                leadActionWorkflowWarning = 'Assignment saved, but the automatic lead-action notification could not be created.';
+                console.warn('Lead assignment notification workflow failed:', workflowError.message);
+              }
+            }
             res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, assignment: next, historySaved }));
+            res.end(JSON.stringify({
+              ok: true, assignment: next, historySaved,
+              leadActionNotificationCreated, leadActionWorkflowWarning
+            }));
           } catch (error) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, error: error.message || 'Unable to update lead assignment.' }));
