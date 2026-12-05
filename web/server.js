@@ -3093,7 +3093,7 @@ verifyButton.addEventListener('click',async()=>{
             if (assignmentChanged) {
               try {
                 const pendingActions = await dbRequest('bnr_lead_actions', 'GET',
-                  '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&status=eq.PENDING&limit=100');
+                  '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&activity_type=eq.FIRST_CONTACT&status=eq.PENDING&limit=100');
                 for (const pendingAction of pendingActions) {
                   const cancelledAt = new Date();
                   await dbRequest('bnr_lead_actions', 'PATCH',
