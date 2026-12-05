@@ -1091,7 +1091,7 @@ const server = http.createServer(async (req, res) => {
           }
           const employees = await authStore.listEmployeeAccountsDurable();
           const actorId = String(session.agentId || session.user?.id || '').trim();
-          const actorRole = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+          const actorRole = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
           const isManagement = ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actorRole);
           const isAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(actorRole);
 
@@ -1105,7 +1105,7 @@ const server = http.createServer(async (req, res) => {
           }
 
           const associate = employees.find(x => {
-            const targetRole = String(x.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+            const targetRole = String(x.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
             const targetIsAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(targetRole);
             return String(x.id) === agentId &&
               String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE' &&
