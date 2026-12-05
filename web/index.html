@@ -13995,15 +13995,13 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 <span class="bnr-notif-item-icon">${item.icon}</span>
                 <span class="bnr-notif-item-copy"><strong>${safe(item.title)}</strong><small>${safe(item.detail || 'Open the relevant CRM section')}</small></span>
                 <span class="bnr-notif-item-chevron">›</span>
-              </button>
-              ${item.kind === 'central' && item.actionRequired ? `<button type="button" class="bnr-notif-action-confirm" data-notification-confirm="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(90,210,170,.48);border-radius:10px;background:rgba(40,180,125,.18);color:#B8F5D7;font-size:11px;font-weight:800">✓ Mark as Done</button>` : ''}
-              ${item.kind === 'central' && !item.actionRequired ? `<button type="button" class="bnr-notif-action-dismiss" data-notification-dismiss-central="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Dismiss</button>` : ''}
+              </button>\n              ${item.kind === 'central' && !item.actionRequired ? `<button type="button" class="bnr-notif-action-dismiss" data-notification-dismiss-central="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Dismiss</button>` : ''}
               ${item.kind === 'central' ? '' : '<span class="bnr-notif-swipe-hint">Swipe to dismiss</span>'}
             </article>`).join('')}
         </div>` : '').join('');
       panel.innerHTML = `
         <div class="bnr-notif-panel-head">
-          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Open to mark as Seen. Mark tasks Done when completed.</p><button type="button" id="bnrEnablePhonePush" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(232,201,130,.45);border-radius:9px;background:rgba(232,201,130,.12);color:inherit;font-size:11px;font-weight:800">Enable phone notifications</button></div>
+          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Open to mark as Seen. Lead actions close automatically after verified CRM updates.</p><button type="button" id="bnrEnablePhonePush" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(232,201,130,.45);border-radius:9px;background:rgba(232,201,130,.12);color:inherit;font-size:11px;font-weight:800">Enable phone notifications</button></div>
           <button type="button" class="bnr-notif-close" aria-label="Close notifications" onclick="closeBnrNotificationPanel()">×</button>
         </div>
         <div class="bnr-notif-list" id="bnrNotifScrollableList">
@@ -14103,8 +14101,64 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.body.classList.remove('bnr-notification-open');
     }
 
-        // Toggle Activity Status (One-Tap Done / Undo with Immediate Database Persistence)
-    function toggleActivityStatus(actId) {
+    async function persistBnrLeadAction(activity) {
+      if (!activity || !activity.leadId || !activity.id) return null;
+      const parsedDue = activity.dueAt || activity.visitAt || null;
+      const dueAt = parsedDue && Number.isFinite(new Date(parsedDue).getTime())
+        ? new Date(parsedDue).toISOString()
+        : new Date(Date.now() + 30 * 60 * 1000).toISOString();
+      const response = await fetch('/api/lead-actions', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: activity.id, leadId: activity.leadId, activityType: activity.type || 'FOLLOW_UP',
+          title: activity.title || 'Lead follow-up', assignedTo: activity.agentId || currentAgentId,
+          dueAt, activityData: { clientName: activity.clientName || '', notes: activity.req || '' }
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Lead action could not be saved centrally.');
+      return result.action;
+    }
+
+    async function completeBnrLeadAction(activity) {
+      if (!activity || !activity.id) throw new Error('Lead action is unavailable.');
+      const response = await fetch('/api/lead-actions', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'COMPLETE', id: activity.id,
+          completionNote: 'Completed in CRM Lead Action Update: ' + String(activity.title || activity.type || 'Lead activity').slice(0, 800)
+        })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Lead action completion could not be verified.');
+      return result.action;
+    }
+
+    // Completion is accepted only after the server confirms the persistent lead-action record.
+    async function toggleActivityStatus(actId) {
+      const act = STAGING_ACTIVITIES.find(a => a.id === actId);
+      if (!act) return;
+      if (act.status === 'COMPLETED') {
+        showToast('This completed action is locked in the central activity history.', 'info');
+        return;
+      }
+      try {
+        await completeBnrLeadAction(act);
+        act.status = 'COMPLETED';
+        persistAllData();
+        renderDashboardActivities();
+        updateKPICards();
+        await loadBnrCentralNotifications();
+        showToast('✓ Lead action completed. Related reminders and escalations stopped.', 'success');
+      } catch (error) {
+        console.warn('Lead action completion failed:', error.message);
+        showToast(error.message || 'Lead action could not be completed. Try again.', 'error');
+      }
+    }
+
+
       const act = STAGING_ACTIVITIES.find(a => a.id === actId);
       if (!act) return;
       act.status = (act.status === 'COMPLETED') ? 'PENDING' : 'COMPLETED';
@@ -14193,7 +14247,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalScheduleActivity').classList.add('active');
     }
 
-    function submitNewActivity() {
+    async function submitNewActivity() {
       const type = document.getElementById('newActivityType').value;
       const leadId = document.getElementById('newActivityLeadSelect').value;
       const lead = STAGING_LEADS.find(l => l.id === leadId) || STAGING_LEADS[0];
@@ -14208,7 +14262,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       };
 
       const activityId = 'act_' + Date.now();
-      STAGING_ACTIVITIES.unshift({
+      const newActivity = {
         id: activityId,
         type: type,
         title: `${typeTitles[type] || 'Activity'}: ${focus}`,
@@ -14221,7 +14275,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         phone: lead.phone,
         agentId: currentAgentId,
         agentName: currentAgentName
-      });
+      };
+      STAGING_ACTIVITIES.unshift(newActivity);
+      try { await persistBnrLeadAction(newActivity); }
+      catch (error) { STAGING_ACTIVITIES.shift(); showToast(error.message || 'Could not save this follow-up centrally.', 'error'); return; }
 
       closeModal('modalScheduleActivity');
       renderDashboardActivities();
@@ -14244,14 +14301,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalScheduleFollowup').classList.add('active');
     }
 
-    function submitScheduleFollowup() {
+    async function submitScheduleFollowup() {
       const leadId = document.getElementById('followupLeadSelect').value;
       const lead = STAGING_LEADS.find(l => l.id === leadId) || STAGING_LEADS[0];
       const type = document.getElementById('followupType').value;
       const dt = document.getElementById('followupDateTime').value.trim() || 'Today, 5:30 PM';
       const notes = document.getElementById('followupNotes').value.trim() || `Follow-up with ${lead.clientName}`;
 
-      STAGING_ACTIVITIES.unshift({
+      const followupActivity = {
         id: 'act_' + Date.now(),
         type: (type === 'MEETING' || type === 'NEGOTIATION') ? 'NEGOTIATION' : 'CALL',
         title: `Follow-up: ${notes}`,
@@ -14265,7 +14322,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         phone: lead.phone,
         agentId: currentAgentId,
         agentName: currentAgentName
-      });
+      };
+      STAGING_ACTIVITIES.unshift(followupActivity);
+      try { await persistBnrLeadAction(followupActivity); }
+      catch (error) { STAGING_ACTIVITIES.shift(); showToast(error.message || 'Could not save this follow-up centrally.', 'error'); return; }
 
       if (typeof recordTeamCrmActivity === 'function') {
         recordTeamCrmActivity(currentAgentId, currentAgentName, 'Scheduled Follow-up', `${notes} (${lead.clientName})`);
