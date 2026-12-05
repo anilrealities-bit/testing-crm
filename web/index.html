@@ -13999,7 +13999,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 <span class="bnr-notif-item-icon">${item.icon}</span>
                 <span class="bnr-notif-item-copy"><strong>${safe(item.title)}</strong><small>${safe(item.detail || 'Open the relevant CRM section')}</small></span>
                 <span class="bnr-notif-item-chevron">›</span>
-              </button>\n              ${item.kind === 'central' && !item.actionRequired ? `<button type="button" class="bnr-notif-action-dismiss" data-notification-dismiss-central="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Dismiss</button>` : ''}
+              </button>
+              ${item.kind === 'central' && !item.actionRequired ? `<button type="button" class="bnr-notif-action-dismiss" data-notification-dismiss-central="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Dismiss</button>` : ''}
               ${item.kind === 'central' ? '' : '<span class="bnr-notif-swipe-hint">Swipe to dismiss</span>'}
             </article>`).join('')}
         </div>` : '').join('');
@@ -14107,7 +14108,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     function parseBnrFollowupDateTime(value) {
       const text = String(value || '').trim();
-      const relative = text.match(/^(Today|Tomorrow),?\\s*(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);
+      const relative = text.match(/^(Today|Tomorrow),?\s*(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
       if (relative) {
         const date = new Date();
         if (relative[1].toLowerCase() === 'tomorrow') date.setDate(date.getDate() + 1);
