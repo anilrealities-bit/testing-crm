@@ -13956,6 +13956,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
             closeBnrNotificationPanel();
             const target = n.metadata && n.metadata.targetTab;
             if (target && typeof navigateTab === 'function') navigateTab(target);
+            const linkedLeadId = n.metadata && n.metadata.leadId;
+            if (linkedLeadId && typeof openLeadDetailsModal === 'function') {
+              window.setTimeout(() => openLeadDetailsModal(String(linkedLeadId)), 180);
+            }
           }
         }));
       return activityItems.concat(leadItems, centralItems).sort((a,b) => a.priority - b.priority);
@@ -14101,9 +14105,24 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.body.classList.remove('bnr-notification-open');
     }
 
+    function parseBnrFollowupDateTime(value) {
+      const text = String(value || '').trim();
+      const relative = text.match(/^(Today|Tomorrow),?\\s*(\\d{1,2}):(\\d{2})\\s*(AM|PM)$/i);
+      if (relative) {
+        const date = new Date();
+        if (relative[1].toLowerCase() === 'tomorrow') date.setDate(date.getDate() + 1);
+        let hour = Number(relative[2]) % 12;
+        if (relative[4].toUpperCase() === 'PM') hour += 12;
+        date.setHours(hour, Number(relative[3]), 0, 0);
+        return date;
+      }
+      const parsed = new Date(text);
+      return Number.isFinite(parsed.getTime()) ? parsed : null;
+    }
+
     async function persistBnrLeadAction(activity) {
       if (!activity || !activity.leadId || !activity.id) return null;
-      const parsedDue = activity.dueAt || activity.visitAt || null;
+      const parsedDue = activity.dueAt || activity.visitAt || parseBnrFollowupDateTime(activity.time);
       const dueAt = parsedDue && Number.isFinite(new Date(parsedDue).getTime())
         ? new Date(parsedDue).toISOString()
         : new Date(Date.now() + 30 * 60 * 1000).toISOString();
@@ -14298,6 +14317,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const type = document.getElementById('followupType').value;
       const dt = document.getElementById('followupDateTime').value.trim() || 'Today, 5:30 PM';
       const notes = document.getElementById('followupNotes').value.trim() || `Follow-up with ${lead.clientName}`;
+      const visitAtDate = parseBnrFollowupDateTime(dt);
+      if (!visitAtDate || visitAtDate.getTime() <= Date.now()) {
+        showToast('Please enter a valid future follow-up date and time.', 'error');
+        return;
+      }
+      const visitAt = visitAtDate.toISOString();
 
       const followupActivity = {
         id: 'act_' + Date.now(),
