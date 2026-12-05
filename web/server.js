@@ -1168,7 +1168,7 @@ const server = http.createServer(async (req, res) => {
             scheduled += rows.length;
           }
           res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, lifecycleId, scheduled }));
+          res.end(JSON.stringify({ ok: true, lifecycleId, actionId, scheduled }));
         } catch (error) {
           console.warn('Site visit reminder scheduling failed:', error.message);
           res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
