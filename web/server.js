@@ -1279,22 +1279,49 @@ const server = http.createServer(async (req, res) => {
               res.end(JSON.stringify({ ok: false, error: 'Only the assigned associate or management can update this lead.' }));
               return;
             }
+            const stageOrder = ['NEW', 'CONTACTED', 'INTERESTED', 'NEGOTIATION', 'SITE_VISIT', 'CONVERTED'];
+            const normalizedNewStage = newStage.toUpperCase();
+            const requestedStageIndex = stageOrder.indexOf(normalizedNewStage);
+            if (requestedStageIndex < 0) throw new Error('Unsupported lead stage.');
+            const latestStageRows = await dbRequest('bnr_lead_actions', 'GET',
+              '?select=activity_type,activity_data,created_at&lead_id=eq.' + encodeURIComponent(leadId) +
+              '&activity_type=in.(STAGE_UPDATE,STAGE_RESET)&order=created_at.desc&limit=1');
+            const latestStageData = latestStageRows[0]?.activity_data || {};
+            const canonicalCurrentStage = String(
+              latestStageRows.length
+                ? (latestStageRows[0].activity_type === 'STAGE_RESET' ? 'NEW' : (latestStageData.newStage || 'NEW'))
+                : (oldStage || 'NEW')
+            ).toUpperCase();
+            const currentStageIndex = stageOrder.indexOf(canonicalCurrentStage);
+            if (currentStageIndex < 0) throw new Error('Current lead stage is invalid. Ask management to review this lead.');
+            if (requestedStageIndex <= currentStageIndex) {
+              res.writeHead(409, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+              res.end(JSON.stringify({ ok: false, error: requestedStageIndex === currentStageIndex
+                ? 'This lead is already at that stage.'
+                : 'Lead stages can only move forward. Only Admin or Manager can reassign the lead to restart its cycle.' }));
+              return;
+            }
             const completedAt = new Date();
-            const pending = await dbRequest('bnr_lead_actions', 'GET',
-              '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&assigned_to=eq.' +
-              encodeURIComponent(actorId) + '&status=eq.PENDING&limit=100');
             let completedActions = 0;
-            for (const action of pending) {
-              const updated = await dbRequest('bnr_lead_actions', 'PATCH',
-                '?id=eq.' + encodeURIComponent(action.id) + '&assigned_to=eq.' +
-                encodeURIComponent(actorId) + '&status=eq.PENDING',
-                { status: 'COMPLETED',
-                  completion_note: ('Lead action confirmed by stage update: ' + oldStage + ' → ' + newStage).slice(0, 1000),
-                  completed_at: completedAt.toISOString(), completed_by: actorId,
-                  updated_at: completedAt.toISOString() });
-              if (updated.length) {
-                completedActions++;
-                await notificationEngine.completeLeadActionLifecycle(action.id, completedAt);
+            // First-contact is confirmed only by real progress beyond NEW. A stage reset or
+            // an attempted return to NEW must never complete the first-contact reminder.
+            if (normalizedNewStage !== 'NEW') {
+              const assignedOwnerId = String(leadAssignments[0]?.assignee_id || actorId);
+              const pending = await dbRequest('bnr_lead_actions', 'GET',
+                '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&activity_type=eq.FIRST_CONTACT&assigned_to=eq.' +
+                encodeURIComponent(assignedOwnerId) + '&status=eq.PENDING&limit=100');
+              for (const action of pending) {
+                const updated = await dbRequest('bnr_lead_actions', 'PATCH',
+                  '?id=eq.' + encodeURIComponent(action.id) + '&assigned_to=eq.' +
+                  encodeURIComponent(assignedOwnerId) + '&status=eq.PENDING',
+                  { status: 'COMPLETED',
+                    completion_note: ('First contact confirmed by lead progress: ' + canonicalCurrentStage + ' → ' + normalizedNewStage).slice(0, 1000),
+                    completed_at: completedAt.toISOString(), completed_by: actorId,
+                    updated_at: completedAt.toISOString() });
+                if (updated.length) {
+                  completedActions++;
+                  await notificationEngine.completeLeadActionLifecycle(action.id, completedAt);
+                }
               }
             }
             const stageActionId = 'la_stage_' + crypto.randomUUID();
@@ -3038,6 +3065,11 @@ verifyButton.addEventListener('click',async()=>{
             if (!leadId || !['ASSIGN', 'UNASSIGN'].includes(action)) throw new Error('Valid lead and action are required.');
             const existingRows = await dbRequest('lead_assignments', 'GET', '?lead_id=eq.' + encodeURIComponent(leadId) + '&select=*');
             const existing = existingRows[0] || null;
+            const requestedReason = String(payload.reason || '').trim().slice(0, 500);
+            if (action === 'ASSIGN' && existing?.assignee_id &&
+                String(existing.assignee_id) !== String(payload.targetId || '') && !requestedReason) {
+              throw new Error('A reassignment reason is required before changing lead ownership.');
+            }
             // Managers may assign or unassign any lead; associate-to-manager team partitioning is intentionally disabled.
             let next = { lead_id: leadId, manager_id: null, assignee_id: null, assignee_name: null, assignee_role: null, updated_by: actorId, updated_by_name: actorName, updated_at: new Date().toISOString() };
             if (action === 'ASSIGN') {
@@ -3098,8 +3130,36 @@ verifyButton.addEventListener('click',async()=>{
             let leadActionWorkflowWarning = '';
             const assignmentChanged = action === 'UNASSIGN' ||
               String(existing?.assignee_id || '') !== String(next.assignee_id || '');
+            let stageReset = false;
             if (assignmentChanged) {
               try {
+                if (action === 'ASSIGN' && next.assignee_id) {
+                  const latestStageRows = await dbRequest('bnr_lead_actions', 'GET',
+                    '?select=activity_type,activity_data&lead_id=eq.' + encodeURIComponent(leadId) +
+                    '&activity_type=in.(STAGE_UPDATE,STAGE_RESET)&order=created_at.desc&limit=1');
+                  const previousStage = String(
+                    latestStageRows.length
+                      ? (latestStageRows[0].activity_type === 'STAGE_RESET' ? 'NEW' : (latestStageRows[0].activity_data?.newStage || 'NEW'))
+                      : (payload.leadStage || 'NEW')
+                  ).toUpperCase();
+                  const resetAt = new Date();
+                  const resetAction = {
+                    id: 'la_reset_' + crypto.randomUUID(), lead_id: leadId, activity_type: 'STAGE_RESET',
+                    title: 'Lead cycle restarted on reassignment: ' + previousStage + ' → NEW',
+                    assigned_to: next.assignee_id, assigned_name: next.assignee_name || '',
+                    created_by: actorId, created_by_name: actorName,
+                    due_at: resetAt.toISOString(), status: 'COMPLETED',
+                    completion_note: 'Management reassigned the lead; the new owner starts a fresh lead cycle.',
+                    completed_at: resetAt.toISOString(), completed_by: actorId,
+                    activity_data: { previousStage, newStage: 'NEW', previousAssigneeId: existing?.assignee_id || null,
+                      previousAssigneeName: existing?.assignee_name || null, newAssigneeId: next.assignee_id,
+                      newAssigneeName: next.assignee_name || '', reassignmentReason: requestedReason,
+                      source: 'MANAGEMENT_REASSIGNMENT' },
+                    created_at: resetAt.toISOString(), updated_at: resetAt.toISOString()
+                  };
+                  await dbRequest('bnr_lead_actions', 'POST', '', resetAction);
+                  stageReset = true;
+                }
                 const pendingActions = await dbRequest('bnr_lead_actions', 'GET',
                   '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&activity_type=eq.FIRST_CONTACT&status=eq.PENDING&limit=100');
                 for (const pendingAction of pendingActions) {
@@ -3153,7 +3213,7 @@ verifyButton.addEventListener('click',async()=>{
             }
             res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
             res.end(JSON.stringify({
-              ok: true, assignment: next, historySaved,
+              ok: true, assignment: next, historySaved, stageReset,
               leadActionNotificationCreated, leadActionWorkflowWarning
             }));
           } catch (error) {
