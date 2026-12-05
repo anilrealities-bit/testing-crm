@@ -1119,10 +1119,10 @@ const server = http.createServer(async (req, res) => {
           const actionId = 'la_' + lifecycleId;
           await notificationEngine.createLeadActionRecord({
             id: actionId, lead_id: String(payload.leadId || ''), activity_type: 'SITE_VISIT',
-            title: 'Site Visit: ' + String(payload.leadId || 'Lead'),
+            title: String(payload.title || ('Site Visit: ' + String(payload.clientName || payload.leadId || 'Lead'))).slice(0, 240),
             assigned_to: agentId, assigned_name: String(associate.name || ''),
             created_by: actorId, created_by_name: String(session.user?.name || 'Team member'),
-            due_at: visitAt.toISOString(), activity_data: { lifecycleId }
+            due_at: visitAt.toISOString(), activity_data: { lifecycleId, clientName: String(payload.clientName || ''), notes: String(payload.notes || '') }
           });
           const management = employees.filter(x => {
             const role = String(x.role || '').toUpperCase().replace(/[\s-]+/g, '_');
