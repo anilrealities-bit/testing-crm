@@ -13857,40 +13857,33 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     async function markBnrCentralNotificationRead(notificationId) {
       try {
-        const response = await fetch('/api/notifications/action', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notificationId, action: 'READ' })
-        });
+        const response = await fetch('/api/notifications/action', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notificationId, action: 'READ' }) });
         const payload = await response.json().catch(() => ({}));
-        if (!response.ok || payload.ok === false || !payload.notification) {
-          throw new Error(payload.error || 'Seen confirmation could not be saved.');
-        }
+        if (!response.ok || payload.ok === false || !payload.notification) throw new Error(payload.error || 'Seen status could not be saved.');
+        BNR_CENTRAL_NOTIFICATIONS = BNR_CENTRAL_NOTIFICATIONS.map(item => String(item.id) === String(notificationId) ? { ...item, status: 'READ' } : item);
+        updateBnrNotificationBadges();
+      } catch (error) { console.warn('Automatic notification Seen status could not be saved:', error.message); }
+    }
+
+    async function dismissBnrCentralNotification(notificationId) {
+      try {
+        const response = await fetch('/api/notifications/action', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notificationId, action: 'CLOSED' }) });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || payload.ok === false || !payload.notification) throw new Error(payload.error || 'Notification could not be dismissed.');
         await loadBnrCentralNotifications();
-        showToast('Notification marked as seen.', 'success');
-      } catch (error) {
-        console.warn('Notification read state could not be saved:', error.message);
-        showToast('Could not mark this notification as seen. Please try again.', 'error');
-      }
+        showToast('Notification dismissed.', 'success');
+      } catch (error) { console.warn('Notification dismissal failed:', error.message); showToast('Could not dismiss this notification. Please try again.', 'error'); }
     }
 
     async function completeBnrCentralNotification(notificationId) {
       try {
-        const response = await fetch('/api/notifications/action', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ notificationId, action: 'ACTION_COMPLETED' })
-        });
-        if (!response.ok) throw new Error('Action could not be confirmed');
+        const response = await fetch('/api/notifications/action', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ notificationId, action: 'ACTION_COMPLETED' }) });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || payload.ok === false || !payload.notification) throw new Error(payload.error || 'Action could not be completed.');
         await loadBnrCentralNotifications();
-        showToast('Action confirmed. Related pending reminders have been closed.', 'success');
-      } catch (error) {
-        showToast('Could not confirm this action. Please try again.', 'error');
-      }
+        showToast('Done. Related reminders and escalations have been stopped.', 'success');
+      } catch (error) { console.warn('Notification completion failed:', error.message); showToast('Could not mark this task as done. Please try again.', 'error'); }
     }
-
     function getBnrDismissedNotifications() {
       try {
         const stored = JSON.parse(localStorage.getItem(BNR_DISMISSED_NOTIFICATIONS_KEY) || '[]');
@@ -13957,6 +13950,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           icon: String(n.category || '').toUpperCase() === 'SITE_VISIT' ? '🚗' : '🔔',
           title: n.title || 'CRM Notification',
           detail: n.body || n.category || 'Open notification',
+          actionRequired: !!n.action_required && !n.action_confirmed_at,
           action: () => {
             markBnrCentralNotificationRead(n.id);
             closeBnrNotificationPanel();
@@ -14002,14 +13996,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 <span class="bnr-notif-item-copy"><strong>${safe(item.title)}</strong><small>${safe(item.detail || 'Open the relevant CRM section')}</small></span>
                 <span class="bnr-notif-item-chevron">›</span>
               </button>
-              ${item.kind === 'central' && BNR_CENTRAL_NOTIFICATIONS.some(n => 'central:' + String(n.id) === item.id && n.action_required && !n.action_confirmed_at) ? `<button type="button" class="bnr-notif-action-confirm" data-notification-confirm="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:7px 11px;border:1px solid rgba(232,201,130,.42);border-radius:10px;background:rgba(232,201,130,.12);color:#F0CD83;font-size:11px;font-weight:800">Confirm action</button>` : ''}
-              ${item.kind === 'central' ? (() => { const current = BNR_CENTRAL_NOTIFICATIONS.find(n => String(n.id) === String(item.id.replace('central:',''))); const seen = String(current && current.status || '').toUpperCase() === 'READ'; return `<button type="button" class="bnr-notif-action-read" ${seen ? 'disabled aria-label="Notification seen"' : `data-notification-read="${safe(item.id.replace('central:',''))}"`} style="margin:0 0 10px 48px;padding:7px 11px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:${seen ? 'rgba(90,210,170,.14)' : 'rgba(255,255,255,.08)'};color:inherit;font-size:11px;font-weight:800;opacity:${seen ? '.9' : '1'};cursor:${seen ? 'default' : 'pointer'}">${seen ? '✓ Seen' : 'Mark as Seen'}</button>`; })() : ''}
-              <span class="bnr-notif-swipe-hint">Swipe to dismiss</span>
+              ${item.kind === 'central' && item.actionRequired ? `<button type="button" class="bnr-notif-action-confirm" data-notification-confirm="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(90,210,170,.48);border-radius:10px;background:rgba(40,180,125,.18);color:#B8F5D7;font-size:11px;font-weight:800">✓ Mark as Done</button>` : ''}
+              ${item.kind === 'central' && !item.actionRequired ? `<button type="button" class="bnr-notif-action-dismiss" data-notification-dismiss-central="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:8px 13px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Dismiss</button>` : ''}
+              ${item.kind === 'central' ? '' : '<span class="bnr-notif-swipe-hint">Swipe to dismiss</span>'}
             </article>`).join('')}
         </div>` : '').join('');
       panel.innerHTML = `
         <div class="bnr-notif-panel-head">
-          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Swipe a notification left or right to dismiss</p><button type="button" id="bnrEnablePhonePush" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(232,201,130,.45);border-radius:9px;background:rgba(232,201,130,.12);color:inherit;font-size:11px;font-weight:800">Enable phone notifications</button></div>
+          <div><small>BNR • PRIORITY DESK</small><h3>Notifications <span class="bnr-notif-total">${items.length}</span></h3><p>Open to mark as Seen. Mark tasks Done when completed.</p><button type="button" id="bnrEnablePhonePush" style="margin-top:8px;padding:7px 10px;border:1px solid rgba(232,201,130,.45);border-radius:9px;background:rgba(232,201,130,.12);color:inherit;font-size:11px;font-weight:800">Enable phone notifications</button></div>
           <button type="button" class="bnr-notif-close" aria-label="Close notifications" onclick="closeBnrNotificationPanel()">×</button>
         </div>
         <div class="bnr-notif-list" id="bnrNotifScrollableList">
@@ -14031,10 +14025,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           completeBnrCentralNotification(button.getAttribute('data-notification-confirm'));
         });
       });
-      panel.querySelectorAll('[data-notification-read]').forEach(button => {
+      panel.querySelectorAll('[data-notification-dismiss-central]').forEach(button => {
         button.addEventListener('click', event => {
           event.stopPropagation();
-          markBnrCentralNotificationRead(button.getAttribute('data-notification-read'));
+          dismissBnrCentralNotification(button.getAttribute('data-notification-dismiss-central'));
         });
       });
       panel.querySelectorAll('.bnr-notif-item').forEach(row => {
@@ -14042,7 +14036,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         row.addEventListener('pointerdown', event => {
           // Do not capture pointer events from nested action buttons: pointer capture
           // retargets the click to the card and prevents "Mark as read" from firing.
-          if (event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm]')) {
+          if (event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm], [data-notification-dismiss-central]') || String(row.getAttribute('data-notification-id') || '').startsWith('central:')) {
             tracking = false;
             return;
           }
