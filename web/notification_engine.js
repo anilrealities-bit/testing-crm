@@ -180,6 +180,13 @@ async function removePushSubscription(id) {
   await dbRequest('bnr_push_subscriptions', 'DELETE', '?id=eq.' + encodeURIComponent(safe));
 }
 
+async function removePushSubscriptionForEmployee(employeeId, endpoint) {
+  const id = safeId(employeeId);
+  const target = String(endpoint || '').trim();
+  if (!id || !target.startsWith('https://')) throw new Error('A valid authenticated device endpoint is required.');
+  return await dbRequest('bnr_push_subscriptions', 'DELETE', '?employee_id=eq.' + encodeURIComponent(id) + '&endpoint=eq.' + encodeURIComponent(target));
+}
+
 async function sendPushToRecipient(employeeId, notification) {
   const subscriptions = await listPushSubscriptions(employeeId);
   const results = await Promise.all(subscriptions.map(async subscription => {
@@ -314,4 +321,4 @@ async function activateDue(now = new Date(), managementRecipients = []) {
   return activated;
 }
 
-module.exports = { createForRecipients, listForUser, updateForUser, createLeadActionRecord, completeLeadActionLifecycle, getDueEscalations, activateDue, savePushSubscription, pushDelivery };
+module.exports = { createForRecipients, listForUser, updateForUser, createLeadActionRecord, completeLeadActionLifecycle, getDueEscalations, activateDue, savePushSubscription, removePushSubscriptionForEmployee, pushDelivery };
