@@ -61,10 +61,10 @@ async function createForRecipients(event) {
   // Deliver immediately to every registered device for active notifications.
   // Push failures must never roll back or block the central in-app notification.
   if (!event.scheduledAt && Array.isArray(created)) {
-    for (const notification of created) {
+    await Promise.all(created.map(async notification => {
       try { await sendPushToRecipient(notification.recipient_id, notification); }
       catch (pushError) { console.warn('Immediate push delivery unavailable:', pushError.message); }
-    }
+    }));
   }
   return created;
 }
@@ -182,24 +182,33 @@ async function removePushSubscription(id) {
 
 async function sendPushToRecipient(employeeId, notification) {
   const subscriptions = await listPushSubscriptions(employeeId);
-  let delivered = 0;
-  for (const subscription of subscriptions) {
-    try {
-      const result = await pushDelivery.send(subscription, {
-        title: notification.title,
-        body: notification.body,
-        severity: notification.severity,
-        notificationId: notification.id,
-        tag: notification.event_key,
-        url: '/'
-      });
-      if (result.expired) await removePushSubscription(subscription.id);
-      else delivered++;
-    } catch (error) {
-      console.warn('Push delivery failed for subscription:', error.message);
+  const results = await Promise.all(subscriptions.map(async subscription => {
+    const payload = {
+      title: notification.title,
+      body: notification.body,
+      severity: notification.severity,
+      notificationId: notification.id,
+      tag: notification.event_key,
+      url: '/'
+    };
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const result = await pushDelivery.send(subscription, payload);
+        if (result.expired) await removePushSubscription(subscription.id);
+        return !result.expired;
+      } catch (error) {
+        const canRetry = error && error.retryable === true && attempt < 2;
+        if (canRetry) {
+          await new Promise(resolve => setTimeout(resolve, attempt === 0 ? 300 : 900));
+          continue;
+        }
+        console.warn('Push delivery failed for subscription:', error.message);
+        return false;
+      }
     }
-  }
-  return delivered;
+    return false;
+  }));
+  return results.filter(Boolean).length;
 }
 
 async function getDueEscalations(now = new Date()) {
