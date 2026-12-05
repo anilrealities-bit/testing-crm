@@ -57,7 +57,16 @@ async function createForRecipients(event) {
     metadata: { ...suppliedMetadata, lifecycleId }
   })).filter(row => row.recipient_id);
   if (!rows.length) throw new Error('No valid notification recipients were supplied.');
-  return await dbRequest('bnr_notifications', 'POST', '?on_conflict=event_key,recipient_id', rows);
+  const created = await dbRequest('bnr_notifications', 'POST', '?on_conflict=event_key,recipient_id', rows);
+  // Deliver immediately to every registered device for active notifications.
+  // Push failures must never roll back or block the central in-app notification.
+  if (!event.scheduledAt && Array.isArray(created)) {
+    for (const notification of created) {
+      try { await sendPushToRecipient(notification.recipient_id, notification); }
+      catch (pushError) { console.warn('Immediate push delivery unavailable:', pushError.message); }
+    }
+  }
+  return created;
 }
 
 async function listForUser(userId, limit = 60) {
