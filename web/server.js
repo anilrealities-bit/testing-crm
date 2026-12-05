@@ -1229,7 +1229,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Persistent lead-action lifecycle: assignment, reminders and completion are server-authoritative.
-    if (pathname === '/api/lead-actions' && req.method === 'POST') {
+    if (pathname === '/api/lead-actions' && (req.method === 'POST' || req.method === 'GET')) {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
       let body = '';
@@ -1254,6 +1254,16 @@ const server = http.createServer(async (req, res) => {
             if (!response.ok) throw new Error('Lead action storage failed (' + response.status + '): ' + raw.slice(0, 220));
             return raw ? JSON.parse(raw) : [];
           };
+
+          if (req.method === 'GET') {
+            const query = isManagement
+              ? '?select=*&order=created_at.desc&limit=200'
+              : '?select=*&assigned_to=eq.' + encodeURIComponent(actorId) + '&order=created_at.desc&limit=200';
+            const actions = await dbRequest('bnr_lead_actions', 'GET', query);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, actions }));
+            return;
+          }
 
           if (String(payload.action || '').toUpperCase() === 'COMPLETE') {
             const actionId = String(payload.id || '').trim();
