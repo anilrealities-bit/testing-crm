@@ -14395,7 +14395,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         lead.status = 'SITE_VISIT';
       }
 
-      STAGING_ACTIVITIES.unshift({
+      const siteVisitActivity = {
         id: 'act_' + Date.now(),
         type: 'SITE_VISIT',
         title: `Site Visit: ${prop.title} (${loc})`,
@@ -14408,7 +14408,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         phone: lead.phone,
         agentId: agent.id,
         agentName: agent.name
-      });
+      };
+      STAGING_ACTIVITIES.unshift(siteVisitActivity);
 
       if (typeof recordTeamCrmActivity === 'function') {
         recordTeamCrmActivity(agent.id, agent.name, 'Scheduled Site Visit', `${lead.clientName} at ${prop.title}`);
@@ -14425,6 +14426,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         if (!scheduleResponse.ok || !scheduleResult.ok) {
           showToast(scheduleResult.error || 'Visit saved, but reminder scheduling needs setup.', 'error');
         } else {
+          if (scheduleResult.actionId) siteVisitActivity.id = scheduleResult.actionId;
+          persistAllData();
           showToast(`Site visit scheduled with ${scheduleResult.scheduled} reminder deliveries.`, 'success');
         }
       } catch (error) {
