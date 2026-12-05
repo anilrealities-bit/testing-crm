@@ -1219,6 +1219,112 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    // Persistent lead-action lifecycle: assignment, reminders and completion are server-authoritative.
+    if (pathname === '/api/lead-actions' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 16000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const actorId = String(session.agentId || session.user?.id || '').trim();
+          const actorName = String(session.agentName || session.user?.name || 'Team member').trim();
+          const role = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+          const isManagement = ['ADMIN','ROOT_ADMIN','MANAGER'].includes(role);
+          const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\\/$/, '');
+          const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+          if (!supabaseUrl || !serviceKey) throw new Error('Lead action storage is not configured.');
+          const dbRequest = async (table, method, query, data) => {
+            const response = await fetch(supabaseUrl + '/rest/v1/' + table + (query || ''), {
+              method, headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey,
+                'Content-Type': 'application/json', Accept: 'application/json', Prefer: 'return=representation' },
+              ...(data ? { body: JSON.stringify(data) } : {})
+            });
+            const raw = await response.text();
+            if (!response.ok) throw new Error('Lead action storage failed (' + response.status + '): ' + raw.slice(0, 220));
+            return raw ? JSON.parse(raw) : [];
+          };
+
+          if (String(payload.action || '').toUpperCase() === 'COMPLETE') {
+            const actionId = String(payload.id || '').trim();
+            const note = String(payload.completionNote || '').trim().slice(0, 1000);
+            if (!actionId || !note) throw new Error('A completion note is required.');
+            const existing = await dbRequest('bnr_lead_actions', 'GET',
+              '?select=*&id=eq.' + encodeURIComponent(actionId) + '&limit=1');
+            if (!existing.length) throw new Error('Lead action was not found.');
+            const action = existing[0];
+            if (String(action.assigned_to) !== actorId) {
+              res.writeHead(403, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: false, error: 'Only the assigned employee can complete this lead action.' }));
+              return;
+            }
+            if (action.status === 'COMPLETED') {
+              res.writeHead(200, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: true, action, alreadyCompleted: true }));
+              return;
+            }
+            const completedAt = new Date();
+            const updated = await dbRequest('bnr_lead_actions', 'PATCH',
+              '?id=eq.' + encodeURIComponent(actionId) + '&assigned_to=eq.' + encodeURIComponent(actorId) + '&status=eq.PENDING',
+              { status: 'COMPLETED', completion_note: note, completed_at: completedAt.toISOString(),
+                completed_by: actorId, updated_at: completedAt.toISOString() });
+            if (!updated.length) throw new Error('Lead action could not be completed.');
+            await notificationEngine.completeLeadActionLifecycle(actionId, completedAt);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, action: updated[0], notificationsCompleted: true }));
+            return;
+          }
+
+          const leadId = String(payload.leadId || '').trim();
+          const title = String(payload.title || '').trim().slice(0, 240);
+          const activityType = String(payload.activityType || 'FOLLOW_UP').trim().toUpperCase().slice(0, 40);
+          const assignedTo = String(payload.assignedTo || actorId).trim();
+          const dueAt = payload.dueAt ? new Date(payload.dueAt) : new Date(Date.now() + 30 * 60 * 1000);
+          if (!actorId || !leadId || !title || !assignedTo || !Number.isFinite(dueAt.getTime())) {
+            throw new Error('Lead, action title, assignee and a valid due date are required.');
+          }
+          if (!isManagement && assignedTo !== actorId) {
+            res.writeHead(403, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Associates can create lead actions only for themselves.' }));
+            return;
+          }
+          const employees = await authStore.listEmployeeAccountsDurable();
+          const assignee = employees.find(x => String(x.id) === assignedTo &&
+            String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+          if (!assignee) throw new Error('The selected active employee account was not found.');
+          const actionId = String(payload.id || ('la_' + crypto.randomUUID())).replace(/[^a-zA-Z0-9_.:-]/g, '').slice(0, 150);
+          const now = new Date();
+          const row = {
+            id: actionId, lead_id: leadId, activity_type: activityType, title,
+            assigned_to: assignedTo, assigned_name: String(assignee.name || ''),
+            created_by: actorId, created_by_name: actorName,
+            due_at: dueAt.toISOString(), status: 'PENDING',
+            activity_data: payload.activityData && typeof payload.activityData === 'object' ? payload.activityData : {},
+            created_at: now.toISOString(), updated_at: now.toISOString()
+          };
+          const saved = await dbRequest('bnr_lead_actions', 'POST', '?on_conflict=id', row);
+          const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
+          const notifications = await notificationEngine.createForRecipients({
+            eventKey: 'lead-action-' + actionId, recipients,
+            title: 'Action Required: ' + title,
+            body: 'Lead follow-up is due. Open the linked lead and record the completed activity.',
+            category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
+            dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
+            metadata: { lifecycleId: 'lead-action-' + actionId, leadActionId: actionId,
+              leadId, targetTab: 'leads', assignedTo, assignedName: String(assignee.name || '') }
+          });
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, action: saved[0] || row, notificationsCreated: notifications.length }));
+        } catch (error) {
+          console.warn('Lead action workflow failed:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: error.message || 'Lead action could not be saved.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/notifications/action' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
