@@ -13974,6 +13974,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const overdueCount = items.filter(item => item.kind === 'activity' && item.priority === 0).length;
       const sections = [
         { title: 'URGENT', items: items.filter(item => item.priority === 0) },
+        { title: 'CENTRAL NOTIFICATIONS', items: items.filter(item => item.kind === 'central') },
         { title: "TODAY'S FOLLOW-UPS", items: items.filter(item => item.kind === 'activity' && item.priority !== 0) },
         { title: 'NEW LEADS', items: items.filter(item => item.kind === 'lead') }
       ];
