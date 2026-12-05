@@ -151,13 +151,21 @@ async function savePushSubscription(employeeId, subscription, deviceLabel) {
   const p256dh = String(subscription && subscription.keys && subscription.keys.p256dh || '').trim();
   const auth = String(subscription && subscription.keys && subscription.keys.auth || '').trim();
   if (!id || !endpoint.startsWith('https://') || !p256dh || !auth) throw new Error('A valid authenticated push subscription is required.');
+  // A browser push endpoint identifies one physical browser/app installation.
+  // It must have exactly one employee owner, even when employees share a device.
+  // Transfer ownership to the currently authenticated employee before upserting.
+  await dbRequest(
+    'bnr_push_subscriptions',
+    'DELETE',
+    '?endpoint=eq.' + encodeURIComponent(endpoint) + '&employee_id=neq.' + encodeURIComponent(id)
+  );
   const row = {
-    id: 'push_' + crypto.createHash('sha256').update(id + '|' + endpoint).digest('hex').slice(0, 40),
+    id: 'push_' + crypto.createHash('sha256').update(endpoint).digest('hex').slice(0, 40),
     employee_id: id, endpoint, p256dh, auth,
     device_label: String(deviceLabel || 'CRM device').slice(0, 100),
     updated_at: new Date().toISOString()
   };
-  return await dbRequest('bnr_push_subscriptions', 'POST', '?on_conflict=employee_id,endpoint', [row], 'resolution=merge-duplicates,return=representation');
+  return await dbRequest('bnr_push_subscriptions', 'POST', '?on_conflict=endpoint', [row], 'resolution=merge-duplicates,return=representation');
 }
 
 async function listPushSubscriptions(employeeId) {
