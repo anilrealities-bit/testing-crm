@@ -1306,9 +1306,12 @@ const server = http.createServer(async (req, res) => {
           const existingRows = await dbRequest('bnr_lead_actions', 'GET',
             '?select=*&id=eq.' + encodeURIComponent(actionId) + '&limit=1');
           let saved = existingRows;
+          if (!existingRows.length) saved = await dbRequest('bnr_lead_actions', 'POST', '', row);
           let notificationsCreated = 0;
-          if (!existingRows.length) {
-            saved = await dbRequest('bnr_lead_actions', 'POST', '', row);
+          const notificationRows = await dbRequest('bnr_notifications', 'GET',
+            '?select=id&event_key=eq.' + encodeURIComponent('lead-action-' + actionId) +
+            '&recipient_id=eq.' + encodeURIComponent(assignedTo) + '&limit=1');
+          if (!notificationRows.length && String((saved[0] || row).status) === 'PENDING') {
             const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
             const notifications = await notificationEngine.createForRecipients({
               eventKey: 'lead-action-' + actionId, recipients,
