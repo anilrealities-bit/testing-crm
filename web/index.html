@@ -14446,7 +14446,11 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ leadId: lead.id, agentId: agent.id, visitAt })
+          body: JSON.stringify({
+            leadId: lead.id, agentId: agent.id, visitAt,
+            clientName: lead.clientName, title: `Site Visit: ${prop.title} (${loc})`,
+            notes: `${lead.req} • ${notes}`
+          })
         });
         const scheduleResult = await scheduleResponse.json();
         if (!scheduleResponse.ok || !scheduleResult.ok) {
