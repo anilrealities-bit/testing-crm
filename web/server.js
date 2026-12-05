@@ -3350,6 +3350,6 @@ async function processDueCentralNotifications() {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
   processDueCentralNotifications();
-  setInterval(processDueCentralNotifications, 60 * 1000).unref();
+  setInterval(processDueCentralNotifications, 15 * 1000).unref();
   // No automatic email test on server startup.
 });
