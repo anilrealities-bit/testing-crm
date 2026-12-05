@@ -15516,6 +15516,40 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       await submitLeadAssignment(id,'ASSIGN',el.value);
     }
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
+    function requestLeadReassignmentReason(){
+      return new Promise(resolve=>{
+        const overlay=document.createElement('div');
+        overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+        overlay.style.cssText='position:fixed;inset:0;z-index:100200;background:rgba(3,12,28,.68);backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;';
+        overlay.innerHTML='<div style="width:min(100%,420px);background:var(--surface-white,#fff);color:var(--text-main,#0f172a);border:1px solid var(--gold-500,#d9a441);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)">'+
+          '<div style="font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold-600,#c49033);margin-bottom:7px">LEAD OWNERSHIP</div>'+
+          '<h3 style="font-size:18px;margin:0 0 7px">Why are you reassigning this lead?</h3>'+
+          '<p style="font-size:12px;color:var(--text-muted,#64748b);margin:0 0 14px">Select a reason. It will be saved in the lead history.</p>'+
+          '<label for="bnrReassignmentReasonSelect" style="display:block;font-size:11px;font-weight:800;margin-bottom:6px">REASSIGNMENT REASON *</label>'+
+          '<select id="bnrReassignmentReasonSelect" style="width:100%;min-height:44px;padding:10px;border:1px solid var(--border-subtle,#dbe2ea);border-radius:10px;background:var(--surface-white,#fff);color:var(--text-main,#0f172a);font:inherit">'+
+          '<option value="">Choose a reason…</option><option>Follow-up delayed / incomplete</option><option>No progress on the lead</option><option>Workload balancing</option><option>Area or property expertise</option><option>Employee unavailable</option><option>Management decision</option><option>Other</option></select>'+
+          '<textarea id="bnrReassignmentReasonNotes" rows="2" placeholder="Add details (required for Other)" style="display:none;width:100%;margin-top:10px;min-height:72px;padding:10px;border:1px solid var(--border-subtle,#dbe2ea);border-radius:10px;background:var(--surface-white,#fff);color:var(--text-main,#0f172a);font:inherit;resize:vertical"></textarea>'+
+          '<div style="display:flex;gap:9px;margin-top:16px"><button type="button" data-choice="cancel" style="flex:1;min-height:42px;border:1px solid var(--border-subtle,#dbe2ea);border-radius:10px;background:transparent;color:var(--text-main,#0f172a);font-weight:700">Cancel</button><button type="button" data-choice="confirm" style="flex:1;min-height:42px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--gold-500,#d9a441),var(--gold-600,#c49033));color:#071f43;font-weight:800">Continue</button></div>'+
+          '<div id="bnrReassignmentReasonError" role="alert" style="display:none;color:#dc2626;font-size:11px;font-weight:700;margin-top:9px">Please select a reason and add details if needed.</div></div>';
+        const select=overlay.querySelector('#bnrReassignmentReasonSelect');
+        const notes=overlay.querySelector('#bnrReassignmentReasonNotes');
+        const error=overlay.querySelector('#bnrReassignmentReasonError');
+        let settled=false;
+        const onKey=event=>{if(event.key==='Escape')finish('');};
+        const finish=value=>{if(settled)return;settled=true;document.removeEventListener('keydown',onKey);overlay.remove();resolve(value);};
+        select.addEventListener('change',()=>{notes.style.display=select.value==='Other'?'block':'none';error.style.display='none';});
+        overlay.addEventListener('click',event=>{
+          if(event.target===overlay||event.target.closest('[data-choice="cancel"]')){finish('');return;}
+          if(!event.target.closest('[data-choice="confirm"]'))return;
+          const choice=select.value.trim(),detail=notes.value.trim();
+          if(!choice||(choice==='Other'&&!detail)){error.style.display='block';return;}
+          finish(choice+(detail?' — '+detail:''));
+        });
+        document.addEventListener('keydown',onKey);
+        document.body.appendChild(overlay);select.focus();
+      });
+    }
+
     async function submitLeadAssignment(leadId,action,targetId){
       try{
         const leadRecord=STAGING_LEADS.find(item=>String(item.id)===String(leadId));
@@ -15523,7 +15557,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const isReassignment=action==='ASSIGN' && !!currentAssignment?.assignee_id && String(currentAssignment.assignee_id)!==String(targetId);
         let reason='';
         if(isReassignment){
-          reason=String(window.prompt('Why is this lead being reassigned? This reason will be saved in the lead history.','No progress / follow-up incomplete')||'').trim();
+          reason=await requestLeadReassignmentReason();
           if(!reason){showToast('Reassignment cancelled. A reason is required.','info');return;}
         }
         const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId,reason,leadName:leadRecord?.clientName||'Assigned lead',leadStage:leadRecord?.status||'NEW'})});
