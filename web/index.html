@@ -18046,11 +18046,11 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const visibleIds = new Set((members || []).map(m => String(m.id)));
       if (!isAdmin && !isManager) visibleIds.add(String(currentAgentId));
       const assignmentRows = Array.isArray(leadAssignmentRows) ? leadAssignmentRows : [];
-      const knownAssignmentIds = new Set(
-        Array.isArray(leadAssignmentKnownLeadIds)
-          ? Array.from(leadAssignmentKnownLeadIds).map(String)
-          : assignmentRows.map(row => String(row.lead_id))
-      );
+      const knownAssignmentIds = leadAssignmentKnownLeadIds instanceof Set
+        ? new Set(Array.from(leadAssignmentKnownLeadIds).map(String))
+        : new Set(Array.isArray(leadAssignmentKnownLeadIds)
+          ? leadAssignmentKnownLeadIds.map(String)
+          : assignmentRows.map(row => String(row.lead_id)));
       const leads = (Array.isArray(STAGING_LEADS) ? STAGING_LEADS : []).filter(l => {
         if (isAdmin) return true;
         const assignment = assignmentRows.find(row => String(row.lead_id) === String(l.id));
