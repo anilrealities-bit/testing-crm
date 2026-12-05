@@ -85,22 +85,30 @@ async function send(subscription, payload) {
   if (endpoint.protocol !== 'https:' || !allowedHost) throw new Error('Untrusted push service endpoint.');
   const auth = vapidToken(endpoint.origin);
   const body = encryptPayload(subscription, payload);
-  const response = await fetch(subscription.endpoint, {
-    method: 'POST',
-    headers: {
-      Authorization: 'vapid t=' + auth.token + ', k=' + b64url(auth.publicKey),
-      'Content-Encoding': 'aes128gcm',
-      'Content-Type': 'application/octet-stream',
-      TTL: '86400',
-      Urgency: payload.severity === 'CRITICAL' ? 'high' : 'normal'
-    },
-    body
-  });
+  let response;
+  try {
+    response = await fetch(subscription.endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: 'vapid t=' + auth.token + ', k=' + b64url(auth.publicKey),
+        'Content-Encoding': 'aes128gcm',
+        'Content-Type': 'application/octet-stream',
+        TTL: '86400',
+        Urgency: payload.severity === 'CRITICAL' ? 'high' : 'normal'
+      },
+      body
+    });
+  } catch (networkError) {
+    networkError.retryable = true;
+    throw networkError;
+  }
   if (response.status === 404 || response.status === 410) return { expired: true };
   if (!response.ok) {
     const providerMessage = (await response.text()).replace(/[\\r\\n\\t]+/g, ' ').slice(0, 180);
-    throw new Error('Push provider rejected delivery (' + response.status + ')' +
+    const providerError = new Error('Push provider rejected delivery (' + response.status + ')' +
       (providerMessage ? ': ' + providerMessage : '.'));
+    providerError.retryable = response.status === 429 || response.status >= 500;
+    throw providerError;
   }
   return { delivered: true };
 }
