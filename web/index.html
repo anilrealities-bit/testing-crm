@@ -13845,6 +13845,32 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         } else {
           BNR_CENTRAL_NOTIFICATIONS = Array.isArray(payload.notifications) ? payload.notifications : [];
           BNR_CENTRAL_NOTIFICATION_ERROR = '';
+          try {
+            const actionResponse = await fetch('/api/lead-actions', { credentials: 'same-origin', cache: 'no-store' });
+            const actionPayload = await actionResponse.json().catch(() => ({}));
+            if (actionResponse.ok && actionPayload.ok && Array.isArray(actionPayload.actions)) {
+              const serverActivities = actionPayload.actions.map(action => {
+                const due = action.due_at ? new Date(action.due_at) : new Date();
+                const data = action.activity_data || {};
+                const dueCategory = action.status === 'COMPLETED' ? 'UPCOMING'
+                  : (due.getTime() < Date.now() ? 'OVERDUE' : (due.toDateString() === new Date().toDateString() ? 'TODAY' : 'UPCOMING'));
+                return {
+                  id: action.id, type: action.activity_type, title: action.title,
+                  clientName: data.clientName || 'Lead', req: data.notes || '',
+                  time: due.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+                  dueAt: due.toISOString(), dueCategory, status: action.status,
+                  leadId: action.lead_id, agentId: action.assigned_to,
+                  agentName: action.assigned_name || ''
+                };
+              });
+              const serverIds = new Set(serverActivities.map(activity => String(activity.id)));
+              const retained = STAGING_ACTIVITIES.filter(activity => !serverIds.has(String(activity.id)));
+              STAGING_ACTIVITIES.splice(0, STAGING_ACTIVITIES.length, ...serverActivities, ...retained);
+              persistAllData();
+            }
+          } catch (actionSyncError) {
+            console.warn('Persistent lead actions could not be refreshed:', actionSyncError.message);
+          }
         }
         updateBnrNotificationBadges();
         if (document.getElementById('bnrLuxuryNotificationPanel')) renderBnrNotificationPanel();
