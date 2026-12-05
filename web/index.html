@@ -13857,15 +13857,21 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     async function markBnrCentralNotificationRead(notificationId) {
       try {
-        await fetch('/api/notifications/action', {
+        const response = await fetch('/api/notifications/action', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ notificationId, action: 'READ' })
         });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || payload.ok === false || !payload.notification) {
+          throw new Error(payload.error || 'Read confirmation could not be saved.');
+        }
         await loadBnrCentralNotifications();
+        showToast('Notification marked as read.', 'success');
       } catch (error) {
         console.warn('Notification read state could not be saved:', error.message);
+        showToast('Could not mark this notification as read. Please try again.', 'error');
       }
     }
 
@@ -13997,6 +14003,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 <span class="bnr-notif-item-chevron">›</span>
               </button>
               ${item.kind === 'central' && BNR_CENTRAL_NOTIFICATIONS.some(n => 'central:' + String(n.id) === item.id && n.action_required && !n.action_confirmed_at) ? `<button type="button" class="bnr-notif-action-confirm" data-notification-confirm="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:7px 11px;border:1px solid rgba(232,201,130,.42);border-radius:10px;background:rgba(232,201,130,.12);color:#F0CD83;font-size:11px;font-weight:800">Confirm action</button>` : ''}
+              ${item.kind === 'central' ? `<button type="button" class="bnr-notif-action-read" data-notification-read="${safe(item.id.replace('central:',''))}" style="margin:0 0 10px 48px;padding:7px 11px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);color:inherit;font-size:11px;font-weight:800">Mark as read</button>` : ''}
               <span class="bnr-notif-swipe-hint">Swipe to dismiss</span>
             </article>`).join('')}
         </div>` : '').join('');
@@ -14022,6 +14029,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         button.addEventListener('click', event => {
           event.stopPropagation();
           completeBnrCentralNotification(button.getAttribute('data-notification-confirm'));
+        });
+      });
+      panel.querySelectorAll('[data-notification-read]').forEach(button => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          markBnrCentralNotificationRead(button.getAttribute('data-notification-read'));
         });
       });
       panel.querySelectorAll('.bnr-notif-item').forEach(row => {
