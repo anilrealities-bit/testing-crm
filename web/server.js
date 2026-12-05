@@ -3001,7 +3001,7 @@ async function processDueCentralNotifications() {
     const employees = await authStore.listEmployeeAccountsDurable();
     const managementRecipients = employees
       .filter(employee => {
-        const role = String(employee.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+        const role = String(employee.role || '').toUpperCase().replace(/[\s-]+/g, '_');
         return ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(role) &&
           String(employee.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
       })
