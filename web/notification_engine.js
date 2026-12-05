@@ -37,6 +37,10 @@ async function createForRecipients(event) {
   const eventKey = safeId(event.eventKey);
   const recipients = Array.isArray(event.recipients) ? event.recipients : [];
   if (!eventKey || !recipients.length) throw new Error('An event key and at least one recipient are required.');
+  // Every event gets a stable lifecycle key. Explicit lifecycle IDs group
+  // multi-step workflows (such as site visits); event keys cover general events.
+  const suppliedMetadata = event.metadata && typeof event.metadata === 'object' ? event.metadata : {};
+  const lifecycleId = safeId(suppliedMetadata.lifecycleId || eventKey);
   const rows = recipients.map(recipient => ({
     id: 'ntf_' + crypto.randomUUID(),
     event_key: eventKey,
@@ -50,7 +54,7 @@ async function createForRecipients(event) {
     action_required: !!event.actionRequired,
     due_at: event.dueAt || null,
     next_escalation_at: event.scheduledAt || event.nextEscalationAt || null,
-    metadata: event.metadata && typeof event.metadata === 'object' ? event.metadata : {}
+    metadata: { ...suppliedMetadata, lifecycleId }
   })).filter(row => row.recipient_id);
   if (!rows.length) throw new Error('No valid notification recipients were supplied.');
   return await dbRequest('bnr_notifications', 'POST', '?on_conflict=event_key,recipient_id', rows);
@@ -89,7 +93,9 @@ async function updateForUser(notificationId, userId, action) {
     patch
   );
   if (String(action).toUpperCase() === 'ACTION_COMPLETED') {
-    const lifecycleId = safeId(current[0].metadata && current[0].metadata.lifecycleId);
+    const lifecycleId = safeId(
+      (current[0].metadata && current[0].metadata.lifecycleId) || current[0].event_key
+    );
     if (lifecycleId) {
       // Completing the underlying action closes every reminder/escalation in
       // this lifecycle, including already delivered or read management copies.
