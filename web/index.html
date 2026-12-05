@@ -14040,6 +14040,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       panel.querySelectorAll('.bnr-notif-item').forEach(row => {
         let startX = 0, startY = 0, tracking = false;
         row.addEventListener('pointerdown', event => {
+          // Do not capture pointer events from nested action buttons: pointer capture
+          // retargets the click to the card and prevents "Mark as read" from firing.
+          if (event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm]')) {
+            tracking = false;
+            return;
+          }
           startX = event.clientX; startY = event.clientY; tracking = true;
           row.setPointerCapture?.(event.pointerId);
         });
