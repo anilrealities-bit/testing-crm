@@ -231,7 +231,9 @@ async function activateDue(now = new Date(), managementRecipients = []) {
     activated.push(escalated);
     await sendPushToRecipient(escalated.recipient_id, escalated);
 
-    const lifecycleId = safeId(escalated.metadata && escalated.metadata.lifecycleId);
+    const lifecycleId = safeId(
+      (escalated.metadata && escalated.metadata.lifecycleId) || escalated.event_key
+    );
     const management = (Array.isArray(managementRecipients) ? managementRecipients : [])
       .filter(x => x && safeId(x.id) && safeId(x.id) !== escalated.recipient_id);
     if (management.length && lifecycleId) {
