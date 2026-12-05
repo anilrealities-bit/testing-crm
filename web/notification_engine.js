@@ -11,7 +11,7 @@ function getConfig() {
   return { baseUrl, serviceKey };
 }
 
-async function dbRequest(table, method, query, payload) {
+async function dbRequest(table, method, query, payload, prefer = 'return=representation') {
   const { baseUrl, serviceKey } = getConfig();
   const response = await fetch(baseUrl + '/rest/v1/' + table + (query || ''), {
     method,
@@ -20,7 +20,7 @@ async function dbRequest(table, method, query, payload) {
       Authorization: 'Bearer ' + serviceKey,
       'Content-Type': 'application/json',
       Accept: 'application/json',
-      Prefer: 'return=representation'
+      Prefer: prefer
     },
     ...(payload ? { body: JSON.stringify(payload) } : {})
   });
@@ -157,7 +157,7 @@ async function savePushSubscription(employeeId, subscription, deviceLabel) {
     device_label: String(deviceLabel || 'CRM device').slice(0, 100),
     updated_at: new Date().toISOString()
   };
-  return await dbRequest('bnr_push_subscriptions', 'POST', '?on_conflict=employee_id,endpoint', [row]);
+  return await dbRequest('bnr_push_subscriptions', 'POST', '?on_conflict=employee_id,endpoint', [row], 'resolution=merge-duplicates,return=representation');
 }
 
 async function listPushSubscriptions(employeeId) {
