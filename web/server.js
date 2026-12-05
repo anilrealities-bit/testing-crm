@@ -1090,10 +1090,30 @@ const server = http.createServer(async (req, res) => {
             return;
           }
           const employees = await authStore.listEmployeeAccountsDurable();
-          const associate = employees.find(x => String(x.id) === agentId && String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+          const actorId = String(session.agentId || session.user?.id || '').trim();
+          const actorRole = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+          const isManagement = ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actorRole);
+          const isAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(actorRole);
+
+          // Associates may schedule only for themselves. Admin/Manager may
+          // schedule for any active associate. Identity and role come solely
+          // from the server-side session, never from request payload fields.
+          if (!actorId || (!isManagement && (!isAssociate || agentId !== actorId))) {
+            res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'You are not authorized to schedule a site visit for this associate.' }));
+            return;
+          }
+
+          const associate = employees.find(x => {
+            const targetRole = String(x.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+            const targetIsAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(targetRole);
+            return String(x.id) === agentId &&
+              String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE' &&
+              targetIsAssociate;
+          });
           if (!associate) {
             res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active CRM account.' }));
+            res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active associate account.' }));
             return;
           }
           const management = employees.filter(x => {
