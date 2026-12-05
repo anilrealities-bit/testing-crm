@@ -15,6 +15,7 @@ const employeeCredentialEmail = require('./employee_credential_email.js');
 const propertyInventoryStore = require('./property_inventory_store.js');
 const bnrAiEngine = require('./bnr_ai_engine.js');
 const bnrControl = require('./bnr_control_store.js');
+const notificationEngine = require('./notification_engine.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1069,6 +1070,388 @@ const server = http.createServer(async (req, res) => {
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false })); return; }
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
+    }
+
+    // Schedule site-visit reminders centrally; recipients are resolved from trusted server-side accounts.
+    if (pathname === '/api/notifications/site-visit' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 12000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const visitAt = new Date(payload.visitAt);
+          const agentId = String(payload.agentId || '').trim();
+          const lifecycleId = 'visit_' + crypto.randomUUID();
+          if (!agentId || !Number.isFinite(visitAt.getTime()) || visitAt.getTime() <= Date.now()) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'Select an associate and a future visit date/time.' }));
+            return;
+          }
+          const employees = await authStore.listEmployeeAccountsDurable();
+          const actorId = String(session.agentId || session.user?.id || '').trim();
+          const actorRole = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+          const isManagement = ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actorRole);
+          const isAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(actorRole);
+
+          // Associates may schedule only for themselves. Admin/Manager may
+          // schedule for any active associate. Identity and role come solely
+          // from the server-side session, never from request payload fields.
+          if (!actorId || (!isManagement && (!isAssociate || agentId !== actorId))) {
+            res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'You are not authorized to schedule a site visit for this associate.' }));
+            return;
+          }
+
+          const associate = employees.find(x => {
+            const targetRole = String(x.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+            const targetIsAssociate = ['ASSOCIATE', 'SALES_AGENT', 'AGENT', 'STAFF'].includes(targetRole);
+            return String(x.id) === agentId &&
+              String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE' &&
+              targetIsAssociate;
+          });
+          if (!associate) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active associate account.' }));
+            return;
+          }
+          const actionId = 'la_' + lifecycleId;
+          await notificationEngine.createLeadActionRecord({
+            id: actionId, lead_id: String(payload.leadId || ''), activity_type: 'SITE_VISIT',
+            title: String(payload.title || ('Site Visit: ' + String(payload.clientName || payload.leadId || 'Lead'))).slice(0, 240),
+            assigned_to: agentId, assigned_name: String(associate.name || ''),
+            created_by: actorId, created_by_name: String(session.user?.name || 'Team member'),
+            due_at: visitAt.toISOString(), activity_data: { lifecycleId, clientName: String(payload.clientName || ''), notes: String(payload.notes || '') }
+          });
+          const management = employees.filter(x => {
+            const role = String(x.role || '').toUpperCase().replace(/[\s-]+/g, '_');
+            return ['ADMIN','ROOT_ADMIN','MANAGER'].includes(role) && String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+          });
+          const associateRecipient = { id: associate.id, role: associate.role || 'ASSOCIATE' };
+          const managerRecipients = management.map(x => ({ id: x.id, role: x.role }));
+          const steps = [
+            { key: '24h', offset: 24 * 60 * 60 * 1000, severity: 'REMINDER', title: 'Site visit tomorrow', body: 'Please review and confirm the scheduled site visit.' },
+            { key: '3h', offset: 3 * 60 * 60 * 1000, severity: 'REMINDER', title: 'Site visit in 3 hours', body: 'Please confirm you are prepared for the site visit.' },
+            { key: '1h', offset: 60 * 60 * 1000, severity: 'IMPORTANT', title: 'Site visit in 1 hour', body: 'Confirmation is required. Management will be notified if this remains pending.' },
+            { key: 'visit', offset: 0, severity: 'CRITICAL', title: 'Site visit is due now', body: 'Update the visit status now. This reminder remains open until action is submitted.' }
+          ];
+          let scheduled = 0;
+          for (const step of steps) {
+            const scheduledAt = new Date(visitAt.getTime() - step.offset);
+            if (scheduledAt.getTime() <= Date.now()) continue;
+            const recipients = step.key === '1h' || step.key === 'visit'
+              ? [associateRecipient, ...managerRecipients]
+              : [associateRecipient];
+            const uniqueRecipients = Array.from(new Map(recipients.map(x => [String(x.id), x])).values());
+            const rows = await notificationEngine.createForRecipients({
+              eventKey: lifecycleId + '.' + step.key,
+              recipients: uniqueRecipients,
+              title: step.title,
+              body: step.body,
+              category: 'SITE_VISIT',
+              severity: step.severity,
+              actionRequired: true,
+              scheduledAt: scheduledAt.toISOString(),
+              dueAt: visitAt.toISOString(),
+              metadata: {
+                lifecycleId,
+                leadActionId: actionId,
+                targetTab: 'leads',
+                leadId: String(payload.leadId || ''),
+                visitAt: visitAt.toISOString(),
+                step: step.key,
+                associateId: agentId,
+                associateName: String(associate.name || '')
+              }
+            });
+            scheduled += rows.length;
+          }
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, lifecycleId, actionId, scheduled }));
+        } catch (error) {
+          console.warn('Site visit reminder scheduling failed:', error.message);
+          res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Reminder scheduling is unavailable until central notification storage is configured.' }));
+        }
+      });
+      return;
+    }
+
+    // Central notification inbox. Identity and role always come from the server session.
+    if (pathname === '/api/notifications/push-key' && req.method === 'GET') {
+      try {
+        const keys = notificationEngine.pushDelivery.vapidKeys();
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, publicKey: keys.publicKey.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_') }));
+      } catch (error) {
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Phone push is not configured on the server yet.' }));
+      }
+      return;
+    }
+
+    if (pathname === '/api/notifications/push-subscription' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 16000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          await notificationEngine.savePushSubscription(userId, payload.subscription, payload.deviceLabel);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true }));
+        } catch (error) {
+          console.warn('Push subscription could not be saved:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Phone notification registration could not be saved.' }));
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/notifications' && req.method === 'GET') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      try {
+        const notifications = await notificationEngine.listForUser(userId, parsedUrl.query.limit);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, notifications }));
+      } catch (error) {
+        console.warn('Central notification inbox unavailable:', error.message);
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Central notification storage is not ready.' }));
+      }
+      return;
+    }
+
+    // Persistent lead-action lifecycle: assignment, reminders and completion are server-authoritative.
+    if (pathname === '/api/lead-actions' && (req.method === 'POST' || req.method === 'GET')) {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 16000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const actorId = String(session.agentId || session.user?.id || '').trim();
+          const actorName = String(session.agentName || session.user?.name || 'Team member').trim();
+          const role = String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
+          const isManagement = ['ADMIN','ROOT_ADMIN','MANAGER'].includes(role);
+          const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+          const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+          if (!supabaseUrl || !serviceKey) throw new Error('Lead action storage is not configured.');
+          const dbRequest = async (table, method, query, data) => {
+            const response = await fetch(supabaseUrl + '/rest/v1/' + table + (query || ''), {
+              method, headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey,
+                'Content-Type': 'application/json', Accept: 'application/json', Prefer: 'return=representation' },
+              ...(data ? { body: JSON.stringify(data) } : {})
+            });
+            const raw = await response.text();
+            if (!response.ok) throw new Error('Lead action storage failed (' + response.status + '): ' + raw.slice(0, 220));
+            return raw ? JSON.parse(raw) : [];
+          };
+
+          if (req.method === 'GET') {
+            const query = isManagement
+              ? '?select=*&order=created_at.desc&limit=200'
+              : '?select=*&assigned_to=eq.' + encodeURIComponent(actorId) + '&order=created_at.desc&limit=200';
+            const actions = await dbRequest('bnr_lead_actions', 'GET', query);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, actions }));
+            return;
+          }
+
+          if (String(payload.action || '').toUpperCase() === 'CONFIRM_LEAD_UPDATE') {
+            const leadId = String(payload.leadId || '').trim();
+            const oldStage = String(payload.oldStage || '').trim().slice(0, 60);
+            const newStage = String(payload.newStage || '').trim().slice(0, 60);
+            const clientName = String(payload.clientName || '').trim().slice(0, 180);
+            if (!leadId || !newStage) throw new Error('Lead and updated stage are required.');
+            const leadAssignments = await dbRequest('lead_assignments', 'GET',
+              '?select=assignee_id&lead_id=eq.' + encodeURIComponent(leadId) + '&limit=1');
+            if (leadAssignments.length &&
+                String(leadAssignments[0].assignee_id || '') !== actorId && !isManagement) {
+              res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+              res.end(JSON.stringify({ ok: false, error: 'Only the assigned associate or management can update this lead.' }));
+              return;
+            }
+            const stageOrder = ['NEW', 'CONTACTED', 'INTERESTED', 'NEGOTIATION', 'SITE_VISIT', 'CONVERTED'];
+            const normalizedNewStage = newStage.toUpperCase();
+            const requestedStageIndex = stageOrder.indexOf(normalizedNewStage);
+            if (requestedStageIndex < 0) throw new Error('Unsupported lead stage.');
+            const latestStageRows = await dbRequest('bnr_lead_actions', 'GET',
+              '?select=activity_type,activity_data,created_at&lead_id=eq.' + encodeURIComponent(leadId) +
+              '&activity_type=in.(STAGE_UPDATE,STAGE_RESET)&order=created_at.desc&limit=1');
+            const latestStageData = latestStageRows[0]?.activity_data || {};
+            const canonicalCurrentStage = String(
+              latestStageRows.length
+                ? (latestStageRows[0].activity_type === 'STAGE_RESET' ? 'NEW' : (latestStageData.newStage || 'NEW'))
+                : (oldStage || 'NEW')
+            ).toUpperCase();
+            const currentStageIndex = stageOrder.indexOf(canonicalCurrentStage);
+            if (currentStageIndex < 0) throw new Error('Current lead stage is invalid. Ask management to review this lead.');
+            if (requestedStageIndex <= currentStageIndex) {
+              res.writeHead(409, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+              res.end(JSON.stringify({ ok: false, error: requestedStageIndex === currentStageIndex
+                ? 'This lead is already at that stage.'
+                : 'Lead stages can only move forward. Only Admin or Manager can reassign the lead to restart its cycle.' }));
+              return;
+            }
+            const completedAt = new Date();
+            let completedActions = 0;
+            // First-contact is confirmed only by real progress beyond NEW. A stage reset or
+            // an attempted return to NEW must never complete the first-contact reminder.
+            if (normalizedNewStage !== 'NEW') {
+              const assignedOwnerId = String(leadAssignments[0]?.assignee_id || actorId);
+              const pending = await dbRequest('bnr_lead_actions', 'GET',
+                '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&activity_type=eq.FIRST_CONTACT&assigned_to=eq.' +
+                encodeURIComponent(assignedOwnerId) + '&status=eq.PENDING&limit=100');
+              for (const action of pending) {
+                const updated = await dbRequest('bnr_lead_actions', 'PATCH',
+                  '?id=eq.' + encodeURIComponent(action.id) + '&assigned_to=eq.' +
+                  encodeURIComponent(assignedOwnerId) + '&status=eq.PENDING',
+                  { status: 'COMPLETED',
+                    completion_note: ('First contact confirmed by lead progress: ' + canonicalCurrentStage + ' → ' + normalizedNewStage).slice(0, 1000),
+                    completed_at: completedAt.toISOString(), completed_by: actorId,
+                    updated_at: completedAt.toISOString() });
+                if (updated.length) {
+                  completedActions++;
+                  await notificationEngine.completeLeadActionLifecycle(action.id, completedAt);
+                }
+              }
+            }
+            const stageActionId = 'la_stage_' + crypto.randomUUID();
+            const stageAction = {
+              id: stageActionId, lead_id: leadId, activity_type: 'STAGE_UPDATE',
+              title: 'Lead stage updated: ' + (oldStage || 'Previous stage') + ' → ' + newStage,
+              assigned_to: actorId, assigned_name: actorName,
+              created_by: actorId, created_by_name: actorName,
+              due_at: completedAt.toISOString(), status: 'COMPLETED',
+              completion_note: 'Lead Action Update confirmed by the assigned user.',
+              completed_at: completedAt.toISOString(), completed_by: actorId,
+              activity_data: { clientName, oldStage, newStage, source: 'LEAD_DOSSIER_STAGE_UPDATE' },
+              created_at: completedAt.toISOString(), updated_at: completedAt.toISOString()
+            };
+            const savedStageAction = await dbRequest('bnr_lead_actions', 'POST', '', stageAction);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: true, action: savedStageAction[0] || stageAction,
+              completedActions, notificationsCompleted: true
+            }));
+            return;
+          }
+
+          if (String(payload.action || '').toUpperCase() === 'COMPLETE') {
+            const actionId = String(payload.id || '').trim();
+            const note = String(payload.completionNote || '').trim().slice(0, 1000);
+            if (!actionId || !note) throw new Error('A completion note is required.');
+            const existing = await dbRequest('bnr_lead_actions', 'GET',
+              '?select=*&id=eq.' + encodeURIComponent(actionId) + '&limit=1');
+            if (!existing.length) throw new Error('Lead action was not found.');
+            const action = existing[0];
+            if (String(action.assigned_to) !== actorId) {
+              res.writeHead(403, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: false, error: 'Only the assigned employee can complete this lead action.' }));
+              return;
+            }
+            if (action.status === 'COMPLETED') {
+              res.writeHead(200, { 'Content-Type': 'application/json' });
+              res.end(JSON.stringify({ ok: true, action, alreadyCompleted: true }));
+              return;
+            }
+            const completedAt = new Date();
+            const updated = await dbRequest('bnr_lead_actions', 'PATCH',
+              '?id=eq.' + encodeURIComponent(actionId) + '&assigned_to=eq.' + encodeURIComponent(actorId) + '&status=eq.PENDING',
+              { status: 'COMPLETED', completion_note: note, completed_at: completedAt.toISOString(),
+                completed_by: actorId, updated_at: completedAt.toISOString() });
+            if (!updated.length) throw new Error('Lead action could not be completed.');
+            await notificationEngine.completeLeadActionLifecycle(actionId, completedAt);
+            res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, action: updated[0], notificationsCompleted: true }));
+            return;
+          }
+
+          const leadId = String(payload.leadId || '').trim();
+          const title = String(payload.title || '').trim().slice(0, 240);
+          const activityType = String(payload.activityType || 'FOLLOW_UP').trim().toUpperCase().slice(0, 40);
+          const assignedTo = String(payload.assignedTo || actorId).trim();
+          const dueAt = payload.dueAt ? new Date(payload.dueAt) : new Date(Date.now() + 30 * 60 * 1000);
+          if (!actorId || !leadId || !title || !assignedTo || !Number.isFinite(dueAt.getTime())) {
+            throw new Error('Lead, action title, assignee and a valid due date are required.');
+          }
+          if (!isManagement && assignedTo !== actorId) {
+            res.writeHead(403, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ ok: false, error: 'Associates can create lead actions only for themselves.' }));
+            return;
+          }
+          const employees = await authStore.listEmployeeAccountsDurable();
+          const assignee = employees.find(x => String(x.id) === assignedTo &&
+            String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+          if (!assignee) throw new Error('The selected active employee account was not found.');
+          const actionId = String(payload.id || ('la_' + crypto.randomUUID())).replace(/[^a-zA-Z0-9_.:-]/g, '').slice(0, 150);
+          const now = new Date();
+          const row = {
+            id: actionId, lead_id: leadId, activity_type: activityType, title,
+            assigned_to: assignedTo, assigned_name: String(assignee.name || ''),
+            created_by: actorId, created_by_name: actorName,
+            due_at: dueAt.toISOString(), status: 'PENDING',
+            activity_data: payload.activityData && typeof payload.activityData === 'object' ? payload.activityData : {},
+            created_at: now.toISOString(), updated_at: now.toISOString()
+          };
+          const existingRows = await dbRequest('bnr_lead_actions', 'GET',
+            '?select=*&id=eq.' + encodeURIComponent(actionId) + '&limit=1');
+          let saved = existingRows;
+          if (!existingRows.length) saved = await dbRequest('bnr_lead_actions', 'POST', '', row);
+          let notificationsCreated = 0;
+          const notificationRows = await dbRequest('bnr_notifications', 'GET',
+            '?select=id&metadata->>leadActionId=eq.' + encodeURIComponent(actionId) + '&limit=1');
+          if (!notificationRows.length && String((saved[0] || row).status) === 'PENDING') {
+            const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
+            const notifications = await notificationEngine.createForRecipients({
+              eventKey: 'lead-action-' + actionId, recipients,
+              title: 'Action Required: ' + title,
+              body: 'Lead follow-up is due. Open the linked lead and record the completed activity.',
+              category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
+              dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
+              metadata: { lifecycleId: 'lead-action-' + actionId, leadActionId: actionId,
+                leadId, targetTab: 'leads', assignedTo, assignedName: String(assignee.name || '') }
+            });
+            notificationsCreated = notifications.length;
+          }
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, action: saved[0] || row, notificationsCreated }));
+        } catch (error) {
+          console.warn('Lead action workflow failed:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: error.message || 'Lead action could not be saved.' }));
+        }
+      });
+      return;
+    }
+
+    if (pathname === '/api/notifications/action' && req.method === 'POST') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 6000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const updated = await notificationEngine.updateForUser(payload.notificationId, userId, payload.action);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, notification: updated[0] || null }));
+        } catch (error) {
+          console.warn('Notification action rejected:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Notification action could not be saved.' }));
+        }
+      });
+      return;
     }
 
     // Backend permission enforcement for bulk-delete authorization/audit.
@@ -2621,7 +3004,7 @@ verifyButton.addEventListener('click',async()=>{
         res.end(JSON.stringify({ ok: false, error: 'Your role cannot access lead assignments.' }));
         return;
       }
-      const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+          const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
       const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
       if (!supabaseUrl || !serviceKey) {
         res.writeHead(503, { 'Content-Type': 'application/json' });
@@ -2682,6 +3065,11 @@ verifyButton.addEventListener('click',async()=>{
             if (!leadId || !['ASSIGN', 'UNASSIGN'].includes(action)) throw new Error('Valid lead and action are required.');
             const existingRows = await dbRequest('lead_assignments', 'GET', '?lead_id=eq.' + encodeURIComponent(leadId) + '&select=*');
             const existing = existingRows[0] || null;
+            const requestedReason = String(payload.reason || '').trim().slice(0, 500);
+            if (action === 'ASSIGN' && existing?.assignee_id &&
+                String(existing.assignee_id) !== String(payload.targetId || '') && !requestedReason) {
+              throw new Error('A reassignment reason is required before changing lead ownership.');
+            }
             // Managers may assign or unassign any lead; associate-to-manager team partitioning is intentionally disabled.
             let next = { lead_id: leadId, manager_id: null, assignee_id: null, assignee_name: null, assignee_role: null, updated_by: actorId, updated_by_name: actorName, updated_at: new Date().toISOString() };
             if (action === 'ASSIGN') {
@@ -2734,8 +3122,100 @@ verifyButton.addEventListener('click',async()=>{
               historySaved = false;
               console.warn('Lead assignment saved, but history could not be recorded:', historyError.message);
             }
+
+            // A lead assignment creates one server-authoritative first-action task.
+            // Reassignment/unassignment cancels the previous assignee's open task
+            // and closes every reminder tied to that task before a new lifecycle starts.
+            let leadActionNotificationCreated = false;
+            let leadActionWorkflowWarning = '';
+            const assignmentChanged = action === 'UNASSIGN' ||
+              String(existing?.assignee_id || '') !== String(next.assignee_id || '');
+            let stageReset = false;
+            if (assignmentChanged) {
+              try {
+                if (action === 'ASSIGN' && next.assignee_id) {
+                  const latestStageRows = await dbRequest('bnr_lead_actions', 'GET',
+                    '?select=activity_type,activity_data&lead_id=eq.' + encodeURIComponent(leadId) +
+                    '&activity_type=in.(STAGE_UPDATE,STAGE_RESET)&order=created_at.desc&limit=1');
+                  const previousStage = String(
+                    latestStageRows.length
+                      ? (latestStageRows[0].activity_type === 'STAGE_RESET' ? 'NEW' : (latestStageRows[0].activity_data?.newStage || 'NEW'))
+                      : (payload.leadStage || 'NEW')
+                  ).toUpperCase();
+                  const resetAt = new Date();
+                  const resetAction = {
+                    id: 'la_reset_' + crypto.randomUUID(), lead_id: leadId, activity_type: 'STAGE_RESET',
+                    title: 'Lead cycle restarted on reassignment: ' + previousStage + ' → NEW',
+                    assigned_to: next.assignee_id, assigned_name: next.assignee_name || '',
+                    created_by: actorId, created_by_name: actorName,
+                    due_at: resetAt.toISOString(), status: 'COMPLETED',
+                    completion_note: 'Management reassigned the lead; the new owner starts a fresh lead cycle.',
+                    completed_at: resetAt.toISOString(), completed_by: actorId,
+                    activity_data: { previousStage, newStage: 'NEW', previousAssigneeId: existing?.assignee_id || null,
+                      previousAssigneeName: existing?.assignee_name || null, newAssigneeId: next.assignee_id,
+                      newAssigneeName: next.assignee_name || '', reassignmentReason: requestedReason,
+                      source: 'MANAGEMENT_REASSIGNMENT' },
+                    created_at: resetAt.toISOString(), updated_at: resetAt.toISOString()
+                  };
+                  await dbRequest('bnr_lead_actions', 'POST', '', resetAction);
+                  stageReset = true;
+                }
+                const pendingActions = await dbRequest('bnr_lead_actions', 'GET',
+                  '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&activity_type=eq.FIRST_CONTACT&status=eq.PENDING&limit=100');
+                for (const pendingAction of pendingActions) {
+                  const cancelledAt = new Date();
+                  await dbRequest('bnr_lead_actions', 'PATCH',
+                    '?id=eq.' + encodeURIComponent(pendingAction.id) + '&status=eq.PENDING',
+                    { status: 'CANCELLED', completion_note: action === 'UNASSIGN'
+                      ? 'Lead was unassigned by management.'
+                      : 'Lead was reassigned by management.',
+                      completed_at: cancelledAt.toISOString(), completed_by: actorId,
+                      updated_at: cancelledAt.toISOString() });
+                  await dbRequest('bnr_notifications', 'PATCH',
+                    '?metadata->>leadActionId=eq.' + encodeURIComponent(pendingAction.id) +
+                    '&status=not.in.(ACTION_COMPLETED,CLOSED)',
+                    { status: 'CLOSED', next_escalation_at: null, updated_at: cancelledAt.toISOString() });
+                }
+
+                if (action === 'ASSIGN' && next.assignee_id) {
+                  const actionId = 'la_assign_' + crypto.randomUUID();
+                  const createdAt = new Date();
+                  const dueAt = new Date(createdAt.getTime() + 30 * 60 * 1000);
+                  const leadName = String(payload.leadName || 'Assigned lead').trim().slice(0, 180);
+                  const leadAction = {
+                    id: actionId, lead_id: leadId, activity_type: 'FIRST_CONTACT',
+                    title: 'First contact required: ' + leadName,
+                    assigned_to: next.assignee_id, assigned_name: next.assignee_name || '',
+                    created_by: actorId, created_by_name: actorName,
+                    due_at: dueAt.toISOString(), status: 'PENDING',
+                    activity_data: { clientName: leadName, source: 'LEAD_ASSIGNMENT', assignedBy: actorName },
+                    created_at: createdAt.toISOString(), updated_at: createdAt.toISOString()
+                  };
+                  await dbRequest('bnr_lead_actions', 'POST', '', leadAction);
+                  const notifications = await notificationEngine.createForRecipients({
+                    eventKey: 'lead-assigned-' + actionId,
+                    recipients: [{ id: next.assignee_id, role: next.assignee_role || 'ASSOCIATE' }],
+                    title: 'New Lead Assigned: ' + leadName,
+                    body: 'Contact the client and update the lead stage in the CRM to confirm your action. Management will be notified if this remains pending.',
+                    category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
+                    dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
+                    metadata: { lifecycleId: 'lead-assignment-' + actionId,
+                      leadActionId: actionId, leadId, targetTab: 'leads',
+                      assignedTo: next.assignee_id, assignedName: next.assignee_name || '',
+                      source: 'LEAD_ASSIGNMENT' }
+                  });
+                  leadActionNotificationCreated = notifications.length > 0;
+                }
+              } catch (workflowError) {
+                leadActionWorkflowWarning = 'Assignment saved, but the automatic lead-action notification could not be created.';
+                console.warn('Lead assignment notification workflow failed:', workflowError.message);
+              }
+            }
             res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, assignment: next, historySaved }));
+            res.end(JSON.stringify({
+              ok: true, assignment: next, historySaved, stageReset,
+              leadActionNotificationCreated, leadActionWorkflowWarning
+            }));
           } catch (error) {
             res.writeHead(400, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, error: error.message || 'Unable to update lead assignment.' }));
@@ -2841,8 +3321,35 @@ process.on('unhandledRejection', (err) => {
   console.warn('Unhandled rejection handled safely:', err);
 });
 
+let notificationSchedulerRunning = false;
+async function processDueCentralNotifications() {
+  if (notificationSchedulerRunning) return;
+  notificationSchedulerRunning = true;
+  try {
+    const now = new Date();
+    // Resolve management recipients from the trusted employee store on each
+    // scheduler pass so role/status changes take effect without a redeploy.
+    const employees = await authStore.listEmployeeAccountsDurable();
+    const managementRecipients = employees
+      .filter(employee => {
+        const role = String(employee.role || '').toUpperCase().replace(/[\s-]+/g, '_');
+        return ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(role) &&
+          String(employee.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+      })
+      .map(employee => ({ id: employee.id, role: employee.role }));
+    const activated = await notificationEngine.activateDue(now, managementRecipients);
+    if (activated.length) console.log('Central notification scheduler processed', activated.length, 'due/escalated notification(s).');
+  } catch (error) {
+    // A missing migration/configuration must never interrupt CRM requests.
+    console.warn('Central notification scheduler is waiting for database setup:', error.message);
+  } finally {
+    notificationSchedulerRunning = false;
+  }
+}
+
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
-
+  processDueCentralNotifications();
+  setInterval(processDueCentralNotifications, 60 * 1000).unref();
   // No automatic email test on server startup.
 });
