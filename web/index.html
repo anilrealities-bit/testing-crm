@@ -14515,7 +14515,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           carpetAreaEl.style.color = '#A87516';
         }
       }
-      document.getElementById('dossierNewStageSelect').value = lead.status;
+      const dossierStageSelect = document.getElementById('dossierNewStageSelect');
+      dossierStageSelect.value = lead.status;
+      const stageOrderForUi = ['NEW', 'CONTACTED', 'INTERESTED', 'NEGOTIATION', 'SITE_VISIT', 'CONVERTED'];
+      const currentStageIndexForUi = stageOrderForUi.indexOf(String(lead.status || 'NEW').toUpperCase());
+      Array.from(dossierStageSelect.options).forEach(option => {
+        const optionIndex = stageOrderForUi.indexOf(String(option.value || '').toUpperCase());
+        option.disabled = optionIndex >= 0 && optionIndex < currentStageIndexForUi;
+      });
       const dossierVaultRoleBadge = document.getElementById('dossierVaultRoleBadge');
       if (dossierVaultRoleBadge) {
         dossierVaultRoleBadge.innerText = (currentRole === 'admin') ? 'Unmasked Access' : 'Protected Vault';
@@ -14543,8 +14550,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (dossierPanel) dossierPanel.scrollTop = 0;
     }
 
+    let dossierStageUpdateInFlight = false;
     async function saveDossierStageUpdate() {
-      if (!activeDossierLeadId) return;
+      if (!activeDossierLeadId || dossierStageUpdateInFlight) return;
+      dossierStageUpdateInFlight = true;
       const lead = STAGING_LEADS.find(l => l.id === activeDossierLeadId);
       if (!lead) return;
 
@@ -14601,6 +14610,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       } catch (error) {
         console.warn('Central lead stage confirmation failed:', error.message);
         showToast(error.message || 'Lead stage could not be saved. Please retry.', 'error');
+      } finally {
+        dossierStageUpdateInFlight = false;
       }
     }
 
@@ -15507,9 +15518,22 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
     async function submitLeadAssignment(leadId,action,targetId){
       try{
-        const leadRecord=STAGING_LEADS.find(item=>String(item.id)===String(leadId));const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId,leadName:leadRecord?.clientName||'Assigned lead'})});
+        const leadRecord=STAGING_LEADS.find(item=>String(item.id)===String(leadId));
+        const currentAssignment=leadAssignmentFor(leadId);
+        const isReassignment=action==='ASSIGN' && !!currentAssignment?.assignee_id && String(currentAssignment.assignee_id)!==String(targetId);
+        let reason='';
+        if(isReassignment){
+          reason=String(window.prompt('Why is this lead being reassigned? This reason will be saved in the lead history.','No progress / follow-up incomplete')||'').trim();
+          if(!reason){showToast('Reassignment cancelled. A reason is required.','info');return;}
+        }
+        const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId,reason,leadName:leadRecord?.clientName||'Assigned lead',leadStage:leadRecord?.status||'NEW'})});
         const data=await response.json();
         if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
+        if(data.stageReset && leadRecord){
+          leadRecord.status='NEW';
+          persistAllData();
+          renderAllViews();
+        }
         leadAssignmentLoadAt=0;
         const refreshed=await loadLeadAssignments(true);
         if(!refreshed)showToast('Assignment was saved, but the latest assignment list could not be loaded. Tap Retry.','error');
@@ -15517,7 +15541,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           if (activeDossierLeadId === leadId) openLeadDetailsModal(leadId);
           await loadBnrCentralNotifications();
           if (data.leadActionWorkflowWarning) showToast(data.leadActionWorkflowWarning,'warning');
-          else showToast(action==='ASSIGN'?'Lead assigned. First-action notification created centrally.':'Lead unassigned successfully.','success');
+          else showToast(action==='ASSIGN'?(data.stageReset?'Lead reassigned. Stage reset to NEW; fresh first-contact notification created.':'Lead assigned. First-action notification created centrally.'):'Lead unassigned successfully.','success');
           if(data.historySaved===false) setTimeout(()=>showToast('Assignment history could not be recorded; the lead change itself was saved.','info'), 2100);
         }
       }catch(error){showToast(error.message||'Unable to update assignment.','error');}
