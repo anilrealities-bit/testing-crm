@@ -15515,7 +15515,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         if(!refreshed)showToast('Assignment was saved, but the latest assignment list could not be loaded. Tap Retry.','error');
         else {
           if (activeDossierLeadId === leadId) openLeadDetailsModal(leadId);
-          showToast(action==='ASSIGN'?'Lead assignment saved successfully.':'Lead unassigned successfully.','success');
+          await loadBnrCentralNotifications();
+          if (data.leadActionWorkflowWarning) showToast(data.leadActionWorkflowWarning,'warning');
+          else showToast(action==='ASSIGN'?'Lead assigned. First-action notification created centrally.':'Lead unassigned successfully.','success');
           if(data.historySaved===false) setTimeout(()=>showToast('Assignment history could not be recorded; the lead change itself was saved.','info'), 2100);
         }
       }catch(error){showToast(error.message||'Unable to update assignment.','error');}
