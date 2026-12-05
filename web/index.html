@@ -5831,6 +5831,29 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       }
     }
 
+
+/* BNR Hero notification preferences + unified Settings subpage headers */
+#viewSettings.settings-subpage-open [data-settings-panel].active > .settings-sec-title{display:none!important}
+#viewSettings .bnr-notification-settings{display:flex;flex-direction:column;gap:12px}
+#viewSettings .bnr-notification-card{display:flex;align-items:center;gap:12px;min-height:86px;padding:12px 14px;border:1px solid rgba(218,190,132,.28);border-radius:18px;background:linear-gradient(110deg,rgba(20,49,78,.92),rgba(5,23,45,.96));box-shadow:0 5px 16px rgba(0,0,0,.16);color:#f5f7fb;box-sizing:border-box}
+#viewSettings .bnr-notification-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border:1px solid rgba(231,195,125,.55);border-radius:15px;font-size:27px;color:#f5d28a}
+#viewSettings .bnr-notification-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+#viewSettings .bnr-notification-copy strong{font-size:15px;line-height:1.25;color:#f7f7fb}
+#viewSettings .bnr-notification-copy small{font-size:12px;line-height:1.35;color:#b8c7d9}
+#viewSettings .bnr-switch{position:relative;display:inline-block;flex:0 0 66px;width:66px;height:38px}
+#viewSettings .bnr-switch input{opacity:0;width:0;height:0}
+#viewSettings .bnr-switch span{position:absolute;inset:0;border-radius:30px;background:#d93636;transition:.2s;cursor:pointer}
+#viewSettings .bnr-switch span:before{content:'';position:absolute;width:29px;height:29px;left:5px;top:4.5px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px #0005}
+#viewSettings .bnr-switch input:checked+span{background:#16a34a}
+#viewSettings .bnr-switch input:checked+span:before{transform:translateX(27px)}
+#viewSettings .bnr-notification-dependent.is-locked{opacity:.48;filter:saturate(.45)}
+#viewSettings .bnr-notification-dependent.is-locked .bnr-switch span{background:#68717c!important;cursor:not-allowed}
+#viewSettings .bnr-notification-dependent.is-locked .bnr-switch span:before{transform:none!important}
+#viewSettings .bnr-notification-dependent.is-locked input{pointer-events:none}
+#viewSettings .bnr-notification-hint{padding:13px 14px;border:1px solid #e4b94c;border-radius:14px;background:rgba(73,59,27,.32);color:#ffdf83;text-align:center;font-size:13px;font-weight:700}
+#viewSettings .bnr-notification-status{font-size:12px;color:#8be3a6;min-height:16px}
+@media(max-width:480px){#viewSettings .bnr-notification-card{gap:9px;padding:10px;min-height:78px}#viewSettings .bnr-notification-icon{width:50px;height:50px;flex-basis:50px}#viewSettings .bnr-notification-copy strong{font-size:13px}#viewSettings .bnr-notification-copy small{font-size:11px}#viewSettings .bnr-switch{flex-basis:58px;width:58px;height:34px}#viewSettings .bnr-switch span:before{width:26px;height:26px;top:4px}#viewSettings .bnr-switch input:checked+span:before{transform:translateX(24px)}}
+
 </style>
 
 <style id="bnr-royal-mumbai-header-official-preview">
@@ -9129,29 +9152,29 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
         <!-- 3. NOTIFICATION PREFERENCES -->
         <div class="panel-card-v2 bnr-settings-panel" data-settings-panel="notifications">
-          <div class="settings-sec-title">🔔 Notification Preferences</div>
-          <div style="display: flex; flex-direction: column; gap: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
-              <div>
-                <div style="font-size: 12px; font-weight: 700; color: var(--navy-900);">WhatsApp Instant Follow-up Alerts</div>
-                <div style="font-size: 10px; color: var(--text-muted);">Receive immediate handoff notifications for client leads</div>
-              </div>
-              <input type="checkbox" id="notifPrefWA" checked style="width: 18px; height: 18px; accent-color: var(--gold-500);">
+          <div class="bnr-notification-settings">
+            <div class="bnr-notification-card bnr-notification-master">
+              <span class="bnr-notification-icon">🔔</span>
+              <div class="bnr-notification-copy"><strong>Enable Notifications</strong><small>Turn ON to receive all CRM alerts</small></div>
+              <label class="bnr-switch"><input type="checkbox" id="bnrNotificationsMaster"><span></span></label>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
-              <div>
-                <div style="font-size: 12px; font-weight: 700; color: var(--navy-900);">2-Hour Mandatory Update Push</div>
-                <div style="font-size: 10px; color: var(--text-muted);">Alert agent when lead update timer reaches critical status</div>
-              </div>
-              <input type="checkbox" id="notifPrefMandatory" checked style="width: 18px; height: 18px; accent-color: var(--gold-500);">
+            <div class="bnr-notification-card bnr-notification-dependent" data-pref-card="wa">
+              <span class="bnr-notification-icon">☏</span>
+              <div class="bnr-notification-copy"><strong>WhatsApp Instant Follow-up Alerts</strong><small>Receive immediate handoff notifications for client leads</small></div>
+              <label class="bnr-switch"><input type="checkbox" id="notifPrefWA" checked><span></span></label>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: var(--surface-subtle); border-radius: 8px;">
-              <div>
-                <div style="font-size: 12px; font-weight: 700; color: var(--navy-900);">Site Visit Reminder Audio Chime</div>
-                <div style="font-size: 10px; color: var(--text-muted);">Play audio ping 30 minutes before client site walk</div>
-              </div>
-              <input type="checkbox" id="notifPrefSound" checked style="width: 18px; height: 18px; accent-color: var(--gold-500);">
+            <div class="bnr-notification-card bnr-notification-dependent" data-pref-card="mandatory">
+              <span class="bnr-notification-icon">◷</span>
+              <div class="bnr-notification-copy"><strong>2-Hour Mandatory Update Push</strong><small>Alert agent when lead update timer reaches critical status</small></div>
+              <label class="bnr-switch"><input type="checkbox" id="notifPrefMandatory" checked><span></span></label>
             </div>
+            <div class="bnr-notification-card bnr-notification-dependent" data-pref-card="sound">
+              <span class="bnr-notification-icon">🔊</span>
+              <div class="bnr-notification-copy"><strong>Site Visit Reminder Audio Chime</strong><small>Play audio ping 30 minutes before client site walk</small></div>
+              <label class="bnr-switch"><input type="checkbox" id="notifPrefSound" checked><span></span></label>
+            </div>
+            <div class="bnr-notification-hint" id="bnrNotificationHint">ⓘ Turn ON Enable Notifications to activate all alert options.</div>
+            <div class="bnr-notification-status" id="bnrNotificationStatus" role="status" aria-live="polite"></div>
           </div>
         </div>
 
@@ -13862,6 +13885,24 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         if (typeof window.bnrHideNotificationGate === 'function') window.bnrHideNotificationGate();
       } catch (error) { console.warn('Phone push setup failed:', error.message); showToast(error.message || 'Could not enable phone notifications.', 'error'); }
     }
+
+
+    // Notification master switch: re-register on ON; remove this device's server route on OFF.
+    (function initBnrNotificationSettings(){
+      const master=document.getElementById('bnrNotificationsMaster');
+      if(!master)return;
+      const status=document.getElementById('bnrNotificationStatus');
+      const hint=document.getElementById('bnrNotificationHint');
+      const dependentIds=['notifPrefWA','notifPrefMandatory','notifPrefSound'];
+      const setDependents=enabled=>dependentIds.forEach(id=>{const input=document.getElementById(id);if(input){input.disabled=!enabled;const card=input.closest('.bnr-notification-card');if(card)card.classList.toggle('is-locked',!enabled);}});
+      const showStatus=message=>{if(status)status.textContent=message;};
+      const storageKey='bnr_notification_preferences_v1';
+      try{const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');dependentIds.forEach(id=>{const el=document.getElementById(id);if(el&&typeof saved[id]==='boolean')el.checked=saved[id];});}catch(_){}
+      dependentIds.forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',()=>{const saved={};dependentIds.forEach(key=>{const item=document.getElementById(key);saved[key]=!!(item&&item.checked);});try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(_){} });});
+      async function detect(){let enabled=false;try{if('Notification'in window&&Notification.permission==='granted'&&'serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;enabled=!!(await reg.pushManager.getSubscription());}}catch(_){}master.checked=enabled;setDependents(enabled);if(hint)hint.textContent=enabled?'✓ Notifications are enabled on this device.':'ⓘ Turn ON Enable Notifications to activate all alert options.';}
+      master.addEventListener('change',async()=>{master.disabled=true;showStatus('');try{if(master.checked){await window.enableBnrPhoneNotifications?.();await detect();if(!master.checked)showStatus('Could not enable notifications. Check device permissions and try again.');else showStatus('Notifications refreshed and device registered successfully.');}else{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){const response=await fetch('/api/notifications/push-subscription',{method:'DELETE',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});if(!response.ok)throw new Error('Could not disable this device on the notification server.');}master.checked=false;setDependents(false);if(hint)hint.textContent='ⓘ Turn ON Enable Notifications to activate all alert options.';showStatus('Notifications disabled for this device. Turn ON again to refresh and reconnect.');}}catch(error){showStatus(error.message||'Notification setup failed. Please try again.');await detect();}finally{master.disabled=false;}});
+      detect();
+    })();
 
     async function loadBnrCentralNotifications() {
       try {
