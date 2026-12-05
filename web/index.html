@@ -14553,7 +14553,6 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     let dossierStageUpdateInFlight = false;
     async function saveDossierStageUpdate() {
       if (!activeDossierLeadId || dossierStageUpdateInFlight) return;
-      dossierStageUpdateInFlight = true;
       const lead = STAGING_LEADS.find(l => l.id === activeDossierLeadId);
       if (!lead) return;
 
@@ -14564,8 +14563,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         return;
       }
 
-      // Persist the stage update centrally first. The server completes only
-      // action reminders assigned to this authenticated user; Seen is not confirmation.
+      dossierStageUpdateInFlight = true;
+      // Persist the stage update centrally first. The server enforces forward-only
+      // progression; Seen is not confirmation and cannot complete First Contact.
       try {
         const response = await fetch('/api/lead-actions', {
           method: 'POST', credentials: 'same-origin',
