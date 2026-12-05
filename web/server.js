@@ -1116,6 +1116,14 @@ const server = http.createServer(async (req, res) => {
             res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active associate account.' }));
             return;
           }
+          const actionId = 'la_' + lifecycleId;
+          await notificationEngine.createLeadActionRecord({
+            id: actionId, lead_id: String(payload.leadId || ''), activity_type: 'SITE_VISIT',
+            title: 'Site Visit: ' + String(payload.leadId || 'Lead'),
+            assigned_to: agentId, assigned_name: String(associate.name || ''),
+            created_by: actorId, created_by_name: String(session.user?.name || 'Team member'),
+            due_at: visitAt.toISOString(), activity_data: { lifecycleId }
+          });
           const management = employees.filter(x => {
             const role = String(x.role || '').toUpperCase().replace(/[\s-]+/g, '_');
             return ['ADMIN','ROOT_ADMIN','MANAGER'].includes(role) && String(x.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
@@ -1148,7 +1156,8 @@ const server = http.createServer(async (req, res) => {
               dueAt: visitAt.toISOString(),
               metadata: {
                 lifecycleId,
-                targetTab: 'dashboard',
+                leadActionId: actionId,
+                targetTab: 'leads',
                 leadId: String(payload.leadId || ''),
                 visitAt: visitAt.toISOString(),
                 step: step.key,
@@ -1309,8 +1318,7 @@ const server = http.createServer(async (req, res) => {
           if (!existingRows.length) saved = await dbRequest('bnr_lead_actions', 'POST', '', row);
           let notificationsCreated = 0;
           const notificationRows = await dbRequest('bnr_notifications', 'GET',
-            '?select=id&event_key=eq.' + encodeURIComponent('lead-action-' + actionId) +
-            '&recipient_id=eq.' + encodeURIComponent(assignedTo) + '&limit=1');
+            '?select=id&metadata->>leadActionId=eq.' + encodeURIComponent(actionId) + '&limit=1');
           if (!notificationRows.length && String((saved[0] || row).status) === 'PENDING') {
             const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
             const notifications = await notificationEngine.createForRecipients({
