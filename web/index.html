@@ -14543,40 +14543,65 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (dossierPanel) dossierPanel.scrollTop = 0;
     }
 
-    function saveDossierStageUpdate() {
+    async function saveDossierStageUpdate() {
       if (!activeDossierLeadId) return;
       const lead = STAGING_LEADS.find(l => l.id === activeDossierLeadId);
       if (!lead) return;
 
       const newStage = document.getElementById('dossierNewStageSelect').value;
       const oldStage = lead.status;
-      lead.status = newStage;
-
-      // Add timeline entry
-      STAGING_ACTIVITIES.unshift({
-        id: 'act_' + Date.now(),
-        type: (newStage === 'SITE_VISIT') ? 'SITE_VISIT' : 'NEGOTIATION',
-        title: `Stage Updated: From ${oldStage} to ${newStage}`,
-        clientName: lead.clientName,
-        req: lead.req,
-        time: 'Just now',
-        dueCategory: 'TODAY',
-        status: 'COMPLETED',
-        leadId: lead.id,
-        phone: lead.phone,
-        agentId: currentAgentId,
-        agentName: currentAgentName
-      });
-
-      if (typeof recordTeamCrmActivity === 'function') {
-        recordTeamCrmActivity(currentAgentId, currentAgentName, 'Updated Lead Stage', `Updated ${lead.clientName} from ${oldStage} to ${newStage}`);
+      if (!newStage || String(newStage) === String(oldStage)) {
+        closeModal('modalLeadDetails');
+        return;
       }
-      persistAllData();
-      renderAllViews();
-      // Return to the Leads list immediately after a successful stage save.
-      closeModal('modalLeadDetails');
-      activeDossierLeadId = null;
-      showToast(`Lead stage updated to ${newStage}!`, 'success');
+
+      // Persist the stage update centrally first. The server completes only
+      // action reminders assigned to this authenticated user; Seen is not confirmation.
+      try {
+        const response = await fetch('/api/lead-actions', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'CONFIRM_LEAD_UPDATE', leadId: lead.id,
+            clientName: lead.clientName || '', oldStage, newStage
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok || !result.action) {
+          throw new Error(result.error || 'Lead action update could not be confirmed centrally.');
+        }
+
+        lead.status = newStage;
+        STAGING_ACTIVITIES.unshift({
+          id: result.action.id,
+          type: 'STAGE_UPDATE',
+          title: result.action.title || `Stage Updated: From ${oldStage} to ${newStage}`,
+          clientName: lead.clientName,
+          req: lead.req,
+          time: 'Just now',
+          dueCategory: 'TODAY',
+          status: 'COMPLETED',
+          leadId: lead.id,
+          phone: lead.phone,
+          agentId: currentAgentId,
+          agentName: currentAgentName
+        });
+
+        if (typeof recordTeamCrmActivity === 'function') {
+          recordTeamCrmActivity(currentAgentId, currentAgentName, 'Updated Lead Stage', `Updated ${lead.clientName} from ${oldStage} to ${newStage}`);
+        }
+        persistAllData();
+        renderAllViews();
+        closeModal('modalLeadDetails');
+        activeDossierLeadId = null;
+        await loadBnrCentralNotifications();
+        showToast(result.completedActions
+          ? `Lead updated. ${result.completedActions} pending action reminder(s) confirmed and stopped.`
+          : `Lead stage updated to ${newStage} and saved centrally.`, 'success');
+      } catch (error) {
+        console.warn('Central lead stage confirmation failed:', error.message);
+        showToast(error.message || 'Lead stage could not be saved. Please retry.', 'error');
+      }
     }
 
     // Render Dashboard Activities List (Matching Exact Reference Screenshot)
@@ -15482,7 +15507,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
     async function submitLeadAssignment(leadId,action,targetId){
       try{
-        const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId})});
+        const leadRecord=STAGING_LEADS.find(item=>String(item.id)===String(leadId));const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId,leadName:leadRecord?.clientName||'Assigned lead'})});
         const data=await response.json();
         if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
         leadAssignmentLoadAt=0;
