@@ -15390,6 +15390,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         leadAssignmentLoadError='';
         updateLeadAssignmentNotice();
         renderFullLeadsView();
+        // Assignment-backed dashboard scope must refresh after the durable assignment list loads.
+        if (typeof renderRoleIntelligence === 'function') renderRoleIntelligence();
+        if (typeof renderRecentLeads === 'function') renderRecentLeads();
         const dossierModal = document.getElementById('modalLeadDetails');
         if (activeDossierLeadId && dossierModal && dossierModal.classList.contains('active')) {
           openLeadDetailsModal(activeDossierLeadId);
@@ -18042,9 +18045,25 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       else members = (Array.isArray(STAGING_TEAM) ? STAGING_TEAM : []).filter(m => String(m.id) === String(currentAgentId));
       const visibleIds = new Set((members || []).map(m => String(m.id)));
       if (!isAdmin && !isManager) visibleIds.add(String(currentAgentId));
+      const assignmentRows = Array.isArray(leadAssignmentRows) ? leadAssignmentRows : [];
+      const knownAssignmentIds = new Set(
+        Array.isArray(leadAssignmentKnownLeadIds)
+          ? Array.from(leadAssignmentKnownLeadIds).map(String)
+          : assignmentRows.map(row => String(row.lead_id))
+      );
       const leads = (Array.isArray(STAGING_LEADS) ? STAGING_LEADS : []).filter(l => {
+        if (isAdmin) return true;
+        const assignment = assignmentRows.find(row => String(row.lead_id) === String(l.id));
+        if (assignment) {
+          if (isManager) {
+            return String(assignment.manager_id || '') === String(currentAgentId) ||
+              visibleIds.has(String(assignment.assignee_id || ''));
+          }
+          return String(assignment.assignee_id || '') === String(currentAgentId);
+        }
+        if (knownAssignmentIds.has(String(l.id))) return false;
         const owner = String(l.agentId || l.employeeId || l.userId || '');
-        return isAdmin || visibleIds.has(owner);
+        return visibleIds.has(owner);
       });
       const activities = (Array.isArray(STAGING_ACTIVITIES) ? STAGING_ACTIVITIES : []).filter(a => {
         const owner = String(a.agentId || a.employeeId || a.userId || '');
