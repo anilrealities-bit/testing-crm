@@ -1303,19 +1303,26 @@ const server = http.createServer(async (req, res) => {
             activity_data: payload.activityData && typeof payload.activityData === 'object' ? payload.activityData : {},
             created_at: now.toISOString(), updated_at: now.toISOString()
           };
-          const saved = await dbRequest('bnr_lead_actions', 'POST', '?on_conflict=id', row);
-          const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
-          const notifications = await notificationEngine.createForRecipients({
-            eventKey: 'lead-action-' + actionId, recipients,
-            title: 'Action Required: ' + title,
-            body: 'Lead follow-up is due. Open the linked lead and record the completed activity.',
-            category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
-            dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
-            metadata: { lifecycleId: 'lead-action-' + actionId, leadActionId: actionId,
-              leadId, targetTab: 'leads', assignedTo, assignedName: String(assignee.name || '') }
-          });
+          const existingRows = await dbRequest('bnr_lead_actions', 'GET',
+            '?select=*&id=eq.' + encodeURIComponent(actionId) + '&limit=1');
+          let saved = existingRows;
+          let notificationsCreated = 0;
+          if (!existingRows.length) {
+            saved = await dbRequest('bnr_lead_actions', 'POST', '', row);
+            const recipients = [{ id: assignedTo, role: assignee.role || 'ASSOCIATE' }];
+            const notifications = await notificationEngine.createForRecipients({
+              eventKey: 'lead-action-' + actionId, recipients,
+              title: 'Action Required: ' + title,
+              body: 'Lead follow-up is due. Open the linked lead and record the completed activity.',
+              category: 'LEAD_ACTION', severity: 'REMINDER', actionRequired: true,
+              dueAt: dueAt.toISOString(), nextEscalationAt: dueAt.toISOString(),
+              metadata: { lifecycleId: 'lead-action-' + actionId, leadActionId: actionId,
+                leadId, targetTab: 'leads', assignedTo, assignedName: String(assignee.name || '') }
+            });
+            notificationsCreated = notifications.length;
+          }
           res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, action: saved[0] || row, notificationsCreated: notifications.length }));
+          res.end(JSON.stringify({ ok: true, action: saved[0] || row, notificationsCreated }));
         } catch (error) {
           console.warn('Lead action workflow failed:', error.message);
           res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
