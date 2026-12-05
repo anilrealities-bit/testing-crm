@@ -1271,6 +1271,14 @@ const server = http.createServer(async (req, res) => {
             const newStage = String(payload.newStage || '').trim().slice(0, 60);
             const clientName = String(payload.clientName || '').trim().slice(0, 180);
             if (!leadId || !newStage) throw new Error('Lead and updated stage are required.');
+            const leadAssignments = await dbRequest('lead_assignments', 'GET',
+              '?select=assignee_id&lead_id=eq.' + encodeURIComponent(leadId) + '&limit=1');
+            if (leadAssignments.length &&
+                String(leadAssignments[0].assignee_id || '') !== actorId && !isManagement) {
+              res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+              res.end(JSON.stringify({ ok: false, error: 'Only the assigned associate or management can update this lead.' }));
+              return;
+            }
             const completedAt = new Date();
             const pending = await dbRequest('bnr_lead_actions', 'GET',
               '?select=*&lead_id=eq.' + encodeURIComponent(leadId) + '&assigned_to=eq.' +
