@@ -14138,7 +14138,28 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     // Completion is accepted only after the server confirms the persistent lead-action record.
     async function toggleActivityStatus(actId) {
-// Modal Reschedule Activity Engine (One-Tap Interface with Presets)
+      const act = STAGING_ACTIVITIES.find(a => a.id === actId);
+      if (!act) return;
+      if (act.status === 'COMPLETED') {
+        showToast('This completed action is locked in the central activity history.', 'info');
+        return;
+      }
+      try {
+        await persistBnrLeadAction(act);
+        await completeBnrLeadAction(act);
+        act.status = 'COMPLETED';
+        persistAllData();
+        renderDashboardActivities();
+        updateKPICards();
+        await loadBnrCentralNotifications();
+        showToast('✓ Lead action completed. Related reminders and escalations stopped.', 'success');
+      } catch (error) {
+        console.warn('Lead action completion failed:', error.message);
+        showToast(error.message || 'Lead action could not be completed. Try again.', 'error');
+      }
+    }
+
+    // Modal Reschedule Activity Engine (One-Tap Interface with Presets)
     let activeRescheduleActId = null;
 
     function openRescheduleModal(actId) {
