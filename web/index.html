@@ -15389,10 +15389,15 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         leadAssignmentLoadSucceeded=true;
         leadAssignmentLoadError='';
         updateLeadAssignmentNotice();
-        renderFullLeadsView();
-        // Assignment-backed dashboard scope must refresh after the durable assignment list loads.
-        if (typeof renderRoleIntelligence === 'function') renderRoleIntelligence();
-        if (typeof renderRecentLeads === 'function') renderRecentLeads();
+        // Refresh the complete dashboard after the durable assignment list loads.
+        // A stage update already calls renderAllViews(); assignment hydration must use
+        // the same path so My Leads/KPI/pipeline cards never remain on pre-assignment data.
+        if (typeof renderAllViews === 'function' && currentAgentId) {
+          renderAllViews();
+        } else {
+          if (typeof renderRoleIntelligence === 'function') renderRoleIntelligence();
+          if (typeof renderRecentLeads === 'function') renderRecentLeads();
+        }
         const dossierModal = document.getElementById('modalLeadDetails');
         if (activeDossierLeadId && dossierModal && dossierModal.classList.contains('active')) {
           openLeadDetailsModal(activeDossierLeadId);
