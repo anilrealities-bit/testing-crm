@@ -1212,6 +1212,27 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (pathname === '/api/notifications/push-subscription' && req.method === 'DELETE') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      const userId = String(session.agentId || session.user?.id || '').trim();
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 4000) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          await notificationEngine.removePushSubscriptionForEmployee(userId, payload.endpoint);
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true }));
+        } catch (error) {
+          console.warn('Push subscription could not be disabled:', error.message);
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'This device notification connection could not be disabled.' }));
+        }
+      });
+      return;
+    }
+
     if (pathname === '/api/notifications' && req.method === 'GET') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
