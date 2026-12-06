@@ -156,8 +156,8 @@ test('metadata-only report is Admin-gated, downloadable and excludes lead PII', 
     conflicts: [{ code: 'MISSING_CLIENT_NAME', id: 'L-2', message: 'PRIVATE CLIENT 9999999999 private@example.com' }]
   });
   const result = await h.send([JSON.stringify({
-    baselineLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999' }],
-    localLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999', email: 'private@example.com' }],
+    baselineLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999', created_at: '2026-12-05T09:00:00.000Z' }],
+    localLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999', email: 'private@example.com', updatedAt: '2026-12-06T09:30:00.000Z' }],
     tombstones: []
   })]);
   assert.equal(h.res.status, 200);
@@ -167,6 +167,8 @@ test('metadata-only report is Admin-gated, downloadable and excludes lead PII', 
   assert.equal(result.privacy.includesClientNames, false);
   assert.equal(result.privacy.includesPhoneNumbers, false);
   assert.equal(result.privacy.includesEmailAddresses, false);
+  assert.equal(result.sources.baselineLeads.timestamps.earliest, '2026-12-05T09:00:00.000Z');
+  assert.equal(result.sources.localLeads.timestamps.latest, '2026-12-06T09:30:00.000Z');
   assert.equal(result.sources.centralAssignments.updatedAt.latest, '2026-12-06T10:00:00.000Z');
   assert.equal(result.sources.centralStageActions.createdAt.latest, '2026-12-06T11:00:00.000Z');
   assert.equal(result.sources.centralLeadTombstones.deletedAt.latest, '2026-12-06T12:00:00.000Z');
