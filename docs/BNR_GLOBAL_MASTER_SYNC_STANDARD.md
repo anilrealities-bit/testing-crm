@@ -263,3 +263,22 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 4. Shadow-read and parity checks; only later consider dual-write and UI cutover.
 
 **Next task:** Build the read-only reconciliation preview. Do not apply the Supabase migration, import data, change the UI source of truth, or deploy without explicit approval.
+
+## 2026-12-07 — Read-only reconciliation preview checkpoint
+
+**Overall All-in-One CRM completion: 50/100%. Previous checkpoint: 50%; change: 0 percentage points.** This remains an engineering foundation; it is not yet connected to the live CRM screens or live canonical data.
+
+**Additional implementation on MASTER**
+- Added `web/lead_reconciliation_preview.js`, a pure read-only reconciliation engine.
+- Added Admin-only `POST /api/leads/reconciliation-preview`. It requires the existing Root Admin/Admin session, requires baseline and local snapshot arrays, caps request size at 1 MB, and only analyzes the supplied payload in memory. It makes no database calls and performs no writes.
+- Preview joins by exact ID, preserves unknown/custom fields, reproduces the current baseline/local overlay and the existing Priya/Sunil baseline-owner fallback rule, then applies central assignment precedence (including explicit unassignment).
+- Tombstoned leads are suppressed. Latest stage actions are compared with canonical updated timestamps; newer resets resolve to NEW. Duplicate IDs, missing names, unknown stages, orphan references, and canonical divergence are surfaced as blocking conflicts.
+- The preview endpoint is excluded from the generic `/api/leads/:id` matcher. Existing `/api/leads/assignments` remains excluded too.
+
+**Verification**
+- GitHub Actions [47700856615](https://github.com/anilrealities-bit/testing-crm/actions/runs/47700856615) passed on exact MASTER code/test commit `a459e48b1018bde86d3831d539b99f6e916381b6`: persistence suite **56/56 passed**.
+- Synthetic fixtures only. No current user/staff lead snapshots were submitted to the endpoint; no live Supabase data was read or changed.
+- Live `public.bnr_leads` table remains absent; staged migration remains unapplied. Canonical routes return 503 until the table exists.
+- No client UI integration, shadow read, dual-write, data import, browser/device verification or deployment occurred.
+
+**Next task:** Add deeper route-level tests for the Admin-only preview endpoint and build a safe snapshot export/preview workflow that can compare real source snapshots only after a separately approved, read-only collection step. Keep localStorage as the active CRM source. Do not apply migration, import data or deploy without explicit approval.
