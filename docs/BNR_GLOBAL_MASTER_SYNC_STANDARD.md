@@ -125,3 +125,31 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 **Locked release sequence:** Implement → Test → Verify → User approval → Commit verified version to MASTER → User approval for live release → Deploy exact MASTER commit → Verify live → Keep that verified release as the working live baseline.
 
 **Permanent acceptance principle:** MASTER holds the approved, verified permanent code. LIVE runs only an explicitly approved, verified release of MASTER. Stability of the live CRM takes priority over releasing unfinished changes.
+
+
+## Permanent all-in-one CRM completion percentage and continuity ledger
+
+**Status:** Approved and permanently locked by the user  
+**Applies:** Every meaningful CRM change, progress update, new chat continuation, and final completion assessment
+
+1. **Mandatory progress report:** With every meaningful change/update, report the overall All-in-One CRM completion as **X/100%**. Include the percentage in the same update as the commit/test/deployment status.
+2. **One shared reference:** Treat the latest explicitly recorded percentage and its accompanying progress snapshot as the shared continuity checkpoint. When work resumes in a new chat, retrieve this rule/ledger and continue from the recorded pending work; do not restart the assessment or invent a new baseline.
+3. **Initial reference checkpoint:** The user identified the previous overall progress reference as **75/100%**. Record 75% as the user-provided historical reference point, not as a newly independently audited score. Re-audit the actual project state before changing that baseline or claiming a more precise current score.
+4. **Evidence-based scoring:** Score actual end-to-end working capability against the locked All-in-One acceptance requirements in this document. A feature discussed, designed, partially coded, committed, or passing an isolated unit test is not automatically complete. Consider implementation, backend integration, persistence, permissions, regression coverage, supported-device behavior, and verification evidence as applicable.
+5. **No percentage inflation:** Do not increase the score for documentation-only work, cosmetic progress, repeated commits, or a test that does not establish working user capability. A fix may increase the score only when it closes a measurable requirement or removes a verified blocker. If a regression reduces capability, reduce the score and explain why.
+6. **Stable scoring model:** Assess completion across these capability areas: authentication and account lifecycle; roles and server-enforced permissions; leads and complete lead workflows; inventory/property management; employees/team/attendance/broker management; notifications and follow-up automation; authoritative backend/data persistence; cross-device synchronization and offline recovery; responsive UI/PWA reliability; security, backup/restore, release/update safety; and end-to-end regression/device verification. Evaluate the required evidence and user impact, not merely the count of modules.
+7. **Every update must show:** (a) overall completion X/100%; (b) previous checkpoint and percentage change; (c) what was completed and verified in this update; (d) what remains pending or blocked; (e) relevant MASTER commit and CI/test evidence; (f) device/live deployment status separately, including NOT TESTED where applicable; and (g) the next concrete task to resume.
+8. **Keep a dated history:** Append a concise dated checkpoint whenever the percentage is reassessed. Preserve prior checkpoints rather than silently replacing them. Each checkpoint must identify whether the score is user-provided, estimated, or evidence-audited, and cite the relevant commit/test evidence when available.
+9. **Honest uncertainty:** If the available evidence is insufficient to calculate a reliable change, retain the last defensible score and label the new work as pending assessment. Never fabricate precision. A 100/100% score is allowed only after all mandatory All-in-One acceptance checks above have passed; NOT TESTED is not complete.
+10. **Continuity instruction:** If the user reminds the assistant of a previously stated percentage, reconcile it with the latest saved checkpoint and project evidence. Use the latest valid checkpoint as the resume point and continue from its pending-work list. Do not make the user repeat the full project history.
+
+### Progress checkpoint history
+
+| Checkpoint | Overall completion | Basis | Notes |
+|---|---:|---|---|
+| Historical reference supplied by user | 75/100% | User-provided, not independently re-audited in this entry | Starting reference for the permanent progress ledger. Reassess against current MASTER code, tests, and outstanding All-in-One requirements before claiming a fresh audited score. |
+
+**Locked progress-report format:**  
+**Overall All-in-One CRM: X/100%** · Previous checkpoint: Y/100% · Change: +/−Z% · Verified in this update: … · Pending: … · Evidence: … · Next task: …
+
+**Permanent principle:** One shared, evidence-based percentage. Every meaningful update records progress and pending work. Every new chat resumes from the latest saved checkpoint—not from guesswork.
