@@ -51,7 +51,7 @@ async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
     body += buffer.toString('utf8');
   });
 
-  req.on('end', () => {
+  req.on('end', async () => {
     if (settled || res.writableEnded) return;
     settled = true;
     try {
