@@ -16,6 +16,7 @@ function sendJson(res, status, payload) {
 async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
   const requireAdminSession = dependencies.requireAdminSession;
   const buildPreview = dependencies.buildPreview;
+  const loadCentralSnapshot = dependencies.loadCentralSnapshot;
   const maxBytes = Number.isFinite(dependencies.maxBytes) ? dependencies.maxBytes : DEFAULT_MAX_BYTES;
 
   if (typeof requireAdminSession !== 'function' || typeof buildPreview !== 'function') {
@@ -59,8 +60,23 @@ async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
         sendJson(res, 400, { ok: false, error: 'baselineLeads and localLeads arrays are required.' });
         return;
       }
-      const preview = buildPreview(snapshot);
-      sendJson(res, 200, { ok: true, preview });
+      let central = { assignments: [], actions: [], tombstones: [], sourceCounts: { assignments: 0, stageActions: 0, tombstones: 0, canonicalLeads: 'NOT_INCLUDED_TABLE_NOT_APPLIED' } };
+      if (typeof loadCentralSnapshot === 'function') {
+        try {
+          central = await loadCentralSnapshot();
+        } catch (error) {
+          sendJson(res, Number(error?.status) || 503, { ok: false, error: 'Central reconciliation sources are unavailable. No partial preview was produced.' });
+          return;
+        }
+      }
+      const combinedSnapshot = {
+        ...snapshot,
+        assignments: central.assignments,
+        actions: central.actions,
+        tombstones: [...(Array.isArray(snapshot.tombstones) ? snapshot.tombstones : []), ...(Array.isArray(central.tombstones) ? central.tombstones : [])]
+      };
+      const preview = buildPreview(combinedSnapshot);
+      sendJson(res, 200, { ok: true, preview, sourceCounts: central.sourceCounts });
     } catch (error) {
       sendJson(res, 400, { ok: false, error: 'Invalid reconciliation snapshot.' });
     }
