@@ -107,3 +107,67 @@ These paths are proposals, not currently available endpoints. Exact payload sche
 Extract the exact canonical schemas and permission behavior for the existing web lead, property, employee, attendance, activity, and notification stores. Then define contract tests against those existing behaviors. Only after those tests pass should the first non-destructive server endpoint or Android adapter be implemented.
 
 **Preservation rule:** No UI redesign, no credential workflow replacement, no data reset, no Firestore rules weakening, no paid infrastructure, and no live release as part of this design document.
+
+## 7. Source-level schema and persistence findings (MASTER inspection)
+
+The following findings are from the current MASTER source inspected during the continuation of this work. They describe what the code currently does; they are not a target architecture or an assertion that cross-device parity already works.
+
+### Web/server persistence map
+
+| Domain | Current source observed | Current shape / behavior | Cross-device implication |
+|---|---|---|---|
+| Employee identity | `web/auth_store.js`, `web/supabase_employee_store.js` | Employee account lookup/list/create/credential changes use Supabase RPCs when configured; otherwise the auth store has a local JSON account path. | One account verifier exists on web, but fallback modes and mobile token/session contract must be resolved before Android can share it. |
+| Web sessions | `web/auth_store.js`, `web/supabase_session_store.js` | Session includes server-resolved user identity/role, device, login time and expiry. Supabase session storage is used when configured; otherwise persistent local session JSON is used. | Android must use this same verifier and a safe mobile session transport; it must not trust a client-supplied role. |
+| Properties / inventory | `web/property_inventory_store.js` and `web/data_properties.js` baseline | Server reads/writes a JSON property inventory file; store validates property arrays and record IDs, and has create/update/delete/bulk-delete operations. | This is not yet a shared relational domain API. A multi-instance deployment or simultaneous writes needs a durable shared-store strategy before claiming authoritative cross-device sync. Preserve the current baseline and IDs during migration. |
+| Attendance / activity | `web/team_attendance_store.json`, `web/server.js` team routes | The checked attendance file is an object with `sessions`, `activities`, and `presence` collections. Team login/heartbeat/logout/activity routes are authenticated. | This file-backed shape must be mapped field-for-field and tested for concurrent writes before any migration. Do not infer Android activity IDs are equivalent. |
+| Brokers | `web/broker_connect_supabase_store.js` | Supabase tables `broker_contacts` and `broker_connect_settings`; broker data is held in a `data` JSON field, with `deleted_at` for recycle-bin state. Settings include manager/associate edit and manager delete. | Web broker records already use central Supabase storage; mobile must reuse server APIs and exact permission settings rather than the separate Android local model. |
+| Notifications / lead actions | `web/notification_engine.js` | Supabase tables include `bnr_notifications`, `bnr_lead_actions`, and `bnr_push_subscriptions`; notification creation is idempotent on event/recipient conflict, and recipient updates are scoped by notification and user IDs. | Reuse the central engine and its lifecycle/escalation behavior. Mobile should not create a parallel notification store. |
+| Lead assignment | `web/server.js` `/api/leads/assignments` | Supabase tables `lead_assignments`, `lead_assignment_history`, plus `bnr_lead_actions` and `bnr_notifications` for assignment lifecycle. Assignment change resets lead stage to NEW, cancels previous open first-contact tasks, closes linked notifications, and creates a new first-contact action/notification. | Assignment workflow is server-authoritative and must be called as a unit; a mobile client must not reproduce this lifecycle locally. |
+| Deletion history | `web/server.js` `/api/deleted-records` | Supabase `bnr_deleted_record_tombstones`; reads are paginated and writes upsert on record type + record ID. | Tombstones are essential for preventing deleted records reappearing during sync. |
+| Permission configuration | `web/bnr_control_store.js` | Role defaults include Admin/Manager/Associate distinctions and per-module actions; server checks `bnrControl.can(...)` on relevant routes. | Mobile role mapping must preserve all three roles and effective per-user overrides. UI-only restrictions are insufficient. |
+
+### Android local model findings
+
+- Room database version is **2** and contains `users`, `properties`, `leads`, `agent_activities`, `attendance`, and `whatsapp_inbox`.
+- Android `UserRole` currently has only `ADMIN` and `SALES_AGENT`; there is no distinct Manager role in this enum.
+- Android property, lead, activity, attendance, and WhatsApp inbox primary keys are local auto-increment numeric IDs (except user ID). The models currently do not expose a canonical server-issued remote ID/revision/sync state.
+- `CrmDatabase` uses `fallbackToDestructiveMigration()`. This is a data-loss risk if a schema version changes without a proper migration; do not change the schema or remove the fallback without a tested, non-destructive migration and backup/restore plan.
+- `CrmRepository.initializePreloadedDataIfEmpty()` seeds local demonstration users and sample properties/leads when the local users table is empty. This must remain intact for development/test behavior until a separately tested production-mode gate is designed. Never import these seed records into the live web CRM.
+- `CrmViewModel` authenticates via `repository.authenticateUser()`, restores a local saved session, and drives its screens from Room flows. This is a separate local identity/data path from web login.
+- `FirestoreSyncManager.startObservingLeads()` currently logs the Firestore snapshot count but does not map snapshot documents into Room. Its lead-status write uses a completion listener plus polling and returns success after the polling window without reliably awaiting the Firestore task. Its presence write also does not await task completion. These methods are not suitable as the production sync layer.
+- The current source inspection found no integration of `FirestoreSyncManager` into the active `CrmViewModel` workflow. Do not treat its existence as evidence of working live synchronization.
+
+### Explicitly unresolved schema questions
+
+1. The canonical full lead record source and all its field definitions must be traced end-to-end from the web client, server routes, persistence adapters and Supabase schema/migrations. The assignment/action tables alone are not the full lead record.
+2. Exact employee field mapping, account status transitions, Manager team scope and per-user permission overrides must be captured from the auth and control stores.
+3. Attendance session/activity write ordering, duplicate prevention and concurrency semantics need tests against the current web endpoints.
+4. Property JSON records need a full field inventory, stable ID audit, backup and migration design before moving to shared database storage.
+5. Notification row fields, lifecycle statuses, escalation timestamps and recipient acknowledgement behavior need contract tests from the full notification engine and routes.
+6. Broker JSON payload compatibility and settings behavior need tests, including recycle-bin restore and duplicate phone handling.
+
+## 8. Updated implementation decision
+
+**Do not implement the mobile sync endpoint or change Android Room yet.** The source inspection confirms multiple different persistence boundaries and a separate Android-local database. Building a generic sync endpoint before the canonical lead/property/attendance schemas and current permission semantics are fully traced would risk overwriting or splitting existing business data.
+
+The next safe task is to complete the remaining schema/permission extraction and add contract tests around the existing web APIs and stores. After those tests establish the current behavior, design the migration and stable remote-ID mapping. Only then begin a read-only Android bootstrap adapter. Mutations, offline queueing and removal of any old local/Firestore path come later, behind regression tests.
+
+### Updated gate status
+
+| Gate | Status after this inspection |
+|---|---|
+| Existing web route and guard inventory | PARTIALLY EXTRACTED; domain-level contract tests still needed |
+| Property persistence shape | IDENTIFIED: JSON file store; complete field inventory and migration plan pending |
+| Attendance file shape | IDENTIFIED: sessions / activities / presence; exact concurrency contract pending |
+| Broker persistence shape | IDENTIFIED: Supabase broker tables and JSON payload; contract tests pending |
+| Notification/action persistence shape | IDENTIFIED: Supabase notification/action/push tables; lifecycle tests pending |
+| Full canonical lead record schema | NOT YET TRACED |
+| Android local schema and migration risk | IDENTIFIED: Room v2, numeric local IDs, destructive fallback |
+| Shared mobile authentication | NOT IMPLEMENTED |
+| Read-only Android sync | NOT IMPLEMENTED |
+| Offline mutation queue | NOT IMPLEMENTED |
+| Cross-device device/browser verification | NOT TESTED |
+| Live release | NOT AUTHORIZED |
+
+**Preservation:** This inspection changed no application code, account data, inventory records, Android database, Firestore rules, or live deployment configuration.
+
