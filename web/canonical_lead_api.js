@@ -128,7 +128,15 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         const idempotency = String(headers['idempotency-key'] || lead.id || '').trim();
         if (!idempotency) return json(res, 400, { ok: false, error: 'A stable lead ID or Idempotency-Key is required.' });
         const id = idempotency.slice(0, 180);
-        const full = { ...lead, id, clientName: name, status: String(lead.status || 'NEW').toUpperCase() };
+        const canAssignOnCreate = ['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actor.role);
+        const full = {
+          ...lead,
+          id,
+          clientName: name,
+          status: String(lead.status || 'NEW').toUpperCase(),
+          agentId: canAssignOnCreate ? String(lead.agentId || '').trim() : actor.id,
+          agentName: canAssignOnCreate ? String(lead.agentName || '').trim() : actor.name
+        };
         const core = coreFromLead(full);
         const existing = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
         if (existing.length) return json(res, 200, { ok: true, lead: projectRow(existing[0]), reused: true });
