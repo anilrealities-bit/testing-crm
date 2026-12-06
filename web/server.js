@@ -19,6 +19,8 @@ const notificationEngine = require('./notification_engine.js');
 const canonicalLeadApi = require('./canonical_lead_api.js').createCanonicalLeadApi();
 const { buildLeadReconciliationPreview } = require('./lead_reconciliation_preview.js');
 const { handleLeadReconciliationPreview } = require('./lead_reconciliation_route.js');
+const { createCentralLeadSnapshotLoader } = require('./central_lead_snapshot.js');
+const loadCentralLeadSnapshot = createCentralLeadSnapshotLoader();
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1080,6 +1082,7 @@ const server = http.createServer(async (req, res) => {
       await handleLeadReconciliationPreview(req, res, {
         requireAdminSession,
         buildPreview: buildLeadReconciliationPreview,
+        loadCentralSnapshot: loadCentralLeadSnapshot,
         maxBytes: 1024 * 1024
       });
       return;
