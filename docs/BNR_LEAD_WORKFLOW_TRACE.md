@@ -90,6 +90,13 @@ The current applied migration history includes the lead-assignment workflow, cen
 
 **Important preservation note:** Existing 104 property rows and all existing lead-related supporting rows remain untouched. The live Supabase table row counts are only a schema inventory snapshot, not proof of cross-device synchronization.
 
+### Additional create/load/delete path findings
+
+- Lead creation currently appends to STAGING_LEADS and STAGING_ACTIVITIES, then persists both to browser localStorage. No authenticated canonical lead-create API is present in the inspected server route list.
+- loadPersistedData() merges saved local lead rows with INITIAL_VERIFIED_LEADS. Deleted IDs from local tombstones are filtered during the merge; custom leads are retained from the saved browser list. Any migration must preserve this baseline/custom merge behavior and must not mistake the 104-property Supabase count or 4 Supabase employee rows for the complete local CRM datasets.
+- Lead bulk delete uses a server permission check, then POST /api/deleted-records to persist central tombstones before local removal. The tombstone endpoint records IDs and actor metadata; it is not a canonical full lead-record delete because no canonical lead table currently exists. The client also attempts legacy Firestore document deletion asynchronously when Firebase Firestore is available.
+- The current full lead record and its current stage are therefore still local/browser data, while deletion tombstones, assignment metadata, and lifecycle actions are central. A migration must define how baseline IDs, custom IDs, deleted IDs, local caches, old Firestore documents, and central support tables reconcile without resurrecting deleted leads or dropping valid records.
+
 ## 6. Explicit boundaries
 
 - MASTER branch only.
