@@ -15450,17 +15450,39 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     async function executeBulkDeleteLeadsConfirmed() {
       const idsToDelete = new Set(selectedLeadIds);
-      if (!authorizeDatabaseBulkDelete('leads', Array.from(idsToDelete))) {
+      const ids = Array.from(idsToDelete);
+      if (!canUserBulkDelete()) {
         closeModal('modalBulkDeleteLeads');
+        showToast('🔒 Security Policy: Only Root Admin / Admin can bulk delete leads.', 'error');
         return;
       }
-      const count = idsToDelete.size;
+      const count = ids.length;
       if (count === 0) {
         closeModal('modalBulkDeleteLeads');
         return;
       }
 
-      if (!await markLeadIdsDeleted(Array.from(idsToDelete))) return;
+      // Server-side authorization MUST succeed before any local, tombstone,
+      // or Firestore deletion begins. Client role flags are only a UI guard.
+      try {
+        const permissionResponse = await apiFetch('/api/bulk-delete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ module: 'leads', ids })
+        });
+        const permissionResult = await permissionResponse.json().catch(() => ({}));
+        if (!permissionResponse.ok || permissionResult.ok !== true || permissionResult.authorization !== 'approved') {
+          closeModal('modalBulkDeleteLeads');
+          showToast(permissionResult.error || '🔒 Server denied lead deletion. No leads were deleted.', 'error');
+          return;
+        }
+      } catch (error) {
+        closeModal('modalBulkDeleteLeads');
+        showToast('🔒 Could not verify delete permission with server. No leads were deleted.', 'error');
+        return;
+      }
+
+      if (!await markLeadIdsDeleted(ids)) return;
 
       // 1. Remove from STAGING_LEADS
       for (let i = STAGING_LEADS.length - 1; i >= 0; i--) {
