@@ -158,7 +158,7 @@ fun AgentManagementScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "Role: ${if (user.role == UserRole.ADMIN) "Admin / Owner" else "Sales Agent"}",
+                                        text = "Role: ${when (user.role) { UserRole.ADMIN -> "Admin / Owner"; UserRole.MANAGER -> "Manager"; UserRole.SALES_AGENT -> "Associate" }}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = LuxuryGoldLight
                                     )
