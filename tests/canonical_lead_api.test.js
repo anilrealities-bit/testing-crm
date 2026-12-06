@@ -67,7 +67,7 @@ test('associate list is filtered by authoritative assignment and excludes tombst
       { id: 'd', client_name: 'Deleted', legacy_agent_id: 'AGENT-1', data: { clientName: 'Deleted' }, version: 1 }
     ],
     assignments: [{ lead_id: 'a', assignee_id: 'AGENT-2' }],
-    tombstones: [{ record_type: 'LEAD', record_id: 'd' }]
+    tombstones: [{ record_type: 'lead', record_id: 'd' }]
   });
   const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'server-secret' }, fetchImpl: db.fetchImpl });
   const result = await invoke(api, 'GET', '/api/leads', session());
@@ -129,7 +129,7 @@ test('associate cannot replay an idempotency key to read another users lead', as
 });
 
 test('tombstoned lead IDs cannot be recreated', async () => {
-  const db = fakeDb({ tombstones: [{ record_type: 'LEAD', record_id: 'deleted-1' }] });
+  const db = fakeDb({ tombstones: [{ record_type: 'lead', record_id: 'deleted-1' }] });
   const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
   const result = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), { id: 'deleted-1', clientName: 'Deleted Client' });
   assert.equal(result.response.status, 409);
