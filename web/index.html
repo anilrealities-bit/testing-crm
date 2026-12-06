@@ -9068,6 +9068,12 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <div style="font-size:11px;color:var(--text-muted);">Every day • India Standard Time</div>
             <div style="font-size:12px;color:var(--text-muted);margin-top:12px;">Backup scheduling and verification are not active yet. This panel will show a verified status only after the automatic backup service is implemented and tested.</div>
           </div>
+          <div style="margin-top:14px;padding:13px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-subtle);">
+            <div style="font-size:13px;font-weight:800;color:var(--text-main);">Lead Data Reconciliation</div>
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:5px;">Admin-only, read-only check of this browser's baseline and saved lead records. The snapshot is sent to this CRM server for an in-memory preview only; it is not saved or imported. Central assignments, central actions and canonical database rows are not included in this local-only preview.</div>
+            <button type="button" class="btn-gold" style="margin-top:11px;width:100%;" onclick="previewLocalLeadReconciliation()">PREVIEW LOCAL LEAD SNAPSHOT</button>
+            <div id="leadReconciliationPreviewStatus" aria-live="polite" style="font-size:11px;color:var(--text-muted);margin-top:8px;"></div>
+          </div>
           <button class="btn-gold" style="margin-top:14px;" disabled aria-disabled="true">ROLLBACK — NOT YET AVAILABLE</button>
         </div>
       </div>
@@ -11900,6 +11906,52 @@ Owner Direct"></textarea>
         }
       } catch (err) {
         console.warn("Database property sync notice:", err);
+      }
+    }
+
+    async function previewLocalLeadReconciliation() {
+      const role = String(currentRole || '').trim().toLowerCase();
+      const statusNode = document.getElementById('leadReconciliationPreviewStatus');
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      if (!['admin', 'root_admin'].includes(role)) {
+        setStatus('Only an authenticated Admin can run this preview.');
+        return;
+      }
+      if (typeof STAGING_LEADS === 'undefined' || typeof INITIAL_VERIFIED_LEADS === 'undefined') {
+        setStatus('Lead snapshot is not available on this screen.');
+        return;
+      }
+      setStatus('Preparing a read-only snapshot…');
+      const localDeletedIds = Array.from(getDeletedIdsForKey(STORAGE_KEY_DELETED_LEADS));
+      const snapshot = {
+        baselineLeads: INITIAL_VERIFIED_LEADS,
+        localLeads: STAGING_LEADS,
+        tombstones: localDeletedIds.map(recordId => ({ record_type: 'lead', record_id: recordId }))
+      };
+      try {
+        const response = await fetch('/api/leads/reconciliation-preview', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(snapshot)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok || !result.preview) {
+          setStatus(result.error || ('Preview failed (HTTP ' + response.status + '). No CRM data was changed.'));
+          return;
+        }
+        const summary = result.preview.summary || {};
+        const conflicts = Array.isArray(result.preview.conflicts) ? result.preview.conflicts : [];
+        const conflictText = conflicts.slice(0, 5).map(item => item.code + (item.id ? ' [' + item.id + ']' : '')).join(', ');
+        setStatus(
+          'Read-only preview complete • ' + (summary.uniqueIds || 0) + ' unique IDs • ' +
+          (summary.readyCount || 0) + ' ready • ' + (summary.blockedCount || 0) +
+          ' blocked • ' + (summary.tombstonedCount || 0) + ' tombstoned' +
+          (conflicts.length ? ' • Conflicts: ' + conflictText + (conflicts.length > 5 ? '…' : '') : ' • No conflicts detected') +
+          '. No records were saved, imported or modified.'
+        );
+      } catch (error) {
+        setStatus('Could not reach the preview service. No CRM data was changed.');
       }
     }
 
