@@ -158,7 +158,7 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 
 ### 2026-12-07 progress checkpoint — current audited estimate
 
-**Current overall All-in-One CRM completion: 50/100%.** This is a source-and-CI evidence-based estimate, not a live runtime/device certification. It supersedes the 75% user-provided historical reference for current progress reporting; the historical 75% remains preserved above.
+**LOCKED CURRENT BASELINE — Overall All-in-One CRM completion: 50/100%.** This is the current source-and-CI evidence-based engineering estimate and the official progress reference until a later evidence-backed reassessment. It is not a live runtime/device certification. It supersedes the 75% user-provided historical reference for current progress reporting; the historical 75% remains preserved above. Every meaningful future CRM update must state the current overall percentage out of 100, the change from this/latest checkpoint, and the evidence for any score movement.
 
 | Capability area | Audit score | Source-based reason |
 |---|---:|---|
