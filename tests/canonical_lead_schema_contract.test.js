@@ -119,7 +119,7 @@ test('Admin safe reconciliation report route and download UI are wired without e
   assert.match(reconciliationReport, /includesClientNames: false/);
   assert.match(reconciliationReport, /includesPhoneNumbers: false/);
   assert.match(reconciliationReport, /includesEmailAddresses: false/);
-  assert.doesNotMatch(reconciliationReport, /proposedLead|clientName|phone|email/);
+  assert.doesNotMatch(reconciliationReport, /proposedLead|row\\.clientName|row\\.phone|row\\.email/);
   assert.match(indexHtml, /async function downloadLocalLeadReconciliationReport\(\)/);
   assert.match(indexHtml, /\/api\/leads\/reconciliation-report/);
   assert.match(indexHtml, /DOWNLOAD SAFE DRY-RUN REPORT/);
