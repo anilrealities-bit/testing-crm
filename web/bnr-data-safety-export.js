@@ -17,7 +17,32 @@
   const EMAIL_VALUE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let redactedCount = 0;
 
-  function redact(value) {
+  const NAME_FIELD = /(^|_)(name|full_name|first_name|last_name|person_name)$/i;
+
+  function collectPersonalNames(value, names) {
+    if (Array.isArray(value)) {
+      value.forEach(item => collectPersonalNames(item, names));
+      return;
+    }
+    if (!value || typeof value !== 'object') return;
+    for (const [key, item] of Object.entries(value)) {
+      const normalizedKey = key.replace(/[A-Z]/g, c => '_' + c).toLowerCase();
+      if (NAME_FIELD.test(normalizedKey) && typeof item === 'string') {
+        const candidate = item.trim();
+        // Full names are useful for safe embedded-name matching; single-word names
+        // remain protected by their structured name fields.
+        if (candidate.length >= 3 && /\\s/.test(candidate)) names.add(candidate);
+      }
+      collectPersonalNames(item, names);
+    }
+  }
+
+  function redactEmbeddedNames(value, names) {
+    if (typeof value !== 'string' || !names.size) return value;
+    let result = value;
+    const orderedNames = Array.from(names).sort((a, b) => b.length - a.length);
+    for (const name of orderedNames) {
+      const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  function redact(value) {
     if (Array.isArray(value)) return value.map(redact);
     if (!value || typeof value !== 'object') {
       if (typeof value === 'string' && EMAIL_VALUE.test(value.trim())) {
@@ -36,6 +61,45 @@
       }
     }
     return out;
+  }');
+      const pattern = new RegExp('(^|[^A-Za-z0-9])' + escaped + '(?=$|[^A-Za-z0-9])', 'gi');
+      result = result.replace(pattern, (match, prefix) => {
+        redactedCount++;
+        return prefix + '[REDACTED]';
+      });
+    }
+    return result;
+  }
+
+  function redact(value, names = new Set()) {
+    if (Array.isArray(value)) return value.map(item => redact(item, names));
+    if (!value || typeof value !== 'object') {
+      if (typeof value === 'string') {
+        if (EMAIL_VALUE.test(value.trim())) {
+          redactedCount++;
+          return '[REDACTED]';
+        }
+        return redactEmbeddedNames(value, names);
+      }
+      return value;
+    }
+    const out = {};
+    for (const [key, item] of Object.entries(value)) {
+      const normalizedKey = key.replace(/[A-Z]/g, c => '_' + c).toLowerCase();
+      if (SECRET.test(key) || PERSONAL.test(normalizedKey)) {
+        out[key] = '[REDACTED]';
+        redactedCount++;
+      } else {
+        out[key] = redact(item, names);
+      }
+    }
+    return out;
+  }
+
+  function redactWithContext(value) {
+    const names = new Set();
+    collectPersonalNames(value, names);
+    return redact(value, names);
   }
 
   async function hash(value) {
@@ -63,7 +127,7 @@
           entries.push({ label, key, status: 'invalid_json' });
           continue;
         }
-        value = redact(value);
+        value = redactWithContext(value);
         const recordCount = Array.isArray(value) ? value.length :
           value && typeof value === 'object' ? Object.keys(value).length : 1;
         const ids = Array.isArray(value)
