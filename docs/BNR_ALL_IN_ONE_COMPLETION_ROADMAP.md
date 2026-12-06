@@ -46,6 +46,20 @@ Live table counts are a read-only snapshot from 2026-12-07. They are not a recon
 - Map Admin, Manager, and Associate explicitly on Android; do not collapse Manager into Associate.
 - Resolve roles, status, permissions, and ownership from the authenticated server session. Never trust client-supplied role or permission flags.
 
+
+### Existing backend contract discovered for the first Android slice
+
+The current web server already exposes a reusable session flow; a separate mobile authentication backend is not required for the initial integration:
+
+- `POST /api/auth/login` accepts `identifier`, `password`, and `device`; on success it returns `user`, `token`, `sessionId`, and `mustChangePassword`.
+- `GET /api/auth/session` validates the active session.
+- `POST /api/auth/logout` revokes the session.
+- The shared request-token resolver accepts an `Authorization: Bearer <token>` header as well as the web cookie.
+- Android currently calls local `CrmRepository.authenticateUser()`; its `SessionManager` stores user ID and role in ordinary SharedPreferences and does not store a server token.
+- Android's current `UserRole` enum has only `ADMIN` and `SALES_AGENT`, so explicit Manager mapping is required.
+
+**Implementation decision:** Reuse the existing server login/session/revoke routes. Add secure Android token storage and an authenticated API client; obtain the user and role from server responses, not from local seed accounts. Keep the existing web cookie/login behavior unchanged. Gate any removal of Android demo seeding behind a verified remote-login path and test migration so existing local data is not wiped.
+
 ### P0 — One authoritative data backend
 - Make server-side records authoritative for leads, properties, employees, attendance, activities, brokers, notifications, and shared business data.
 - Treat localStorage and Android Room as cache/offline layers, not competing sources of truth.
