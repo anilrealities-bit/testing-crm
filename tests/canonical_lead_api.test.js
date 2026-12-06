@@ -119,6 +119,23 @@ test('create retry with the same id returns the existing record without duplicat
   assert.equal(db.state.leads.length, 1);
 });
 
+test('associate cannot replay an idempotency key to read another users lead', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'private-1', client_name: 'Private Client', legacy_agent_id: 'AGENT-2', data: { clientName: 'Private Client' }, version: 1 }]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'POST', '/api/leads', session('ASSOCIATE', 'AGENT-1'), { id: 'private-1', clientName: 'Anything' });
+  assert.equal(result.response.status, 403);
+});
+
+test('tombstoned lead IDs cannot be recreated', async () => {
+  const db = fakeDb({ tombstones: [{ record_type: 'LEAD', record_id: 'deleted-1' }] });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), { id: 'deleted-1', clientName: 'Deleted Client' });
+  assert.equal(result.response.status, 409);
+  assert.equal(db.state.leads.length, 0);
+});
+
 test('patch uses optimistic version and rejects stage writes', async () => {
   const db = fakeDb({ leads: [{ id: 'lead-1', client_name: 'Client', phone: '1', data: { clientName: 'Client', phone: '1' }, version: 2 }] });
   const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
