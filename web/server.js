@@ -1105,14 +1105,17 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/deleted-records' && req.method === 'POST') {
-      const adminSess = await requireAdminSession(req, res);
-      if (!adminSess) return;
+      const deleteSession = await requireAuthenticatedSession(req, res);
+      if (!deleteSession) return;
       let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 256 * 1024) req.destroy(); });
       req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const recordType = String(payload.recordType || '').trim().toLowerCase();
+          const permissions = await bnrControl.get();
+          const allowed = recordType === 'lead' ? bnrControl.can(deleteSession, permissions, 'leads', 'delete') : (['ADMIN','ROOT_ADMIN'].includes(String(deleteSession.role||'').toUpperCase().replace(/[\\s-]+/g,'_')));
+          if (!allowed) { res.writeHead(403, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify({ok:false,error:'Access denied: delete permission is not enabled for your account.'})); return; }
           const ids = Array.isArray(payload.ids) ? [...new Set(payload.ids.map(id => String(id || '').trim()).filter(Boolean))] : [];
           if (!['lead', 'property', 'team'].includes(recordType) || !ids.length || ids.length > 5000 || ids.some(id => id.length > 180)) {
             res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -1122,8 +1125,8 @@ const server = http.createServer(async (req, res) => {
           const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
           const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
           if (!supabaseUrl || !serviceKey) throw new Error('Deletion history storage is not configured.');
-          const actorId = String(adminSess.agentId || adminSess.user?.id || 'BNR-ADM-001').trim().slice(0, 120);
-          const actorName = String(adminSess.agentName || adminSess.user?.name || 'Admin').trim().slice(0, 120);
+          const actorId = String(deleteSession.agentId || deleteSession.user?.id || 'unknown').trim().slice(0, 120);
+          const actorName = String(deleteSession.agentName || deleteSession.user?.name || 'Unknown user').trim().slice(0, 120);
           const rows = ids.map(recordId => ({ record_type: recordType, record_id: recordId, deleted_by: actorId, deleted_by_name: actorName }));
           const response = await fetch(supabaseUrl + '/rest/v1/bnr_deleted_record_tombstones?on_conflict=record_type,record_id', {
             method: 'POST',
@@ -1559,20 +1562,27 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/bulk-delete' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res);
       if (!session) return;
-
-      const role = String(session.role || '').toUpperCase().replace(/[\s-]+/g, '_');
-      const isAllowed = role === 'ADMIN' || role === 'ROOT_ADMIN';
+      let permissionPayload = '';
+      req.on('data', chunk => { permissionPayload += chunk; if (permissionPayload.length > 1024 * 1024) req.destroy(); });
+      req.on('end', async () => {
+      let payload;
+      try { payload = JSON.parse(permissionPayload || '{}'); } catch (_) { res.writeHead(400, {'Content-Type':'application/json'}); res.end(JSON.stringify({ok:false,error:'Invalid request payload'})); return; }
+      const moduleName = String(payload.module || '').toLowerCase();
+      let isAllowed = false;
+      try { const permissions = await bnrControl.get(); isAllowed = bnrControl.can(session, permissions, moduleName === 'leads' ? 'leads' : moduleName, 'delete'); }
+      catch (err) { console.error('Bulk-delete permission lookup failed:', err.message); }
       if (!isAllowed) {
         res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({
           ok: false,
-          error: 'FORBIDDEN: Bulk deletion is restricted to Root Admin and Admin accounts. Manager and Associate permissions remain disabled.'
+          error: 'FORBIDDEN: Delete permission is not enabled for your account. Ask Admin.'
         }));
         return;
       }
 
-      let body = '';
-      req.on('data', chunk => {
+      let body = permissionPayload;
+      /* request body was parsed above; do not read the stream twice */
+      if (false) req.on('data', chunk => {
         body += chunk;
         if (body.length > 1024 * 1024) {
           res.writeHead(413, { 'Content-Type': 'application/json' });
@@ -1580,10 +1590,7 @@ const server = http.createServer(async (req, res) => {
           req.destroy();
         }
       });
-      req.on('end', () => {
-        if (res.writableEnded) return;
-        try {
-          const payload = JSON.parse(body || '{}');
+      try {
           res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({
             ok: true,
