@@ -22952,6 +22952,48 @@ html body .modal-overlay > .modal-box-danger-luxury > .modal-close-danger-btn{
   position:absolute!important;
 }
 
+
+/* BNR ALL-IN-ONE LOCKED POPUP STANDARD — apply identical centered content
+   treatment to every standard modal across every CRM module and viewport.
+   The client dossier is a structured full-detail sheet and keeps its own layout. */
+html body .modal-overlay > .modal-box:not(.bnr-client-dossier),
+html body .modal-overlay > .modal-box-danger-luxury,
+html body .modal-overlay > .modal-box-logout-luxury,
+html body .modal-overlay > .bnr-reset-modal,
+html body .bnr-access-success-overlay .bnr-access-success-modal,
+html body #bnrNotificationGate .bnr-gate-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:stretch!important;
+  text-align:center!important;
+  box-sizing:border-box!important;
+}
+html body .modal-overlay > .modal-box:not(.bnr-client-dossier) > :not(.modal-close-danger-btn),
+html body .modal-overlay > .modal-box-danger-luxury > :not(.modal-close-danger-btn),
+html body .modal-overlay > .modal-box-logout-luxury > :not(.modal-close-danger-btn),
+html body .modal-overlay > .bnr-reset-modal > :not(.modal-close-danger-btn),
+html body .bnr-access-success-overlay .bnr-access-success-modal > :not(.modal-close-danger-btn),
+html body #bnrNotificationGate .bnr-gate-card > :not(.modal-close-danger-btn){
+  flex-shrink:0;
+}
+html body .modal-overlay > .modal-box:not(.bnr-client-dossier) .modal-close-danger-btn,
+html body .modal-overlay > .modal-box-danger-luxury .modal-close-danger-btn,
+html body .modal-overlay > .modal-box-logout-luxury .modal-close-danger-btn,
+html body .modal-overlay > .bnr-reset-modal .modal-close-danger-btn{
+  position:absolute!important;
+}
+@media(min-width:601px){
+  html body .modal-overlay > .modal-box:not(.bnr-client-dossier),
+  html body .modal-overlay > .modal-box-danger-luxury,
+  html body .modal-overlay > .modal-box-logout-luxury,
+  html body .modal-overlay > .bnr-reset-modal,
+  html body .bnr-access-success-overlay .bnr-access-success-modal,
+  html body #bnrNotificationGate .bnr-gate-card{
+    margin-inline:auto!important;
+  }
+}
+
 </style>
 
 
