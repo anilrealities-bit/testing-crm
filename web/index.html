@@ -11595,48 +11595,46 @@ Owner Direct"></textarea>
       return new Set();
     }
 
-    function markIdsDeletedForKey(storageKey, idsArray) {
-      try {
-        const deletedSet = getDeletedIdsForKey(storageKey);
-        idsArray.forEach(id => {
-          if (id) deletedSet.add(String(id));
-        });
-        const mergedIds = Array.from(deletedSet);
-        localStorage.setItem(storageKey, JSON.stringify(mergedIds));
-        const typeByKey = {
-          [STORAGE_KEY_DELETED_PROPS]: 'property',
-          [STORAGE_KEY_DELETED_LEADS]: 'lead',
-          [STORAGE_KEY_DELETED_TEAM]: 'team'
-        };
-        const recordType = typeByKey[storageKey];
-        if (recordType && mergedIds.length) {
-          fetch('/api/deleted-records', {
-            method: 'POST',
-            credentials: 'same-origin',
+    async function markIdsDeletedForKey(storageKey, idsArray) {
+      const typeByKey = {
+        [STORAGE_KEY_DELETED_PROPS]: 'property',
+        [STORAGE_KEY_DELETED_LEADS]: 'lead',
+        [STORAGE_KEY_DELETED_TEAM]: 'team'
+      };
+      const recordType = typeByKey[storageKey];
+      const ids = Array.from(new Set((Array.isArray(idsArray) ? idsArray : []).map(id => String(id || '').trim()).filter(Boolean)));
+      if (!recordType || !ids.length) return false;
+      let lastError = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch('/api/deleted-records', {
+            method: 'POST', credentials: 'same-origin', cache: 'no-store',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ recordType, ids: mergedIds })
-          }).then(response => {
-            if (!response.ok) console.warn('Central deletion history save was not accepted for', recordType);
-          }).catch(error => console.warn('Central deletion history sync deferred for', recordType, error));
+            body: JSON.stringify({ recordType, ids })
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok || !payload.ok || Number(payload.savedCount) !== ids.length) throw new Error(payload.error || 'Central deletion history was not confirmed.');
+          const deletedSet = getDeletedIdsForKey(storageKey);
+          ids.forEach(id => deletedSet.add(id));
+          localStorage.setItem(storageKey, JSON.stringify(Array.from(deletedSet)));
+          return true;
+        } catch (error) {
+          lastError = error;
+          if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
         }
-      } catch (e) {}
+      }
+      console.error('Central deletion history save failed; record deletion was stopped.', recordType, lastError);
+      showToast('Deletion stopped: central deletion history could not be saved. Please retry after checking connection.', 'error');
+      return false;
     }
 
     function getDeletedPropertyIds() {
       return getDeletedIdsForKey(STORAGE_KEY_DELETED_PROPS);
     }
 
-    function markPropertyIdsDeleted(idsArray) {
-      markIdsDeletedForKey(STORAGE_KEY_DELETED_PROPS, idsArray);
-    }
-
-    function markLeadIdsDeleted(idsArray) {
-      markIdsDeletedForKey(STORAGE_KEY_DELETED_LEADS, idsArray);
-    }
-
-    function markTeamIdsDeleted(idsArray) {
-      markIdsDeletedForKey(STORAGE_KEY_DELETED_TEAM, idsArray);
-    }
+    function markPropertyIdsDeleted(idsArray) { return markIdsDeletedForKey(STORAGE_KEY_DELETED_PROPS, idsArray); }
+    function markLeadIdsDeleted(idsArray) { return markIdsDeletedForKey(STORAGE_KEY_DELETED_LEADS, idsArray); }
+    function markTeamIdsDeleted(idsArray) { return markIdsDeletedForKey(STORAGE_KEY_DELETED_TEAM, idsArray); }
 
     function isLegacyDummyProperty(p) {
       if (!p) return true;
@@ -12829,63 +12827,48 @@ Owner Direct"></textarea>
     }
 
     async function hydrateCentralDeletedIds() {
-      try {
-        const response = await fetch('/api/deleted-records', { credentials: 'same-origin', cache: 'no-store' });
-        if (!response.ok) return false;
-        const payload = await response.json();
-        if (!payload || !payload.ok || !Array.isArray(payload.records)) return false;
-        const keyByType = {
-          lead: STORAGE_KEY_DELETED_LEADS,
-          property: STORAGE_KEY_DELETED_PROPS,
-          team: STORAGE_KEY_DELETED_TEAM
-        };
-        const combinedByType = {};
-        Object.keys(keyByType).forEach(type => {
-          const key = keyByType[type];
-          let existing = [];
-          try {
-            const parsed = JSON.parse(localStorage.getItem(key) || '[]');
-            if (Array.isArray(parsed)) existing = parsed.map(String);
-          } catch (e) {}
-          const remote = payload.records
-            .filter(row => row && String(row.record_type || '').toLowerCase() === type && row.record_id)
-            .map(row => String(row.record_id));
-          const combined = Array.from(new Set(existing.concat(remote)));
-          combinedByType[type] = combined;
-          localStorage.setItem(key, JSON.stringify(combined));
-        });
-        // Migrate any older browser-only tombstones to the central store.
-        if (String(currentRole || '').toLowerCase() === 'admin') {
-          for (const type of Object.keys(keyByType)) {
-            const ids = combinedByType[type] || [];
+      const response = await fetch('/api/deleted-records', { credentials: 'same-origin', cache: 'no-store' });
+      if (!response.ok) throw new Error('Central deletion history unavailable (' + response.status + ').');
+      const payload = await response.json();
+      if (!payload || !payload.ok || !Array.isArray(payload.records)) throw new Error('Central deletion history response was invalid.');
+      const keyByType = { lead: STORAGE_KEY_DELETED_LEADS, property: STORAGE_KEY_DELETED_PROPS, team: STORAGE_KEY_DELETED_TEAM };
+      const combinedByType = {};
+      Object.keys(keyByType).forEach(type => {
+        const existing = [];
+        try { const parsed = JSON.parse(localStorage.getItem(keyByType[type]) || '[]'); if (Array.isArray(parsed)) existing.push(...parsed.map(String)); } catch (e) {}
+        const remote = payload.records.filter(row => row && String(row.record_type || '').toLowerCase() === type && row.record_id).map(row => String(row.record_id));
+        combinedByType[type] = Array.from(new Set(existing.concat(remote)));
+      });
+      if (String(currentRole || '').toLowerCase() === 'admin') {
+        for (const type of Object.keys(keyByType)) {
+          const remoteIds = new Set(payload.records.filter(row => row && String(row.record_type || '').toLowerCase() === type && row.record_id).map(row => String(row.record_id)));
+          const legacyIds = combinedByType[type].filter(id => !remoteIds.has(id));
+          for (let offset = 0; offset < legacyIds.length; offset += 5000) {
+            const ids = legacyIds.slice(offset, offset + 5000);
             if (!ids.length) continue;
-            try {
-              await fetch('/api/deleted-records', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ recordType: type, ids })
-              });
-            } catch (e) {}
+            const migrated = await fetch('/api/deleted-records', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ recordType: type, ids }) });
+            const result = await migrated.json().catch(() => ({}));
+            if (!migrated.ok || !result.ok || Number(result.savedCount) !== ids.length) throw new Error('Existing local deletion history could not be migrated.');
           }
         }
-        return true;
-      } catch (error) {
-        console.warn('Central deletion history unavailable; retaining this device\'s local deletion filters.', error);
-        return false;
       }
+      Object.keys(keyByType).forEach(type => localStorage.setItem(keyByType[type], JSON.stringify(combinedByType[type])));
+      return true;
     }
 
     async function launchStagingSession(role, userObj = null, isFreshLogin = false) {
       currentRole = role;
       if (!window.__bnrPersistedDataHydrated) {
-        // Load central tombstones before merging baseline/cloud data so deleted rows never flash back into view.
-        try {
-          await Promise.race([
-            hydrateCentralDeletedIds(),
-            new Promise(resolve => setTimeout(resolve, 1800))
-          ]);
-        } catch (e) {}
+        // Fail closed: never hydrate CRM records until central deletion history is confirmed.
+        try { await hydrateCentralDeletedIds(); }
+        catch (error) {
+          console.error('CRM session paused because central deletion history could not be verified:', error);
+          hideAuthLoading();
+          showToast('Secure sync unavailable. CRM data was not loaded. Please retry when connection is restored.', 'error');
+          const loginScreen = document.getElementById('loginScreen');
+          if (loginScreen) loginScreen.style.setProperty('display', 'block', 'important');
+          return;
+        }
         loadPersistedData();
         window.__bnrPersistedDataHydrated = true;
       }
@@ -15453,7 +15436,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalBulkDeleteLeads')?.classList.add('active');
     }
 
-    function executeBulkDeleteLeadsConfirmed() {
+    async function executeBulkDeleteLeadsConfirmed() {
       const idsToDelete = new Set(selectedLeadIds);
       if (!authorizeDatabaseBulkDelete('leads', Array.from(idsToDelete))) {
         closeModal('modalBulkDeleteLeads');
@@ -15465,7 +15448,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         return;
       }
 
-      markLeadIdsDeleted(Array.from(idsToDelete));
+      if (!await markLeadIdsDeleted(Array.from(idsToDelete))) return;
 
       // 1. Remove from STAGING_LEADS
       for (let i = STAGING_LEADS.length - 1; i >= 0; i--) {
@@ -17151,7 +17134,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalBulkDeleteTeam')?.classList.add('active');
     }
 
-    function executeBulkDeleteTeamConfirmed() {
+    async function executeBulkDeleteTeamConfirmed() {
       const idsToDelete = new Set(selectedTeamIds);
       if (!authorizeDatabaseBulkDelete('team', Array.from(idsToDelete))) {
         closeModal('modalBulkDeleteTeam');
@@ -17163,7 +17146,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         return;
       }
 
-      markTeamIdsDeleted(Array.from(idsToDelete));
+      if (!await markTeamIdsDeleted(Array.from(idsToDelete))) return;
 
       for (let i = STAGING_TEAM.length - 1; i >= 0; i--) {
         if (idsToDelete.has(STAGING_TEAM[i].id)) {
