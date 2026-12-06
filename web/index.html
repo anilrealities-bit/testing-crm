@@ -22806,22 +22806,16 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
 }
 
 
-/* BNR ALL-IN-ONE POPUP GLASS STANDARD — locked visual rule for every CRM device.
-   Applies to shared modal families and custom dialog cards; workflows and sizing stay intact. */
-:where(.modal-overlay,.bnr-access-success-overlay,#bnrNotificationGate,[aria-modal="true"]){
-  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
-  backdrop-filter:blur(16px) saturate(145%)!important;
-}
-:where(.modal-overlay,.bnr-access-success-overlay,#bnrNotificationGate){
-  background:rgba(2,10,25,.48)!important;
-}
-:where(.modal-overlay) :is(
+/* BNR ALL-IN-ONE POPUP GLASS STANDARD — high-specificity final override.
+   The previous generic selector lost to the older danger-modal selector. This rule
+   deliberately wins for every modal family without changing modal layout or actions. */
+html body.dark-mode #appShell .modal-overlay :is(
   .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
   .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
   [role="dialog"],[aria-modal="true"]
 ),
-:where(.bnr-access-success-overlay) .bnr-access-success-modal,
-#bnrNotificationGate .bnr-gate-card{
+html body.dark-mode .bnr-access-success-overlay .bnr-access-success-modal,
+html body.dark-mode #bnrNotificationGate .bnr-gate-card{
   background:linear-gradient(145deg,rgba(43,68,98,.56) 0%,rgba(8,27,51,.58) 100%)!important;
   background-color:rgba(18,42,70,.56)!important;
   background-image:linear-gradient(145deg,rgba(43,68,98,.56) 0%,rgba(8,27,51,.58) 100%)!important;
@@ -22829,51 +22823,41 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
   box-shadow:0 22px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)!important;
   -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
   backdrop-filter:blur(24px) saturate(160%)!important;
-}
-body.dark-mode :where(.modal-overlay) :is(
-  .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
-  .bc-modal,.bnr-reset-modal,.bnr-access-success-modal
-),
-body.dark-mode :where(.bnr-access-success-overlay) .bnr-access-success-modal{
   color:#F7FAFF!important;
 }
-body:not(.dark-mode) :where(.modal-overlay) :is(
+html body:not(.dark-mode) #appShell .modal-overlay :is(
   .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
-  .bc-modal,.bnr-reset-modal,.bnr-access-success-modal
+  .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
+  [role="dialog"],[aria-modal="true"]
 ),
-body:not(.dark-mode) :where(.bnr-access-success-overlay) .bnr-access-success-modal{
+html body:not(.dark-mode) .bnr-access-success-overlay .bnr-access-success-modal{
   background:linear-gradient(145deg,rgba(255,255,240,.70),rgba(241,235,218,.66))!important;
   background-color:rgba(255,255,240,.68)!important;
   background-image:linear-gradient(145deg,rgba(255,255,240,.70),rgba(241,235,218,.66))!important;
-  border-color:rgba(190,151,79,.78)!important;
+  border:1.5px solid rgba(190,151,79,.78)!important;
+  box-shadow:0 22px 60px rgba(25,35,50,.16),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%)!important;
+  backdrop-filter:blur(24px) saturate(145%)!important;
   color:#111827!important;
 }
-#bnrNotificationGate .bnr-gate-card{
-  width:min(88vw,360px)!important;
-  max-height:calc(100dvh - 36px)!important;
-  overflow:auto!important;
+html body.dark-mode #appShell .modal-overlay{
+  background:rgba(2,10,25,.48)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
+  backdrop-filter:blur(16px) saturate(145%)!important;
+}
+html body:not(.dark-mode) #appShell .modal-overlay{
+  background:rgba(2,10,25,.24)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(135%)!important;
+  backdrop-filter:blur(16px) saturate(135%)!important;
+}
+html body.dark-mode #bnrNotificationGate .bnr-gate-card{
   color:#F7FAFF!important;
 }
-@media(max-width:600px){
-  :where(.modal-overlay) :is(
-    .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
-    .bc-modal,.bnr-reset-modal,.bnr-access-success-modal
-  ){
-    max-width:calc(100vw - 28px)!important;
-    max-height:calc(100dvh - 24px)!important;
-  }
+html body:not(.dark-mode) #bnrNotificationGate .bnr-gate-card{
+  background:linear-gradient(145deg,rgba(255,255,240,.70),rgba(241,235,218,.66))!important;
+  color:#111827!important;
+  border-color:rgba(190,151,79,.78)!important;
 }
-@media(prefers-reduced-transparency:reduce){
-  :where(.modal-overlay) :is(
-    .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
-    .bc-modal,.bnr-reset-modal,.bnr-access-success-modal
-  ){
-    -webkit-backdrop-filter:none!important;
-    backdrop-filter:none!important;
-    background:rgba(8,25,47,.94)!important;
-  }
-}
-
 </style>
 
 
