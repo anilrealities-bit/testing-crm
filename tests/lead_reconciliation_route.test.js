@@ -21,6 +21,10 @@ function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes } = {
     requireAdminSession: async () => {
       authCalls += 1;
       if (authError) throw authError;
+      if (!session) {
+        res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Authentication required.' }));
+      }
       return session;
     },
     buildPreview: snapshot => {
@@ -58,6 +62,7 @@ test('unauthorized request stops before reading or building the snapshot', async
   await pending;
   assert.equal(h.stats().authCalls, 1);
   assert.equal(h.stats().buildCalls, 0);
+  assert.equal(h.res.status, 401);
   assert.equal(h.req.listenerCount('data'), 0);
 });
 
