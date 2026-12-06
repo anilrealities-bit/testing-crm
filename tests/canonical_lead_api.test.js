@@ -97,6 +97,17 @@ test('create requires a stable id and preserves unknown payload fields', async (
   assert.equal(db.state.leads.length, 1);
 });
 
+test('associate cannot spoof another owner during lead creation', async () => {
+  const db = fakeDb();
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'POST', '/api/leads', session('ASSOCIATE', 'AGENT-1'), {
+    id: 'associate-created', clientName: 'My Lead', agentId: 'AGENT-2', agentName: 'Other User'
+  });
+  assert.equal(result.response.status, 201);
+  assert.equal(result.data.lead.agentId, 'AGENT-1');
+  assert.equal(result.data.lead.agentName, 'Test User');
+});
+
 test('create retry with the same id returns the existing record without duplication', async () => {
   const db = fakeDb();
   const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
