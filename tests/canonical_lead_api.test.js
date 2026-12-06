@@ -151,3 +151,45 @@ test('missing canonical database configuration fails closed with 503', async () 
   assert.equal(result.response.status, 503);
   assert.match(result.data.error, /not ready/i);
 });
+
+
+test('associate cannot edit a lead owned by another account', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'private-edit', client_name: 'Private Client', phone: '1', legacy_agent_id: 'AGENT-2', data: { clientName: 'Private Client', phone: '1' }, version: 1 }]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'PATCH', '/api/leads/private-edit', session('ASSOCIATE', 'AGENT-1'), {
+    version: 1, patch: { phone: '999' }
+  });
+  assert.equal(result.response.status, 403);
+  assert.equal(db.state.leads[0].phone, '1');
+  assert.equal(db.calls.some(call => call.options.method === 'PATCH'), false);
+});
+
+test('tombstoned lead cannot be edited through the canonical API', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'deleted-edit', client_name: 'Deleted Client', phone: '1', legacy_agent_id: 'AGENT-1', data: { clientName: 'Deleted Client', phone: '1' }, version: 1 }],
+    tombstones: [{ record_type: 'lead', record_id: 'deleted-edit' }]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'PATCH', '/api/leads/deleted-edit', session('ASSOCIATE', 'AGENT-1'), {
+    version: 1, patch: { phone: '999' }
+  });
+  assert.equal(result.response.status, 404);
+  assert.equal(db.state.leads[0].phone, '1');
+  assert.equal(db.calls.some(call => call.options.method === 'PATCH'), false);
+});
+
+test('assigned associate can edit an allowed field with the current version', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'owned-edit', client_name: 'My Client', phone: '1', legacy_agent_id: 'AGENT-1', data: { clientName: 'My Client', phone: '1' }, version: 2 }]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'PATCH', '/api/leads/owned-edit', session('ASSOCIATE', 'AGENT-1'), {
+    version: 2, patch: { phone: '222' }
+  });
+  assert.equal(result.response.status, 200);
+  assert.equal(result.data.lead.phone, '222');
+  assert.equal(result.data.lead.version, 3);
+  assert.equal(db.state.leads[0].phone, '222');
+});
