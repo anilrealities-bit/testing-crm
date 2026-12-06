@@ -205,3 +205,32 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 **Not verified:** Real browser behavior, persistence across an actual browser restart, iPhone Safari/Android/tablet/laptop rendering, live reminder delivery, and live deployment. No deployment was performed.
 
 **Next task to resume:** Verify the retry action and saved payload behavior in a real browser/device test session; then continue tracing and implementing canonical lead CRUD and cross-device synchronization.
+### 2026-12-07 progress update — canonical lead record foundation staged
+
+**Overall All-in-One CRM: 50/100%** · Previous checkpoint: 50/100% · Change: **0 percentage points**. This update establishes the schema/data contract and static regression coverage; it does not yet provide a live canonical lead API or user-visible end-to-end capability, so the score remains unchanged under the locked evidence rules.
+
+**Completed on MASTER:**
+- Audited the actual Add Lead form and current lead object fields, including an important gap: the form reads email and source but current `submitNewLead()` does not persist those values into the lead object.
+- Confirmed live Supabase has no canonical full lead table. Existing `lead_assignments`, `lead_assignment_history`, `bnr_lead_actions`, and deletion tombstones remain supporting workflow data, not lead records.
+- Defined `public.bnr_leads` as an empty canonical record store with original text IDs, searchable core fields, legacy owner snapshot, complete JSONB payload for unknown/custom fields, actor/timestamp metadata and optimistic version field.
+- Staged additive DDL with RLS and service-role-only table access. No foreign keys or unique phone constraint were added, avoiding accidental rejection of historical employee references or legitimate repeat inquiries.
+- Documented assignment precedence, current role visibility (Admin/Manager full directory; Associate sees assigned leads), API contract, reconciliation precedence, tombstone protection, duplicate handling, dry-run gates and rollback plan.
+- Added 8 canonical schema/preservation contract tests to the persistence test suite.
+
+**Key commits:**
+- `f6bd95cf42a3b6e0bf49275b2d77b001e97eea5c` — staged canonical lead DDL (empty table definition only)
+- `7aa9c103916936369c95f7d9b5436144fdfc625e` — canonical lead data contract and migration plan
+- `cca58dc6148e1945d192dd0bfe821059ef208a8a` — initial contract tests
+- `9791bed1d03099decf6b5aa75aebf3cd1fba4fe6` — test corrections after first CI failure
+- `6bcb9c25689d049a54f510af36317d036cc03664` — final passing test correction
+- `31850b134c93c1cfda6214a9c428afde5dc69fc0` — recorded final evidence
+
+**Verification:** GitHub Actions run [47699381879](https://github.com/anilrealities-bit/testing-crm/actions/runs/47699381879) passed on exact MASTER commit `6bcb9c25689d049a54f510af36317d036cc03664`; persistence suite **36/36 passed** (8 new canonical schema contract tests). Two earlier intermediate runs failed because test assertions did not match the exact wording in the design document; assertions were corrected and the final exact-commit run passed.
+
+**Not done / not verified:**
+- The DDL migration is staged in GitHub only; it has **NOT** been applied to live Supabase.
+- No existing lead data has been copied or changed.
+- Canonical lead API is **NOT IMPLEMENTED**; the CRM still uses localStorage as its active lead source.
+- No live SQL execution, data migration, shadow read, browser test, device test or live deployment was performed.
+
+**Next task to resume:** Implement authenticated canonical lead API routes using synthetic test records only (list/detail/create/update with version conflict handling and server-enforced visibility); then implement a read-only reconciliation preview for baseline/local/custom IDs, assignment precedence and tombstones. Keep the staged migration unapplied and the current localStorage source active until API and reconciliation parity tests pass.
