@@ -138,7 +138,7 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
         }
 
         // Role-Based Route Protection: Agents cannot access Admin-only modules
-        if (user != null && user.role == UserRole.SALES_AGENT) {
+        if (user != null && user.role != UserRole.ADMIN) {
             if (screen == CrmScreen.ADMIN_DASHBOARD || screen == CrmScreen.AGENT_MANAGEMENT || screen == CrmScreen.REPORTS_ANALYTICS) {
                 _snackbarMessage.value = "Access denied: Admin/Manager privileges required."
                 _currentScreen.value = CrmScreen.AGENT_DASHBOARD
@@ -149,17 +149,12 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
         _currentScreen.value = screen
     }
 
+    /**
+     * Local account switching bypasses the server's authenticated identity.
+     * Require a fresh server login instead of changing the client-side role.
+     */
     fun switchUser(user: User) {
-        viewModelScope.launch {
-            repository.userDao.updateLastLogin(user.userId, System.currentTimeMillis())
-            repository.sessionManager.saveSession(user.userId, user.role.name, rememberMe = true)
-            _currentUser.value = user
-            _isDarkMode.value = repository.sessionManager.getThemePreference(user.userId)
-            _currentScreen.value = if (user.role == UserRole.ADMIN) CrmScreen.ADMIN_DASHBOARD else CrmScreen.AGENT_DASHBOARD
-            checkTwoHourCompliance()
-            loadTodayAttendance()
-            _snackbarMessage.value = "Switched active session to ${user.name} (${user.role})"
-        }
+        _snackbarMessage.value = "For account security, sign out and sign in with ${user.name}'s own CRM credentials."
     }
 
     fun loginWithCredentials(
@@ -188,7 +183,7 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
 
     fun logout() {
         viewModelScope.launch {
-            repository.sessionManager.clearSession()
+            repository.logoutServerSession()
             _currentUser.value = null
             _isDarkMode.value = repository.sessionManager.getThemePreference(null)
             _snackbarMessage.value = "Logged out securely."
