@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const server = fs.readFileSync(path.join(__dirname, '..', 'web', 'server.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '..', 'web', 'index.html'), 'utf8');
@@ -113,4 +114,11 @@ test('site-visit client scheduling failures remain visibly retryable', () => {
   assert.match(handler, /!response\.ok \|\| !result\.ok/);
   assert.match(handler, /Visit is saved, but reminders are pending/i);
   assert.match(handler, /reminderError = String\(error\.message/);
+});
+
+test('site-visit recovery inline browser script parses without syntax errors', () => {
+  const scriptBlocks = Array.from(html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi));
+  const target = scriptBlocks.find(match => match[1].includes('async function retrySiteVisitScheduling(activityId)'));
+  assert.ok(target, 'inline CRM application script containing site-visit recovery exists');
+  assert.doesNotThrow(() => new vm.Script(target[1], { filename: 'web/index.html#site-visit-recovery' }));
 });
