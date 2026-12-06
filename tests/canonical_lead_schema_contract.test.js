@@ -85,7 +85,7 @@ test('server source parses and reconciliation preview is admin-only and read-onl
   assert.match(route, /requireAdminSession,/);
   assert.match(route, /buildPreview: buildLeadReconciliationPreview/);
   assert.match(reconciliationRoute, /requireAdminSession\(req, res\)/);
-  assert.match(reconciliationRoute, /buildPreview\(snapshot\)/);
+  assert.match(reconciliationRoute, /buildPreview\(combinedSnapshot\)/);
   assert.doesNotMatch(reconciliationRoute, /fetch\(/);
   assert.match(server, /pathname !== '\/api\/leads\/reconciliation-preview'/);
 });
