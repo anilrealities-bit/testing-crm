@@ -9070,8 +9070,10 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           </div>
           <div style="margin-top:14px;padding:13px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-subtle);">
             <div style="font-size:13px;font-weight:800;color:var(--text-main);">Lead Data Reconciliation</div>
-            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:5px;">Admin-only, read-only check of this browser's baseline and saved lead records. The browser snapshot is sent to this CRM server for an in-memory preview; the server adds current central assignments, stage actions and lead deletion tombstones. Nothing is saved or imported. Canonical lead rows are not included because the canonical table has not been applied.</div>
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:5px;">Admin-only, read-only check. When you click either action, this browser sends its baseline and saved lead records (including contact details) plus local lead tombstones to the CRM server for in-memory analysis. The server adds central assignments, stage actions and lead deletion tombstones. Nothing is saved or imported. Canonical lead rows are excluded because the canonical table has not been applied.</div>
             <button type="button" class="btn-gold" style="margin-top:11px;width:100%;" onclick="previewLocalLeadReconciliation()">PREVIEW LOCAL LEAD SNAPSHOT</button>
+            <button type="button" class="btn-header-action" style="margin-top:8px;width:100%;justify-content:center;border:1px solid var(--gold-500);" onclick="downloadLocalLeadReconciliationReport()">DOWNLOAD SAFE DRY-RUN REPORT</button>
+            <div style="font-size:10px;color:var(--text-muted);line-height:1.45;margin-top:6px;">The downloaded JSON contains IDs, counts, conflict codes and source timestamp ranges only — no client names, phone numbers, email addresses or raw lead details.</div>
             <div id="leadReconciliationPreviewStatus" aria-live="polite" style="font-size:11px;color:var(--text-muted);margin-top:8px;"></div>
           </div>
           <button class="btn-gold" style="margin-top:14px;" disabled aria-disabled="true">ROLLBACK — NOT YET AVAILABLE</button>
@@ -11953,6 +11955,55 @@ Owner Direct"></textarea>
         );
       } catch (error) {
         setStatus('Could not reach the preview service. No CRM data was changed.');
+      }
+    }
+
+    async function downloadLocalLeadReconciliationReport() {
+      const role = String(currentRole || '').trim().toLowerCase();
+      const statusNode = document.getElementById('leadReconciliationPreviewStatus');
+      const setStatus = message => { if (statusNode) statusNode.textContent = message; };
+      if (!['admin', 'root_admin'].includes(role)) {
+        setStatus('Only an authenticated Admin can download this report.');
+        return;
+      }
+      if (typeof STAGING_LEADS === 'undefined' || typeof INITIAL_VERIFIED_LEADS === 'undefined') {
+        setStatus('Lead snapshot is not available on this screen.');
+        return;
+      }
+      setStatus('Preparing the metadata-only dry-run report…');
+      const localDeletedIds = Array.from(getDeletedIdsForKey(STORAGE_KEY_DELETED_LEADS));
+      const snapshot = {
+        baselineLeads: INITIAL_VERIFIED_LEADS,
+        localLeads: STAGING_LEADS,
+        tombstones: localDeletedIds.map(recordId => ({ record_type: 'lead', record_id: recordId }))
+      };
+      try {
+        const response = await fetch('/api/leads/reconciliation-report', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(snapshot)
+        });
+        if (!response.ok) {
+          const result = await response.json().catch(() => ({}));
+          setStatus(result.error || ('Report download failed (HTTP ' + response.status + '). No CRM data was changed.'));
+          return;
+        }
+        const blob = await response.blob();
+        const objectUrl = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const disposition = response.headers.get('Content-Disposition') || '';
+        const match = disposition.match(/filename="([^"]+)"/i);
+        link.href = objectUrl;
+        link.download = match ? match[1] : 'bnr-lead-reconciliation-dry-run.json';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
+        setStatus('Safe dry-run report downloaded. It contains metadata only; no CRM data was saved, imported or modified.');
+      } catch (error) {
+        setStatus('Could not reach the report service. No CRM data was changed.');
       }
     }
 
