@@ -22851,6 +22851,66 @@ html body:not(.dark-mode) #bnrNotificationGate .bnr-gate-card{
   background:linear-gradient(145deg,rgba(255,255,240,.70),rgba(241,235,218,.66))!important;
   color:#111827!important;border-color:rgba(190,151,79,.78)!important;
 }
+
+/* BNR ALL-IN-ONE — unified popup geometry across CRM, all devices.
+   Shared width and radius; height follows content to avoid clipping long forms. */
+html body .modal-overlay :is(
+  .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
+  .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
+  [role="dialog"],[aria-modal="true"]
+),
+html body .bnr-access-success-overlay .bnr-access-success-modal{
+  box-sizing:border-box!important;
+  width:min(88vw,480px)!important;
+  max-width:min(88vw,480px)!important;
+  border-radius:26px!important;
+  padding:clamp(20px,3vw,28px)!important;
+  max-height:calc(100dvh - 32px)!important;
+  height:auto!important;
+  margin:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+html body .modal-overlay:has(>.modal-box-danger-luxury),
+html body .modal-overlay:has(>.modal-box-logout-luxury){
+  padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))!important;
+}
+html body .toast-container.toast-center-active .toast-pill{
+  width:min(88vw,480px)!important;
+  max-width:min(88vw,480px)!important;
+  border-radius:26px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:600px){
+  html body .modal-overlay :is(
+    .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
+    .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
+    [role="dialog"],[aria-modal="true"]
+  ),
+  html body .bnr-access-success-overlay .bnr-access-success-modal{
+    width:calc(100vw - 40px)!important;
+    max-width:480px!important;
+    border-radius:26px!important;
+    padding:20px!important;
+    max-height:calc(100dvh - 32px)!important;
+  }
+  html body .toast-container.toast-center-active .toast-pill{
+    width:calc(100vw - 40px)!important;
+    max-width:480px!important;
+    border-radius:26px!important;
+  }
+}
+@media(max-height:520px){
+  html body .modal-overlay :is(
+    .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
+    .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal
+  ),
+  html body .bnr-access-success-overlay .bnr-access-success-modal{
+    max-height:calc(100dvh - 16px)!important;
+  }
+}
+
 </style>
 
 
