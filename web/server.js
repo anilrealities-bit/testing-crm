@@ -16,6 +16,7 @@ const propertyInventoryStore = require('./property_inventory_store.js');
 const bnrAiEngine = require('./bnr_ai_engine.js');
 const bnrControl = require('./bnr_control_store.js');
 const notificationEngine = require('./notification_engine.js');
+const canonicalLeadApi = require('./canonical_lead_api.js').createCanonicalLeadApi();
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1070,6 +1071,36 @@ const server = http.createServer(async (req, res) => {
       if (!session) { res.writeHead(401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }); res.end(JSON.stringify({ ok: false })); return; }
       res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
+    }
+
+    // Canonical lead API is isolated from the legacy localStorage workflow until a separately approved cutover.
+    if ((pathname === '/api/leads' || /^\\/api\\/leads\\/[^/]+$/.test(pathname)) &&
+        ['GET', 'POST', 'PATCH'].includes(req.method)) {
+      const canonicalSession = await requireAuthenticatedSession(req, res);
+      if (!canonicalSession) return;
+      let body = '';
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 32000) req.destroy();
+      });
+      req.on('end', async () => {
+        let payload = {};
+        try {
+          if (body) payload = JSON.parse(body);
+        } catch (error) {
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Invalid JSON request body.' }));
+          return;
+        }
+        await canonicalLeadApi.handle(
+          { method: req.method, body: payload },
+          res,
+          canonicalSession,
+          pathname,
+          req.headers
+        );
+      });
+      return;
     }
 
     // Central, private tombstones prevent deleted CRM records from reappearing across devices.
