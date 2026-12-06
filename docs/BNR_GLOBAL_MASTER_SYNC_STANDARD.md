@@ -97,3 +97,24 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 
 **Rule-governance principle:** Every approved permanent BNR rule must have one discoverable, version-controlled source of truth on MASTER, with its history preserved.
 
+## One-word LOCK command and proactive lock suggestions
+
+### User command
+When the user says **"LOCK"** (including a clear one-word instruction in context), treat it as explicit approval to make the immediately preceding clearly identified rule, decision, or specification permanent.
+
+- Capture the exact approved intent in the appropriate MASTER rulebook/document.
+- Commit the documentation change to MASTER and verify the updated branch head and file.
+- Confirm the commit and link to the user. Do not merely acknowledge LOCK in chat.
+- If more than one item could reasonably be the target, ask one short clarification before committing.
+- LOCK applies to the rule/decision, not automatically to implementing or deploying application code. Implementation, migrations, and live releases still follow their separate approval and safety gates.
+
+### Assistant suggestions
+During or after a substantive BNR discussion, the assistant may proactively identify a decision that would be useful as a permanent future rule and ask the user whether to lock it. Suggestions should be specific, explain the future benefit briefly, and distinguish a recommendation from an approved rule.
+
+- Asking "Should we lock this as a permanent rule?" is a request for approval, not a lock.
+- Only after the user explicitly approves (for example, by replying **LOCK**) may the rule be added to MASTER.
+- Do not pressure the user or suggest locking temporary implementation details that do not need to be permanent.
+
+### Rule status
+Maintain clear status labels: **PROPOSED** until approved; **LOCKED** after the user's explicit approval and successful MASTER commit; **SUPERSEDED** only after the user explicitly approves a replacement. A chat acknowledgement alone is not evidence of a successful MASTER commit.
+
