@@ -128,7 +128,7 @@ function buildLeadReconciliationPreview(input = {}) {
     const canonicalRow = canonical.get(id);
     const merged = base && saved
       ? { ...base, ...saved }
-      : { ...(saved || base || {}) };
+      : { ...(saved || base || canonicalRow?.data || canonicalRow || {}) };
     let legacyOwnerReset = false;
     if (base && saved && !hasPriyaOrSunilInSaved) {
       if (saved.agentId !== base.agentId || saved.agentName !== base.agentName) legacyOwnerReset = true;
@@ -149,7 +149,8 @@ function buildLeadReconciliationPreview(input = {}) {
     const canonicalStatus = canonicalRow
       ? String(canonicalRow.status || canonicalRow.data?.status || 'NEW').trim().toUpperCase()
       : '';
-    const resolvedStage = actionStageValue || canonicalStatus || stageOf(merged);
+    const actionIsNewer = !!latestAction && (!canonicalRow || timestamp(latestAction.created_at) >= timestamp(canonicalRow.updated_at));
+    const resolvedStage = actionIsNewer && actionStageValue ? actionStageValue : (canonicalStatus || actionStageValue || stageOf(merged));
     const rowConflicts = [];
     if (!String(merged.clientName || merged.client_name || '').trim()) {
       rowConflicts.push('MISSING_CLIENT_NAME');
@@ -179,7 +180,7 @@ function buildLeadReconciliationPreview(input = {}) {
       legacyOwnerReset,
       assignmentSource: assignment ? 'CENTRAL_ASSIGNMENT' : 'LEGACY_AGENT_FIELDS',
       assignedTo: String(merged.agentId || ''),
-      stageSource: latestAction ? latestAction.activity_type : (canonicalRow ? 'CANONICAL_STATUS' : 'LEGACY_STATUS'),
+      stageSource: actionIsNewer && actionStageValue ? latestAction.activity_type : (canonicalRow ? 'CANONICAL_STATUS' : (latestAction ? latestAction.activity_type : 'LEGACY_STATUS')),
       stage: resolvedStage,
       version: Number(canonicalRow?.version || 0),
       conflictCodes: rowConflicts,
