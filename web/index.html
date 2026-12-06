@@ -18931,6 +18931,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         return;
       }
 
+      if (!await markPropertyIdsDeleted(Array.from(idsToDelete))) return;
+
       try {
         const response = await apiFetch('/api/properties/bulk-delete', {
           method: 'POST',
@@ -18946,8 +18948,6 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         console.error('Property bulk delete persistence failed:', error);
         return;
       }
-
-      markPropertyIdsDeleted(Array.from(idsToDelete));
 
       // 1. Remove from STAGING_PROPERTIES
       for (let i = STAGING_PROPERTIES.length - 1; i >= 0; i--) {
@@ -21027,6 +21027,7 @@ Contact: +91 98200 18559 Direct Owner`;
       if (!pendingDeletePropId) return;
 
       const deletingId = pendingDeletePropId;
+      if (!await markPropertyIdsDeleted([deletingId])) return;
       try {
         const response = await apiFetch('/api/properties/' + encodeURIComponent(deletingId), { method: 'DELETE' });
         const result = await response.json();
@@ -21038,7 +21039,6 @@ Contact: +91 98200 18559 Direct Owner`;
         return;
       }
 
-      markPropertyIdsDeleted([deletingId]);
       const idx = STAGING_PROPERTIES.findIndex(p => p.id === deletingId);
       if (idx !== -1) {
         const removed = STAGING_PROPERTIES.splice(idx, 1)[0];
