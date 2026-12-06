@@ -183,7 +183,7 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
 
     fun logout() {
         viewModelScope.launch {
-            repository.logoutServerSession()
+            runCatching { repository.logoutServerSession() }
             _currentUser.value = null
             _isDarkMode.value = repository.sessionManager.getThemePreference(null)
             _snackbarMessage.value = "Logged out securely."
@@ -192,7 +192,7 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun checkTwoHourCompliance() {
         val user = _currentUser.value ?: return
-        if (user.role == UserRole.ADMIN) {
+        if (user.role != UserRole.SALES_AGENT) {
             _isTwoHourUpdateOverdue.value = false
             _minutesUntilUpdate.value = 120L
             return
