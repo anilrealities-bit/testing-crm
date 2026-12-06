@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 const { handleLeadReconciliationPreview, DEFAULT_MAX_BYTES } = require('../web/lead_reconciliation_route');
+const { buildSafeLeadReconciliationReport } = require('../web/lead_reconciliation_report');
 
 function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes, centralSnapshot } = {}) {
   const req = new EventEmitter();
@@ -134,5 +135,55 @@ test('central source failure blocks partial reconciliation preview', async () =>
   assert.equal(h.res.status, 503);
   assert.equal(result.ok, false);
   assert.equal(result.error.includes('private detail'), false);
+  assert.equal(h.stats().buildCalls, 0);
+});
+
+
+test('metadata-only report is Admin-gated, downloadable and excludes lead PII', async () => {
+  const centralSnapshot = {
+    assignments: [{ lead_id: 'L-1', assignee_id: 'EMP-2', assignee_name: 'STAFF NAME', updated_at: '2026-12-06T10:00:00.000Z' }],
+    actions: [{ lead_id: 'L-1', activity_type: 'STAGE_UPDATE', created_at: '2026-12-06T11:00:00.000Z' }],
+    tombstones: [{ record_type: 'lead', record_id: 'L-OLD', deleted_at: '2026-12-06T12:00:00.000Z' }],
+    sourceCounts: { assignments: 1, stageActions: 1, tombstones: 1, canonicalLeads: 'NOT_INCLUDED_TABLE_NOT_APPLIED' }
+  };
+  const h = harness({ centralSnapshot });
+  h.dependencies.responseMode = 'report';
+  h.dependencies.reportBuilder = buildSafeLeadReconciliationReport;
+  h.dependencies.buildPreview = () => ({
+    readOnly: true,
+    summary: { uniqueIds: 1, readyCount: 1, blockedCount: 0, conflictCount: 0 },
+    records: [{ id: 'L-1', decision: 'KEEP', ready: true, source: 'LOCAL_CUSTOM', version: 2, conflictCodes: [], proposedLead: { clientName: 'PRIVATE CLIENT', phone: '9999999999', email: 'private@example.com' } }],
+    conflicts: [{ code: 'MISSING_CLIENT_NAME', id: 'L-2', message: 'PRIVATE CLIENT 9999999999 private@example.com' }]
+  });
+  const result = await h.send([JSON.stringify({
+    baselineLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999' }],
+    localLeads: [{ id: 'L-1', clientName: 'PRIVATE CLIENT', phone: '9999999999', email: 'private@example.com' }],
+    tombstones: []
+  })]);
+  assert.equal(h.res.status, 200);
+  assert.match(h.res.headers['Content-Disposition'], /^attachment; filename="bnr-lead-reconciliation-dry-run-/);
+  assert.equal(h.res.headers['Cache-Control'], 'no-store');
+  assert.equal(result.reportType, 'BNR_LEAD_RECONCILIATION_DRY_RUN');
+  assert.equal(result.privacy.includesClientNames, false);
+  assert.equal(result.privacy.includesPhoneNumbers, false);
+  assert.equal(result.privacy.includesEmailAddresses, false);
+  assert.equal(result.sources.centralAssignments.updatedAt.latest, '2026-12-06T10:00:00.000Z');
+  assert.equal(result.sources.centralStageActions.createdAt.latest, '2026-12-06T11:00:00.000Z');
+  assert.equal(result.sources.centralLeadTombstones.deletedAt.latest, '2026-12-06T12:00:00.000Z');
+  const serialized = JSON.stringify(result);
+  for (const secret of ['PRIVATE CLIENT', '9999999999', 'private@example.com', 'proposedLead', 'PRIVATE CLIENT 9999999999']) {
+    assert.equal(serialized.includes(secret), false, 'report excludes ' + secret);
+  }
+  assert.equal(result.records[0].id, 'L-1');
+  assert.deepEqual(result.conflicts, [{ code: 'MISSING_CLIENT_NAME', id: 'L-2' }]);
+});
+
+test('report mode still rejects unauthenticated users before reading request data', async () => {
+  const h = harness({ session: null });
+  h.dependencies.responseMode = 'report';
+  h.dependencies.reportBuilder = buildSafeLeadReconciliationReport;
+  await handleLeadReconciliationPreview(h.req, h.res, h.dependencies);
+  assert.equal(h.res.status, 401);
+  assert.equal(h.req.listenerCount('data'), 0);
   assert.equal(h.stats().buildCalls, 0);
 });
