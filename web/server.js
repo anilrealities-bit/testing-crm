@@ -1072,6 +1072,76 @@ const server = http.createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: true, user: session.user, role: session.role })); return;
     }
 
+    // Central, private tombstones prevent deleted CRM records from reappearing across devices.
+    if (pathname === '/api/deleted-records' && req.method === 'GET') {
+      const session = await requireAuthenticatedSession(req, res);
+      if (!session) return;
+      try {
+        const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+        const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+        if (!supabaseUrl || !serviceKey) throw new Error('Deletion history storage is not configured.');
+        const response = await fetch(supabaseUrl + '/rest/v1/bnr_deleted_record_tombstones?select=record_type,record_id&order=deleted_at.asc&limit=20000', {
+          method: 'GET',
+          headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, Accept: 'application/json' }
+        });
+        const raw = await response.text();
+        if (!response.ok) throw new Error('Supabase read failed (' + response.status + '): ' + raw.slice(0, 180));
+        const records = raw ? JSON.parse(raw) : [];
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: true, records: Array.isArray(records) ? records : [] }));
+      } catch (error) {
+        console.warn('Central deletion history could not be loaded:', error.message);
+        res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify({ ok: false, error: 'Central deletion history is temporarily unavailable.' }));
+      }
+      return;
+    }
+
+    if (pathname === '/api/deleted-records' && req.method === 'POST') {
+      const adminSess = await requireAdminSession(req, res);
+      if (!adminSess) return;
+      let body = '';
+      req.on('data', chunk => { body += chunk; if (body.length > 256 * 1024) req.destroy(); });
+      req.on('end', async () => {
+        try {
+          const payload = JSON.parse(body || '{}');
+          const recordType = String(payload.recordType || '').trim().toLowerCase();
+          const ids = Array.isArray(payload.ids) ? [...new Set(payload.ids.map(id => String(id || '').trim()).filter(Boolean))] : [];
+          if (!['lead', 'property', 'team'].includes(recordType) || !ids.length || ids.length > 5000 || ids.some(id => id.length > 180)) {
+            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, error: 'Provide a valid record type and between 1 and 5000 record IDs.' }));
+            return;
+          }
+          const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
+          const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+          if (!supabaseUrl || !serviceKey) throw new Error('Deletion history storage is not configured.');
+          const actorId = String(adminSess.agentId || adminSess.user?.id || 'BNR-ADM-001').trim().slice(0, 120);
+          const actorName = String(adminSess.agentName || adminSess.user?.name || 'Admin').trim().slice(0, 120);
+          const rows = ids.map(recordId => ({ record_type: recordType, record_id: recordId, deleted_by: actorId, deleted_by_name: actorName }));
+          const response = await fetch(supabaseUrl + '/rest/v1/bnr_deleted_record_tombstones?on_conflict=record_type,record_id', {
+            method: 'POST',
+            headers: {
+              apikey: serviceKey,
+              Authorization: 'Bearer ' + serviceKey,
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              Prefer: 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify(rows)
+          });
+          const raw = await response.text();
+          if (!response.ok) throw new Error('Supabase write failed (' + response.status + '): ' + raw.slice(0, 180));
+          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, savedCount: ids.length }));
+        } catch (error) {
+          console.warn('Central deletion history write failed:', error.message);
+          res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: false, error: 'Deletion history could not be saved centrally.' }));
+        }
+      });
+      return;
+    }
+
     // Schedule site-visit reminders centrally; recipients are resolved from trusted server-side accounts.
     if (pathname === '/api/notifications/site-visit' && req.method === 'POST') {
       const session = await requireAuthenticatedSession(req, res);
