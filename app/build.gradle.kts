@@ -18,6 +18,10 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
+    // Development preview endpoint; override with -PBNR_API_BASE_URL for a controlled build.
+    val bnrApiBaseUrl = providers.gradleProperty("BNR_API_BASE_URL")
+      .orElse("https://bnr-crm-development-preview.onrender.com/").get()
+    buildConfigField("String", "BNR_API_BASE_URL", "\"$bnrApiBaseUrl\"")
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
