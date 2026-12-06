@@ -47,11 +47,25 @@ test('site-visit scheduling creates a central SITE_VISIT action and scheduled re
   assert.match(route, /scheduledAt: scheduledAt\.toISOString\(\)/);
 });
 
+test('site-visit client confirms the lead stage centrally before local mutation', () => {
+  const start = html.indexOf('async function submitAddSiteVisit()');
+  const end = html.indexOf('// Lead Profile Dossier Logic', start);
+  assert.notEqual(start, -1, 'site-visit submit handler exists');
+  assert.notEqual(end, -1, 'site-visit submit handler has a bounded end');
+  const handler = html.slice(start, end);
+  const centralStageWrite = handler.indexOf("fetch('/api/lead-actions'");
+  const localStageMutation = handler.indexOf("lead.status = 'SITE_VISIT'");
+  assert.notEqual(centralStageWrite, -1, 'site-visit stage is written through the central lead-action API');
+  assert.notEqual(localStageMutation, -1, 'local stage mutation remains available after confirmation');
+  assert.ok(centralStageWrite < localStageMutation, 'central stage confirmation must happen before local mutation');
+  assert.match(handler, /!stageResponse\.ok \|\| !stageResult\.ok \|\| !stageResult\.action/);
+  assert.match(handler, /Site-visit lead stage could not be saved centrally/i);
+});
+
 test('site-visit client handler reports central scheduling failures instead of claiming reminders were scheduled', () => {
-  const marker = "fetch('/api/notifications/site-visit'";
-  const index = html.indexOf(marker);
-  assert.notEqual(index, -1, 'site-visit client calls the central scheduling endpoint');
-  const handler = html.slice(Math.max(0, index - 1800), index + 2600);
+  const start = html.indexOf('async function submitAddSiteVisit()');
+  const end = html.indexOf('// Lead Profile Dossier Logic', start);
+  const handler = html.slice(start, end);
   assert.match(handler, /!scheduleResponse\.ok \|\| !scheduleResult\.ok/);
   assert.match(handler, /reminder scheduling is temporarily unavailable/i);
 });
