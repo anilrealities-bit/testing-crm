@@ -91,4 +91,4 @@ All routes must require the existing authenticated server session and use the se
 - Canonical API: **PARTIALLY IMPLEMENTED** — authenticated server-side list/detail/create/update routes exist in `web/canonical_lead_api.js`; routes are isolated from the legacy UI and use the server-side service key only. No client read/write switch is enabled.
 - Shadow-read, cross-device and device tests: **NOT TESTED**.
 - Live Supabase migration: **NOT APPLIED**; until the table exists, canonical routes fail closed with HTTP 503.
-- Synthetic API tests: added; first CI run exposed regex syntax issues and is being corrected.
+- Synthetic API tests: **45/45 persistence tests passed** on exact MASTER code/test commit `a26e65598eef1d5e87b8d3965ab04ca58ac3b52f`; GitHub Actions run [47700435641](https://github.com/anilrealities-bit/testing-crm/actions/runs/47700435641). Tests cover role visibility, authoritative assignments, tombstones, stable-ID retries, ownership spoof prevention, optimistic version conflicts, blocked stage writes and fail-closed behavior. This is synthetic CI evidence only; no live DB/device runtime test was performed.
