@@ -234,3 +234,32 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - No live SQL execution, data migration, shadow read, browser test, device test or live deployment was performed.
 
 **Next task to resume:** Implement authenticated canonical lead API routes using synthetic test records only (list/detail/create/update with version conflict handling and server-enforced visibility); then implement a read-only reconciliation preview for baseline/local/custom IDs, assignment precedence and tombstones. Keep the staged migration unapplied and the current localStorage source active until API and reconciliation parity tests pass.
+
+
+## 2026-12-07 — Canonical Lead API foundation checkpoint
+
+**Overall All-in-One CRM completion: 50/100%. Previous checkpoint: 50%; change: 0 percentage points.** The API foundation is not a staff-facing integrated capability yet, so the locked overall score does not increase.
+
+**Implemented on MASTER**
+- Added `web/canonical_lead_api.js` with authenticated server-side list/detail/create/update handlers.
+- Wired isolated `/api/leads` routes in `web/server.js`; explicitly excluded the existing `/api/leads/assignments` route so the legacy assignment workflow is not intercepted.
+- Uses server-side `SUPABASE_SERVICE_ROLE_KEY`; client-supplied role/actor identity is not used for authorization.
+- Admin/Manager list visibility remains full-directory; Associates see only their assigned leads. Explicit assignment rows override legacy owner fields, including explicit unassignment.
+- Tombstones are excluded from reads and block recreation of deleted IDs.
+- Create requires a stable ID or idempotency key, preserves unknown JSONB fields, and forces Associate-created ownership to the authenticated Associate rather than accepting spoofed owner fields.
+- Update uses optimistic version matching and allowlisted non-stage fields. Stage/status updates remain blocked until they can be coordinated with the central lead-action lifecycle.
+- The legacy CRM UI still uses localStorage; no client cutover or dual-write was enabled.
+
+**Verification**
+- GitHub Actions [47700435641](https://github.com/anilrealities-bit/testing-crm/actions/runs/47700435641) passed on exact MASTER commit `a26e65598eef1d5e87b8d3965ab04ca58ac3b52f`: persistence suite **45/45 passed**.
+- Synthetic tests only. No live Supabase migration, live API call, browser/device test, shadow read or deployment was performed.
+- Canonical table `public.bnr_leads` remains absent from live Supabase; routes fail closed with HTTP 503 until the separately staged migration is explicitly approved and applied.
+- Existing lead data and localStorage source remain untouched.
+
+**Pending**
+1. Add read-only reconciliation preview for source IDs, custom fields, assignments, stages/actions and tombstones using synthetic fixtures.
+2. Add stronger API integration tests for full detail and request routing.
+3. After explicit approval only: backup, apply the empty-table migration, then run synthetic/live-safe verification before any data import.
+4. Shadow-read and parity checks; only later consider dual-write and UI cutover.
+
+**Next task:** Build the read-only reconciliation preview. Do not apply the Supabase migration, import data, change the UI source of truth, or deploy without explicit approval.
