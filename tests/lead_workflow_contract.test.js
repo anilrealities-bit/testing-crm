@@ -47,6 +47,17 @@ test('site-visit scheduling creates a central SITE_VISIT action and scheduled re
   assert.match(route, /scheduledAt: scheduledAt\.toISOString\(\)/);
 });
 
+test('site-visit scheduling uses a deterministic lifecycle key for safe retries', () => {
+  const route = routeSection(server, "if (pathname === '/api/notifications/site-visit'");
+  assert.match(route, /const leadId = String\(payload\.leadId \|\| ''\)\.trim\(\)/);
+  assert.match(route, /if \(!leadId \|\| !agentId \|\| !Number\.isFinite\(visitAt\.getTime\(\)\)/);
+  assert.match(route, /createHash\('sha256'\)\.update\(\[leadId, agentId, visitAt\.toISOString\(\)\]\.join\('\|'\)\)/);
+  assert.match(route, /const lifecycleId = 'visit_' \+ lifecycleDigest/);
+  assert.match(route, /const actionId = 'la_' \+ lifecycleId/);
+  assert.match(route, /eventKey: lifecycleId \+ '\.' \+ step\.key/);
+  assert.doesNotMatch(route, /const lifecycleId = 'visit_' \+ crypto\.randomUUID\(\)/);
+});
+
 test('site-visit client confirms the lead stage centrally before local mutation', () => {
   const start = html.indexOf('async function submitAddSiteVisit()');
   const end = html.indexOf('// Lead Profile Dossier Logic', start);
