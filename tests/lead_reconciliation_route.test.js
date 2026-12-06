@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 const { handleLeadReconciliationPreview, DEFAULT_MAX_BYTES } = require('../web/lead_reconciliation_route');
 
-function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes } = {}) {
+function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes, centralSnapshot } = {}) {
   const req = new EventEmitter();
   const res = {
     writableEnded: false,
@@ -32,6 +32,7 @@ function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes } = {
       return { readOnly: true, count: snapshot.localLeads.length };
     }
   };
+  dependencies.loadCentralSnapshot = async () => centralSnapshot || ({ assignments: [], actions: [], tombstones: [], sourceCounts: { assignments: 0, stageActions: 0, tombstones: 0, canonicalLeads: 'NOT_INCLUDED_TABLE_NOT_APPLIED' } });
   if (maxBytes !== undefined) dependencies.maxBytes = maxBytes;
   return {
     req, res, dependencies,
@@ -42,6 +43,7 @@ function harness({ session = { role: 'ADMIN' }, authError = null, maxBytes } = {
       for (const chunk of chunks) req.emit('data', chunk);
       req.emit('end');
       await pending;
+      for (let attempt = 0; attempt < 5 && !res.writableEnded; attempt += 1) await new Promise(resolve => setImmediate(resolve));
       return JSON.parse(res.body || '{}');
     }
   };
@@ -52,7 +54,7 @@ test('authorized Admin receives a read-only preview and no-store response', asyn
   const result = await h.send([JSON.stringify({ baselineLeads: [], localLeads: [{ id: 'L1' }] })]);
   assert.equal(h.res.status, 200);
   assert.equal(h.res.headers['Cache-Control'], 'no-store');
-  assert.deepEqual(result, { ok: true, preview: { readOnly: true, count: 1 } });
+  assert.deepEqual(result, { ok: true, preview: { readOnly: true, count: 1 }, sourceCounts: { assignments: 0, stageActions: 0, tombstones: 0, canonicalLeads: 'NOT_INCLUDED_TABLE_NOT_APPLIED' } });
   assert.deepEqual(h.stats(), { authCalls: 1, buildCalls: 1 });
 });
 
@@ -97,4 +99,40 @@ test('authentication dependency failure returns a safe server error', async () =
 
 test('default request size limit is one MiB', () => {
   assert.equal(DEFAULT_MAX_BYTES, 1024 * 1024);
+});
+
+test('central assignments and tombstones override browser-supplied support records', async () => {
+  const centralSnapshot = {
+    assignments: [{ lead_id: 'L1', assignee_id: null, assignee_name: null }],
+    actions: [{ lead_id: 'L1', activity_type: 'STAGE_RESET', activity_data: { newStage: 'NEW' } }],
+    tombstones: [{ record_type: 'lead', record_id: 'CENTRAL-DELETED' }],
+    sourceCounts: { assignments: 1, stageActions: 1, tombstones: 1, canonicalLeads: 'NOT_INCLUDED_TABLE_NOT_APPLIED' }
+  };
+  const h = harness({ centralSnapshot });
+  let received;
+  h.dependencies.buildPreview = snapshot => {
+    received = snapshot;
+    return { readOnly: true, central: true };
+  };
+  const result = await h.send([JSON.stringify({
+    baselineLeads: [],
+    localLeads: [{ id: 'L1' }],
+    assignments: [{ lead_id: 'L1', assignee_id: 'BROWSER-SPOOF' }],
+    actions: [{ lead_id: 'L1', activity_type: 'STAGE_UPDATE' }],
+    tombstones: [{ record_type: 'lead', record_id: 'LOCAL-DELETED' }]
+  })]);
+  assert.equal(received.assignments[0].assignee_id, null);
+  assert.equal(received.actions[0].activity_type, 'STAGE_RESET');
+  assert.deepEqual(received.tombstones.map(row => row.record_id).sort(), ['CENTRAL-DELETED', 'LOCAL-DELETED']);
+  assert.equal(result.sourceCounts.assignments, 1);
+});
+
+test('central source failure blocks partial reconciliation preview', async () => {
+  const h = harness();
+  h.dependencies.loadCentralSnapshot = async () => { const error = new Error('private detail'); error.status = 503; throw error; };
+  const result = await h.send([JSON.stringify({ baselineLeads: [], localLeads: [] })]);
+  assert.equal(h.res.status, 503);
+  assert.equal(result.ok, false);
+  assert.equal(result.error.includes('private detail'), false);
+  assert.equal(h.stats().buildCalls, 0);
 });
