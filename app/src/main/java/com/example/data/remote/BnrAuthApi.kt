@@ -18,6 +18,12 @@ class BnrAuthApi(
         .writeTimeout(15, TimeUnit.SECONDS)
         .build()
 ) {
+    init {
+        require(baseUrl.startsWith("https://", ignoreCase = true)) {
+            "BNR authentication must use HTTPS."
+        }
+    }
+
     data class AuthenticatedUser(
         val id: String, val name: String, val role: String,
         val email: String, val phone: String, val mustChangePassword: Boolean
