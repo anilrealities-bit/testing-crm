@@ -304,3 +304,26 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - No migration, import, dual-write, canonical UI cutover or deployment was performed.
 
 **Next task:** Add a controlled read-only server snapshot of central lead support records (assignments, stage actions and deletion tombstones) and combine it with the explicit local browser snapshot. Keep the canonical table optional/absent-safe. Before any real snapshot is submitted, clearly show the exact data categories being sent and require an Admin click. Do not apply migration, import data or deploy without explicit approval.
+
+## 2026-12-07 — Central support snapshot integration checkpoint
+
+**Overall All-in-One CRM completion: 50/100%. Previous checkpoint: 50%; change: 0 percentage points.** The preview is a diagnostic workflow only. It does not create the canonical lead store or switch the CRM screens to it.
+
+**Implemented on MASTER**
+- Added `web/central_lead_snapshot.js`, a server-only read-only loader for:
+  - `public.lead_assignments` — current assignment/explicit-unassignment rows.
+  - `public.bnr_lead_actions` — stage lifecycle records (the preview filters `STAGE_UPDATE` and `STAGE_RESET`).
+  - `public.bnr_deleted_record_tombstones` — lead deletion tombstones.
+- The loader uses only `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` on the server. It issues GET requests with explicit column allowlists, stable ordering and bounded pagination; no browser credential or service key is exposed.
+- The endpoint replaces browser-supplied assignment/action data with server-authoritative rows and unions local tombstones with central tombstones. If any central table cannot be read, it returns a safe 503 and does not produce a partial preview.
+- The UI now reports central source counts alongside local/canonical preview counts. It clearly states that canonical lead rows are excluded because `public.bnr_leads` is still absent.
+- Live schema was inspected read-only: `lead_assignments` 11 rows, `bnr_lead_actions` 40 rows, `bnr_deleted_record_tombstones` 3 rows. No data was changed.
+- Supabase table inspection confirmed the actual column names used by the loader. The live canonical `bnr_leads` table remains absent; its staged migration remains unapplied.
+
+**Verification**
+- GitHub Actions [47702210998](https://github.com/anilrealities-bit/testing-crm/actions/runs/47702210998) passed on exact MASTER code/test commit `cc44ad6b12acad6c5e5dfe1a73221b78a6ce01ce`: persistence suite **69/69 passed**.
+- Synthetic tests validate service-role headers, GET-only access, explicit selected columns, central assignment/tombstone precedence, failure closed, and no writes.
+- Live schema metadata and row counts were inspected read-only; the new server loader itself was not executed against live Supabase, and no real lead snapshot was submitted.
+- No browser/device verification or deployment was performed.
+
+**Next task:** Add a server-side dry-run reconciliation report export that includes only IDs, counts, conflict codes and source timestamps by default (no client names, phone numbers or emails), then test the export and its download flow. Keep full raw records out of logs and default reports. Do not apply the migration, import data, cut over the CRM UI or deploy without explicit approval.
