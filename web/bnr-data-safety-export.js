@@ -70,8 +70,9 @@
           ? value.map(item => item?.id).filter(id => id != null).map(String).sort()
           : value && typeof value === 'object' ? Object.keys(value).sort() : [];
         const checksum = await hash(JSON.stringify(value));
+        const isEmpty = recordCount === 0;
         files[label] = { key, present: true, recordCount, ids, checksum, data: value };
-        entries.push({ label, key, status: 'exported', recordCount, checksum });
+        entries.push({ label, key, status: isEmpty ? 'empty' : 'exported', recordCount, checksum });
       } catch {
         errors.push({ label, key, code: 'READ_OR_HASH_FAILED' });
         entries.push({ label, key, status: 'failed' });
@@ -96,9 +97,12 @@
     }
 
     const exported = entries.filter(entry => entry.status === 'exported').length;
+    const empty = entries.filter(entry => entry.status === 'empty').length;
     const absent = entries.filter(entry => entry.status === 'absent').length;
     const invalid = entries.filter(entry => entry.status === 'invalid_json').length;
     const failed = entries.filter(entry => entry.status === 'failed').length;
+    const validPresent = exported + empty;
+    const isComplete = validPresent === Object.keys(K).length && errors.length === 0;
     const manifest = {
       format: 'BNR_DATA_SAFETY_EXPORT',
       formatVersion: 2,
@@ -108,11 +112,13 @@
       source: 'same-origin Local Storage allowlist',
       storageKeysExpected: Object.keys(K).length,
       storageKeysExported: exported,
+      storageKeysEmpty: empty,
+      storageKeysPresent: validPresent,
       storageKeysAbsent: absent,
       storageKeysInvalid: invalid,
       storageKeysFailed: failed,
-      complete: exported === Object.keys(K).length && errors.length === 0,
-      completeness: exported === Object.keys(K).length && errors.length === 0 ? 'complete' : 'partial',
+      complete: isComplete,
+      completeness: isComplete ? 'complete' : 'partial',
       redaction: { applied: true, fieldsOrValuesRedacted: redactedCount },
       errors, entries, indexedDb
     };
