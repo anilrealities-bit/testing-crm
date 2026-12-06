@@ -1,0 +1,91 @@
+# BNR Canonical Lead Record — Data Contract & Safe Migration Plan
+
+Status: **DESIGN BASELINE — MASTER ONLY; NOT LIVE-APPLIED**  
+Reviewed: 2026-12-07  
+Scope: Full lead record authority, API contract, role visibility, reconciliation and rollback.
+
+## 1. Verified current source-of-truth split
+
+- Full lead objects are held in `STAGING_LEADS` and browser key `bnr_crm_v3_leads`.
+- Startup merges local saved rows with `INITIAL_VERIFIED_LEADS`; locally deleted IDs are filtered through the local deleted-ID set.
+- New lead creation appends to `STAGING_LEADS` and persists via `persistAllData()`. It does not currently call a canonical lead API.
+- The Add Lead form captures client name, phone, email, requirement type, budget, preferred location, source, assigned employee, initial stage and requirement details. Current creation reads email and source but does not include them in the lead object; the canonical API must preserve these form values when it is implemented.
+- The currently observed lead object properties used by the client include: `id`, `clientName`, `req`, `budget`, `location`, `agentId`, `agentName`, `status`, `phone`, `image`, `carpetArea`, and `carpetSize`. Other properties may exist in custom/imported records.
+- Existing Supabase support tables include `lead_assignments`, `lead_assignment_history`, `bnr_lead_actions`, and `bnr_deleted_record_tombstones`; none stores the complete lead record.
+- Current live public schema has no `bnr_leads` table. Current source count and live database count are different concepts and must not be conflated.
+
+## 2. Canonical table contract (staged migration)
+
+Migration file: `supabase/migrations/202612070001_bnr_canonical_lead_records.sql`.
+
+| Column | Purpose |
+|---|---|
+| `id text primary key` | Preserve existing IDs verbatim; no UUID conversion |
+| `client_name` | Indexed/searchable client display name |
+| `phone`, `email` | Indexed/accessible contact fields; masking remains a server response policy |
+| `requirement`, `budget`, `location`, `lead_source` | Core CRM fields used by current create form and cards |
+| `status` | Current stage projection |
+| `legacy_agent_id`, `legacy_agent_name` | Original lead object's agent fields; not the authoritative assignment after an explicit assignment exists |
+| `data jsonb` | Complete original lead object, including unknown/custom/imported fields, to avoid lossy conversion |
+| `created_by`, `updated_by` | Actor audit identifiers |
+| `created_at`, `updated_at`, `version` | Server timestamps and optimistic concurrency contract |
+
+No foreign keys are imposed on employee/property IDs because existing lead references may not match the smaller currently provisioned employee directory. No uniqueness rule is imposed on phone: a client may legitimately have multiple requirements/leads.
+
+The migration is DDL-only and creates an empty table. It enables RLS, revokes direct browser-role access, and grants table access only to the existing server-side `service_role`. It has **not** been applied to Supabase.
+
+## 3. Ownership and assignment precedence
+
+1. `lead_assignments` is authoritative for current explicit assignment if a row exists, including an explicit unassigned row.
+2. If no assignment row exists, the original `legacy_agent_id` / `legacy_agent_name` from the lead record is the compatibility fallback.
+3. `lead_assignment_history` remains the assignment audit trail.
+4. Reassignment continues to reset the lead's canonical stage to `NEW`; this must be written atomically with the assignment and stage-reset action before the new flow is enabled.
+5. Do not silently change current role visibility in this migration: source inspection says Admin and Manager can access the full lead directory; Associates see only leads assigned to their own ID. Manager-to-team partitioning is not currently active and must not be introduced as an accidental side effect.
+6. Server session role/ID is authoritative. Never accept client-supplied role, actor ID, owner ID, or permission flags as proof of authorization.
+
+## 4. Proposed authenticated API contract (not yet wired)
+
+- `GET /api/leads`: authenticated list. Server filters by role/assignment before returning rows; returns canonical fields plus a compatibility projection using the current camelCase client keys.
+- `GET /api/leads/:id`: authenticated detail; same access check and contact-masking policy as existing CRM behavior.
+- `POST /api/leads`: create. Validate required client name; preserve supplied email/source; generate or accept a stable text ID once; write the lead record and initial activity with the same lead ID. A request id/idempotency key is required to make network retries safe.
+- `PATCH /api/leads/:id`: update allowlisted lead fields with expected `version`; reject stale writes with HTTP 409 and return the latest version. Stage changes must still enforce the existing forward-only workflow and create the matching lifecycle action.
+- `DELETE /api/leads/:id`: do not hard-delete as part of normal CRM operation. Use the existing Admin/permission-controlled tombstone workflow, hide tombstoned records from normal list results, and preserve supporting history. Permanent purge is out of scope.
+
+All routes must require the existing authenticated server session and use the server-side service key. Do not add direct anon/authenticated table policies or put service credentials in browser code.
+
+## 5. Reconciliation rules before any data migration
+
+- Snapshot the complete source sets before writing: baseline array, each available browser localStorage lead list, local deleted-ID/tombstone keys, central lead assignments/history/actions, central tombstones, and any legacy Firestore lead documents.
+- Preserve IDs as-is. Do not generate replacement IDs for existing leads.
+- Merge by exact lead ID only. Never deduplicate by phone/name; multiple legitimate leads may share a contact.
+- For a baseline ID, retain baseline defaults and overlay the user's saved record exactly as the existing `mergeAndNormalizeAllLeads()` behavior does, except that existing tombstones always suppress the record.
+- For a custom ID, preserve the complete saved object in JSONB. Do not discard unknown fields.
+- Existing tombstones win over stale browser caches and Firestore copies. A deleted record must not reappear during sync.
+- An explicit `lead_assignments` row wins over legacy `agentId` values; absence of a row preserves legacy ownership. An explicit unassigned row must not be mistaken for “no assignment row”.
+- Stage precedence must be reconciled from the canonical record plus ordered `STAGE_UPDATE`/`STAGE_RESET` actions. Reassignment reset is authoritative when newer than the last stage update.
+- Do not import demo/reference records twice. The baseline array is one source set, not a second independent copy to append.
+- Detect duplicate IDs, malformed IDs, missing names, unknown stages, conflicting timestamps and orphaned assignment/action/tombstone rows. Produce a dry-run report; unresolved conflicts block migration.
+- Keep the browser localStorage copy intact as a rollback/cache snapshot until canonical read/write parity is proven.
+
+## 6. Rollout gates and rollback
+
+1. Complete field inventory and tests (this document and contract tests).
+2. Review the staged DDL and security grants.
+3. Obtain a fresh backup/snapshot and dry-run reconciliation counts; compare source totals by ID.
+4. Apply the empty-table migration only after explicit approval; do not bulk import as part of the DDL.
+5. Implement authenticated APIs and test with synthetic records only.
+6. Shadow-read and compare API results against local data without changing the UI's source of truth.
+7. Pilot dual-write with idempotency and version conflict handling; never report success if either required store write failed.
+8. Switch reads only after parity checks across admin, manager, associate and devices.
+9. Keep local cache and old source snapshots through the rollback window. Rollback means switching reads/writes back to the last known-good path; do not drop the new table or erase rows.
+
+**Hard stop:** Any count mismatch, unresolved duplicate ID, missing tombstone, permission leak, failed write parity, or unverified device behavior blocks cutover. No destructive cleanup or live release is authorized by this design.
+
+## 7. Current implementation status
+
+- Source/role/schema audit: completed.
+- Canonical DDL draft on MASTER: pending commit.
+- Live Supabase schema changes: **NOT APPLIED**.
+- Data migration: **NOT STARTED**.
+- Canonical API: **NOT IMPLEMENTED**.
+- Shadow-read, cross-device and device tests: **NOT TESTED**.
