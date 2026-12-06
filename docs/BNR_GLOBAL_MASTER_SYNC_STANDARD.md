@@ -81,3 +81,19 @@ These rules are mandatory from the first development change through final comple
 
 **Locked acceptance statement:** One employee login. One authoritative database. Live safe synchronization. Identical server-enforced permissions. Reliable offline queueing. No device-specific release blockers. Preserve all existing BNR assets and data. ₹0 infrastructure. These rules remain mandatory forever, including after CRM completion.
 
+## Permanent rule-change governance
+
+All project-wide rules, standards, constraints, and approved decisions that the user establishes for BNR CRM must be recorded in the MASTER documentation—not left only in chat history, informal notes, or an unmerged working copy.
+
+- Record each newly approved permanent rule in the appropriate MASTER document, or create a clearly named document when the rule belongs to a distinct subject.
+- Keep the wording faithful to the user's approved intent. Do not silently weaken, reinterpret, or remove an existing rule.
+- Include scope, effective status, acceptance criteria, preservation constraints, and any verification evidence where applicable.
+- Link new rule documents from the relevant MASTER index/README so they can be found and treated as authoritative.
+- Commit approved rule changes to MASTER with a clear commit message and preserve Git history.
+- If a new decision conflicts with an existing locked rule, identify the conflict and obtain explicit user direction before changing or superseding the old rule.
+- Distinguish **approved/locked**, **proposed/pending approval**, and **superseded** rules. A discussion or suggestion alone does not silently become an approved requirement.
+- Apply every active approved MASTER rule to future implementation, testing, deployment, and maintenance, including after CRM completion.
+- Documentation records the requirement; implementation and technical enforcement must still be verified separately. Never claim a rule is technically enforced merely because it is documented.
+
+**Rule-governance principle:** Every approved permanent BNR rule must have one discoverable, version-controlled source of truth on MASTER, with its history preserved.
+
