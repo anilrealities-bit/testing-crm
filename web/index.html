@@ -21585,8 +21585,12 @@ Contact: +91 98200 18559 Direct Owner`;
 
       if (!name) { showToast('Please enter client name', 'error'); return; }
 
+      // Generate the lead ID once so its initial activity always references the same lead.
+      const leadId = 'lead_' + Date.now();
+      const activityId = 'act_' + Date.now();
+
       STAGING_LEADS.unshift({
-        id: 'lead_' + Date.now(),
+        id: leadId,
         clientName: name,
         req: `${reqType} • ${req}`,
         budget: budget,
@@ -21599,7 +21603,7 @@ Contact: +91 98200 18559 Direct Owner`;
 
       // Also add initial action in activities
       STAGING_ACTIVITIES.unshift({
-        id: 'act_' + Date.now(),
+        id: activityId,
         type: 'CALL',
         title: `Initial Lead Outreach: ${name}`,
         clientName: name,
@@ -21607,7 +21611,7 @@ Contact: +91 98200 18559 Direct Owner`;
         time: 'Today, 5:00 PM',
         dueCategory: 'TODAY',
         status: 'PENDING',
-        leadId: 'lead_' + Date.now(),
+        leadId: leadId,
         phone: phone,
         agentId: agent.id,
         agentName: agent.name
