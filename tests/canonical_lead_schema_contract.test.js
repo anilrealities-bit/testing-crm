@@ -88,3 +88,20 @@ test('server source parses and reconciliation preview is admin-only and read-onl
   assert.doesNotMatch(reconciliationRoute, /fetch\(/);
   assert.match(server, /pathname !== '\/api\/leads\/reconciliation-preview'/);
 });
+
+test('Backup & Recovery exposes an explicit read-only local lead preview for Admins', () => {
+  const start = indexHtml.indexOf('async function previewLocalLeadReconciliation()');
+  const end = indexHtml.indexOf('function persistAllData()', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  const handler = indexHtml.slice(start, end);
+  assert.match(handler, /currentRole/);
+  assert.match(handler, /admin.*root_admin/);
+  assert.match(handler, /credentials: 'same-origin'/);
+  assert.match(handler, /\/api\/leads\/reconciliation-preview/);
+  assert.match(handler, /STAGING_LEADS/);
+  assert.match(handler, /INITIAL_VERIFIED_LEADS/);
+  assert.match(handler, /getDeletedIdsForKey\(STORAGE_KEY_DELETED_LEADS\)/);
+  assert.doesNotMatch(handler, /localStorage\.setItem|persistAllData\(|DELETE|PATCH/);
+  assert.ok(indexHtml.includes('PREVIEW LOCAL LEAD SNAPSHOT'));
+});
