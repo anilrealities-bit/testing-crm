@@ -85,6 +85,7 @@ All routes must require the existing authenticated server session and use the se
 
 - Source/role/schema audit: completed.
 - Canonical DDL draft on MASTER: committed as `f6bd95cf42a3b6e0bf49275b2d77b001e97eea5c` (staged only; not live-applied).
+- Contract suite: 8 focused checks included in `npm run test:persistence`; exact MASTER commit `6bcb9c25689d049a54f510af36317d036cc03664` passed GitHub Actions run `47699381879` (36/36 total persistence tests). This verifies source contracts only; it does not execute SQL against Supabase.
 - Live Supabase schema changes: **NOT APPLIED**.
 - Data migration: **NOT STARTED**.
 - Canonical API: **NOT IMPLEMENTED**.
