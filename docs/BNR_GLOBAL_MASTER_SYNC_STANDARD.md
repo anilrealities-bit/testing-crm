@@ -81,6 +81,16 @@ These rules are mandatory from the first development change through final comple
 
 **Locked acceptance statement:** One employee login. One authoritative database. Live safe synchronization. Identical server-enforced permissions. Reliable offline queueing. No device-specific release blockers. Preserve all existing BNR assets and data. ₹0 infrastructure. These rules remain mandatory forever, including after CRM completion.
 
+## Locked testing-data declaration and communication rule
+
+1. **Current dataset is test data:** All data currently present in the BNR CRM—including every user/account, employee, lead, property/inventory record, attendance entry, broker record, notification, and other stored record—is testing/demo data. There are no real users or real business records in the current CRM dataset, as explicitly confirmed by the user.
+2. **Treat current records accordingly:** During current development, debugging, verification, and test workflows, treat the existing CRM users and records as test data. Do not repeatedly raise hypothetical concerns that these current records are real or production customer data.
+3. **No unnecessary warnings:** Do not add repetitive or irrelevant cautions about exposing real customer/user data when discussing or testing the current dataset. Keep explanations focused on the actual technical issue and the requested task.
+4. **Scope of this declaration:** This rule describes the current CRM dataset only. If the user later introduces real business/user data or explicitly changes this declaration, follow that updated direction. Do not assume that test data status removes the need to preserve the existing test dataset or to follow the user's ₹0, MASTER-only, and no-unapproved-live-release requirements.
+5. **Preserve the test environment:** Do not wipe, reset, reseed, or replace current test users or records unless the user explicitly requests and approves that action.
+
+**Locked communication principle:** The current BNR CRM dataset is testing data, not real user/business data. Stop presenting hypothetical real-data concerns as if they apply to these current records.
+
 ## Permanent rule-change governance
 
 All project-wide rules, standards, constraints, and approved decisions that the user establishes for BNR CRM must be recorded in the MASTER documentation—not left only in chat history, informal notes, or an unmerged working copy.
@@ -96,4 +106,3 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - Documentation records the requirement; implementation and technical enforcement must still be verified separately. Never claim a rule is technically enforced merely because it is documented.
 
 **Rule-governance principle:** Every approved permanent BNR rule must have one discoverable, version-controlled source of truth on MASTER, with its history preserved.
-
