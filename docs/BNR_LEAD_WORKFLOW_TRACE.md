@@ -54,6 +54,42 @@ These are not yet one canonical lead record. Do not claim all-device live lead s
 4. Prepare a non-destructive migration preview with counts, duplicate detection, ID mapping, and rollback plan.
 5. Do not bulk migrate, delete, reseed, or change existing test records during this discovery phase.
 
+## 7. Site-visit scheduling recovery — current MASTER implementation
+
+Files: web/index.html, retrySiteVisitScheduling() and submitAddSiteVisit(); web/server.js, /api/notifications/site-visit.
+
+- A site-visit activity retains its scheduling payload while reminder scheduling is pending.
+- The activity list exposes Retry Reminders only for pending reminder scheduling.
+- Retry sends the saved payload to the existing authenticated endpoint. The server lifecycle ID remains deterministic from lead ID, associate ID, and visit timestamp, so the retry reuses the same action/reminder keys.
+- Success marks reminders scheduled and stores the central action reference and delivery count. Failure keeps the payload and pending status, plus a bounded error string.
+- Repeat submit for the same lead/associate/visit timestamp reuses the existing activity. Legacy records without visitAt are matched by their existing displayed time.
+- Submit and retry in-flight guards prevent repeated client taps from launching concurrent requests.
+- CI on exact code/test commit e6f402902acdcbd9f6c1e92dea7901194ca287ac passed 28/28 tests, including browser inline-script syntax parsing.
+- Browser/device behavior and actual reminder delivery remain NOT TESTED. No live deployment was performed.
+
+## 8. Live Supabase schema inventory — read-only audit, 2026-12-07
+
+Project inspected: bnr-crm-dev (project ref rpvyiqsogdzhczplzekt), status ACTIVE_HEALTHY. The database schema was inspected read-only; no data or schema was changed.
+
+| Existing public table | Current rows reported | Relevance |
+|---|---:|---|
+| properties | 104 | Property records already have a Supabase table with JSONB data |
+| employees | 4 | Durable employee records exist; this count is not the same as the historical local 54-employee dataset |
+| attendance_sessions | 48 | Attendance sessions are centrally stored |
+| employee_activities | 75 | Team activity records are centrally stored |
+| broker_contacts | 185 | Broker contacts have durable storage |
+| lead_assignments | 11 | Lead assignment metadata only |
+| lead_assignment_history | 57 | Assignment history |
+| bnr_lead_actions | 40 | Lead stage/action lifecycle records |
+| bnr_deleted_record_tombstones | 3 | Central deletion tombstones |
+| bnr_notifications | 1,468 | Central notifications |
+
+**Critical schema finding:** The inspected public schema does **not** contain a canonical full lead-record table (no public.bnr_leads table). The existing lead_assignments and bnr_lead_actions tables are supporting workflow tables, not substitutes for a canonical lead record. This matches the source trace: full lead records still load, merge, and persist through browser localStorage.
+
+The current applied migration history includes the lead-assignment workflow, central notification engine, persistent lead-action automation, and deleted-record tombstones, but no canonical lead-record migration. Do not create or apply a lead schema migration until the full lead field contract, access rules, preservation/merge behavior, duplicate handling, and rollback plan are documented and tested. No data migration, seed, or table creation was performed in this audit.
+
+**Important preservation note:** Existing 104 property rows and all existing lead-related supporting rows remain untouched. The live Supabase table row counts are only a schema inventory snapshot, not proof of cross-device synchronization.
+
 ## 6. Explicit boundaries
 
 - MASTER branch only.
