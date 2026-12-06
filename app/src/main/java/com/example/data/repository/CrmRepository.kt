@@ -761,6 +761,10 @@ class CrmRepository(context: Context) {
     }
 
     suspend fun restoreSavedSession(): User? = withContext(Dispatchers.IO) {
+        if (!sessionManager.isRememberMeEnabled()) {
+            sessionManager.clearSession()
+            return@withContext null
+        }
         val token = sessionManager.getServerToken()
         if (token.isNullOrBlank()) {
             sessionManager.clearSession()
