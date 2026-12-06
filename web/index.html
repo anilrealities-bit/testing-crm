@@ -22806,10 +22806,10 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
 }
 
 
-/* BNR ALL-IN-ONE POPUP GLASS STANDARD — high-specificity final override.
-   The previous generic selector lost to the older danger-modal selector. This rule
-   deliberately wins for every modal family without changing modal layout or actions. */
-html body.dark-mode #appShell .modal-overlay :is(
+/* BNR ALL-IN-ONE POPUP GLASS STANDARD — global portal-safe override.
+   Modal overlays may be mounted outside #appShell; target them globally so no
+   legacy solid danger-modal rule can override the approved frosted-glass surface. */
+html body.dark-mode .modal-overlay :is(
   .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
   .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
   [role="dialog"],[aria-modal="true"]
@@ -22825,7 +22825,7 @@ html body.dark-mode #bnrNotificationGate .bnr-gate-card{
   backdrop-filter:blur(24px) saturate(160%)!important;
   color:#F7FAFF!important;
 }
-html body:not(.dark-mode) #appShell .modal-overlay :is(
+html body:not(.dark-mode) .modal-overlay :is(
   .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
   .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
   [role="dialog"],[aria-modal="true"]
@@ -22840,23 +22840,16 @@ html body:not(.dark-mode) .bnr-access-success-overlay .bnr-access-success-modal{
   backdrop-filter:blur(24px) saturate(145%)!important;
   color:#111827!important;
 }
-html body.dark-mode #appShell .modal-overlay{
-  background:rgba(2,10,25,.48)!important;
+html body.dark-mode .modal-overlay,
+html body:not(.dark-mode) .modal-overlay{
+  background:rgba(2,10,25,.30)!important;
   -webkit-backdrop-filter:blur(16px) saturate(145%)!important;
   backdrop-filter:blur(16px) saturate(145%)!important;
 }
-html body:not(.dark-mode) #appShell .modal-overlay{
-  background:rgba(2,10,25,.24)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(135%)!important;
-  backdrop-filter:blur(16px) saturate(135%)!important;
-}
-html body.dark-mode #bnrNotificationGate .bnr-gate-card{
-  color:#F7FAFF!important;
-}
+html body.dark-mode #bnrNotificationGate .bnr-gate-card{color:#F7FAFF!important;}
 html body:not(.dark-mode) #bnrNotificationGate .bnr-gate-card{
   background:linear-gradient(145deg,rgba(255,255,240,.70),rgba(241,235,218,.66))!important;
-  color:#111827!important;
-  border-color:rgba(190,151,79,.78)!important;
+  color:#111827!important;border-color:rgba(190,151,79,.78)!important;
 }
 </style>
 
