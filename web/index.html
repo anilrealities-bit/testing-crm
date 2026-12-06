@@ -22852,8 +22852,8 @@ html body:not(.dark-mode) #bnrNotificationGate .bnr-gate-card{
   color:#111827!important;border-color:rgba(190,151,79,.78)!important;
 }
 
-/* BNR ALL-IN-ONE — unified popup geometry across CRM, all devices.
-   Shared width and radius; height follows content to avoid clipping long forms. */
+/* BNR ALL-IN-ONE — unified square popup geometry across every device.
+   Short alerts/confirmations share one square frame; long forms may grow and scroll. */
 html body .modal-overlay :is(
   .modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,
   .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal,
@@ -22861,10 +22861,11 @@ html body .modal-overlay :is(
 ),
 html body .bnr-access-success-overlay .bnr-access-success-modal{
   box-sizing:border-box!important;
-  width:min(88vw,480px)!important;
-  max-width:min(88vw,480px)!important;
+  width:min(82vw,440px)!important;
+  max-width:min(82vw,440px)!important;
+  min-height:min(82vw,440px)!important;
   border-radius:26px!important;
-  padding:clamp(20px,3vw,28px)!important;
+  padding:clamp(22px,4vw,30px)!important;
   max-height:calc(100dvh - 32px)!important;
   height:auto!important;
   margin:auto!important;
@@ -22877,8 +22878,10 @@ html body .modal-overlay:has(>.modal-box-logout-luxury){
   padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))!important;
 }
 html body .toast-container.toast-center-active .toast-pill{
-  width:min(88vw,480px)!important;
-  max-width:min(88vw,480px)!important;
+  width:min(82vw,440px)!important;
+  max-width:min(82vw,440px)!important;
+  min-height:min(82vw,440px)!important;
+  aspect-ratio:1/1!important;
   border-radius:26px!important;
   box-sizing:border-box!important;
 }
@@ -22889,15 +22892,18 @@ html body .toast-container.toast-center-active .toast-pill{
     [role="dialog"],[aria-modal="true"]
   ),
   html body .bnr-access-success-overlay .bnr-access-success-modal{
-    width:calc(100vw - 40px)!important;
-    max-width:480px!important;
+    width:82vw!important;
+    max-width:440px!important;
+    min-height:82vw!important;
     border-radius:26px!important;
-    padding:20px!important;
+    padding:22px!important;
     max-height:calc(100dvh - 32px)!important;
   }
   html body .toast-container.toast-center-active .toast-pill{
-    width:calc(100vw - 40px)!important;
-    max-width:480px!important;
+    width:82vw!important;
+    max-width:440px!important;
+    min-height:82vw!important;
+    aspect-ratio:1/1!important;
     border-radius:26px!important;
   }
 }
@@ -22907,7 +22913,12 @@ html body .toast-container.toast-center-active .toast-pill{
     .modal-dialog,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal
   ),
   html body .bnr-access-success-overlay .bnr-access-success-modal{
+    min-height:0!important;
     max-height:calc(100dvh - 16px)!important;
+  }
+  html body .toast-container.toast-center-active .toast-pill{
+    min-height:0!important;
+    aspect-ratio:auto!important;
   }
 }
 
