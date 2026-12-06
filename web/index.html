@@ -13566,6 +13566,8 @@ th{background:#eef2f7}
 </style>
 
 
+<script src="/bnr-data-safety-export.js" defer></script>
+<script src="/bnr-data-safety-export.integration.js" defer></script>
 </body>
 </html>`;
   reportWindow.document.open();
@@ -13820,6 +13822,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           `;
         }
       }
+      window.mountBnrDataSafetyExport?.().catch(error => console.warn('BNR export mount skipped:', error));
     }
 
     function toggleThemeMode() {
