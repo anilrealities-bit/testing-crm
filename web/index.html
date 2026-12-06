@@ -11470,8 +11470,11 @@ Owner Direct"></textarea>
       if (!container) return;
 
       const kind = ['success', 'error', 'warning', 'info'].includes(String(type).toLowerCase()) ? String(type).toLowerCase() : 'info';
-      const messageText = String(message == null ? '' : message);
-      const isAccessDenied = kind === 'error' && /(access denied|access restricted|security policy|vault restricted|root admin access only|privilege revoked)/i.test(messageText);
+      const rawMessageText = String(message == null ? '' : message);
+      const isAccessDenied = kind === 'error' && /(access denied|access restricted|not authorised|not authorized|unauthori[sz]ed|permission denied|permission is not enabled|not allowed to|forbidden|security policy|vault restricted|root admin access only|privilege revoked)/i.test(rawMessageText);
+      const messageText = isAccessDenied
+        ? "You don't have permission to perform this action. Please contact your Admin."
+        : rawMessageText;
       const isCompletion = kind === 'success' && /(copied|downloaded|exported|opened|initiating|clock in|clock out|signed in|logged in|password reset|otp sent|follow-up scheduled|site visit scheduled|rescheduled|marked completed|restored)/i.test(messageText);
       const title = isAccessDenied ? 'ACCESS DENIED' : (kind === 'success' ? (isCompletion ? 'SUCCESSFULLY COMPLETED' : 'SUCCESSFULLY SAVED') : (kind === 'error' ? 'UNABLE TO COMPLETE' : (kind === 'warning' ? 'ACTION REQUIRED' : 'INFORMATION')));
       const symbolText = kind === 'success' ? '✓' : (kind === 'error' ? '×' : (kind === 'warning' ? '!' : 'i'));
@@ -11613,6 +11616,11 @@ Owner Direct"></textarea>
             body: JSON.stringify({ recordType, ids })
           });
           const payload = await response.json().catch(() => ({}));
+          if (response.status === 403 || /(access denied|not authorised|not authorized|permission denied|permission is not enabled|forbidden)/i.test(String(payload.error || ''))) {
+            const denied = new Error(payload.error || 'Permission denied.');
+            denied.code = 'PERMISSION_DENIED';
+            throw denied;
+          }
           if (!response.ok || !payload.ok || Number(payload.savedCount) !== ids.length) throw new Error(payload.error || 'Central deletion history was not confirmed.');
           const deletedSet = getDeletedIdsForKey(storageKey);
           ids.forEach(id => deletedSet.add(id));
@@ -11620,6 +11628,10 @@ Owner Direct"></textarea>
           return true;
         } catch (error) {
           lastError = error;
+          if (error && error.code === 'PERMISSION_DENIED') {
+            showToast('You are not authorised to perform this action. Please contact your Admin.', 'error');
+            return false;
+          }
           if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
         }
       }
