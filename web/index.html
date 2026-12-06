@@ -11601,7 +11601,24 @@ Owner Direct"></textarea>
         idsArray.forEach(id => {
           if (id) deletedSet.add(String(id));
         });
-        localStorage.setItem(storageKey, JSON.stringify(Array.from(deletedSet)));
+        const mergedIds = Array.from(deletedSet);
+        localStorage.setItem(storageKey, JSON.stringify(mergedIds));
+        const typeByKey = {
+          [STORAGE_KEY_DELETED_PROPS]: 'property',
+          [STORAGE_KEY_DELETED_LEADS]: 'lead',
+          [STORAGE_KEY_DELETED_TEAM]: 'team'
+        };
+        const recordType = typeByKey[storageKey];
+        if (recordType && mergedIds.length) {
+          fetch('/api/deleted-records', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ recordType, ids: mergedIds })
+          }).then(response => {
+            if (!response.ok) console.warn('Central deletion history save was not accepted for', recordType);
+          }).catch(error => console.warn('Central deletion history sync deferred for', recordType, error));
+        }
       } catch (e) {}
     }
 
@@ -12811,9 +12828,64 @@ Owner Direct"></textarea>
       });
     }
 
-    function launchStagingSession(role, userObj = null, isFreshLogin = false) {
+    async function hydrateCentralDeletedIds() {
+      try {
+        const response = await fetch('/api/deleted-records', { credentials: 'same-origin', cache: 'no-store' });
+        if (!response.ok) return false;
+        const payload = await response.json();
+        if (!payload || !payload.ok || !Array.isArray(payload.records)) return false;
+        const keyByType = {
+          lead: STORAGE_KEY_DELETED_LEADS,
+          property: STORAGE_KEY_DELETED_PROPS,
+          team: STORAGE_KEY_DELETED_TEAM
+        };
+        const combinedByType = {};
+        Object.keys(keyByType).forEach(type => {
+          const key = keyByType[type];
+          let existing = [];
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+            if (Array.isArray(parsed)) existing = parsed.map(String);
+          } catch (e) {}
+          const remote = payload.records
+            .filter(row => row && String(row.record_type || '').toLowerCase() === type && row.record_id)
+            .map(row => String(row.record_id));
+          const combined = Array.from(new Set(existing.concat(remote)));
+          combinedByType[type] = combined;
+          localStorage.setItem(key, JSON.stringify(combined));
+        });
+        // Migrate any older browser-only tombstones to the central store.
+        if (String(currentRole || '').toLowerCase() === 'admin') {
+          for (const type of Object.keys(keyByType)) {
+            const ids = combinedByType[type] || [];
+            if (!ids.length) continue;
+            try {
+              await fetch('/api/deleted-records', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ recordType: type, ids })
+              });
+            } catch (e) {}
+          }
+        }
+        return true;
+      } catch (error) {
+        console.warn('Central deletion history unavailable; retaining this device\'s local deletion filters.', error);
+        return false;
+      }
+    }
+
+    async function launchStagingSession(role, userObj = null, isFreshLogin = false) {
       currentRole = role;
       if (!window.__bnrPersistedDataHydrated) {
+        // Load central tombstones before merging baseline/cloud data so deleted rows never flash back into view.
+        try {
+          await Promise.race([
+            hydrateCentralDeletedIds(),
+            new Promise(resolve => setTimeout(resolve, 1800))
+          ]);
+        } catch (e) {}
         loadPersistedData();
         window.__bnrPersistedDataHydrated = true;
       }
