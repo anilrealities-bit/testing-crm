@@ -282,3 +282,25 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - No client UI integration, shadow read, dual-write, data import, browser/device verification or deployment occurred.
 
 **Next task:** Add deeper route-level tests for the Admin-only preview endpoint and build a safe snapshot export/preview workflow that can compare real source snapshots only after a separately approved, read-only collection step. Keep localStorage as the active CRM source. Do not apply migration, import data or deploy without explicit approval.
+
+## 2026-12-07 — Admin local reconciliation preview workflow checkpoint
+
+**Overall All-in-One CRM completion: 50/100%. Previous checkpoint: 50%; change: 0 percentage points.** This remains a controlled admin diagnostic, not a canonical data cutover or a staff-facing CRM completion milestone.
+
+**Implemented on MASTER**
+- Extracted the reconciliation request handler into `web/lead_reconciliation_route.js` with injected auth/preview dependencies.
+- Wired `POST /api/leads/reconciliation-preview` through the extracted handler.
+- Request processing now verifies the Admin session before attaching body handlers, validates JSON and required arrays, enforces the 1 MiB limit without forcibly destroying the request socket, and returns no-store JSON responses.
+- Added route-level synthetic tests for successful preview, unauthenticated 401, malformed JSON, missing arrays, oversized payload, and auth dependency failure.
+- Added an explicit control in Admin → Backup & Recovery: **PREVIEW LOCAL LEAD SNAPSHOT**.
+- The control submits only the current browser's baseline lead set, saved lead set and locally stored lead tombstones to the same-origin endpoint. It reports summary/conflict counts and makes no local or server-side data writes.
+- The panel explicitly warns that central assignment rows, central stage/action records and canonical database rows are not included in this local-only preview. It does not claim a complete reconciliation of all data sources.
+- Server-side Admin session enforcement remains authoritative; client role check is only a UI guard.
+
+**Verification**
+- GitHub Actions [47701859659](https://github.com/anilrealities-bit/testing-crm/actions/runs/47701859659) passed on exact MASTER code/test commit `0832b68fc9847d6852d858e718ca724dd9c723f8`: persistence suite **63/63 passed**.
+- No real staff/customer snapshot was submitted. No live Supabase table was read or changed.
+- No live browser or physical-device verification; the new Backup & Recovery control is code/CI verified only.
+- No migration, import, dual-write, canonical UI cutover or deployment was performed.
+
+**Next task:** Add a controlled read-only server snapshot of central lead support records (assignments, stage actions and deletion tombstones) and combine it with the explicit local browser snapshot. Keep the canonical table optional/absent-safe. Before any real snapshot is submitted, clearly show the exact data categories being sent and require an Admin click. Do not apply migration, import data or deploy without explicit approval.
