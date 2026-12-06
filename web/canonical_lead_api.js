@@ -90,7 +90,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         const [rows, assignments, tombstones] = await Promise.all([
           db('bnr_leads', 'GET', '?select=*&order=updated_at.desc&limit=1000'),
           db('lead_assignments', 'GET', '?select=lead_id,assignee_id,assignee_name&limit=5000'),
-          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.LEAD&limit=5000')
+          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&limit=5000')
         ]);
         const assignmentMap = new Map(assignments.map(x => [String(x.lead_id), x]));
         const deleted = new Set(tombstones.map(x => String(x.record_id)));
@@ -110,7 +110,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         if (!rows.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
         const [assignments, tombstones] = await Promise.all([
           db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
-          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
+          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
         ]);
         const assignment = assignments[0];
         const ownerId = assignment ? String(assignment.assignee_id || '') : String(rows[0].legacy_agent_id || '');
@@ -139,14 +139,14 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         };
         const core = coreFromLead(full);
         const tombstones = await db('bnr_deleted_record_tombstones', 'GET',
-          '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1');
+          '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1');
         if (tombstones.length) return json(res, 409, { ok: false, error: 'This lead ID is protected by a deletion record.' });
         const existing = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
         const authorizeReuse = async (row) => {
           const [assignments, deleted] = await Promise.all([
             db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
             db('bnr_deleted_record_tombstones', 'GET',
-              '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
+              '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
           ]);
           if (deleted.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
           const assignment = assignments[0];
@@ -176,7 +176,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         if (!currentRows.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
         const [assignments, tombstones] = await Promise.all([
           db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
-          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
+          db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
         ]);
         const assignment = assignments[0];
         const ownerId = assignment ? String(assignment.assignee_id || '') : String(currentRows[0].legacy_agent_id || '');
