@@ -9,7 +9,7 @@ Scope: Full lead record authority, API contract, role visibility, reconciliation
 - Full lead objects are held in `STAGING_LEADS` and browser key `bnr_crm_v3_leads`.
 - Startup merges local saved rows with `INITIAL_VERIFIED_LEADS`; locally deleted IDs are filtered through the local deleted-ID set.
 - New lead creation appends to `STAGING_LEADS` and persists via `persistAllData()`. It does not currently call a canonical lead API.
-- The Add Lead form captures client name, phone, email, requirement type, budget, preferred location, source, assigned employee, initial stage and requirement details. Current creation reads email and source but does not include them in the lead object; the canonical API must preserve these form values when it is implemented.
+- The Add Lead form captures client name, phone, email, requirement type, budget, preferred location, source, assigned employee, initial stage and requirement details. Current legacy creation still reads email and source without including them in its lead object; the canonical API accepts and preserves these values.
 - The currently observed lead object properties used by the client include: `id`, `clientName`, `req`, `budget`, `location`, `agentId`, `agentName`, `status`, `phone`, `image`, `carpetArea`, and `carpetSize`. Other properties may exist in custom/imported records.
 - Existing Supabase support tables include `lead_assignments`, `lead_assignment_history`, `bnr_lead_actions`, and `bnr_deleted_record_tombstones`; none stores the complete lead record.
 - Current live public schema has no `bnr_leads` table. Current source count and live database count are different concepts and must not be conflated.
@@ -43,13 +43,13 @@ The migration is DDL-only and creates an empty table. It enables RLS, revokes di
 5. Do not silently change current role visibility in this migration: source inspection says Admin and Manager can access the full lead directory; Associates see only leads assigned to their own ID. Manager-to-team partitioning is not currently active and must not be introduced as an accidental side effect.
 6. Server session role/ID is authoritative. Never accept client-supplied role, actor ID, owner ID, or permission flags as proof of authorization.
 
-## 4. Proposed authenticated API contract (not yet wired)
+## 4. Authenticated API routes (server-wired; legacy client remains unchanged)
 
-- `GET /api/leads`: authenticated list. Server filters by role/assignment before returning rows; returns canonical fields plus a compatibility projection using the current camelCase client keys.
-- `GET /api/leads/:id`: authenticated detail; same access check and contact-masking policy as existing CRM behavior.
-- `POST /api/leads`: create. Validate required client name; preserve supplied email/source; generate or accept a stable text ID once; write the lead record and initial activity with the same lead ID. A request id/idempotency key is required to make network retries safe.
-- `PATCH /api/leads/:id`: update allowlisted lead fields with expected `version`; reject stale writes with HTTP 409 and return the latest version. Stage changes must still enforce the existing forward-only workflow and create the matching lifecycle action.
-- `DELETE /api/leads/:id`: do not hard-delete as part of normal CRM operation. Use the existing Admin/permission-controlled tombstone workflow, hide tombstoned records from normal list results, and preserve supporting history. Permanent purge is out of scope.
+- `GET /api/leads`: authenticated list. Server filters by role/assignment before returning rows; returns canonical fields plus a compatibility projection using the current camelCase client keys. Tombstoned leads are excluded.
+- `GET /api/leads/:id`: authenticated detail with the same role/assignment gate and tombstone exclusion.
+- `POST /api/leads`: create. Validate required client name; preserve supplied email/source and unknown JSONB fields; require a stable ID or `Idempotency-Key`; repeated submissions with the same ID return the existing record. Initial activity creation is not yet part of this route.
+- `PATCH /api/leads/:id`: update allowlisted non-stage fields with expected `version`; reject stale writes with HTTP 409. Stage/status changes are deliberately rejected until they can be coordinated with `bnr_lead_actions` and stage-reset events.
+- `DELETE /api/leads/:id`: not exposed by this API yet. Existing deletion continues through the legacy Admin/permission-controlled tombstone route; no hard-delete route is added.
 
 All routes must require the existing authenticated server session and use the server-side service key. Do not add direct anon/authenticated table policies or put service credentials in browser code.
 
@@ -73,7 +73,7 @@ All routes must require the existing authenticated server session and use the se
 2. Review the staged DDL and security grants.
 3. Obtain a fresh backup/snapshot and dry-run reconciliation counts; compare source totals by ID.
 4. Apply the empty-table migration only after explicit approval; do not bulk import as part of the DDL.
-5. Implement authenticated APIs and test with synthetic records only.
+5. Implement authenticated APIs and test with synthetic records only. (Initial server routes are now implemented; client cutover remains gated.)
 6. Shadow-read and compare API results against local data without changing the UI's source of truth.
 7. Pilot dual-write with idempotency and version conflict handling; never report success if either required store write failed.
 8. Switch reads only after parity checks across admin, manager, associate and devices.
@@ -88,5 +88,7 @@ All routes must require the existing authenticated server session and use the se
 - Contract suite: 8 focused checks included in `npm run test:persistence`; exact MASTER commit `6bcb9c25689d049a54f510af36317d036cc03664` passed GitHub Actions run `47699381879` (36/36 total persistence tests). This verifies source contracts only; it does not execute SQL against Supabase.
 - Live Supabase schema changes: **NOT APPLIED**.
 - Data migration: **NOT STARTED**.
-- Canonical API: **NOT IMPLEMENTED**.
+- Canonical API: **PARTIALLY IMPLEMENTED** — authenticated server-side list/detail/create/update routes exist in `web/canonical_lead_api.js`; routes are isolated from the legacy UI and use the server-side service key only. No client read/write switch is enabled.
 - Shadow-read, cross-device and device tests: **NOT TESTED**.
+- Live Supabase migration: **NOT APPLIED**; until the table exists, canonical routes fail closed with HTTP 503.
+- Synthetic API tests: added; first CI run exposed regex syntax issues and is being corrected.
