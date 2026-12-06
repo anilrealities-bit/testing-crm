@@ -29,9 +29,7 @@
       const normalizedKey = key.replace(/[A-Z]/g, c => '_' + c).toLowerCase();
       if (NAME_FIELD.test(normalizedKey) && typeof item === 'string') {
         const candidate = item.trim();
-        // Full names are useful for safe embedded-name matching; single-word names
-        // remain protected by their structured name fields.
-        if (candidate.length >= 3 && /\\s/.test(candidate)) names.add(candidate);
+        if (candidate.length >= 3 && /\s/.test(candidate)) names.add(candidate);
       }
       collectPersonalNames(item, names);
     }
@@ -42,26 +40,7 @@
     let result = value;
     const orderedNames = Array.from(names).sort((a, b) => b.length - a.length);
     for (const name of orderedNames) {
-      const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  function redact(value) {
-    if (Array.isArray(value)) return value.map(redact);
-    if (!value || typeof value !== 'object') {
-      if (typeof value === 'string' && EMAIL_VALUE.test(value.trim())) {
-        redactedCount++;
-        return '[REDACTED]';
-      }
-      return value;
-    }
-    const out = {};
-    for (const [key, item] of Object.entries(value)) {
-      if (SECRET.test(key) || PERSONAL.test(key.replace(/[A-Z]/g, c => '_' + c).toLowerCase())) {
-        out[key] = '[REDACTED]';
-        redactedCount++;
-      } else {
-        out[key] = redact(item);
-      }
-    }
-    return out;
-  }');
+      const escaped = name.replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
       const pattern = new RegExp('(^|[^A-Za-z0-9])' + escaped + '(?=$|[^A-Za-z0-9])', 'gi');
       result = result.replace(pattern, (match, prefix) => {
         redactedCount++;
