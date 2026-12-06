@@ -65,6 +65,16 @@ test('latest stage action wins unless canonical row has a newer update timestamp
   assert.equal(record.stageSource, 'CANONICAL_STATUS');
 });
 
+test('newer stage action is not misreported as canonical divergence', () => {
+  const preview = buildLeadReconciliationPreview({
+    localLeads: [{ id: 'L1', clientName: 'Action Wins', status: 'NEW' }],
+    canonicalLeads: [{ id: 'L1', client_name: 'Action Wins', status: 'CONTACTED', data: { clientName: 'Action Wins', status: 'CONTACTED' }, updated_at: '2026-12-07T08:00:00Z', version: 2 }],
+    actions: [{ lead_id: 'L1', activity_type: 'STAGE_UPDATE', activity_data: { newStage: 'INTERESTED' }, created_at: '2026-12-07T10:00:00Z' }]
+  });
+  assert.equal(preview.records[0].stage, 'INTERESTED');
+  assert.equal(preview.conflicts.some(x => x.code === 'CANONICAL_DIVERGENCE'), false);
+});
+
 test('stage reset action is resolved as NEW when newer than legacy stage', () => {
   const preview = buildLeadReconciliationPreview({
     localLeads: [{ id: 'L1', clientName: 'Reset', status: 'NEGOTIATION' }],
