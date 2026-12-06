@@ -11128,6 +11128,9 @@ Owner Direct"></textarea>
       associate: false
     };
 
+    let associateLeadDeleteAllowed = null;
+    let associateLeadDeletePermissionCheck = null;
+
     function canUserBulkDelete(roleToCheck = currentRole) {
       if (!roleToCheck) return false;
       const r = String(roleToCheck).toLowerCase().trim();
@@ -11136,14 +11139,45 @@ Owner Direct"></textarea>
       return false;
     }
 
+    function canUserBulkDeleteForLeads(roleToCheck = currentRole) {
+      const r = String(roleToCheck || '').toLowerCase().trim();
+      if (r === 'admin' || r === 'root_admin' || r === 'manager') return canUserBulkDelete(roleToCheck);
+      if (r === 'associate' || r === 'agent' || r === 'staff') return associateLeadDeleteAllowed === true;
+      return false;
+    }
+
+    function canUserBulkDeleteForModule(moduleKey, roleToCheck = currentRole) {
+      return String(moduleKey || '').toLowerCase() === 'leads'
+        ? canUserBulkDeleteForLeads(roleToCheck)
+        : canUserBulkDelete(roleToCheck);
+    }
+
+    async function refreshAssociateLeadDeletePermission() {
+      if (associateLeadDeletePermissionCheck) return associateLeadDeletePermissionCheck;
+      associateLeadDeletePermissionCheck = (async () => {
+        try {
+          const response = await apiFetch('/api/bulk-delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ module: 'leads', ids: [] })
+          });
+          associateLeadDeleteAllowed = !!(response && response.ok);
+        } catch (error) {
+          associateLeadDeleteAllowed = false;
+        }
+        return associateLeadDeleteAllowed;
+      })();
+      return associateLeadDeletePermissionCheck;
+    }
+
     function authorizeDatabaseBulkDelete(moduleName, idsArray) {
-      if (!canUserBulkDelete(currentRole)) {
-        showToast('🔒 Security Policy: Bulk delete is restricted to Root Admin / Admin accounts.', 'error');
+      if (!(String(moduleName || '').toLowerCase() === 'leads' ? canUserBulkDeleteForLeads(currentRole) : canUserBulkDelete(currentRole))) {
+        showToast('🔒 Security Policy: Bulk delete is restricted by your account permissions.', 'error');
         return false;
       }
       try {
         const activeSession = (typeof getActiveSession === 'function') ? getActiveSession() : null;
-        if (activeSession && activeSession.role && !canUserBulkDelete(activeSession.role)) {
+        if (activeSession && activeSession.role && !(String(moduleName || '').toLowerCase() === 'leads' ? canUserBulkDeleteForLeads(activeSession.role) : canUserBulkDelete(activeSession.role))) {
           showToast('🔒 Security Policy: Active session does not have bulk delete permission.', 'error');
           return false;
         }
@@ -14974,7 +15008,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           refContainer.innerHTML = `<div class="bnr-empty-state bnr-empty-state-compact"><div class="bnr-empty-state-mark">＋</div><strong>No active leads assigned yet</strong><span>New enquiries will appear here after they are added or assigned.</span><button type="button" class="bnr-empty-state-action" onclick="openNewLeadModal()">Add New Lead</button></div>`;
         } else {
           const recentList = displayedLeads.slice(0, 3);
-          const showLeadCbs = (canUserBulkDelete() && leadSelectionMode);
+          const showLeadCbs = (canUserBulkDeleteForLeads() && leadSelectionMode);
           refContainer.innerHTML = recentList.map(lead => {
             const stageLabel = lead.status.charAt(0) + lead.status.slice(1).toLowerCase().replace('_', ' ');
             const thumbUrl = lead.image || BRAND_CARD_DIRECT_OWNER;
@@ -14996,7 +15030,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                    oncontextmenu="if(canUserBulkDelete()){ event.preventDefault(); }"
                    title="Tap to open ${lead.clientName}'s dossier (Hold 0.7s for bulk selection)">
                 <div class="recent-lead-left">
-                  ${canUserBulkDelete() ? `
+                  ${canUserBulkDeleteForLeads() ? `
                     <div class="bulk-item-cb-wrap lead-cb-wrap" style="display: ${showLeadCbs ? 'flex' : 'none'};" onclick="event.stopPropagation();">
                       <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${lead.id}"
                              ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${lead.id}', this.checked)">
@@ -15177,7 +15211,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function activateModuleSelectionMode(moduleKey, initialRecordId) {
-      if (!canUserBulkDelete()) return;
+      if (!canUserBulkDeleteForModule(moduleKey)) return;
       globalLongPressTriggered = true;
       if (moduleKey === 'properties') propLongPressTriggered = true;
       setModuleSelectionMode(moduleKey, true);
@@ -15189,7 +15223,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function handleGlobalLongPressStart(moduleKey, recordId, event) {
-      if (!canUserBulkDelete()) return;
+      if (!canUserBulkDeleteForModule(moduleKey)) return;
       if (isInteractiveChildTarget(event)) return;
       if (event && event.type === 'mousedown' && event.button !== 0) return;
 
@@ -15308,7 +15342,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function toggleLeadSelection(leadId, isSelected) {
-      if (!canUserBulkDelete()) return;
+      if (!canUserBulkDeleteForLeads()) return;
       if (isSelected) {
         leadSelectionMode = true;
         selectedLeadIds.add(leadId);
@@ -15330,7 +15364,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         globalLongPressTriggered = false;
         return;
       }
-      if (canUserBulkDelete() && leadSelectionMode) {
+      if (canUserBulkDeleteForLeads() && leadSelectionMode) {
         const isNowSelected = !selectedLeadIds.has(leadId);
         toggleLeadSelection(leadId, isNowSelected);
       } else {
@@ -15339,7 +15373,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function toggleSelectAllLeads(selectAllChecked) {
-      if (!canUserBulkDelete()) return;
+      if (!canUserBulkDeleteForLeads()) return;
       const visible = getVisibleLeads();
       if (selectAllChecked) {
         leadSelectionMode = true;
@@ -15364,7 +15398,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function updateLeadsBulkActionBar() {
-      const showMode = (canUserBulkDelete() && leadSelectionMode);
+      const showMode = (canUserBulkDeleteForLeads() && leadSelectionMode);
       const bar = document.getElementById('leadsBulkActionBar');
       const countLabel = document.getElementById('leadsSelectedCountText');
       const selectAllCb = document.getElementById('selectAllLeadsCb');
@@ -15407,7 +15441,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function syncLeadCheckboxesInDOM() {
-      const showCheckboxes = (canUserBulkDelete() && leadSelectionMode);
+      const showCheckboxes = (canUserBulkDeleteForLeads() && leadSelectionMode);
       document.querySelectorAll('.lead-cb-wrap').forEach(wrap => {
         wrap.style.display = showCheckboxes ? 'flex' : 'none';
       });
@@ -15427,8 +15461,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function openBulkDeleteLeadsModal() {
-      if (!canUserBulkDelete()) {
-        showToast('🔒 Security Policy: Only Root Admin / Admin can bulk delete leads.', 'error');
+      if (!canUserBulkDeleteForLeads()) {
+        showToast('🔒 Security Policy: Your account does not have permission to bulk delete leads.', 'error');
         return;
       }
       const count = selectedLeadIds.size;
@@ -15451,7 +15485,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     async function executeBulkDeleteLeadsConfirmed() {
       const idsToDelete = new Set(selectedLeadIds);
       const ids = Array.from(idsToDelete);
-      if (!canUserBulkDelete()) {
+      if (!canUserBulkDeleteForLeads()) {
         closeModal('modalBulkDeleteLeads');
         showToast('🔒 Security Policy: Only Root Admin / Admin can bulk delete leads.', 'error');
         return;
@@ -15735,6 +15769,13 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     function renderFullLeadsView() {
+      const role = String(currentRole || '').toLowerCase().trim();
+      if ((role === 'associate' || role === 'agent' || role === 'staff') && associateLeadDeleteAllowed === null) {
+        refreshAssociateLeadDeletePermission().then(() => {
+          const leadsView = document.getElementById('viewLeads');
+          if (leadsView && leadsView.classList.contains('active')) renderFullLeadsView();
+        });
+      }
       const filtered = getVisibleLeads();
       const showCheckboxes = (canUserBulkDelete() && leadSelectionMode);
 
