@@ -327,3 +327,26 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - No browser/device verification or deployment was performed.
 
 **Next task:** Add a server-side dry-run reconciliation report export that includes only IDs, counts, conflict codes and source timestamps by default (no client names, phone numbers or emails), then test the export and its download flow. Keep full raw records out of logs and default reports. Do not apply the migration, import data, cut over the CRM UI or deploy without explicit approval.
+
+## 2026-12-07 — LOCKED: Admin metadata-only lead reconciliation report
+
+**Overall All-in-One CRM: 50/100%** · Previous checkpoint: 50/100% · Change: 0 percentage points. This is a safe diagnostic/export capability, not a canonical lead cutover milestone.
+
+**Locked implementation on MASTER**
+- Admin → Backup & Recovery now offers **PREVIEW LOCAL LEAD SNAPSHOT** and **DOWNLOAD SAFE DRY-RUN REPORT** as separate explicit actions.
+- Both actions submit the current browser baseline lead objects, saved lead objects and local lead tombstones to the CRM server for in-memory reconciliation only. The UI discloses that the submitted lead objects may contain client names and contact details. Central assignments, stage actions and lead tombstones are read server-side; service credentials never reach the browser.
+- The report download is JSON metadata only: lead IDs, source/summary counts, record decision/readiness/source/version/conflict codes, and source timestamp ranges. It must never contain client names, phone numbers, email addresses, notes, raw proposed lead objects or raw conflict messages.
+- Server response is a no-store attachment. No server-side report file, DB row, localStorage entry or import is created. No CRM record is changed. A central-source read failure blocks the report; partial reports are not allowed.
+- The endpoint is Admin-session protected before request-body processing, has a 1 MiB request cap, and remains excluded from the generic canonical lead route matcher. Client-side role checks are not treated as authorization.
+- Browser download uses a temporary object URL and revokes it after download initiation. The export is a diagnostic artifact only.
+
+**Verification**
+- GitHub Actions [47702644003](https://github.com/anilrealities-bit/testing-crm/actions/runs/47702644003) passed on exact MASTER code/test commit `e82835fc1dcc4ce63b300d45fb0228ddf8d99694`: **72/72 persistence tests passed**.
+- Synthetic PII canaries confirm the report excludes names, phone numbers, email addresses and raw lead payloads. Tests also cover source timestamp ranges, attachment/no-store headers, Admin-only access, fail-closed central reads, route isolation and browser action syntax.
+- No real staff/customer snapshot was submitted; no lead rows were modified; no migration, import, dual-write, UI source cutover or deployment was performed.
+- Browser/device download behavior remains **NOT TESTED**. Do not describe this as live-verified.
+
+**Hard lock — no implied permissions**
+- This report does not authorize applying `public.bnr_leads`, importing any real lead data, enabling shadow-read/dual-write, changing the active localStorage source, or deploying to LIVE.
+- Preserve all existing CRM screens, BNR Hero theme, accounts, permissions, intro media, email flow and data. All further changes remain MASTER-only and must pass regression CI.
+- Any future report-field expansion must be reviewed against the metadata-only privacy contract and add explicit redaction tests before merge.
