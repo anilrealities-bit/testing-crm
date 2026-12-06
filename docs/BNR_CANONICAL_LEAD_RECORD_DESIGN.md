@@ -111,3 +111,21 @@ All routes must require the existing authenticated server session and use the se
 - Coverage includes metadata-only report redaction with synthetic PII canaries, source timestamp ranges, attachment/no-store headers, Admin authorization, fail-closed central reads, browser action syntax and route isolation.
 - No real staff/customer snapshot was submitted; no live lead rows were read or changed by the report workflow. No browser/device download verification or deployment was performed.
 - Overall All-in-One CRM completion remains **50/100%**; this diagnostic/export capability does not establish canonical lead cutover or cross-device parity.
+
+## 9. Fresh live migration gate check — 2026-12-07
+
+A second read-only inspection was performed against Supabase project `bnr-crm-dev` (`rpvyiqsogdzhczplzekt`) after the latest MASTER test update.
+
+- Project status: `ACTIVE_HEALTHY`; Postgres 17.12.
+- `public.bnr_leads`: **absent** from the live public schema.
+- Applied migration history: latest recorded migration is `20261206141136_create_bnr_deleted_record_tombstones`; the staged canonical lead migration `202612070001_bnr_canonical_lead_records` is **not applied**.
+- Current live supporting table counts at inspection: `lead_assignments=11`, `lead_assignment_history=57`, `bnr_lead_actions=40`, `bnr_deleted_record_tombstones=3`.
+- Other observed live counts: `properties=104`, `employees=4`, `attendance_sessions=48`, `employee_activities=75`, `broker_contacts=185`, `bnr_notifications=1522`.
+- These are live database counts only. They are not the browser's complete lead inventory and must not be used as a lead import count.
+
+Latest exact MASTER test commit: `b43adf0428afd652bb4ee5012a2a5e9ced9c5c1e`.
+GitHub Actions run [47705488044](https://github.com/anilrealities-bit/testing-crm/actions/runs/47705488044) completed successfully: `npm run test:persistence` reported **75/75 passed, 0 failed**. The commit adds three synthetic canonical API tests for cross-owner edit denial, tombstone edit denial, and an assigned Associate's allowed versioned edit.
+
+**Gate decision: HOLD — DO NOT APPLY DDL OR IMPORT DATA YET.** The canonical table is still absent, and no complete live browser snapshot/reconciliation report has been reviewed. The next required evidence is an Admin-generated safe dry-run report from the actual CRM browser source, followed by count/ID/conflict review. This report is metadata-only; the separate preview is required to inspect full proposed records, and should be handled only through the Admin-only in-memory preview. Any actual migration remains a separate approval step.
+
+No Supabase schema or data was changed during this check. No live CRM deployment or device verification was performed.
