@@ -13,7 +13,7 @@
     deletedTeamIds: 'bnr_crm_deleted_team_ids'
   };
   const SECRET = /^(password|passwd|secret|token|access[_-]?token|refresh[_-]?token|id[_-]?token|cookie|authorization|credential|api[_-]?key|private[_-]?key|otp|auth[_-]?token)$/i;
-  const PERSONAL = /^(email|e_mail|phone|mobile|mobile_number|phone_number|contact_number|client_name|owner_name|agent_name|employee_name|full_name|first_name|last_name|person_name|address|street_address|home_address)$/i;
+  const PERSONAL = /(^|_)(email|e_mail|phone|mobile|mobile_number|phone_number|contact_number|name|full_name|first_name|last_name|person_name|address|street_address|home_address)$/i;
   const EMAIL_VALUE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let redactedCount = 0;
 
