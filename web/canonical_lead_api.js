@@ -105,7 +105,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
       }
       const detailMatch = pathname.match(/^\/api\/leads\/([^/]+)$/);
       if (req.method === 'GET' && detailMatch) {
-        const id = decodeURIComponent(detailMatch[1]);
+        const id = detailMatch[1];
         const rows = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
         if (!rows.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
         const [assignments, tombstones] = await Promise.all([
@@ -141,7 +141,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         return json(res, 503, { ok: false, error: 'Lead creation could not be confirmed. Retry using the same ID.' });
       }
       if (req.method === 'PATCH' && detailMatch) {
-        const id = decodeURIComponent(detailMatch[1]);
+        const id = detailMatch[1];
         const payload = req.body && typeof req.body === 'object' ? req.body : {};
         const expectedVersion = Number(payload.version);
         if (!Number.isInteger(expectedVersion) || expectedVersion < 1) {
