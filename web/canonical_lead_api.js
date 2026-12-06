@@ -12,7 +12,7 @@ const CORE_FIELDS = {
 const EDITABLE_FIELDS = new Set(['clientName', 'phone', 'email', 'req', 'budget', 'location', 'source', 'carpetArea', 'carpetSize', 'image', 'remarks']);
 
 function roleOf(session) {
-  return String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\\s-]+/g, '_');
+  return String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
 }
 function actorOf(session) {
   return {
@@ -59,7 +59,7 @@ function json(res, status, payload) {
 }
 function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
   async function db(table, method, query = '', body, prefer = 'return=representation') {
-    const base = String(env.SUPABASE_URL || '').trim().replace(/\\/$/, '');
+    const base = String(env.SUPABASE_URL || '').trim().replace(/\/$/, '');
     const key = String(env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
     if (!base || !key) {
       const error = new Error('Canonical lead storage is not configured.');
@@ -103,7 +103,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
         }).map(projectRow);
         return json(res, 200, { ok: true, leads });
       }
-      const detailMatch = pathname.match(/^\\/api\\/leads\\/([^/]+)$/);
+      const detailMatch = pathname.match(/^\/api\/leads\/([^/]+)$/);
       if (req.method === 'GET' && detailMatch) {
         const id = decodeURIComponent(detailMatch[1]);
         const rows = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
