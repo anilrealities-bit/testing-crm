@@ -14570,7 +14570,57 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('modalAddSiteVisit').classList.add('active');
     }
 
+    let siteVisitSubmitInFlight = false;
+    const siteVisitRetryInFlight = new Set();
+
+    async function retrySiteVisitScheduling(activityId) {
+      const activity = STAGING_ACTIVITIES.find(item => String(item.id) === String(activityId));
+      if (!activity || activity.type !== 'SITE_VISIT' || !activity.siteVisitSchedulePayload) {
+        showToast('Saved visit details are unavailable for reminder recovery.', 'error');
+        return false;
+      }
+      if (siteVisitRetryInFlight.has(String(activityId))) return false;
+
+      siteVisitRetryInFlight.add(String(activityId));
+      activity.reminderStatus = 'SCHEDULING';
+      activity.reminderError = '';
+      persistAllData();
+      renderDashboardActivities();
+
+      try {
+        const response = await fetch('/api/notifications/site-visit', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(activity.siteVisitSchedulePayload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) {
+          throw new Error(result.error || 'Reminder scheduling is still pending. Please retry.');
+        }
+        activity.reminderStatus = 'SCHEDULED';
+        activity.reminderActionId = result.actionId || '';
+        activity.reminderScheduledCount = Number(result.scheduled) || 0;
+        activity.reminderError = '';
+        activity.siteVisitSchedulePayload = null;
+        persistAllData();
+        renderAllViews();
+        showToast(`Site visit reminders scheduled successfully (${activity.reminderScheduledCount} deliveries).`, 'success');
+        return true;
+      } catch (error) {
+        activity.reminderStatus = 'PENDING';
+        activity.reminderError = String(error.message || 'Reminder scheduling is temporarily unavailable.').slice(0, 240);
+        persistAllData();
+        renderAllViews();
+        showToast('Visit is saved, but reminders are pending. Use Retry Reminders on the visit.', 'error');
+        return false;
+      } finally {
+        siteVisitRetryInFlight.delete(String(activityId));
+      }
+    }
+
     async function submitAddSiteVisit() {
+      if (siteVisitSubmitInFlight) return;
       const leadId = document.getElementById('siteVisitLeadSelect').value;
       const propId = document.getElementById('siteVisitPropSelect').value;
       const agentId = document.getElementById('siteVisitAgentSelect').value;
@@ -14580,84 +14630,112 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         showToast('Please select a future site visit date and time.', 'error');
         return;
       }
+      siteVisitSubmitInFlight = true;
       const loc = document.getElementById('siteVisitLocation').value.trim() || 'Worli Prime Gate';
       const notes = document.getElementById('siteVisitNotes').value.trim() || 'Physical property walk';
 
-      const lead = STAGING_LEADS.find(l => l.id === leadId) || STAGING_LEADS[0];
-      const prop = STAGING_PROPERTIES.find(p => p.id === propId) || STAGING_PROPERTIES[0];
-      const agent = STAGING_TEAM.find(m => m.id === agentId) || STAGING_TEAM[0];
-
-      // Confirm the stage centrally before changing the local lead record.
-      // A failed central write must leave the lead unchanged on this device.
-      if (lead.status !== 'CONVERTED' && lead.status !== 'SITE_VISIT') {
-        try {
-          const stageResponse = await fetch('/api/lead-actions', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'CONFIRM_LEAD_UPDATE',
-              leadId: lead.id,
-              clientName: lead.clientName || '',
-              oldStage: lead.status || 'NEW',
-              newStage: 'SITE_VISIT'
-            })
-          });
-          const stageResult = await stageResponse.json().catch(() => ({}));
-          if (!stageResponse.ok || !stageResult.ok || !stageResult.action) {
-            throw new Error(stageResult.error || 'Site-visit lead stage could not be saved centrally.');
-          }
-        } catch (error) {
-          showToast(error.message || 'Site-visit lead stage could not be saved. Please retry.', 'error');
+      try {
+        const lead = STAGING_LEADS.find(l => l.id === leadId);
+        const prop = STAGING_PROPERTIES.find(p => p.id === propId);
+        const agent = STAGING_TEAM.find(m => m.id === agentId);
+        if (!lead || !prop || !agent) {
+          showToast('Please select a valid lead, property and associate.', 'error');
           return;
         }
-        lead.status = 'SITE_VISIT';
-      }
 
-      const siteVisitActivity = {
-        id: 'act_' + Date.now(),
-        type: 'SITE_VISIT',
-        title: `Site Visit: ${prop.title} (${loc})`,
-        clientName: lead.clientName,
-        req: `${lead.req} • ${notes}`,
-        time: dt,
-        dueCategory: dt.toLowerCase().includes('today') ? 'TODAY' : 'UPCOMING',
-        status: 'PENDING',
-        leadId: lead.id,
-        phone: lead.phone,
-        agentId: agent.id,
-        agentName: agent.name
-      };
-      STAGING_ACTIVITIES.unshift(siteVisitActivity);
+        // Confirm the stage centrally before changing the local lead record.
+        // A failed central write must leave the lead unchanged on this device.
+        if (lead.status !== 'CONVERTED' && lead.status !== 'SITE_VISIT') {
+          try {
+            const stageResponse = await fetch('/api/lead-actions', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                action: 'CONFIRM_LEAD_UPDATE',
+                leadId: lead.id,
+                clientName: lead.clientName || '',
+                oldStage: lead.status || 'NEW',
+                newStage: 'SITE_VISIT'
+              })
+            });
+            const stageResult = await stageResponse.json().catch(() => ({}));
+            if (!stageResponse.ok || !stageResult.ok || !stageResult.action) {
+              throw new Error(stageResult.error || 'Site-visit lead stage could not be saved centrally.');
+            }
+          } catch (error) {
+            showToast(error.message || 'Site-visit lead stage could not be saved. Please retry.', 'error');
+            return;
+          }
+          lead.status = 'SITE_VISIT';
+        }
 
-      if (typeof recordTeamCrmActivity === 'function') {
-        recordTeamCrmActivity(agent.id, agent.name, 'Scheduled Site Visit', `${lead.clientName} at ${prop.title}`);
-      }
-      persistAllData();
-      try {
-        const scheduleResponse = await fetch('/api/notifications/site-visit', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+        // A repeat submission for the same lead/associate/visit time reuses the
+        // existing local activity. The server uses the same tuple for its lifecycle key.
+        let siteVisitActivity = STAGING_ACTIVITIES.find(item =>
+          item.type === 'SITE_VISIT' &&
+          String(item.leadId) === String(lead.id) &&
+          String(item.agentId) === String(agent.id) &&
+          String(item.visitAt || '') === visitAt
+        );
+
+        if (siteVisitActivity && siteVisitActivity.reminderStatus === 'SCHEDULED') {
+          showToast('This site visit is already scheduled with reminders.', 'success');
+          closeModal('modalAddSiteVisit');
+          renderAllViews();
+          return;
+        }
+
+        if (!siteVisitActivity) {
+          const stableActivityKey = 'sv_' + btoa([lead.id, agent.id, visitAt].join('|'))
+            .replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_');
+          siteVisitActivity = {
+            id: stableActivityKey,
+            type: 'SITE_VISIT',
+            title: `Site Visit: ${prop.title} (${loc})`,
+            clientName: lead.clientName,
+            req: `${lead.req} • ${notes}`,
+            time: dt,
+            visitAt,
+            dueCategory: dt.toLowerCase().includes('today') ? 'TODAY' : 'UPCOMING',
+            status: 'PENDING',
+            reminderStatus: 'PENDING',
+            reminderError: '',
+            siteVisitSchedulePayload: {
+              leadId: lead.id, agentId: agent.id, visitAt,
+              clientName: lead.clientName, title: `Site Visit: ${prop.title} (${loc})`,
+              notes: `${lead.req} • ${notes}`
+            },
+            leadId: lead.id,
+            phone: lead.phone,
+            agentId: agent.id,
+            agentName: agent.name
+          };
+          STAGING_ACTIVITIES.unshift(siteVisitActivity);
+
+          if (typeof recordTeamCrmActivity === 'function') {
+            recordTeamCrmActivity(agent.id, agent.name, 'Scheduled Site Visit', `${lead.clientName} at ${prop.title}`);
+          }
+          persistAllData();
+        } else if (!siteVisitActivity.siteVisitSchedulePayload) {
+          // Older pending activity: reconstruct the retry payload from the user's
+          // current form values without creating a second local activity.
+          siteVisitActivity.siteVisitSchedulePayload = {
             leadId: lead.id, agentId: agent.id, visitAt,
             clientName: lead.clientName, title: `Site Visit: ${prop.title} (${loc})`,
             notes: `${lead.req} • ${notes}`
-          })
-        });
-        const scheduleResult = await scheduleResponse.json();
-        if (!scheduleResponse.ok || !scheduleResult.ok) {
-          showToast(scheduleResult.error || 'Visit saved, but reminder scheduling needs setup.', 'error');
-        } else {
-          if (scheduleResult.actionId) siteVisitActivity.id = scheduleResult.actionId;
+          };
+          siteVisitActivity.visitAt = visitAt;
+          siteVisitActivity.reminderStatus = 'PENDING';
           persistAllData();
-          showToast(`Site visit scheduled with ${scheduleResult.scheduled} reminder deliveries.`, 'success');
         }
-      } catch (error) {
-        showToast('Visit saved, but reminder scheduling is temporarily unavailable.', 'error');
+
+        await retrySiteVisitScheduling(siteVisitActivity.id);
+        closeModal('modalAddSiteVisit');
+        renderAllViews();
+      } finally {
+        siteVisitSubmitInFlight = false;
       }
-      closeModal('modalAddSiteVisit');
-      renderAllViews();
     }
 
     // Lead Profile Dossier Logic
@@ -14945,6 +15023,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 </div>
               </div>
               <div class="activity-actions-bar">
+                ${a.type === 'SITE_VISIT' && a.reminderStatus === 'PENDING' ? `
+                  <button class="btn-act-chip" onclick="event.stopPropagation(); retrySiteVisitScheduling('${a.id}')">↻ Retry Reminders</button>
+                ` : ''}
                 <button class="btn-act-chip ${isDone ? 'done-active' : 'btn-done-action'}" onclick="event.stopPropagation(); toggleActivityStatus('${a.id}')">
                   ${isDone ? '↩ Undo' : '✓ Done'}
                 </button>
