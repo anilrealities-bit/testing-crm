@@ -148,8 +148,34 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 | Checkpoint | Overall completion | Basis | Notes |
 |---|---:|---|---|
 | Historical reference supplied by user | 75/100% | User-provided, not independently re-audited in this entry | Starting reference for the permanent progress ledger. Reassess against current MASTER code, tests, and outstanding All-in-One requirements before claiming a fresh audited score. |
+| 2026-12-07 source-and-CI audit | 50/100% | Evidence-based source audit with latest code CI; runtime/device/live checks not performed | Replaces 75% as the current checkpoint. 75% remains preserved as the user's earlier historical estimate. See audit breakdown in the 2026-12-07 progress checkpoint note below. |
 
 **Locked progress-report format:**  
 **Overall All-in-One CRM: X/100%** · Previous checkpoint: Y/100% · Change: +/−Z% · Verified in this update: … · Pending: … · Evidence: … · Next task: …
 
 **Permanent principle:** One shared, evidence-based percentage. Every meaningful update records progress and pending work. Every new chat resumes from the latest saved checkpoint—not from guesswork.
+
+
+### 2026-12-07 progress checkpoint — current audited estimate
+
+**Current overall All-in-One CRM completion: 50/100%.** This is a source-and-CI evidence-based estimate, not a live runtime/device certification. It supersedes the 75% user-provided historical reference for current progress reporting; the historical 75% remains preserved above.
+
+| Capability area | Audit score | Source-based reason |
+|---|---:|---|
+| Authentication and account lifecycle | 65% | Web auth has Supabase-backed employee/session adapters and tests, with local fallback paths; Android still has a separate local identity path. |
+| Server-enforced roles and permissions | 60% | Web server has authenticated route and role/permission checks; cross-client permission parity and full team-scope verification are not demonstrated. |
+| Leads and end-to-end lead workflows | 45% | Stage actions and assignment history are central, but full lead records and current stage projection still use browser localStorage; site-visit retry recovery remains open. |
+| Inventory/property management | 60% | Web server-side inventory JSON store supports CRUD and validated 104-property baseline; not yet one shared database across clients. |
+| Team, attendance, and broker management | 50% | Broker Connect has a Supabase adapter and employee records have a durable adapter; attendance/team state still includes server-local JSON paths and device parity is unverified. |
+| Notifications and follow-up automation | 65% | Central Supabase notification engine, push subscriptions, scheduled notification lifecycle, and recent site-visit retry idempotency exist; end-to-end device delivery and recovery still need runtime proof. |
+| One authoritative backend/data model | 35% | Several domains use Supabase, but leads use localStorage, inventory/attendance use server-side JSON, and Android has Room/local seeded data. |
+| Cross-device synchronization and offline recovery | 15% | The cross-device audit explicitly records separate web/Android persistence and an incomplete, disconnected Android Firestore sync path; no complete durable offline queue is verified. |
+| Responsive UI/PWA reliability | 60% | Extensive responsive web UI exists and recent popup/login work is recorded, but the mandatory real-device matrix is NOT TESTED in this audit. |
+| Security, backup/restore, and release/update safety | 55% | Server-side session/authorization controls and release governance exist; a full current security, backup-restore, service-worker and live rollback drill is not evidenced here. |
+| End-to-end regression and device verification | 40% | Latest persistence CI passed 24/24 tests for code commit 2fa2dfb; tests are largely Node/source/adapter contracts, not full browser/device acceptance. No live deployment was performed. |
+
+**Scoring method:** Equal-weight average of the 11 capability-area scores above = 50/100. Scores reflect demonstrated implementation maturity, not feature count or documentation volume. Any NOT TESTED item remains incomplete for global acceptance. This is a calibrated engineering estimate and must be revised when new implementation or runtime evidence changes a capability score.
+
+**Evidence reviewed:** MASTER head at the time of audit was documentation-only commit 86bf6b7; latest application-code/test commit was 2fa2dfb. GitHub Actions run 47696742940 completed successfully for 2fa2dfb, with the isolated persistence test job passing 24 tests. The repository's cross-device architecture audit records separate web and Android persistence paths and incomplete Android Firestore integration. The lead workflow trace records that full lead records remain in browser localStorage while assignments and lead actions are central. No live deployment or physical-device test was performed during this audit.
+
+**Next task to resume:** Implement site-visit scheduling recovery so a failed reminder scheduling attempt can be retried safely without duplicate local activities; then continue canonical lead CRUD and cross-device sync discovery.
