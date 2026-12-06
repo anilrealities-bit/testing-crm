@@ -19,6 +19,7 @@ const notificationEngine = require('./notification_engine.js');
 const canonicalLeadApi = require('./canonical_lead_api.js').createCanonicalLeadApi();
 const { buildLeadReconciliationPreview } = require('./lead_reconciliation_preview.js');
 const { handleLeadReconciliationPreview } = require('./lead_reconciliation_route.js');
+const { buildSafeLeadReconciliationReport } = require('./lead_reconciliation_report.js');
 const { createCentralLeadSnapshotLoader } = require('./central_lead_snapshot.js');
 const loadCentralLeadSnapshot = createCentralLeadSnapshotLoader();
 
@@ -1088,8 +1089,21 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    // Admin-only metadata report download; the report intentionally excludes contact details and raw lead payloads.
+    if (pathname === '/api/leads/reconciliation-report' && req.method === 'POST') {
+      await handleLeadReconciliationPreview(req, res, {
+        requireAdminSession,
+        buildPreview: buildLeadReconciliationPreview,
+        loadCentralSnapshot: loadCentralLeadSnapshot,
+        reportBuilder: buildSafeLeadReconciliationReport,
+        responseMode: 'report',
+        maxBytes: 1024 * 1024
+      });
+      return;
+    }
+
     // Canonical lead API is isolated from the legacy localStorage workflow until a separately approved cutover.
-    if (pathname !== '/api/leads/assignments' && pathname !== '/api/leads/reconciliation-preview' && (pathname === '/api/leads' || /^\/api\/leads\/[^/]+$/.test(pathname)) &&
+    if (pathname !== '/api/leads/assignments' && pathname !== '/api/leads/reconciliation-preview' && pathname !== '/api/leads/reconciliation-report' && (pathname === '/api/leads' || /^\/api\/leads\/[^/]+$/.test(pathname)) &&
         ['GET', 'POST', 'PATCH'].includes(req.method)) {
       const canonicalSession = await requireAuthenticatedSession(req, res);
       if (!canonicalSession) return;
