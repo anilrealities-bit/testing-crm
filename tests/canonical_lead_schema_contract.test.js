@@ -13,6 +13,7 @@ const migration = fs.readFileSync(migrationPath, 'utf8');
 const design = fs.readFileSync(designPath, 'utf8');
 const indexHtml = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'web/server.js'), 'utf8');
+const reconciliationRoute = fs.readFileSync(path.join(root, 'web/lead_reconciliation_route.js'), 'utf8');
 
 test('canonical lead migration creates a stable text ID and lossless JSONB payload', () => {
   assert.match(migration, /id text primary key/i);
@@ -79,8 +80,11 @@ test('server source parses and reconciliation preview is admin-only and read-onl
   assert.notEqual(start, -1);
   assert.notEqual(end, -1);
   const route = server.slice(start, end);
-  assert.match(route, /requireAdminSession\(req, res\)/);
-  assert.match(route, /buildLeadReconciliationPreview\(snapshot\)/);
-  assert.doesNotMatch(route, /fetch\(/);
+  assert.match(route, /handleLeadReconciliationPreview\(req, res/);
+  assert.match(route, /requireAdminSession,/);
+  assert.match(route, /buildPreview: buildLeadReconciliationPreview/);
+  assert.match(reconciliationRoute, /requireAdminSession\(req, res\)/);
+  assert.match(reconciliationRoute, /buildPreview\(snapshot\)/);
+  assert.doesNotMatch(reconciliationRoute, /fetch\(/);
   assert.match(server, /pathname !== '\/api\/leads\/reconciliation-preview'/);
 });
