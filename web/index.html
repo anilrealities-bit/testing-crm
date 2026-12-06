@@ -11122,7 +11122,7 @@ Owner Direct"></textarea>
     const BULK_DELETE_PERMISSIONS = {
       root_admin: true,
       admin: true,
-      manager: false, // Disabled by default until explicitly enabled by Root Admin
+      manager: true, // Leads delete enabled for Managers initially; Admin can change in Control & Access
       staff: false,
       agent: false,
       associate: false
