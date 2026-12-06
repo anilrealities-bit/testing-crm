@@ -1,0 +1,125 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createCanonicalLeadApi } = require('../web/canonical_lead_api');
+
+function harness() {
+  return {
+    response: {
+      status: 0, headers: {}, body: '',
+      writeHead(status, headers) { this.status = status; this.headers = headers || {}; },
+      end(body) { this.body = body || ''; }
+    },
+    read() { return JSON.parse(this.response.body || '{}'); }
+  };
+}
+function session(role = 'ASSOCIATE', id = 'AGENT-1') {
+  return { role, agentId: id, agentName: 'Test User' };
+}
+function fakeDb(seed = {}) {
+  const state = {
+    leads: seed.leads || [],
+    assignments: seed.assignments || [],
+    tombstones: seed.tombstones || []
+  };
+  const calls = [];
+  const fetchImpl = async (url, options = {}) => {
+    calls.push({ url, options });
+    const parsed = new URL(url);
+    const table = parsed.pathname.split('/').pop();
+    let rows = state[table === 'bnr_leads' ? 'leads' : table === 'lead_assignments' ? 'assignments' : 'tombstones'] || [];
+    const params = parsed.searchParams;
+    for (const [key, value] of params.entries()) {
+      if (key === 'select' || key === 'order' || key === 'limit') continue;
+      const [op, expected] = value.split('.', 2);
+      rows = rows.filter(row => op === 'eq' && String(row[key] ?? '') === expected);
+    }
+    if (options.method === 'POST') {
+      const body = JSON.parse(options.body);
+      if (!state.leads.some(row => row.id === body.id)) {
+        state.leads.push({ ...body, created_at: new Date().toISOString(), updated_at: new Date().toISOString() });
+        rows = [state.leads[state.leads.length - 1]];
+      } else rows = [];
+    } else if (options.method === 'PATCH') {
+      const patch = JSON.parse(options.body);
+      rows = rows.map(row => Object.assign(row, patch));
+    }
+    return {
+      ok: true, status: 200,
+      async text() { return JSON.stringify(rows); }
+    };
+  };
+  return { state, calls, fetchImpl };
+}
+async function invoke(api, method, path, actor, body = {}, headers = {}) {
+  const h = harness();
+  await api.handle({ method, body }, h.response, actor, path, headers);
+  return { ...h, data: h.read() };
+}
+
+test('associate list is filtered by authoritative assignment and excludes tombstones', async () => {
+  const db = fakeDb({
+    leads: [
+      { id: 'a', client_name: 'Assigned', legacy_agent_id: 'OLD', data: { clientName: 'Assigned' }, version: 1 },
+      { id: 'b', client_name: 'Legacy', legacy_agent_id: 'AGENT-1', data: { clientName: 'Legacy' }, version: 1 },
+      { id: 'c', client_name: 'Other', legacy_agent_id: 'AGENT-2', data: { clientName: 'Other' }, version: 1 },
+      { id: 'd', client_name: 'Deleted', legacy_agent_id: 'AGENT-1', data: { clientName: 'Deleted' }, version: 1 }
+    ],
+    assignments: [{ lead_id: 'a', assignee_id: 'AGENT-2' }],
+    tombstones: [{ record_id: 'd' }]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'server-secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'GET', '/api/leads', session());
+  assert.equal(result.response.status, 200);
+  assert.deepEqual(result.data.leads.map(x => x.id), ['b']);
+  assert.ok(db.calls.every(call => call.options.headers.Authorization === 'Bearer server-secret'));
+});
+
+test('management list can read all non-deleted canonical leads', async () => {
+  const db = fakeDb({ leads: [{ id: 'a', client_name: 'A', data: {}, version: 1 }, { id: 'b', client_name: 'B', data: {}, version: 1 }] });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const result = await invoke(api, 'GET', '/api/leads', session('MANAGER', 'M1'));
+  assert.equal(result.data.leads.length, 2);
+});
+
+test('create requires a stable id and preserves unknown payload fields', async () => {
+  const db = fakeDb();
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const missing = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), { clientName: 'A' });
+  assert.equal(missing.response.status, 400);
+  const created = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), {
+    id: 'lead-1', clientName: 'A', email: 'a@example.test', source: 'Referral', customField: { keep: true }
+  });
+  assert.equal(created.response.status, 201);
+  assert.equal(created.data.lead.email, 'a@example.test');
+  assert.deepEqual(created.data.lead.customField, { keep: true });
+  assert.equal(db.state.leads.length, 1);
+});
+
+test('create retry with the same id returns the existing record without duplication', async () => {
+  const db = fakeDb();
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const payload = { id: 'stable-1', clientName: 'Retry Client' };
+  await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), payload);
+  const retry = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), payload);
+  assert.equal(retry.response.status, 200);
+  assert.equal(retry.data.reused, true);
+  assert.equal(db.state.leads.length, 1);
+});
+
+test('patch uses optimistic version and rejects stage writes', async () => {
+  const db = fakeDb({ leads: [{ id: 'lead-1', client_name: 'Client', phone: '1', data: { clientName: 'Client', phone: '1' }, version: 2 }] });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const stale = await invoke(api, 'PATCH', '/api/leads/lead-1', session('ADMIN', 'ADM'), { version: 1, patch: { phone: '2' } });
+  assert.equal(stale.response.status, 409);
+  const stage = await invoke(api, 'PATCH', '/api/leads/lead-1', session('ADMIN', 'ADM'), { version: 2, patch: { status: 'CONVERTED' } });
+  assert.equal(stage.response.status, 400);
+});
+
+test('missing canonical database configuration fails closed with 503', async () => {
+  const api = createCanonicalLeadApi({ env: {}, fetchImpl: async () => { throw new Error('must not call'); } });
+  const result = await invoke(api, 'GET', '/api/leads', session('ADMIN', 'ADM'));
+  assert.equal(result.response.status, 503);
+  assert.match(result.data.error, /not ready/i);
+});
