@@ -117,7 +117,7 @@ test('site-visit client scheduling failures remain visibly retryable', () => {
 });
 
 test('site-visit recovery inline browser script parses without syntax errors', () => {
-  const scriptBlocks = Array.from(html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi));
+  const scriptBlocks = Array.from(html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi));
   const target = scriptBlocks.find(match => match[1].includes('async function retrySiteVisitScheduling(activityId)'));
   assert.ok(target, 'inline CRM application script containing site-visit recovery exists');
   assert.doesNotThrow(() => new vm.Script(target[1], { filename: 'web/index.html#site-visit-recovery' }));
