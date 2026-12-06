@@ -53,3 +53,31 @@ Use a status of **PASS**, **FAIL**, or **NOT TESTED** for each relevant check. N
 **One MASTER. One CRM. One consistent feature set. Every supported device. Every approved update. Always.**
 
 This standard survives CRM completion and applies to every future feature, bug fix, security patch, UI change, backend change, dependency update, and maintenance release.
+
+## Locked all-in-one acceptance rules (explicit and permanent)
+
+These rules are mandatory from the first development change through final completion and every later maintenance release. CRM completion does not expire, weaken, or supersede them.
+
+1. **One login system:** The same employee account must authenticate on every supported device. Identity, account status, password lifecycle, and session validation must be governed by the common authoritative authentication system. A separate device-only/demo login must never silently replace the employee's real account.
+2. **One central database:** Leads, inventory/properties, employees, attendance, brokers, notifications, and all other shared business records must use one common authoritative data/backend source. Local device storage may be a cache or protected offline queue, never a competing source of truth.
+3. **Live cross-device synchronization:** A committed change on one device must propagate to the other supported devices according to the documented sync contract. Sync must handle retries, acknowledgements, ordering, conflicts, deletions/tombstones, and idempotency so that records are not lost or duplicated.
+4. **Identical role permissions:** Admin, Manager, and Associate permissions must be enforced by the authoritative server and behave identically on every client. The server must derive role and access from the authenticated account/session; clients must not be trusted to grant themselves permissions. Manager scope and team boundaries must be preserved.
+5. **Safe offline operation:** When connectivity is lost, supported offline work must be stored durably in a local pending queue with stable operation IDs and clear pending/synced/failed status. On reconnection, operations must retry safely and reconcile with the server. No silent loss, duplicate creation, or false success is acceptable. If a workflow cannot safely operate offline, the UI must clearly say so rather than pretending it was saved.
+6. **No device-specific surprises:** Login loops, unexpected logout, blank screens, popup/dialog misplacement, clipped or overflowing layouts, unusable controls, stale service-worker caches, and broken update/refresh flows are release-blocking defects on supported devices. Responsive behavior must be verified at real device/browser viewports, including orientation and touch/keyboard use where relevant.
+7. **Preserve existing BNR assets and business state:** Preserve the approved BNR Hero navy-and-gold design, existing employee accounts and roles, the 104-property baseline and all subsequent valid inventory, existing business data, email and temporary-password workflow, intro animation/media, notification workflows, and all other approved working features. No reset, reseed, destructive migration, replacement of identity/data stores, or removal of an existing workflow without an explicit approved migration and backup/rollback plan.
+8. **Permanent ₹0 infrastructure:** Do not add paid hosting, databases, APIs, email, monitoring, AI credits, or other billable dependencies. No billing activation or paid-tier upgrade without separate explicit approval. If a free-tier limit blocks safe operation, stop and report the limit; do not silently incur charges or sacrifice data integrity.
+9. **Completion does not waive the rules:** These requirements remain locked after the CRM is declared complete and apply to every future feature, bug fix, security patch, UI change, backend/API/schema change, dependency update, deployment, and maintenance task.
+
+### Required evidence before calling the CRM all-in-one complete
+
+- Demonstrate the same real employee account logging in and out on each supported device/browser class.
+- Demonstrate cross-device reads and writes for each shared data domain, including leads, inventory, employees, attendance, brokers, and notifications.
+- Verify Admin, Manager, and Associate positive and negative permission cases on each relevant client; include manager team-scope checks.
+- Exercise offline queueing, app/browser restart while offline, reconnect/retry, duplicate retry, conflict handling, and server acknowledgement.
+- Verify login/session expiry and recovery, email temporary-password flow, service-worker update/cache refresh, and no login redirect loops.
+- Test responsive dialogs/popups, navigation, forms, scrolling, and screen layouts on iPhone Safari, Android, tablet, and laptop/desktop.
+- Record evidence against the exact MASTER commit and deployed version. Mark every device/workflow **PASS**, **FAIL**, or **NOT TESTED**. All required checks must PASS before global completion; NOT TESTED is never a pass.
+- Confirm the existing accounts, inventory baseline, and business data remain intact after migration and deployment.
+
+**Locked acceptance statement:** One employee login. One authoritative database. Live safe synchronization. Identical server-enforced permissions. Reliable offline queueing. No device-specific release blockers. Preserve all existing BNR assets and data. ₹0 infrastructure. These rules remain mandatory forever, including after CRM completion.
+
