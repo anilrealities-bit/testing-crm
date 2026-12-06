@@ -1,10 +1,11 @@
 'use strict';
 const BASE='/rest/v1';
 const DEFAULTS={
-  MANAGER:{inventory:{view:true,create:true,edit:true,delete:false},brokers:{view:true,create:true,edit:true,delete:false},team:{view:true,manage:false},reports:{view:true},attendance:{view:true}},
-  ASSOCIATE:{inventory:{view:true,create:false,edit:false,delete:false},brokers:{view:true,create:false,edit:false,delete:false},team:{view:false,manage:false},reports:{view:false},attendance:{view:true}}
+  MANAGER:{leads:{view:true,delete:true},inventory:{view:true,create:true,edit:true,delete:false},brokers:{view:true,create:true,edit:true,delete:false},team:{view:true,manage:false},reports:{view:true},attendance:{view:true}},
+  ASSOCIATE:{leads:{view:true,delete:false},inventory:{view:true,create:false,edit:false,delete:false},brokers:{view:true,create:false,edit:false,delete:false},team:{view:false,manage:false},reports:{view:false},attendance:{view:true}}
 };
 const MODULES=[
+  {key:'leads',label:'Leads',actions:['view','delete']},
   {key:'inventory',label:'Inventory',actions:['view','create','edit','delete']},
   {key:'brokers',label:'Broker Connect',actions:['view','create','edit','delete']},
   {key:'attendance',label:'Attendance & Activity',actions:['view']}
