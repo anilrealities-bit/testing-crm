@@ -18,6 +18,7 @@ const bnrControl = require('./bnr_control_store.js');
 const notificationEngine = require('./notification_engine.js');
 const canonicalLeadApi = require('./canonical_lead_api.js').createCanonicalLeadApi();
 const { buildLeadReconciliationPreview } = require('./lead_reconciliation_preview.js');
+const { handleLeadReconciliationPreview } = require('./lead_reconciliation_route.js');
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
@@ -1076,35 +1077,10 @@ const server = http.createServer(async (req, res) => {
 
     // Admin-only, read-only reconciliation preview. Supplied snapshots are analyzed in memory only.
     if (pathname === '/api/leads/reconciliation-preview' && req.method === 'POST') {
-      const previewSession = await requireAdminSession(req, res);
-      if (!previewSession) return;
-      let body = '';
-      let tooLarge = false;
-      req.on('data', chunk => {
-        body += chunk;
-        if (body.length > 1024 * 1024) {
-          tooLarge = true;
-          res.writeHead(413, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: false, error: 'Reconciliation snapshot exceeds the 1 MB request limit.' }));
-          req.destroy();
-        }
-      });
-      req.on('end', () => {
-        if (tooLarge || res.writableEnded) return;
-        try {
-          const snapshot = JSON.parse(body || '{}');
-          if (!Array.isArray(snapshot.baselineLeads) || !Array.isArray(snapshot.localLeads)) {
-            res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: false, error: 'baselineLeads and localLeads arrays are required.' }));
-            return;
-          }
-          const preview = buildLeadReconciliationPreview(snapshot);
-          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, preview }));
-        } catch (error) {
-          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: false, error: 'Invalid reconciliation snapshot.' }));
-        }
+      await handleLeadReconciliationPreview(req, res, {
+        requireAdminSession,
+        buildPreview: buildLeadReconciliationPreview,
+        maxBytes: 1024 * 1024
       });
       return;
     }
