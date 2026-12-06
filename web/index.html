@@ -15777,7 +15777,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         });
       }
       const filtered = getVisibleLeads();
-      const showCheckboxes = (canUserBulkDelete() && leadSelectionMode);
+      const showCheckboxes = (canUserBulkDeleteForLeads() && leadSelectionMode);
 
       if (isLeadAssignmentAdmin() && !document.getElementById('bnrLeadAssignmentHistoryButton')) { const b=document.createElement('button'); b.id='bnrLeadAssignmentHistoryButton'; b.type='button'; b.className='btn-header-action'; b.style.cssText='margin-left:8px;padding:6px 10px;font-size:10px'; b.textContent='Assignment History'; b.onclick=openLeadAssignmentHistory; const host=document.getElementById('leadsPipelineCount'); if(host&&host.parentElement)host.parentElement.appendChild(b); }
       const countEl = document.getElementById('leadsPipelineCount');
@@ -15821,7 +15821,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 onmouseleave="handleLeadCardPressEnd(event)"
                 oncontextmenu="if(canUserBulkDelete()){ event.preventDefault(); }"
                 title="Tap to view dossier (Hold 0.7s for bulk selection)">
-              ${canUserBulkDelete() ? `
+              ${canUserBulkDeleteForLeads() ? `
                 <td class="lead-table-cb-td" style="width:36px; display:${showCheckboxes ? 'table-cell' : 'none'};" onclick="event.stopPropagation();">
                   <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${l.id}" 
                          ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${l.id}', this.checked)">
@@ -15860,10 +15860,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                  onmousemove="handleLeadCardPressMove(event)"
                  onmouseup="handleLeadCardPressEnd(event)"
                  onmouseleave="handleLeadCardPressEnd(event)"
-                 oncontextmenu="if(canUserBulkDelete()){ event.preventDefault(); }"
+                 oncontextmenu="if(canUserBulkDeleteForLeads()){ event.preventDefault(); }"
                  title="Tap to view dossier (Hold 0.7s for bulk selection)">
               <div class="bnr-mobile-lead-main">
-                ${canUserBulkDelete() ? `
+                ${canUserBulkDeleteForLeads() ? `
                   <div class="bulk-item-cb-wrap lead-cb-wrap" style="display: ${showCheckboxes ? 'flex' : 'none'};" onclick="event.stopPropagation();">
                     <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${l.id}" ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${l.id}', this.checked)">
                   </div>
