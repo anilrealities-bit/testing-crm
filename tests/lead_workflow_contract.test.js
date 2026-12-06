@@ -73,10 +73,44 @@ test('site-visit client confirms the lead stage centrally before local mutation'
   assert.match(handler, /Site-visit lead stage could not be saved centrally/i);
 });
 
-test('site-visit client handler reports central scheduling failures instead of claiming reminders were scheduled', () => {
+test('site-visit reminder retry reuses the saved payload and records pending/scheduled state', () => {
+  const start = html.indexOf('async function retrySiteVisitScheduling(activityId)');
+  const end = html.indexOf('async function submitAddSiteVisit()', start);
+  assert.notEqual(start, -1, 'site-visit reminder retry handler exists');
+  assert.notEqual(end, -1, 'retry handler has a bounded end');
+  const handler = html.slice(start, end);
+  assert.match(handler, /activity\\.siteVisitSchedulePayload/);
+  assert.match(handler, /body: JSON\\.stringify\\(activity\\.siteVisitSchedulePayload\\)/);
+  assert.match(handler, /activity\\.reminderStatus = 'SCHEDULING'/);
+  assert.match(handler, /activity\\.reminderStatus = 'SCHEDULED'/);
+  assert.match(handler, /activity\\.reminderStatus = 'PENDING'/);
+  assert.match(handler, /siteVisitRetryInFlight\\.has/);
+  assert.match(handler, /siteVisitRetryInFlight\\.delete/);
+  assert.match(handler, /activity\\.siteVisitSchedulePayload = null/);
+});
+
+test('site-visit activity exposes a retry action only while reminder scheduling is pending', () => {
+  assert.match(html, /a\\.type === 'SITE_VISIT' && a\\.reminderStatus === 'PENDING'/);
+  assert.match(html, /retrySiteVisitScheduling\\('\$\\{a\\.id\\}'\\)/);
+});
+
+test('site-visit repeat submissions reuse the same local activity and server lifecycle tuple', () => {
   const start = html.indexOf('async function submitAddSiteVisit()');
   const end = html.indexOf('// Lead Profile Dossier Logic', start);
   const handler = html.slice(start, end);
-  assert.match(handler, /!scheduleResponse\.ok \|\| !scheduleResult\.ok/);
-  assert.match(handler, /reminder scheduling is temporarily unavailable/i);
+  assert.match(handler, /siteVisitSubmitInFlight/);
+  assert.match(handler, /String\\(item\\.leadId\\) === String\\(lead\\.id\\)/);
+  assert.match(handler, /String\\(item\\.agentId\\) === String\\(agent\\.id\\)/);
+  assert.match(handler, /String\\(item\\.visitAt \\|\\| ''\\) === visitAt/);
+  assert.match(handler, /!item\\.visitAt && String\\(item\\.time \\|\\| ''\\) === String\\(dt\\)/);
+  assert.match(handler, /STAGING_ACTIVITIES\\.unshift\\(siteVisitActivity\\)/);
+});
+
+test('site-visit client scheduling failures remain visibly retryable', () => {
+  const start = html.indexOf('async function retrySiteVisitScheduling(activityId)');
+  const end = html.indexOf('async function submitAddSiteVisit()', start);
+  const handler = html.slice(start, end);
+  assert.match(handler, /!response\\.ok \\|\\| !result\\.ok/);
+  assert.match(handler, /Visit is saved, but reminders are pending/i);
+  assert.match(handler, /reminderError = String\\(error\\.message/);
 });
