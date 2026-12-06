@@ -2047,6 +2047,15 @@ verifyButton.addEventListener('click',async()=>{
             return;
           }
           issued = await authStore.issuePasswordResetOtpDurable(identifier);
+          // Security audit: never record OTPs, passwords, email bodies, or raw identifiers.
+          console.info('[BNR_SECURITY_AUDIT]', JSON.stringify({
+            event: 'PASSWORD_RESET_OTP_ISSUED',
+            outcome: issued.success ? 'SUCCESS' : 'REJECTED',
+            identifierHash: crypto.createHash('sha256').update(identifier.toLowerCase()).digest('hex'),
+            requestIp: req.socket?.remoteAddress || null,
+            userAgent: String(req.headers['user-agent'] || '').slice(0, 240),
+            occurredAt: new Date().toISOString()
+          }));
           if (!issued.success) {
             const notFound = issued.error === 'Details doesn’t exist';
             res.writeHead(notFound ? 404 : 503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -2109,11 +2118,27 @@ verifyButton.addEventListener('click',async()=>{
       req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
+          const resetIdentifier = String(payload.identifier || '').trim();
           const result = await authStore.verifyPasswordResetOtpDurable(
-            String(payload.identifier || '').trim(),
+            resetIdentifier,
             String(payload.otp || '').trim(),
             String(payload.newPassword || '')
           );
+          let resetUserId = null;
+          if (result.success) {
+            const resetAccount = await authStore.getAccountDurable(resetIdentifier);
+            resetUserId = resetAccount?.id || null;
+          }
+          // Security audit: record outcome and request context, never OTP/password values.
+          console.info('[BNR_SECURITY_AUDIT]', JSON.stringify({
+            event: 'PASSWORD_RESET_OTP_VERIFICATION',
+            outcome: result.success ? 'SUCCESS' : 'REJECTED',
+            userId: resetUserId,
+            identifierHash: crypto.createHash('sha256').update(resetIdentifier.toLowerCase()).digest('hex'),
+            requestIp: req.socket?.remoteAddress || null,
+            userAgent: String(req.headers['user-agent'] || '').slice(0, 240),
+            occurredAt: new Date().toISOString()
+          }));
           res.writeHead(result.success ? 200 : 400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ ok: result.success, ...result }));
         } catch (err) {
