@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const migrationPath = path.join(root, 'supabase/migrations/202612070001_bnr_canonical_lead_records.sql');
@@ -69,4 +70,17 @@ test('canonical API is server-wired but remains isolated from the legacy client 
   assert.ok(server.includes('canonicalLeadApi.handle'));
   assert.ok(server.includes("pathname !== '/api/leads/assignments'"));
   assert.equal(indexHtml.includes("fetch('/api/leads'"), false);
+});
+
+test('server source parses and reconciliation preview is admin-only and read-only', () => {
+  assert.doesNotThrow(() => new vm.Script(server, { filename: 'web/server.js' }));
+  const start = server.indexOf("if (pathname === '/api/leads/reconciliation-preview'");
+  const end = server.indexOf('// Canonical lead API is isolated', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  const route = server.slice(start, end);
+  assert.match(route, /requireAdminSession\(req, res\)/);
+  assert.match(route, /buildLeadReconciliationPreview\(snapshot\)/);
+  assert.doesNotMatch(route, /fetch\(/);
+  assert.match(server, /pathname !== '\/api\/leads\/reconciliation-preview'/);
 });
