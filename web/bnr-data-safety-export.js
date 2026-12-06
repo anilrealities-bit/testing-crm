@@ -90,7 +90,9 @@
     if (!storage?.getItem || isAuthorizedAdmin?.() !== true) throw Error('Admin authorization required.');
     const files = {}, entries = [], errors = [];
     redactedCount = 0;
+    const parsedValues = {};
 
+    // First pass: read and parse every allowlisted key without changing it.
     for (const [label, key] of Object.entries(K)) {
       try {
         const raw = storage.getItem(key);
@@ -99,22 +101,36 @@
           entries.push({ label, key, status: 'absent', recordCount: 0 });
           continue;
         }
-        let value;
-        try { value = JSON.parse(raw); }
-        catch {
+        try {
+          parsedValues[label] = JSON.parse(raw);
+        } catch {
           errors.push({ label, key, code: 'INVALID_JSON' });
           entries.push({ label, key, status: 'invalid_json' });
-          continue;
         }
-        value = redactWithContext(value);
-        const recordCount = Array.isArray(value) ? value.length :
-          value && typeof value === 'object' ? Object.keys(value).length : 1;
-        const ids = Array.isArray(value)
-          ? value.map(item => item?.id).filter(id => id != null).map(String).sort()
-          : value && typeof value === 'object' ? Object.keys(value).sort() : [];
-        const checksum = await hash(JSON.stringify(value));
+      } catch {
+        errors.push({ label, key, code: 'READ_OR_HASH_FAILED' });
+        entries.push({ label, key, status: 'failed' });
+      }
+    }
+
+    // Collect names across all data keys so timeline/activity text can be
+    // scrubbed even when the matching structured name is stored elsewhere.
+    const personalNames = new Set();
+    for (const value of Object.values(parsedValues)) collectPersonalNames(value, personalNames);
+
+    // Second pass: redact, hash and build export metadata.
+    for (const [label, value] of Object.entries(parsedValues)) {
+      const key = K[label];
+      try {
+        const redactedValue = redact(value, personalNames);
+        const recordCount = Array.isArray(redactedValue) ? redactedValue.length :
+          redactedValue && typeof redactedValue === 'object' ? Object.keys(redactedValue).length : 1;
+        const ids = Array.isArray(redactedValue)
+          ? redactedValue.map(item => item?.id).filter(id => id != null).map(String).sort()
+          : redactedValue && typeof redactedValue === 'object' ? Object.keys(redactedValue).sort() : [];
+        const checksum = await hash(JSON.stringify(redactedValue));
         const isEmpty = recordCount === 0;
-        files[label] = { key, present: true, recordCount, ids, checksum, data: value };
+        files[label] = { key, present: true, recordCount, ids, checksum, data: redactedValue };
         entries.push({ label, key, status: isEmpty ? 'empty' : 'exported', recordCount, checksum });
       } catch {
         errors.push({ label, key, code: 'READ_OR_HASH_FAILED' });
