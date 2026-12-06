@@ -151,6 +151,7 @@ function buildLeadReconciliationPreview(input = {}) {
       : '';
     const actionIsNewer = !!latestAction && (!canonicalRow || timestamp(latestAction.created_at) >= timestamp(canonicalRow.updated_at));
     const resolvedStage = actionIsNewer && actionStageValue ? actionStageValue : (canonicalStatus || actionStageValue || stageOf(merged));
+    merged.status = resolvedStage;
     const rowConflicts = [];
     if (!String(merged.clientName || merged.client_name || '').trim()) {
       rowConflicts.push('MISSING_CLIENT_NAME');
@@ -163,7 +164,7 @@ function buildLeadReconciliationPreview(input = {}) {
     if (canonicalRow) {
       const currentCore = comparableCore({ ...canonicalRow.data, ...canonicalRow });
       const proposedCore = comparableCore(merged);
-      const changed = Object.keys(proposedCore).filter(key => proposedCore[key] !== currentCore[key]);
+      const changed = Object.keys(proposedCore).filter(key => proposedCore[key] !== currentCore[key] && !(key === 'status' && actionIsNewer));
       if (changed.length) {
         canonicalDivergenceCount += 1;
         rowConflicts.push('CANONICAL_DIVERGENCE');
@@ -171,7 +172,6 @@ function buildLeadReconciliationPreview(input = {}) {
       }
     }
 
-    merged.status = resolvedStage;
     records.push({
       id,
       decision: 'KEEP',
