@@ -23,7 +23,7 @@ function createCentralLeadSnapshotLoader({ env = process.env, fetchImpl = fetch 
       const end = start + PAGE_SIZE - 1;
       const url = new URL('/rest/v1/' + table, base);
       url.searchParams.set('select', select);
-      url.searchParams.set('order', table === 'lead_assignments' ? 'lead_id.asc' : 'created_at.asc');
+      url.searchParams.set('order', table === 'lead_assignments' ? 'lead_id.asc' : (table === 'bnr_deleted_record_tombstones' ? 'deleted_at.asc' : 'created_at.asc'));
       const response = await fetchImpl(url.toString(), {
         method: 'GET',
         headers: {
