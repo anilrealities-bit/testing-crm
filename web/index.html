@@ -9070,7 +9070,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           </div>
           <div style="margin-top:14px;padding:13px;border:1px solid var(--border-subtle);border-radius:12px;background:var(--surface-subtle);">
             <div style="font-size:13px;font-weight:800;color:var(--text-main);">Lead Data Reconciliation</div>
-            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:5px;">Admin-only, read-only check of this browser's baseline and saved lead records. The snapshot is sent to this CRM server for an in-memory preview only; it is not saved or imported. Central assignments, central actions and canonical database rows are not included in this local-only preview.</div>
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.5;margin-top:5px;">Admin-only, read-only check of this browser's baseline and saved lead records. The browser snapshot is sent to this CRM server for an in-memory preview; the server adds current central assignments, stage actions and lead deletion tombstones. Nothing is saved or imported. Canonical lead rows are not included because the canonical table has not been applied.</div>
             <button type="button" class="btn-gold" style="margin-top:11px;width:100%;" onclick="previewLocalLeadReconciliation()">PREVIEW LOCAL LEAD SNAPSHOT</button>
             <div id="leadReconciliationPreviewStatus" aria-live="polite" style="font-size:11px;color:var(--text-muted);margin-top:8px;"></div>
           </div>
@@ -11941,6 +11941,7 @@ Owner Direct"></textarea>
           return;
         }
         const summary = result.preview.summary || {};
+        const sourceCounts = result.sourceCounts || {};
         const conflicts = Array.isArray(result.preview.conflicts) ? result.preview.conflicts : [];
         const conflictText = conflicts.slice(0, 5).map(item => item.code + (item.id ? ' [' + item.id + ']' : '')).join(', ');
         setStatus(
