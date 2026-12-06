@@ -41,8 +41,8 @@ function buildSafeLeadReconciliationReport({ preview, snapshot = {}, central = {
       includesRawConflictMessages: false
     },
     sources: {
-      baselineLeads: { count: Array.isArray(snapshot.baselineLeads) ? snapshot.baselineLeads.length : 0 },
-      localLeads: { count: Array.isArray(snapshot.localLeads) ? snapshot.localLeads.length : 0 },
+      baselineLeads: { count: Array.isArray(snapshot.baselineLeads) ? snapshot.baselineLeads.length : 0, timestamps: isoRange(snapshot.baselineLeads, ['created_at', 'createdAt', 'updated_at', 'updatedAt']) },
+      localLeads: { count: Array.isArray(snapshot.localLeads) ? snapshot.localLeads.length : 0, timestamps: isoRange(snapshot.localLeads, ['created_at', 'createdAt', 'updated_at', 'updatedAt']) },
       localLeadTombstones: { count: localTombstones.length },
       centralAssignments: {
         count: centralAssignments.length,
