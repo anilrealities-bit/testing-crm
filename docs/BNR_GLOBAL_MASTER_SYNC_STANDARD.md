@@ -179,3 +179,29 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 **Evidence reviewed:** MASTER head at the time of audit was documentation-only commit 86bf6b7; latest application-code/test commit was 2fa2dfb. GitHub Actions run 47696742940 completed successfully for 2fa2dfb, with the isolated persistence test job passing 24 tests. The repository's cross-device architecture audit records separate web and Android persistence paths and incomplete Android Firestore integration. The lead workflow trace records that full lead records remain in browser localStorage while assignments and lead actions are central. No live deployment or physical-device test was performed during this audit.
 
 **Next task to resume:** Implement site-visit scheduling recovery so a failed reminder scheduling attempt can be retried safely without duplicate local activities; then continue canonical lead CRUD and cross-device sync discovery.
+### 2026-12-07 progress update — site-visit reminder recovery implemented
+
+**Overall All-in-One CRM: 50/100%** · Previous checkpoint: 50/100% · Change: **0 percentage points**. The implementation and contract tests are now committed and CI-verified, but the recovery UI has not yet been exercised in a real browser/device session. Under the locked evidence-based scoring rule, this code/CI result alone does not justify increasing the overall completion score.
+
+**Implemented on MASTER:**
+- Site-visit activities now retain the exact scheduling payload while reminder delivery is pending.
+- A **Retry Reminders** action appears on a site-visit activity only when reminder scheduling is pending.
+- Retry uses the same lead/associate/visit timestamp tuple, reusing the server's deterministic lifecycle/event keys.
+- Successful scheduling marks the activity scheduled, stores the central action reference and delivery count, and clears the retry payload.
+- Failed scheduling preserves the payload, pending state, and a bounded error message so the user can retry later.
+- A duplicate submit for the same lead, associate, and visit timestamp reuses the existing local activity rather than appending another activity. Legacy activities without visitAt can be matched by their existing displayed time.
+- A submit-in-flight guard and retry-in-flight guard prevent repeated taps from starting concurrent client requests.
+
+**Commits:**
+- 7603688accaeb9e41c5f15e4fd2ac38dea277630 — recovery handler and retry UI
+- 7d471e7748980f71a20c2df1fdddb998f4fcfd5b — legacy activity reuse
+- f8479d5d41e0024f6300be8943cee8ed11d94f2c — recovery contract tests
+- d8a085d2b66539637411428fc81e15298d539aee — corrected test patterns
+- b95f57a6ea31d4eb6b2bc0dc3da63e2046b8977e — inline script syntax test
+- e6f402902acdcbd9f6c1e92dea7901194ca287ac — corrected script extraction test
+
+**Verification:** GitHub Actions run 47698460887 completed successfully on exact MASTER commit e6f402902acdcbd9f6c1e92dea7901194ca287ac; persistence suite **28/28 passed**, including site-visit retry, duplicate prevention, visible pending recovery, and inline browser-script syntax parsing. An earlier intermediate CI attempt failed due to test-regex syntax; that was corrected, and the later exact-commit run passed.
+
+**Not verified:** Real browser behavior, persistence across an actual browser restart, iPhone Safari/Android/tablet/laptop rendering, live reminder delivery, and live deployment. No deployment was performed.
+
+**Next task to resume:** Verify the retry action and saved payload behavior in a real browser/device test session; then continue tracing and implementing canonical lead CRUD and cross-device synchronization.
