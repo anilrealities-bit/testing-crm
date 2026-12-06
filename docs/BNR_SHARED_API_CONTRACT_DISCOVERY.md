@@ -234,3 +234,27 @@ Create non-mutating contract tests and pure extraction/normalization tests aroun
 
 Do not modify the live handlers yet. First reproduce the lead/activity ID issue and establish test fixtures from synthetic records only. No real business data should be copied into test fixtures.
 
+## 11. Attendance and central-action write semantics
+
+The attendance client trace confirms that login, heartbeat, and logout currently mutate local browser collections first and call the corresponding `/api/team/session/*` endpoint asynchronously without awaiting or checking the response. Failures are swallowed. This means the local UI can record a session while the central server has rejected or missed the write; it is not a durable offline queue with server acknowledgement.
+
+- Login: local session + attendance row + timeline entry are created, then `POST /api/team/session/login` is fire-and-forget.
+- Heartbeat: local session heartbeat/duration is updated and persisted, then `POST /api/team/session/heartbeat` is fire-and-forget.
+- Logout: local session and attendance row are closed, then `POST /api/team/session/logout` is fire-and-forget.
+- Team session and timeline collections are separately persisted to browser localStorage; attendance summary rows are written through the general localStorage persistence helper.
+- The server attendance store and these browser collections therefore need reconciliation tests and server acknowledgement handling before they can be treated as one reliable attendance source.
+
+Lead assignment loading fetches assignment rows, employees, and history; it does not fetch canonical lead records. Assignment mutations send the lead ID/name/stage metadata and rely on the server assignment lifecycle. The actual lead record remains the browser's `STAGING_LEADS` collection in the traced client.
+
+Central notification reads and lead-action reads are awaited; READ/CLOSED/ACTION_COMPLETED updates are also awaited and report failure to the user. This is a stronger server-confirmed pattern than the current attendance fire-and-forget writes and is a useful reference for future client API adapters.
+
+### Contract-test priorities, refined
+
+1. Attendance server rejection/network timeout must not be reported as a confirmed central save; define explicit pending/acknowledged/failed states.
+2. Repeated login/heartbeat/logout requests must be idempotent by stable session/operation ID, not only by a local “active session” lookup.
+3. Server session records and browser attendance rows must reconcile by a shared stable session ID and employee ID.
+4. Lead assignment GET must never be used as a substitute for fetching the canonical lead record.
+5. Notification acknowledgement responses should remain the model for explicit success/failure handling, while keeping per-device push permission/subscription state separate.
+
+No runtime behavior was changed by this source trace.
+
