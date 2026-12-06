@@ -22757,6 +22757,54 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
   #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{animation:none!important}
 }
 
+/* BNR danger confirmations: restore the original navy-gold surface and true viewport centring. */
+.modal-overlay .modal-box-danger-luxury,
+.modal-overlay .modal-box-logout-luxury{
+  background:#091C36!important;
+  background-color:#091C36!important;
+  background-image:none!important;
+  border:1.5px solid #1C3963!important;
+  box-shadow:0 20px 45px rgba(0,0,0,.6)!important;
+  box-sizing:border-box!important;
+  width:min(420px,calc(100vw - 32px))!important;
+  max-width:min(420px,calc(100vw - 32px))!important;
+  max-height:calc(100dvh - 32px)!important;
+  margin:0!important;
+  overflow-y:auto!important;
+}
+.modal-overlay:has(>.modal-box-danger-luxury),
+.modal-overlay:has(>.modal-box-logout-luxury){
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  padding:16px!important;
+  display:none;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow-y:auto!important;
+  box-sizing:border-box!important;
+}
+.modal-overlay.active:has(>.modal-box-danger-luxury),
+.modal-overlay.active:has(>.modal-box-logout-luxury){
+  display:flex!important;
+}
+@media(max-width:600px){
+  .modal-overlay .modal-box-danger-luxury,
+  .modal-overlay .modal-box-logout-luxury{
+    width:min(420px,calc(100vw - 32px))!important;
+    max-width:min(420px,calc(100vw - 32px))!important;
+    padding:22px 18px!important;
+    border-radius:22px!important;
+  }
+  .modal-overlay:has(>.modal-box-danger-luxury),
+  .modal-overlay:has(>.modal-box-logout-luxury){
+    padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))!important;
+  }
+}
+
 </style>
 
 
