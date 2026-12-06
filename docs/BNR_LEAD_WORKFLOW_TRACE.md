@@ -97,6 +97,18 @@ The current applied migration history includes the lead-assignment workflow, cen
 - Lead bulk delete uses a server permission check, then POST /api/deleted-records to persist central tombstones before local removal. The tombstone endpoint records IDs and actor metadata; it is not a canonical full lead-record delete because no canonical lead table currently exists. The client also attempts legacy Firestore document deletion asynchronously when Firebase Firestore is available.
 - The current full lead record and its current stage are therefore still local/browser data, while deletion tombstones, assignment metadata, and lifecycle actions are central. A migration must define how baseline IDs, custom IDs, deleted IDs, local caches, old Firestore documents, and central support tables reconcile without resurrecting deleted leads or dropping valid records.
 
+## 9. Canonical lead-record foundation — staged on MASTER
+
+- Design and preservation contract: `docs/BNR_CANONICAL_LEAD_RECORD_DESIGN.md`.
+- Empty-table DDL draft: `supabase/migrations/202612070001_bnr_canonical_lead_records.sql`.
+- Contract tests: `tests/canonical_lead_schema_contract.test.js`, included in `npm run test:persistence`.
+- Proposed table uses the original text lead ID, searchable core fields, legacy owner snapshot fields, and a complete JSONB payload for unknown/custom fields.
+- Existing `lead_assignments`, assignment history, `bnr_lead_actions`, and deletion tombstones remain separate and are not rewritten by this draft.
+- The migration contains only additive table/index/RLS/grant DDL. It does not insert, update, delete, truncate or drop existing data.
+- **Not applied to live Supabase.** The table does not exist in the inspected live schema as of the read-only audit.
+- No canonical lead API or data migration has been activated. The client still uses the current localStorage source of truth.
+- Current visibility rules are documented and intentionally preserved: Admin/Manager full directory; Associate sees own assigned leads. Do not accidentally add manager-team partitioning in the first canonical cutover.
+
 ## 6. Explicit boundaries
 
 - MASTER branch only.
