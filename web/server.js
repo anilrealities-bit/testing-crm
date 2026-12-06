@@ -1080,15 +1080,22 @@ const server = http.createServer(async (req, res) => {
         const supabaseUrl = String(process.env.SUPABASE_URL || '').trim().replace(/\/$/, '');
         const serviceKey = String(process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
         if (!supabaseUrl || !serviceKey) throw new Error('Deletion history storage is not configured.');
-        const response = await fetch(supabaseUrl + '/rest/v1/bnr_deleted_record_tombstones?select=record_type,record_id&order=deleted_at.asc&limit=20000', {
-          method: 'GET',
-          headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, Accept: 'application/json' }
-        });
-        const raw = await response.text();
-        if (!response.ok) throw new Error('Supabase read failed (' + response.status + '): ' + raw.slice(0, 180));
-        const records = raw ? JSON.parse(raw) : [];
+        const records = [];
+        const pageSize = 1000;
+        for (let offset = 0; ; offset += pageSize) {
+          const response = await fetch(supabaseUrl + '/rest/v1/bnr_deleted_record_tombstones?select=record_type,record_id&order=deleted_at.asc&limit=' + pageSize + '&offset=' + offset, {
+            method: 'GET',
+            headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, Accept: 'application/json' }
+          });
+          const raw = await response.text();
+          if (!response.ok) throw new Error('Supabase read failed (' + response.status + '): ' + raw.slice(0, 180));
+          const page = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(page)) throw new Error('Supabase returned an invalid deletion history page.');
+          records.push(...page);
+          if (page.length < pageSize) break;
+        }
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-        res.end(JSON.stringify({ ok: true, records: Array.isArray(records) ? records : [] }));
+        res.end(JSON.stringify({ ok: true, records }));
       } catch (error) {
         console.warn('Central deletion history could not be loaded:', error.message);
         res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
