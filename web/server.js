@@ -1163,8 +1163,8 @@ const server = http.createServer(async (req, res) => {
           const payload = JSON.parse(body || '{}');
           const visitAt = new Date(payload.visitAt);
           const agentId = String(payload.agentId || '').trim();
-          const lifecycleId = 'visit_' + crypto.randomUUID();
-          if (!agentId || !Number.isFinite(visitAt.getTime()) || visitAt.getTime() <= Date.now()) {
+          const leadId = String(payload.leadId || '').trim();
+          if (!leadId || !agentId || !Number.isFinite(visitAt.getTime()) || visitAt.getTime() <= Date.now()) {
             res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
             res.end(JSON.stringify({ ok: false, error: 'Select an associate and a future visit date/time.' }));
             return;
@@ -1196,9 +1196,13 @@ const server = http.createServer(async (req, res) => {
             res.end(JSON.stringify({ ok: false, error: 'The selected associate is not an active associate account.' }));
             return;
           }
+          // Deterministic lifecycle identity makes client retries/double-submits idempotent.
+          // The same lead + associate + visit timestamp always maps to the same action/reminder keys.
+          const lifecycleDigest = crypto.createHash('sha256').update([leadId, agentId, visitAt.toISOString()].join('|')).digest('hex').slice(0, 40);
+          const lifecycleId = 'visit_' + lifecycleDigest;
           const actionId = 'la_' + lifecycleId;
           await notificationEngine.createLeadActionRecord({
-            id: actionId, lead_id: String(payload.leadId || ''), activity_type: 'SITE_VISIT',
+            id: actionId, lead_id: leadId, activity_type: 'SITE_VISIT',
             title: String(payload.title || ('Site Visit: ' + String(payload.clientName || payload.leadId || 'Lead'))).slice(0, 240),
             assigned_to: agentId, assigned_name: String(associate.name || ''),
             created_by: actorId, created_by_name: String(session.user?.name || 'Team member'),
@@ -1238,7 +1242,7 @@ const server = http.createServer(async (req, res) => {
                 lifecycleId,
                 leadActionId: actionId,
                 targetTab: 'leads',
-                leadId: String(payload.leadId || ''),
+                leadId,
                 visitAt: visitAt.toISOString(),
                 step: step.key,
                 associateId: agentId,
