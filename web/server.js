@@ -1074,7 +1074,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Canonical lead API is isolated from the legacy localStorage workflow until a separately approved cutover.
-    if ((pathname === '/api/leads' || /^\\/api\\/leads\\/[^/]+$/.test(pathname)) &&
+    if (pathname !== '/api/leads/assignments' && (pathname === '/api/leads' || /^\\/api\\/leads\\/[^/]+$/.test(pathname)) &&
         ['GET', 'POST', 'PATCH'].includes(req.method)) {
       const canonicalSession = await requireAuthenticatedSession(req, res);
       if (!canonicalSession) return;
