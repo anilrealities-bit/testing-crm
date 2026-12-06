@@ -730,7 +730,7 @@ class CrmRepository(context: Context) {
             passwordHash = "",
             passwordSalt = "",
             status = UserStatus.ACTIVE,
-            canViewUnmaskedContacts = existing?.canViewUnmaskedContacts ?: (role == UserRole.ADMIN),
+            canViewUnmaskedContacts = (role == UserRole.ADMIN),
             mustChangePasswordOnFirstLogin = remote.mustChangePassword,
             targetMonthlyBrokerage = existing?.targetMonthlyBrokerage ?: 500000.0,
             createdAt = existing?.createdAt ?: System.currentTimeMillis(),
@@ -745,6 +745,10 @@ class CrmRepository(context: Context) {
                 "Enter your CRM User ID/email and password."
             }
             val login = authApi.login(identifier, plainPassword)
+            if (login.user.mustChangePassword) {
+                runCatching { authApi.logout(login.token) }
+                throw IllegalStateException("This temporary password must be changed through the web CRM before Android access. Please sign in on the web and set a permanent password first.")
+            }
             val existing = userDao.getUserById(login.user.id)
             val user = toLocalAuthenticatedUser(login.user, existing)
             userDao.insertUser(user)
