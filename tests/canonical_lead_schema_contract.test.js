@@ -102,6 +102,6 @@ test('Backup & Recovery exposes an explicit read-only local lead preview for Adm
   assert.match(handler, /STAGING_LEADS/);
   assert.match(handler, /INITIAL_VERIFIED_LEADS/);
   assert.match(handler, /getDeletedIdsForKey\(STORAGE_KEY_DELETED_LEADS\)/);
-  assert.doesNotMatch(handler, /localStorage\.setItem|persistAllData\(|DELETE|PATCH/);
+  assert.doesNotMatch(handler, /localStorage\.setItem|persistAllData\(|method:\s*['\"](?:DELETE|PATCH)['\"]/);
   assert.ok(indexHtml.includes('PREVIEW LOCAL LEAD SNAPSHOT'));
 });
