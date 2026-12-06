@@ -106,3 +106,22 @@ All project-wide rules, standards, constraints, and approved decisions that the 
 - Documentation records the requirement; implementation and technical enforcement must still be verified separately. Never claim a rule is technically enforced merely because it is documented.
 
 **Rule-governance principle:** Every approved permanent BNR rule must have one discoverable, version-controlled source of truth on MASTER, with its history preserved.
+
+
+## Locked MASTER-to-LIVE release sequence (approved permanent rule)
+
+**Status:** Approved and permanently locked by the user  
+**Applies:** Every feature, bug fix, UI change, backend change, security patch, and maintenance update
+
+1. **Develop and verify before release:** Complete the requested change and run its relevant regression tests and device/workflow checks before treating it as release-ready. Do not put unfinished or unverified work into the live CRM.
+2. **MASTER is the permanent source of truth:** Once the change has passed its required checks and is approved for release, commit the verified change to the `master` branch. No alternate branch may become a competing permanent source of truth.
+3. **Release the exact verified MASTER version:** Deploy only the approved MASTER commit. Record the commit SHA and deployed version, then verify the live service and the affected workflows against that exact version.
+4. **Live must remain working:** The live CRM must always stay on the last known-good, approved release. Never replace a working live release with a partial, failing, or unverified update.
+5. **No automatic release from every commit:** A commit to MASTER does not by itself authorize deployment. Every live release requires the user's explicit approval.
+6. **Failed release means stop and recover:** If post-deployment checks fail, stop further rollout and restore the last known-good release where technically possible. Investigate and fix the issue; do not leave a known-broken version as the accepted live baseline.
+7. **Preserve existing CRM state:** No release may reset, reseed, overwrite, or discard existing accounts, permissions, inventory, leads, attendance, or other stored data. Any required migration must have a documented backup, compatibility, and rollback plan and explicit approval.
+8. **Report evidence honestly:** For each release, report separately: code commit, tests and device checks performed, deployment status, live verification result, and any checks marked FAIL or NOT TESTED. A successful commit or CI run alone is not proof that the live CRM is working.
+
+**Locked release sequence:** Implement → Test → Verify → User approval → Commit verified version to MASTER → User approval for live release → Deploy exact MASTER commit → Verify live → Keep that verified release as the working live baseline.
+
+**Permanent acceptance principle:** MASTER holds the approved, verified permanent code. LIVE runs only an explicitly approved, verified release of MASTER. Stability of the live CRM takes priority over releasing unfinished changes.
