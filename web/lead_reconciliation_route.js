@@ -17,9 +17,11 @@ async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
   const requireAdminSession = dependencies.requireAdminSession;
   const buildPreview = dependencies.buildPreview;
   const loadCentralSnapshot = dependencies.loadCentralSnapshot;
+  const reportBuilder = dependencies.reportBuilder;
+  const responseMode = dependencies.responseMode || 'preview';
   const maxBytes = Number.isFinite(dependencies.maxBytes) ? dependencies.maxBytes : DEFAULT_MAX_BYTES;
 
-  if (typeof requireAdminSession !== 'function' || typeof buildPreview !== 'function') {
+  if (typeof requireAdminSession !== 'function' || typeof buildPreview !== 'function' || (responseMode === 'report' && typeof reportBuilder !== 'function')) {
     sendJson(res, 500, { ok: false, error: 'Reconciliation preview is not configured.' });
     return;
   }
@@ -76,6 +78,20 @@ async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
         tombstones: [...(Array.isArray(snapshot.tombstones) ? snapshot.tombstones : []), ...(Array.isArray(central.tombstones) ? central.tombstones : [])]
       };
       const preview = buildPreview(combinedSnapshot);
+      if (responseMode === 'report') {
+        const report = reportBuilder({ preview, snapshot, central, generatedAt: new Date().toISOString() });
+        const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+        if (!res.writableEnded) {
+          res.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Content-Disposition': 'attachment; filename="bnr-lead-reconciliation-dry-run-' + stamp + '.json"',
+            'Cache-Control': 'no-store',
+            'X-Content-Type-Options': 'nosniff'
+          });
+          res.end(JSON.stringify(report, null, 2));
+        }
+        return;
+      }
       sendJson(res, 200, { ok: true, preview, sourceCounts: central.sourceCounts });
     } catch (error) {
       sendJson(res, 400, { ok: false, error: 'Invalid reconciliation snapshot.' });
