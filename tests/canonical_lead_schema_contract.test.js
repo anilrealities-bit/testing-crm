@@ -124,4 +124,9 @@ test('Admin safe reconciliation report route and download UI are wired without e
   assert.match(indexHtml, /\/api\/leads\/reconciliation-report/);
   assert.match(indexHtml, /DOWNLOAD SAFE DRY-RUN REPORT/);
   assert.match(indexHtml, /no client names, phone numbers, email addresses or raw lead details/i);
+  const start = indexHtml.indexOf('async function previewLocalLeadReconciliation()');
+  const end = indexHtml.indexOf('function persistAllData()', start);
+  assert.notEqual(start, -1);
+  assert.notEqual(end, -1);
+  assert.doesNotThrow(() => new vm.Script(indexHtml.slice(start, end), { filename: 'lead-reconciliation-browser-actions.js' }));
 });
