@@ -138,14 +138,31 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
           agentName: canAssignOnCreate ? String(lead.agentName || '').trim() : actor.name
         };
         const core = coreFromLead(full);
+        const tombstones = await db('bnr_deleted_record_tombstones', 'GET',
+          '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1');
+        if (tombstones.length) return json(res, 409, { ok: false, error: 'This lead ID is protected by a deletion record.' });
         const existing = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
-        if (existing.length) return json(res, 200, { ok: true, lead: projectRow(existing[0]), reused: true });
+        const authorizeReuse = async (row) => {
+          const [assignments, deleted] = await Promise.all([
+            db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
+            db('bnr_deleted_record_tombstones', 'GET',
+              '?select=record_id&record_type=eq.LEAD&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
+          ]);
+          if (deleted.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
+          const assignment = assignments[0];
+          const ownerId = assignment ? String(assignment.assignee_id || '') : String(row.legacy_agent_id || '');
+          if (!['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actor.role) && ownerId !== actor.id) {
+            return json(res, 403, { ok: false, error: 'This lead is not assigned to your account.' });
+          }
+          return json(res, 200, { ok: true, lead: projectRow(row), reused: true });
+        };
+        if (existing.length) return await authorizeReuse(existing[0]);
         const inserted = await db('bnr_leads', 'POST', '', {
           id, ...core, data: full, created_by: actor.id, updated_by: actor.id, version: 1
         }, 'return=representation,resolution=ignore-duplicates');
         if (inserted.length) return json(res, 201, { ok: true, lead: projectRow(inserted[0]), reused: false });
         const retryRead = await db('bnr_leads', 'GET', '?select=*&id=eq.' + encodeURIComponent(id) + '&limit=1');
-        if (retryRead.length) return json(res, 200, { ok: true, lead: projectRow(retryRead[0]), reused: true });
+        if (retryRead.length) return await authorizeReuse(retryRead[0]);
         return json(res, 503, { ok: false, error: 'Lead creation could not be confirmed. Retry using the same ID.' });
       }
       if (req.method === 'PATCH' && detailMatch) {
