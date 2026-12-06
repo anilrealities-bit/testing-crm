@@ -5,6 +5,7 @@ import androidx.room.PrimaryKey
 
 enum class UserRole {
     ADMIN,
+    MANAGER,
     SALES_AGENT
 }
 
