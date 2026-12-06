@@ -14587,7 +14587,30 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const prop = STAGING_PROPERTIES.find(p => p.id === propId) || STAGING_PROPERTIES[0];
       const agent = STAGING_TEAM.find(m => m.id === agentId) || STAGING_TEAM[0];
 
-      if (lead.status !== 'CONVERTED') {
+      // Confirm the stage centrally before changing the local lead record.
+      // A failed central write must leave the lead unchanged on this device.
+      if (lead.status !== 'CONVERTED' && lead.status !== 'SITE_VISIT') {
+        try {
+          const stageResponse = await fetch('/api/lead-actions', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              action: 'CONFIRM_LEAD_UPDATE',
+              leadId: lead.id,
+              clientName: lead.clientName || '',
+              oldStage: lead.status || 'NEW',
+              newStage: 'SITE_VISIT'
+            })
+          });
+          const stageResult = await stageResponse.json().catch(() => ({}));
+          if (!stageResponse.ok || !stageResult.ok || !stageResult.action) {
+            throw new Error(stageResult.error || 'Site-visit lead stage could not be saved centrally.');
+          }
+        } catch (error) {
+          showToast(error.message || 'Site-visit lead stage could not be saved. Please retry.', 'error');
+          return;
+        }
         lead.status = 'SITE_VISIT';
       }
 
