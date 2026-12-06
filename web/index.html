@@ -14676,7 +14676,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
           item.type === 'SITE_VISIT' &&
           String(item.leadId) === String(lead.id) &&
           String(item.agentId) === String(agent.id) &&
-          String(item.visitAt || '') === visitAt
+          (String(item.visitAt || '') === visitAt || (!item.visitAt && String(item.time || '') === String(dt)))
         );
 
         if (siteVisitActivity && siteVisitActivity.reminderStatus === 'SCHEDULED') {
