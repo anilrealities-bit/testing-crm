@@ -14,6 +14,7 @@ const design = fs.readFileSync(designPath, 'utf8');
 const indexHtml = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const server = fs.readFileSync(path.join(root, 'web/server.js'), 'utf8');
 const reconciliationRoute = fs.readFileSync(path.join(root, 'web/lead_reconciliation_route.js'), 'utf8');
+const reconciliationReport = fs.readFileSync(path.join(root, 'web/lead_reconciliation_report.js'), 'utf8');
 
 test('canonical lead migration creates a stable text ID and lossless JSONB payload', () => {
   assert.match(migration, /id text primary key/i);
@@ -105,4 +106,22 @@ test('Backup & Recovery exposes an explicit read-only local lead preview for Adm
   assert.match(handler, /getDeletedIdsForKey\(STORAGE_KEY_DELETED_LEADS\)/);
   assert.doesNotMatch(handler, /localStorage\.setItem|persistAllData\(|method:\s*['\"](?:DELETE|PATCH)['\"]/);
   assert.ok(indexHtml.includes('PREVIEW LOCAL LEAD SNAPSHOT'));
+});
+
+
+test('Admin safe reconciliation report route and download UI are wired without exposing raw lead data', () => {
+  assert.match(server, /pathname === '\/api\/leads\/reconciliation-report'/);
+  assert.match(server, /buildSafeLeadReconciliationReport/);
+  assert.match(server, /responseMode: 'report'/);
+  assert.match(server, /pathname !== '\/api\/leads\/reconciliation-report'/);
+  assert.match(reconciliationRoute, /Content-Disposition/);
+  assert.match(reconciliationReport, /METADATA_ONLY/);
+  assert.match(reconciliationReport, /includesClientNames: false/);
+  assert.match(reconciliationReport, /includesPhoneNumbers: false/);
+  assert.match(reconciliationReport, /includesEmailAddresses: false/);
+  assert.doesNotMatch(reconciliationReport, /proposedLead|clientName|phone|email/);
+  assert.match(indexHtml, /async function downloadLocalLeadReconciliationReport\(\)/);
+  assert.match(indexHtml, /\/api\/leads\/reconciliation-report/);
+  assert.match(indexHtml, /DOWNLOAD SAFE DRY-RUN REPORT/);
+  assert.match(indexHtml, /no client names, phone numbers, email addresses or raw lead details/i);
 });
