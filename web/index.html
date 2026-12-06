@@ -22663,6 +22663,100 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
 #bnrNotificationGate .bnr-gate-status.is-visible{display:block}
 @media(max-height:650px){#bnrNotificationGate .bnr-gate-card{padding:15px 17px}#bnrNotificationGate .bnr-gate-bell{width:48px;height:48px;font-size:26px;margin-bottom:7px}#bnrNotificationGate .bnr-gate-benefits{margin-bottom:10px;padding:7px 0}}
 
+/* BNR RESPONSIVE POPUP SYSTEM — shared sizing for phones, tablets and desktops. */
+#toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{
+  width:min(30vw,360px)!important;
+  max-width:calc(100vw - 32px)!important;
+  min-height:0!important;
+  max-height:calc(100dvh - 32px)!important;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  padding:clamp(16px,2.2vw,24px)!important;
+  gap:clamp(7px,1.1vw,10px)!important;
+  border-radius:clamp(19px,2.2vw,25px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+#toastContainer .bnr-feedback-symbol{width:56px!important;height:56px!important;flex-basis:56px!important;font-size:39px!important}
+#toastContainer .access-denied-title{font-size:clamp(14px,1.4vw,17px)!important;line-height:1.2!important}
+#toastContainer .access-denied-copy{font-size:clamp(12px,1.1vw,14px)!important;line-height:1.42!important}
+#toastContainer .access-denied-laurel{font-size:14px!important;letter-spacing:6px!important}
+#toastContainer .access-denied-divider{font-size:13px!important}
+@media(min-width:601px) and (max-width:1024px){
+  #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{width:min(48vw,340px)!important;padding:20px!important}
+}
+@media(max-width:600px){
+  #toastContainer.toast-center-active{padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))!important}
+  #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{width:min(84vw,320px)!important;max-width:calc(100vw - 28px)!important;padding:18px!important;gap:8px!important}
+  #toastContainer .bnr-feedback-symbol{width:50px!important;height:50px!important;flex-basis:50px!important;font-size:35px!important}
+  #toastContainer .access-denied-title{font-size:15px!important}
+  #toastContainer .access-denied-copy{font-size:13px!important}
+}
+/* Keep every modal inside the visible safe area; long forms scroll inside the card. */
+:where(.modal-overlay,.bnr-access-success-overlay,[aria-modal="true"]):not(#toastContainer){
+  box-sizing:border-box;
+}
+.modal-overlay{
+  padding:clamp(12px,2.5vw,28px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch;
+}
+.modal-overlay :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal){
+  box-sizing:border-box!important;
+  max-height:calc(100dvh - 32px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+.modal-overlay :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal){
+  width:min(92vw,520px)!important;
+  max-width:min(92vw,520px)!important;
+  margin:16px auto!important;
+}
+.modal-overlay .modal-dialog{
+  width:min(92vw,560px)!important;
+  max-width:min(92vw,560px)!important;
+  max-height:calc(100dvh - 32px)!important;
+  margin:auto!important;
+}
+.modal-overlay .modal-dialog .modal-content{
+  max-height:calc(100dvh - 32px)!important;
+  overflow-y:auto!important;
+}
+.bnr-access-success-overlay{
+  padding:clamp(12px,2.5vw,28px)!important;
+  overflow-y:auto!important;
+}
+.bnr-access-success-overlay .bnr-access-success-modal{
+  width:min(92vw,480px)!important;
+  max-width:min(92vw,480px)!important;
+  max-height:calc(100dvh - 32px)!important;
+  overflow-y:auto!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:1025px){
+  .modal-overlay :is(.modal-box,.modal-box-danger-luxury,.bc-modal,.bnr-reset-modal){width:min(88vw,520px)!important;max-width:520px!important}
+}
+@media(max-width:600px){
+  .modal-overlay{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+  .modal-overlay :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal){
+    width:calc(100vw - 24px)!important;max-width:440px!important;max-height:calc(100dvh - 24px)!important;
+    margin:12px auto!important;border-radius:20px!important
+  }
+  .modal-overlay .modal-dialog{width:calc(100vw - 24px)!important;max-width:440px!important;max-height:calc(100dvh - 24px)!important}
+  .modal-overlay .modal-dialog .modal-content{max-height:calc(100dvh - 24px)!important}
+  .bnr-access-success-overlay .bnr-access-success-modal{width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important}
+}
+@media(max-height:520px){
+  .modal-overlay :is(.modal-box,.modal-box-danger-luxury,.modal-box-logout-luxury,.modal-content,.bc-modal,.bnr-reset-modal,.bnr-access-success-modal){
+    max-height:calc(100dvh - 16px)!important;margin:8px auto!important
+  }
+  #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{aspect-ratio:auto!important;min-height:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback{animation:none!important}
+}
+
 </style>
 
 
