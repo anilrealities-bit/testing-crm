@@ -68,6 +68,7 @@ test('design keeps current manager-wide and associate-assigned visibility rules'
 test('canonical API is server-wired but remains isolated from the legacy client workflow', () => {
   assert.ok(design.includes('Canonical API: **PARTIALLY IMPLEMENTED**'));
   assert.match(server, /createCanonicalLeadApi/);
+  assert.match(server, /createCentralLeadSnapshotLoader/);
   assert.ok(server.includes('canonicalLeadApi.handle'));
   assert.ok(server.includes("pathname !== '/api/leads/assignments'"));
   assert.equal(indexHtml.includes("fetch('/api/leads'"), false);
