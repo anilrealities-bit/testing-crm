@@ -194,3 +194,43 @@ A targeted inspection of the current `web/index.html` changed the lead-domain as
 
 This is now the first implementation priority: **protect and reconcile existing browser-local business data before selecting the canonical shared store.** No application code or live data was changed by this inspection.
 
+## 10. Save-path trace for primary web workflows
+
+A targeted source trace now distinguishes browser-local saves from workflows that also call server APIs:
+
+| User workflow | Current observed save path | Assessment |
+|---|---|---|
+| New lead creation (`submitNewLead`) | Adds lead and initial activity to `STAGING_LEADS` / `STAGING_ACTIVITIES`, then calls `persistAllData()`, which writes browser localStorage. | **Browser-local only in the traced handler.** No central full-lead create call is made here. |
+| Lead stage / ordinary lead edits | Main screen reads and mutates the in-memory `STAGING_LEADS` collection; broad persistence helper writes it to localStorage. | Must trace each edit handler individually; do not assume assignment API is the lead-record store. |
+| Lead assignment | Calls the central assignment endpoint and loads assignment scope/history. | Shared assignment lifecycle exists, but it is not the complete canonical lead record. |
+| Schedule follow-up / site visit activity | Adds activity locally in memory, then calls `persistBnrLeadAction(...)`; the central lead-action/notification service is involved. | Hybrid: central action record plus local activity projection. Reconciliation and ID mapping need tests. |
+| Generic activities | `persistAllData()` writes `STAGING_ACTIVITIES` to localStorage; some activity handlers separately call the lead-action service. | Mixed persistence; each action type needs explicit mapping and idempotency tests. |
+| New property (standard form) | Calls `POST /api/properties`; after server confirmation adds to `STAGING_PROPERTIES` and writes localStorage. | Server-confirmed create plus browser cache; verify the server JSON store is the same ID/record source used by all reads. |
+| Edit property | Calls `PUT /api/properties/:id`; on failure restores the in-memory original; on success writes localStorage. | Server-confirmed update plus browser cache. Need read-after-write and cross-device tests. |
+| Delete property | Calls `DELETE /api/properties/:id`, also marks a browser-local deleted-ID set and writes local cache. A legacy Firestore delete is attempted best-effort. | Multiple persistence/deletion paths; migration must reconcile tombstones and prevent deleted records reappearing. |
+| AI/WhatsApp extracted property save | Calls `POST /api/ai/bulk-save-properties`; on success adds server-returned records to in-memory inventory and localStorage. | Server-confirmed import path; separately test against standard property CRUD and duplicates. |
+| Team attendance/timeline | Dedicated `loadTeamAttendanceAndTimelineStorage()` and `persistTeamAttendanceAndTimelineStorage()` use localStorage. | Browser-local view history exists in addition to the server-side attendance JSON/API path; reconcile before centralization. |
+| Notification preferences | Device/browser localStorage key `bnr_notification_preferences_v1`; push subscription registration/removal calls the server. | Correctly device-specific preference/subscription data; do not mistakenly migrate device permission state as shared employee business data. |
+| Central notifications and lead actions | Reads `/api/notifications` and `/api/lead-actions`; maps server actions into `STAGING_ACTIVITIES`, then calls `persistAllData()`. | Central records are projected into a local cache alongside other activities; test refresh ordering and duplicate suppression. |
+
+### Specific defects/risks to test before any migration
+
+1. **Lead ID mismatch risk:** `submitNewLead()` calls `Date.now()` separately when creating the lead ID and the initial activity's `leadId`. These values can differ, leaving the initial activity detached from the lead. This is a source-level risk; reproduce in a controlled test before fixing.
+2. **False completeness risk:** `persistAllData()` is a localStorage write helper, not a central persistence operation. Its name must not be interpreted as a server save.
+3. **Property split-brain risk:** property CRUD calls server APIs, while the page also hydrates/merges localStorage and has a legacy Firestore property read/delete path. Need an authoritative source decision and compatibility tests before removing any path.
+4. **Attendance split-brain risk:** attendance session records and activity/timeline records exist in multiple local and server representations. Need stable IDs, ownership, and duplicate-safe merge tests.
+5. **Delete reconciliation risk:** browser deleted-ID sets, server deleted-record tombstones, JSON inventory deletion, and legacy Firestore cleanup must be reconciled so that stale caches cannot resurrect records.
+6. **Device-local settings distinction:** notification permission and push-subscription state belong to each device/browser; shared notification events and acknowledgements belong to the central server. Keep these separate in the data model.
+
+### Immediate next safe engineering task
+
+Create non-mutating contract tests and pure extraction/normalization tests around:
+- lead creation payload shape and a single stable generated lead ID shared by its initial activity;
+- property create/update/delete API request and response behavior;
+- localStorage merge rules for the 104-property baseline and custom records;
+- activity projection from central lead actions without duplicate IDs;
+- attendance/timeline merge and stable identifiers;
+- tombstone precedence over stale local copies.
+
+Do not modify the live handlers yet. First reproduce the lead/activity ID issue and establish test fixtures from synthetic records only. No real business data should be copied into test fixtures.
+
