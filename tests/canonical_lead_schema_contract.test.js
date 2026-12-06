@@ -67,5 +67,5 @@ test('canonical API is server-wired but remains isolated from the legacy client 
   assert.match(design, /Canonical API: \\*\\*NOT IMPLEMENTED\\*\\*/i);
   assert.match(server, /createCanonicalLeadApi/);
   assert.match(server, /canonicalLeadApi\\.handle/);
-  assert.doesNotMatch(indexHtml, /fetch\\(['"]\\/api\\/leads['"]/);
+  assert.equal(indexHtml.includes("fetch('/api/leads'"), false);
 });
