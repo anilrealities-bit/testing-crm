@@ -11128,8 +11128,8 @@ Owner Direct"></textarea>
       associate: false
     };
 
-    let associateLeadDeleteAllowed = null;
-    let associateLeadDeletePermissionCheck = null;
+    let leadDeletePermissionAllowed = null;
+    let leadDeletePermissionCheck = null;
 
     function canUserBulkDelete(roleToCheck = currentRole) {
       if (!roleToCheck) return false;
@@ -11141,8 +11141,8 @@ Owner Direct"></textarea>
 
     function canUserBulkDeleteForLeads(roleToCheck = currentRole) {
       const r = String(roleToCheck || '').toLowerCase().trim();
-      if (r === 'admin' || r === 'root_admin' || r === 'manager') return canUserBulkDelete(roleToCheck);
-      if (r === 'associate' || r === 'agent' || r === 'staff') return associateLeadDeleteAllowed === true;
+      if (r === 'admin' || r === 'root_admin') return true;
+      if (r === 'manager' || r === 'associate' || r === 'agent' || r === 'staff') return leadDeletePermissionAllowed === true;
       return false;
     }
 
@@ -11152,22 +11152,22 @@ Owner Direct"></textarea>
         : canUserBulkDelete(roleToCheck);
     }
 
-    async function refreshAssociateLeadDeletePermission() {
-      if (associateLeadDeletePermissionCheck) return associateLeadDeletePermissionCheck;
-      associateLeadDeletePermissionCheck = (async () => {
+    async function refreshLeadDeletePermission() {
+      if (leadDeletePermissionCheck) return leadDeletePermissionCheck;
+      leadDeletePermissionCheck = (async () => {
         try {
           const response = await apiFetch('/api/bulk-delete', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ module: 'leads', ids: [] })
           });
-          associateLeadDeleteAllowed = !!(response && response.ok);
+          leadDeletePermissionAllowed = !!(response && response.ok);
         } catch (error) {
-          associateLeadDeleteAllowed = false;
+          leadDeletePermissionAllowed = false;
         }
-        return associateLeadDeleteAllowed;
+        return leadDeletePermissionAllowed;
       })();
-      return associateLeadDeletePermissionCheck;
+      return leadDeletePermissionCheck;
     }
 
     function authorizeDatabaseBulkDelete(moduleName, idsArray) {
@@ -15770,8 +15770,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     function renderFullLeadsView() {
       const role = String(currentRole || '').toLowerCase().trim();
-      if ((role === 'associate' || role === 'agent' || role === 'staff') && associateLeadDeleteAllowed === null) {
-        refreshAssociateLeadDeletePermission().then(() => {
+      if ((role === 'manager' || role === 'associate' || role === 'agent' || role === 'staff') && leadDeletePermissionAllowed === null) {
+        refreshLeadDeletePermission().then(() => {
           const leadsView = document.getElementById('viewLeads');
           if (leadsView && leadsView.classList.contains('active')) renderFullLeadsView();
         });
