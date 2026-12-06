@@ -171,3 +171,26 @@ The next safe task is to complete the remaining schema/permission extraction and
 
 **Preservation:** This inspection changed no application code, account data, inventory records, Android database, Firestore rules, or live deployment configuration.
 
+## 9. Further web-client trace: primary CRM records still use browser-local storage
+
+A targeted inspection of the current `web/index.html` changed the lead-domain assessment materially:
+
+- The main web client defines `STAGING_LEADS` and `STAGING_PROPERTIES` in the page bundle and uses browser `localStorage` keys including `bnr_crm_v3_leads` and the corresponding property/team/activity/attendance keys.
+- The startup hydration path reads saved browser-local lead, property, team, activity, and attendance values, merges/normalizes them with the bundled staging baselines, and writes the resulting collections back to `localStorage`.
+- Lead dashboard, pipeline, reporting and team screens read from the in-memory `STAGING_LEADS` collection.
+- The server-side `/api/leads/assignments` endpoint is a separate shared assignment/lifecycle service. It stores assignment and assignment history, and creates lead-action/notification records, but this does not make the full lead record itself a centrally persisted lead entity.
+- The server-side `/api/properties` endpoints and JSON inventory store are also distinct from the primary browser-local property collection used by the web UI. Their existence alone does not prove the browser UI's current edits are persisted to that server store.
+
+**Critical conclusion:** The web CRM's primary lead/property/team/activity/attendance working collections are currently browser-local (with bundled baseline hydration), while selected workflows such as assignment, broker records, notifications, and employee authentication use separate server/Supabase persistence. Android additionally has its own Room database. The system therefore does not yet have one authoritative shared data source for all business domains.
+
+### Revised priority and safety gate
+
+1. Trace each primary web UI create/edit/delete action to its actual save/load path, and identify whether any server API is called or whether the change remains in localStorage.
+2. Capture the exact object keys and baseline/merge behavior for leads, properties, team, activities and attendance without copying live user record values into documentation.
+3. Design a safe export-and-reconciliation step for each browser-local dataset before any central migration. Existing browsers may hold valid business edits not present in the checked-in baseline or server files.
+4. Do not replace localStorage reads/writes or seed hydration in a single cutover. First add a backup/export, reconciliation preview, stable IDs, and dual-read/controlled-write migration with rollback.
+5. Treat every current browser-local copy as potentially containing unique business data until a verified cross-device inventory proves otherwise. Never overwrite it with an empty server response or stale bundled baseline.
+6. Build contract tests for the existing web behavior and preservation of the browser-local records before implementing central CRUD or Android sync.
+
+This is now the first implementation priority: **protect and reconcile existing browser-local business data before selecting the canonical shared store.** No application code or live data was changed by this inspection.
+
