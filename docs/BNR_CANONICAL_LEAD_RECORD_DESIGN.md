@@ -84,7 +84,7 @@ All routes must require the existing authenticated server session and use the se
 ## 7. Current implementation status
 
 - Source/role/schema audit: completed.
-- Canonical DDL draft on MASTER: pending commit.
+- Canonical DDL draft on MASTER: committed as `f6bd95cf42a3b6e0bf49275b2d77b001e97eea5c` (staged only; not live-applied).
 - Live Supabase schema changes: **NOT APPLIED**.
 - Data migration: **NOT STARTED**.
 - Canonical API: **NOT IMPLEMENTED**.
