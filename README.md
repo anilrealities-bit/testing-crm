@@ -20,3 +20,8 @@ View your app in AI Studio: https://ai.studio/apps/b0fb2785-f77f-458c-a348-40c43
 5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
 6. Run the app on an emulator or physical device
 7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+
+
+## Permanent CRM engineering standard
+
+All future MASTER changes must follow the [BNR Global Master Sync & Cross-Device Standard](docs/BNR_GLOBAL_MASTER_SYNC_STANDARD.md). This standard requires feature parity, responsive behavior, shared backend/data consistency, and device-wise verification for every approved update, including after CRM completion.
