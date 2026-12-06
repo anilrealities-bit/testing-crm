@@ -2,6 +2,7 @@ package com.example.data.repository
 
 import android.content.Context
 import com.example.data.local.CrmDatabase
+import com.example.data.remote.BnrAuthApi
 import com.example.data.model.*
 import com.example.data.security.SecurityUtils
 import com.example.data.security.SessionManager
@@ -22,6 +23,7 @@ class CrmRepository(context: Context) {
     val attendanceDao = db.attendanceDao()
     val whatsAppInboxDao = db.whatsAppInboxDao()
     val sessionManager = SessionManager(context)
+    private val authApi = BnrAuthApi()
 
     suspend fun initializePreloadedDataIfEmpty() = withContext(Dispatchers.IO) {
         if (userDao.getUserCount() > 0) return@withContext
@@ -705,44 +707,80 @@ class CrmRepository(context: Context) {
     }
 
     // --- Secure Authentication & Session Management ---
+    private fun toLocalAuthenticatedUser(
+        remote: BnrAuthApi.AuthenticatedUser,
+        existing: User? = null
+    ): User {
+        val role = when (remote.role.trim().uppercase().replace('-', '_').replace(' ', '_')) {
+            "ADMIN", "ROOT_ADMIN" -> UserRole.ADMIN
+            "MANAGER" -> UserRole.MANAGER
+            "SALES_AGENT", "ASSOCIATE", "AGENT" -> UserRole.SALES_AGENT
+            else -> throw IllegalStateException("Unsupported CRM account role: ${remote.role}")
+        }
+        if (remote.id.isBlank() || remote.name.isBlank()) {
+            throw IllegalStateException("The CRM server returned an incomplete employee profile.")
+        }
+        return User(
+            userId = remote.id,
+            name = remote.name,
+            email = remote.email,
+            phone = remote.phone,
+            role = role,
+            // Never cache a server password or password hash on the mobile device.
+            passwordHash = "",
+            passwordSalt = "",
+            status = UserStatus.ACTIVE,
+            canViewUnmaskedContacts = existing?.canViewUnmaskedContacts ?: (role == UserRole.ADMIN),
+            mustChangePasswordOnFirstLogin = remote.mustChangePassword,
+            targetMonthlyBrokerage = existing?.targetMonthlyBrokerage ?: 500000.0,
+            createdAt = existing?.createdAt ?: System.currentTimeMillis(),
+            lastLoginAt = System.currentTimeMillis(),
+            lastActivityAt = existing?.lastActivityAt ?: 0L
+        )
+    }
+
     suspend fun authenticateUser(identifier: String, plainPassword: String): Result<User> = withContext(Dispatchers.IO) {
-        val cleanIdentifier = identifier.trim()
-        val user = userDao.getUserById(cleanIdentifier) ?: userDao.getUserByEmail(cleanIdentifier)
-            ?: return@withContext Result.failure(IllegalArgumentException("User ID or Email not found in Bombay Nest Realities directory."))
-
-        if (user.status == UserStatus.INACTIVE) {
-            return@withContext Result.failure(IllegalStateException("Account is currently inactive. Please contact Anil Patil (Admin)."))
-        }
-
-        val isPasswordValid = if (user.passwordSalt.isNotBlank()) {
-            com.example.data.security.SecurityUtils.verifyPassword(plainPassword.trim(), user.passwordSalt, user.passwordHash)
-        } else {
-            // Upgrade legacy password hash on login
-            val matches = user.passwordHash == plainPassword.trim()
-            if (matches) {
-                val newSalt = com.example.data.security.SecurityUtils.generateSalt()
-                val newHash = com.example.data.security.SecurityUtils.hashPassword(plainPassword.trim(), newSalt)
-                userDao.updatePassword(user.userId, newHash, newSalt)
+        try {
+            require(identifier.isNotBlank() && plainPassword.isNotBlank()) {
+                "Enter your CRM User ID/email and password."
             }
-            matches
+            val login = authApi.login(identifier, plainPassword)
+            val existing = userDao.getUserById(login.user.id)
+            val user = toLocalAuthenticatedUser(login.user, existing)
+            userDao.insertUser(user)
+            sessionManager.saveSession(user.userId, user.role.name, rememberMe = true)
+            sessionManager.saveServerToken(login.token)
+            Result.success(user)
+        } catch (error: Exception) {
+            Result.failure(error)
         }
-
-        if (!isPasswordValid) {
-            return@withContext Result.failure(IllegalArgumentException("Invalid password. Please check your credentials."))
-        }
-
-        userDao.updateLastLogin(user.userId, System.currentTimeMillis())
-        Result.success(user)
     }
 
     suspend fun restoreSavedSession(): User? = withContext(Dispatchers.IO) {
-        val savedUserId = sessionManager.getActiveUserId() ?: return@withContext null
-        val user = userDao.getUserById(savedUserId)
-        if (user != null && user.status == UserStatus.ACTIVE) {
+        val token = sessionManager.getServerToken()
+        if (token.isNullOrBlank()) {
+            sessionManager.clearSession()
+            return@withContext null
+        }
+        try {
+            val remote = authApi.validateSession(token)
+            val existing = userDao.getUserById(remote.id)
+            val user = toLocalAuthenticatedUser(remote, existing)
+            userDao.insertUser(user)
+            sessionManager.saveSession(user.userId, user.role.name, rememberMe = true)
             user
-        } else {
+        } catch (_: Exception) {
             sessionManager.clearSession()
             null
+        }
+    }
+
+    suspend fun logoutServerSession() = withContext(Dispatchers.IO) {
+        val token = sessionManager.getServerToken()
+        try {
+            if (!token.isNullOrBlank()) authApi.logout(token)
+        } finally {
+            sessionManager.clearSession()
         }
     }
 
