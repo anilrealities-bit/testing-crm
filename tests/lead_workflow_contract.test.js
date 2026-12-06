@@ -11,7 +11,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'web', 'index.html'), 'u
 function routeSection(source, startMarker) {
   const start = source.indexOf(startMarker);
   assert.notEqual(start, -1, `missing route start: ${startMarker}`);
-  const nextRoute = source.indexOf("\\n    if (pathname ===", start + startMarker.length);
+  const nextRoute = source.indexOf("\n    if (pathname ===", start + startMarker.length);
   return source.slice(start, nextRoute === -1 ? source.length : nextRoute);
 }
 
@@ -24,7 +24,7 @@ test('lead stage updates are authenticated and persisted as central lead actions
 });
 
 test('lead stage progression rejects same-stage and backward transitions', () => {
-  const route = section(server, "if (pathname === '/api/lead-actions'", "// Central notification inbox");
+  const route = routeSection(server, "if (pathname === '/api/lead-actions'");
   assert.match(route, /const stageOrder = \['NEW', 'CONTACTED', 'INTERESTED', 'NEGOTIATION', 'SITE_VISIT', 'CONVERTED'\]/);
   assert.match(route, /if \(requestedStageIndex <= currentStageIndex\)/);
   assert.match(route, /res\.writeHead\(409/);
