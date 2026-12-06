@@ -63,8 +63,9 @@ test('design keeps current manager-wide and associate-assigned visibility rules'
   assert.match(design, /Associates see only leads assigned to their own ID/i);
 });
 
-test('canonical API remains explicitly a proposed contract, not an accidentally wired client path', () => {
-  assert.match(design, /Proposed authenticated API contract \(not yet wired\)/i);
-  assert.match(design, /Canonical API: \*\*NOT IMPLEMENTED\*\*/i);
-  assert.doesNotMatch(server, /pathname === '\/api\/leads'\s*&&/);
+test('canonical API is server-wired but remains isolated from the legacy client workflow', () => {
+  assert.match(design, /Canonical API: \\*\\*NOT IMPLEMENTED\\*\\*/i);
+  assert.match(server, /createCanonicalLeadApi/);
+  assert.match(server, /canonicalLeadApi\\.handle/);
+  assert.doesNotMatch(indexHtml, /fetch\\(['"]\\/api\\/leads['"]/);
 });
