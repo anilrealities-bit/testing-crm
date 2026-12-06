@@ -14,7 +14,7 @@ on:
       - '.github/workflows/persistence-tests.yml'
   pull_request:
     branches:
-      - aws-testing-integration
+      - master
     paths:
       - 'web/persistence_adapter.js'
       - 'web/property_inventory_store.js'
