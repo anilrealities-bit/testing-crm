@@ -15,8 +15,8 @@ const server = fs.readFileSync(path.join(root, 'web/server.js'), 'utf8');
 
 test('canonical lead migration creates a stable text ID and lossless JSONB payload', () => {
   assert.match(migration, /id text primary key/i);
-  assert.match(migration, /data jsonb not null default '\\{\\}'::jsonb/i);
-  assert.match(migration, /jsonb_typeof\\(data\\) = 'object'/i);
+  assert.match(migration, /data jsonb not null default '\{\}'::jsonb/i);
+  assert.match(migration, /jsonb_typeof\(data\) = 'object'/i);
   assert.match(migration, /legacy_agent_id text/i);
   assert.match(migration, /legacy_agent_name text/i);
 });
@@ -25,18 +25,18 @@ test('canonical lead migration indexes core pipeline and lookup fields without u
   assert.match(migration, /bnr_leads_status_updated_idx/i);
   assert.match(migration, /bnr_leads_legacy_agent_updated_idx/i);
   assert.match(migration, /bnr_leads_phone_idx/i);
-  assert.doesNotMatch(migration, /unique\\s*\\(\\s*phone\\s*\\)/i);
+  assert.doesNotMatch(migration, /unique\s*\(\s*phone\s*\)/i);
 });
 
 test('canonical lead table is protected by RLS and server-role-only grants', () => {
   assert.match(migration, /enable row level security/i);
-  assert.match(migration, /revoke all on table public\\.bnr_leads from public, anon, authenticated/i);
-  assert.match(migration, /grant select, insert, update, delete on table public\\.bnr_leads to service_role/i);
+  assert.match(migration, /revoke all on table public\.bnr_leads from public, anon, authenticated/i);
+  assert.match(migration, /grant select, insert, update, delete on table public\.bnr_leads to service_role/i);
 });
 
 test('staged migration is additive DDL only and does not move or delete existing records', () => {
-  assert.match(migration, /create table if not exists public\\.bnr_leads/i);
-  assert.doesNotMatch(migration, /\\b(insert\\s+into|update\\s+public\\.|delete\\s+from|drop\\s+table|truncate)\\b/i);
+  assert.match(migration, /create table if not exists public\.bnr_leads/i);
+  assert.doesNotMatch(migration, /\b(insert\s+into|update\s+public\.|delete\s+from|drop\s+table|truncate)\b/i);
 });
 
 test('design preserves existing lead IDs, tombstones, assignments and unknown fields', () => {
@@ -44,7 +44,7 @@ test('design preserves existing lead IDs, tombstones, assignments and unknown fi
   assert.match(design, /Existing tombstones win/i);
   assert.match(design, /complete original lead object in JSONB/i);
   assert.match(design, /lead_assignments.*authoritative/i);
-  assert.match(design, /Never deduplicate by phone\\/name/i);
+  assert.match(design, /Never deduplicate by phone\/name/i);
 });
 
 test('design documents current lead form fields and compatibility fallback', () => {
@@ -53,18 +53,18 @@ test('design documents current lead form fields and compatibility fallback', () 
   }
   assert.match(design, /legacy_agent_id/);
   assert.match(design, /legacy_agent_name/);
-  assert.match(design, /unknown\\/custom\\/imported fields/i);
+  assert.match(design, /unknown\/custom\/imported fields/i);
 });
 
 test('design keeps current manager-wide and associate-assigned visibility rules', () => {
   assert.match(server, /Managers can work across the complete lead directory/i);
-  assert.match(server, /rows\\.filter\\(x => x\\.assignee_id === actorId\\)/);
+  assert.match(server, /rows\.filter\(x => x\.assignee_id === actorId\)/);
   assert.match(design, /Admin and Manager can access the full lead directory/i);
   assert.match(design, /Associates see only leads assigned to their own ID/i);
 });
 
 test('canonical API remains explicitly a proposed contract, not an accidentally wired client path', () => {
-  assert.match(design, /Proposed authenticated API contract \\(not yet wired\\)/i);
-  assert.match(design, /Canonical API: \\*\\*NOT IMPLEMENTED\\*\\*/i);
-  assert.doesNotMatch(server, /pathname === '\\/api\\/leads'\\s*&&/);
+  assert.match(design, /Proposed authenticated API contract \(not yet wired\)/i);
+  assert.match(design, /Canonical API: \*\*NOT IMPLEMENTED\*\*/i);
+  assert.doesNotMatch(server, /pathname === '\/api\/leads'\s*&&/);
 });
