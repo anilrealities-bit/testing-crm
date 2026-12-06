@@ -40,9 +40,9 @@ test('staged migration is additive DDL only and does not move or delete existing
 });
 
 test('design preserves existing lead IDs, tombstones, assignments and unknown fields', () => {
-  assert.match(design, /Preserve existing IDs as-is/i);
+  assert.match(design, /Preserve existing IDs verbatim/i);
   assert.match(design, /Existing tombstones win/i);
-  assert.match(design, /complete original lead object in JSONB/i);
+  assert.match(design, /complete original lead object in `data JSONB`/i);
   assert.match(design, /lead_assignments.*authoritative/i);
   assert.match(design, /Never deduplicate by phone\/name/i);
 });
