@@ -12268,6 +12268,12 @@ Owner Direct"></textarea>
       authLoadingSafetyTimeout = setTimeout(() => {
         // A cached browser role is not proof of a valid server session.
         // Never open protected CRM views when authentication has timed out.
+        // Abort a pending login request so its finally handler can unlock the form.
+        const pendingLoginController = window.__bnrLoginAbortController;
+        window.__bnrLoginAbortController = null;
+        if (pendingLoginController) {
+          try { pendingLoginController.abort(); } catch (abortError) {}
+        }
         hideAuthLoading();
         showLoginScreen();
         showToast('Secure session verification timed out. Please sign in again.', 'error');
@@ -12518,6 +12524,8 @@ Owner Direct"></textarea>
       if (window.__bnrLoginInFlight) return;
       window.__bnrLoginInFlight = true;
       if (loginButton) loginButton.disabled = true;
+      const loginController = typeof AbortController === 'function' ? new AbortController() : null;
+      window.__bnrLoginAbortController = loginController;
 
       // Defer request construction into the promise chain so synchronous browser
       // errors are handled by the same catch/finally path as network failures.
@@ -12525,7 +12533,8 @@ Owner Direct"></textarea>
       .then(() => apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ identifier: ident, password: pass, device: deviceLabel })
+        body: JSON.stringify({ identifier: ident, password: pass, device: deviceLabel }),
+        ...(loginController ? { signal: loginController.signal } : {})
       }))
       .then(async res => {
         const contentType = String(res.headers.get('content-type') || '').toLowerCase();
@@ -12592,12 +12601,20 @@ Owner Direct"></textarea>
         // Centered luxury welcome replaces the transient success toast.
       })
       .catch(err => {
+        if (err && err.name === 'AbortError') {
+          // The safety timeout already returned the user to the login screen
+          // and displayed the timeout message.
+          return;
+        }
         console.error("Auth login flow error:", err);
         hideAuthLoading();
         showLoginScreen();
         showToast(err && err.message ? err.message : "Login could not be completed. Please retry.", "error");
       })
       .finally(() => {
+        if (window.__bnrLoginAbortController === loginController) {
+          window.__bnrLoginAbortController = null;
+        }
         window.__bnrLoginInFlight = false;
         if (loginButton) loginButton.disabled = false;
       });
