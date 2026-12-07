@@ -12561,6 +12561,10 @@ Owner Direct"></textarea>
       });
     }
 
+    // Expose the login handler explicitly for the inline form submit callback.
+    // This avoids a silent no-op if the surrounding script is evaluated in a scoped context.
+    window.handleEmployeeLogin = handleEmployeeLogin;
+
     // ========================================================================
     // PHASE 4: MANDATORY FIRST-LOGIN PASSWORD CHANGE FLOW
     // ========================================================================
