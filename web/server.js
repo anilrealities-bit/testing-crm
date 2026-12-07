@@ -32,13 +32,13 @@ function validateInlineClientScripts() {
   try {
     const indexPath = path.join(WEB_DIR, 'index.html');
     const html = fs.readFileSync(indexPath, 'utf8');
-    const scriptPattern = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi;
+    const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
     let match;
     let scriptNumber = 0;
     while ((match = scriptPattern.exec(html))) {
       const attributes = match[1] || '';
       const source = match[2] || '';
-      if (/\\bsrc\\s*=/.test(attributes) || !source.trim()) continue;
+      if (/\bsrc\s*=/.test(attributes) || !source.trim()) continue;
       scriptNumber += 1;
       try {
         new vm.Script(source, { filename: 'web/index.html:inline-' + scriptNumber });
