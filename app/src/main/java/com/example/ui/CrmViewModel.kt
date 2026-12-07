@@ -78,6 +78,10 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
     private val _snackbarMessage = MutableStateFlow<String?>(null)
     val snackbarMessage: StateFlow<String?> = _snackbarMessage.asStateFlow()
 
+    private val _passwordChangeRequired = MutableStateFlow<User?>(null)
+    val passwordChangeRequired: StateFlow<User?> = _passwordChangeRequired.asStateFlow()
+    private var pendingRememberMe: Boolean = true
+
     // Independent theme preference per employee (Default: false = Light Mode)
     private val _isDarkMode = MutableStateFlow(false)
     val isDarkMode: StateFlow<Boolean> = _isDarkMode.asStateFlow()
@@ -167,6 +171,13 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             val result = repository.authenticateUser(userIdOrEmail, pass)
             result.onSuccess { user ->
+                if (user.mustChangePasswordOnFirstLogin) {
+                    pendingRememberMe = rememberMe
+                    _passwordChangeRequired.value = user
+                    _snackbarMessage.value = "Set a permanent password to finish activating your account."
+                    onSuccess()
+                    return@onSuccess
+                }
                 _currentUser.value = user
                 repository.sessionManager.saveSession(user.userId, user.role.name, rememberMe)
                 _isDarkMode.value = repository.sessionManager.getThemePreference(user.userId)
@@ -177,6 +188,39 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
                 onSuccess()
             }.onFailure { err ->
                 onError(err.message ?: "Authentication failed.")
+            }
+        }
+    }
+
+    fun completeFirstLoginPasswordChange(
+        temporaryPassword: String,
+        newPassword: String,
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val pendingUser = _passwordChangeRequired.value
+        if (pendingUser == null) {
+            onError("No first-login password change is pending. Please sign in again.")
+            return
+        }
+        viewModelScope.launch {
+            val result = repository.completeFirstLoginPasswordChange(
+                userId = pendingUser.userId,
+                temporaryPassword = temporaryPassword,
+                newPassword = newPassword,
+                rememberMe = pendingRememberMe
+            )
+            result.onSuccess { user ->
+                _passwordChangeRequired.value = null
+                _currentUser.value = user
+                _isDarkMode.value = repository.sessionManager.getThemePreference(user.userId)
+                _currentScreen.value = if (user.role == UserRole.ADMIN) CrmScreen.ADMIN_DASHBOARD else CrmScreen.AGENT_DASHBOARD
+                checkTwoHourCompliance()
+                loadTodayAttendance()
+                _snackbarMessage.value = "Permanent password saved. Welcome, ${user.name}!"
+                onSuccess()
+            }.onFailure { error ->
+                onError(error.message ?: "Unable to update your password.")
             }
         }
     }
