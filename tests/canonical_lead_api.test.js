@@ -193,3 +193,40 @@ test('assigned associate can edit an allowed field with the current version', as
   assert.equal(result.data.lead.version, 3);
   assert.equal(db.state.leads[0].phone, '222');
 });
+
+test('duplicate current assignment rows fail closed instead of choosing an arbitrary owner', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'ambiguous-1', client_name: 'Ambiguous Client', legacy_agent_id: 'AGENT-1', data: { clientName: 'Ambiguous Client' }, version: 1 }],
+    assignments: [
+      { lead_id: 'ambiguous-1', assignee_id: 'AGENT-1' },
+      { lead_id: 'ambiguous-1', assignee_id: 'AGENT-2' }
+    ]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const list = await invoke(api, 'GET', '/api/leads', session('ASSOCIATE', 'AGENT-1'));
+  assert.equal(list.response.status, 409);
+  assert.equal(list.data.leads, undefined);
+  const detail = await invoke(api, 'GET', '/api/leads/ambiguous-1', session('ASSOCIATE', 'AGENT-1'));
+  assert.equal(detail.response.status, 409);
+});
+
+test('duplicate current assignment rows block edits and idempotent reuse', async () => {
+  const db = fakeDb({
+    leads: [{ id: 'ambiguous-2', client_name: 'Ambiguous Client', legacy_agent_id: 'AGENT-1', data: { clientName: 'Ambiguous Client' }, version: 1 }],
+    assignments: [
+      { lead_id: 'ambiguous-2', assignee_id: 'AGENT-1' },
+      { lead_id: 'ambiguous-2', assignee_id: 'AGENT-2' }
+    ]
+  });
+  const api = createCanonicalLeadApi({ env: { SUPABASE_URL: 'https://db.test', SUPABASE_SERVICE_ROLE_KEY: 'secret' }, fetchImpl: db.fetchImpl });
+  const patch = await invoke(api, 'PATCH', '/api/leads/ambiguous-2', session('ADMIN', 'ADM'), {
+    version: 1, patch: { phone: '999' }
+  });
+  assert.equal(patch.response.status, 409);
+  assert.equal(db.state.leads[0].phone, undefined);
+  const retry = await invoke(api, 'POST', '/api/leads', session('ADMIN', 'ADM'), {
+    id: 'ambiguous-2', clientName: 'Ambiguous Client'
+  });
+  assert.equal(retry.response.status, 409);
+  assert.equal(db.calls.some(call => call.options.method === 'PATCH'), false);
+});
