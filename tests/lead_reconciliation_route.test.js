@@ -189,3 +189,33 @@ test('report mode still rejects unauthenticated users before reading request dat
   assert.equal(h.req.listenerCount('data'), 0);
   assert.equal(h.stats().buildCalls, 0);
 });
+
+test('browser-supplied canonical rows are ignored unless loaded by the trusted server source', async () => {
+  const h = harness();
+  let received;
+  h.dependencies.buildPreview = snapshot => {
+    received = snapshot;
+    return { readOnly: true };
+  };
+  await h.send([JSON.stringify({
+    baselineLeads: [],
+    localLeads: [],
+    canonicalLeads: [{ id: 'SPOOFED-CANONICAL', client_name: 'Untrusted' }]
+  })]);
+  assert.deepEqual(received.canonicalLeads, []);
+
+  const trusted = harness({
+    centralSnapshot: {
+      assignments: [], actions: [], tombstones: [],
+      canonicalLeads: [{ id: 'SERVER-CANONICAL', client_name: 'Trusted' }],
+      sourceCounts: { assignments: 0, stageActions: 0, tombstones: 0, canonicalLeads: 1 }
+    }
+  });
+  let trustedReceived;
+  trusted.dependencies.buildPreview = snapshot => {
+    trustedReceived = snapshot;
+    return { readOnly: true };
+  };
+  await trusted.send([JSON.stringify({ baselineLeads: [], localLeads: [] })]);
+  assert.deepEqual(trustedReceived.canonicalLeads, [{ id: 'SERVER-CANONICAL', client_name: 'Trusted' }]);
+});
