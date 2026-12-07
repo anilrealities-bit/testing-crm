@@ -27,7 +27,7 @@ jobs:
        github.actor == 'anilrealities-bit' &&
        startsWith(github.event.comment.body, '/gemini '))
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Validate free-tier secret and task
         id: input
@@ -43,8 +43,8 @@ jobs:
             exit 1
           fi
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then task="$DISPATCH_TASK"; else task="${COMMENT_BODY#/gemini }"; fi
-          if [ -z "${task//[[:space:]]/}" ] || [ "${#task}" -gt 12000 ]; then
-            echo "::error::Task is empty or exceeds 12,000 characters."
+          if [ -z "${task//[[:space:]]/}" ] || [ "${#task}" -gt 50000 ]; then
+            echo "::error::Task is empty or exceeds 50,000 characters."
             exit 1
           fi
           printf '%s' "$task" > /tmp/bnr-gemini-task.txt
@@ -101,10 +101,10 @@ jobs:
             return entryNames.includes(base) || base.startsWith("vite.config.") || base.startsWith("webpack.config.");
           });
           const prioritized = [...new Set([...preferred, ...explicitPaths, ...contentMatches, ...pathMatches, ...entryPaths])];
-          const context = prioritized.slice(0, 55).map(path => {
-            try { return "\\n\\n===== " + path + " =====\\n" + fs.readFileSync(path, "utf8").slice(0, 14000); }
+          const context = prioritized.slice(0, 150).map(path => {
+            try { return "\\n\\n===== " + path + " =====\\n" + fs.readFileSync(path, "utf8").slice(0, 30000); }
             catch { return ""; }
-          }).join("").slice(0, 180000);
+          }).join("").slice(0, 400000);
           console.log("Repository discovery: " + tracked.length + " tracked files; " + contentMatches.length + " notification-related content matches; " + prioritized.length + " context candidates.");
           const prompt = [
             "You are the BNR CRM coding agent. This is an implementation task. Return one JSON object only; do not return a unified diff or markdown fences.",
@@ -118,7 +118,7 @@ jobs:
           ].join("\\n\\n");
           const body = {
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.1, maxOutputTokens: 12000, responseMimeType: "application/json" }
+            generationConfig: { temperature: 0.1, maxOutputTokens: 16000, responseMimeType: "application/json" }
           };
           (async () => {
             const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
@@ -146,7 +146,7 @@ jobs:
             let result;
             try { result = JSON.parse(responseText); }
             catch { throw new Error("Gemini response was not valid JSON. Finish reason: " + (candidate?.finishReason || "unknown")); }
-            if (!["patch", "blocked"].includes(result.mode) || typeof result.summary !== "string" || !Array.isArray(result.findings) || !Array.isArray(result.files)) {
+            if (!["patch", "blocked"].includes(result.mode) || typeof result.summary !== "string" || !Array.isArray(result.findings) || !Array.isArray(result.files) || (result.restores !== undefined && !Array.isArray(result.restores)) || (result.patch !== undefined && typeof result.patch !== "string")) {
               throw new Error("Gemini JSON did not match the required file-edit response schema.");
             }
             if (result.mode === "blocked") throw new Error("Gemini blocked implementation: " + result.summary);
@@ -182,7 +182,7 @@ jobs:
             fs.writeFileSync("bnr-gemini-audit-report.md", report);
             fs.writeFileSync("/tmp/bnr-gemini-mode", result.mode);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "mode=" + result.mode + "\n");
-            console.log("Gemini completed in " + result.mode + " mode.");
+            console.log("Gemini completed in " + result.mode + " mode. Changed/restored paths: " + changed.length + ".");
           })().catch(e => { console.error(e.message); process.exit(1); });
           NODE
 
