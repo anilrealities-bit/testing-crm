@@ -94,6 +94,21 @@ The score uses the seven weighted categories and evidence notes in `docs/BNR_ALL
 - Increase only after a material in-scope capability is implemented and supported by the required integration and acceptance evidence.
 - Re-score transparently after each material milestone; never inflate or guess.
 
+### 9.1 Mandatory live-update completion report — permanent lock
+
+After every CRM repair or update is confirmed **LIVE** on the development preview:
+
+- Report the current **overall All-in-One CRM completion as X/100 (Y%)**.
+- Show the previous score, the new score, and the percentage-point change.
+- Briefly identify the specific in-scope capability that changed the score and the verification evidence supporting it.
+- If the update is only a repair, documentation change, refactor, or deployment and does not materially advance verified completion, retain the existing score and explicitly report **no score change**.
+- Do not increase the score merely because code was changed, a commit was created, CI passed, or a deployment became live.
+- Count only the three locked targets: iPhone PWA, Android phone PWA, and laptop/desktop browser CRM. Exclude tablet and paused native Android/APK/Room work.
+- Keep the seven-category weighted scoring rubric in the All-in-One Completion Roadmap as the scoring authority. Reconcile the score against evidence; never estimate or inflate it.
+- If a deployment is not confirmed LIVE, do not issue a post-live score report or describe the update as live. Clearly state that live verification is still pending.
+
+The locked baseline remains **45/100 (45%)** until verified in-scope work materially changes it. This reporting rule applies after every future live repair/update, not just major milestones.
+
 ## 10. Rule changes
 
 These rules remain locked until the user explicitly changes them. If an older document, task, test matrix, or historical note conflicts with this rule book, this rule book and the latest explicit user instruction take precedence. Do not infer permission to expand platform scope.
