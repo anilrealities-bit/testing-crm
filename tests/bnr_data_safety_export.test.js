@@ -40,7 +40,7 @@ test('full-fidelity backup requires explicit admin authorization', async () => {
 
 test('full-fidelity backup reports invalid JSON instead of silently exporting it', async () => {
   const api = loadApi();
-  const values = new Map([[api.DATA_KEYS.leads, '{broken']);
+  const values = new Map([[api.DATA_KEYS.leads, '{broken']]);
   const backup = await api.createFullBackupSnapshot({
     storage: { getItem: key => values.has(key) ? values.get(key) : null },
     isAuthorizedAdmin: () => true
