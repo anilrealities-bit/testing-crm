@@ -62,7 +62,7 @@ class CrmTypeConverters {
         WhatsAppInboxMessage::class
     ],
     version = 2,
-    exportSchema = false
+    exportSchema = true
 )
 @TypeConverters(CrmTypeConverters::class)
 abstract class CrmDatabase : RoomDatabase() {
