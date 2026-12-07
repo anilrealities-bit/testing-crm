@@ -184,6 +184,84 @@
     return { manifest, files, complete: manifest.complete };
   }
 
+  // Full-fidelity local backup: preserves client/staff fields. This is intentionally
+  // separate from the privacy-redacted diagnostic export above.
+  async function fullBackupSnapshot({ storage, isAuthorizedAdmin }) {
+    if (!storage?.getItem || isAuthorizedAdmin?.() !== true) throw Error('Admin authorization required.');
+    const files = {}, entries = [], errors = [];
+    for (const [label, key] of Object.entries(K)) {
+      try {
+        const raw = storage.getItem(key);
+        if (raw === null) {
+          files[label] = { key, present: false, recordCount: 0, ids: [], checksum: null, data: null };
+          entries.push({ label, key, status: 'absent', recordCount: 0 });
+          continue;
+        }
+        let value;
+        try { value = JSON.parse(raw); }
+        catch {
+          errors.push({ label, key, code: 'INVALID_JSON' });
+          entries.push({ label, key, status: 'invalid_json' });
+          continue;
+        }
+        const recordCount = Array.isArray(value) ? value.length :
+          value && typeof value === 'object' ? Object.keys(value).length : 1;
+        const ids = Array.isArray(value)
+          ? value.map(item => item?.id).filter(id => id != null).map(String).sort()
+          : value && typeof value === 'object' ? Object.keys(value).sort() : [];
+        const checksum = await hash(JSON.stringify(value));
+        files[label] = { key, present: true, recordCount, ids, checksum, data: value };
+        entries.push({ label, key, status: recordCount === 0 ? 'empty' : 'exported', recordCount, checksum });
+      } catch {
+        errors.push({ label, key, code: 'READ_OR_HASH_FAILED' });
+        entries.push({ label, key, status: 'failed' });
+      }
+    }
+    const exported = entries.filter(entry => entry.status === 'exported').length;
+    const empty = entries.filter(entry => entry.status === 'empty').length;
+    const absent = entries.filter(entry => entry.status === 'absent').length;
+    const invalid = entries.filter(entry => entry.status === 'invalid_json').length;
+    const failed = entries.filter(entry => entry.status === 'failed').length;
+    const validPresent = exported + empty;
+    const complete = validPresent === Object.keys(K).length && errors.length === 0;
+    const manifest = {
+      format: 'BNR_FULL_LOCAL_BACKUP',
+      formatVersion: 1,
+      generatedAt: new Date().toISOString(),
+      readOnly: true,
+      fullFidelity: true,
+      sensitiveDataIncluded: true,
+      encryption: 'none; downloaded JSON contains personal and business data',
+      scope: 'Allowlisted CRM data in this device browser Local Storage only; not a full server, Supabase, Auth, Storage or IndexedDB backup.',
+      source: 'same-origin Local Storage allowlist',
+      storageKeysExpected: Object.keys(K).length,
+      storageKeysExported: exported,
+      storageKeysEmpty: empty,
+      storageKeysPresent: validPresent,
+      storageKeysAbsent: absent,
+      storageKeysInvalid: invalid,
+      storageKeysFailed: failed,
+      complete,
+      completeness: complete ? 'complete' : 'partial',
+      redaction: { applied: false, fieldsOrValuesRedacted: 0 },
+      errors,
+      entries
+    };
+    return { manifest, files, complete };
+  }
+
+  function downloadFullBackup(data) {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'BNR-Full-Local-Backup-' + data.manifest.generatedAt.replace(/[:.]/g, '-') + '.json';
+    anchor.hidden = true;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function download(data) {
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     const anchor = document.createElement('a');
@@ -200,6 +278,8 @@
     DATA_KEYS: K,
     createExportSnapshot: snapshot,
     downloadSnapshot: download,
+    createFullBackupSnapshot: fullBackupSnapshot,
+    downloadFullBackupSnapshot: downloadFullBackup,
     redactSensitiveFields: redact
   };
 })(window);
