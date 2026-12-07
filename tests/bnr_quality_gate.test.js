@@ -1,0 +1,41 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const WEB = path.join(ROOT, 'web');
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  if (entry.isDirectory()) return walk(full);
+  return [full];
+});
+
+test('all first-party browser JavaScript files parse', () => {
+  const files = walk(WEB).filter((file) => file.endsWith('.js'));
+  assert.ok(files.length > 0, 'expected browser JavaScript files');
+  for (const file of files) {
+    new vm.Script(fs.readFileSync(file, 'utf8'), { filename: path.relative(ROOT, file) });
+  }
+});
+
+test('all inline JavaScript blocks in the CRM page parse', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
+    .filter((match) => !/\\bsrc\\s*=/.test(match[1] || '') && (match[2] || '').trim());
+  assert.ok(scripts.length > 0, 'expected inline CRM scripts');
+  scripts.forEach((match, index) => {
+    new vm.Script(match[2], { filename: 'web/index.html:inline-script-' + (index + 1) });
+  });
+});
+
+test('login and application entry points remain present', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  assert.match(html, /id="loginScreen"/, 'login screen container must remain');
+  assert.match(html, /id="formEmployeeLogin"/, 'employee login form must remain');
+  assert.match(html, /handleEmployeeLogin/, 'login handler binding must remain');
+  assert.match(html, /id="appShell"/, 'main CRM shell must remain');
+});
