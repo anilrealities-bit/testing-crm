@@ -20,6 +20,22 @@ Every code change must pass the GitHub Actions workflow `.github/workflows/bnr-m
 
 The same checks must be expanded when new critical modules or user journeys are introduced. A feature is not considered verified merely because it compiles.
 
+## Deployment gate
+- The existing Render service must use `After CI Checks Pass` for Auto-Deploy.
+- Render Health Check Path must remain `/api/health`.
+- The live health endpoint must return HTTP success and JSON `status: ok`.
+- The deployed commit must match the intended MASTER commit.
+- Do not create a replacement service or change hosting/billing as a workaround.
+
+## Post-deploy smoke test and recovery
+- Workflow: `.github/workflows/bnr-post-deploy-recovery.yml`.
+- It waits for the exact target MASTER commit to become live, checks the homepage (HTTP 200) and `/api/health`, and on a failed smoke test requests Render rollback to the most recent prior successful deploy.
+- It verifies that the rollback deployment becomes live and that the health endpoint recovers. A requested rollback is not considered complete until this verification succeeds.
+- This workflow requires a GitHub Actions secret named `RENDER_API_KEY`. The Render API key must be restricted to the BNR workspace and have Deploys: Read and Run permissions (Run is needed to trigger rollback).
+- Until that secret is configured, post-deploy automatic smoke testing and rollback are NOT active. The workflow reports this as skipped; do not claim automatic rollback is enabled.
+- Never paste the API key into chat, source files, logs, or commits. Add it only through GitHub repository Actions secrets.
+- Render rollback API calls do not disable Auto-Deploy. Keep the CI-gated deployment setting in place and manually verify the recovered deployment before further releases.
+
 ## Manual/live acceptance before declaring a release verified
 - Confirm the deployed page renders, with no blank-screen/startup failure.
 - Verify Admin, Manager, and Associate sign-in using approved test accounts; never store or print passwords in logs.
@@ -32,13 +48,8 @@ The same checks must be expanded when new critical modules or user journeys are 
 - A failing automated check means the change is not approved for release.
 - Do not bypass or weaken a failing test just to obtain a green result.
 - Keep the last known-good release identifiable and available for recovery.
-- If a live release fails its health or smoke checks, stop further changes, diagnose, and restore the last verified release using a supported rollback process.
+- If a live release fails its health or smoke checks, stop further changes, diagnose, and restore the last verified release using the supported Render rollback API workflow.
 - Report the actual check/deployment status; never claim a successful test that was not run.
-
-## Deployment-control limitation to resolve
-The current Render web service is configured for automatic deployment on every MASTER commit (`autoDeploy: yes`, trigger: `commit`). GitHub Actions checks added by this policy run after a push; they do not, by themselves, prevent Render from starting a deployment first.
-
-Therefore, a strict pre-deployment block is NOT yet technically enforced on the existing Render service. Before claiming that guarantee, change the existing Render service to deploy only after checks pass (or disable auto-deploy and deploy from a successful workflow), then verify the setting and the end-to-end release gate. Do not create a replacement service or change hosting/billing as a workaround. This infrastructure setting requires an available supported Render service-update operation or an explicitly approved manual Dashboard change.
 
 ## Rule lock
 This document is the permanent BNR quality/release policy. Any future instruction or implementation must follow it unless the user explicitly changes the policy.
