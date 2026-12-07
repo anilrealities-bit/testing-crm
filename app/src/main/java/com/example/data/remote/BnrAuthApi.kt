@@ -48,6 +48,21 @@ class BnrAuthApi(
         return user.toAuthenticatedUser(false).copy(role = response.optString("role").ifBlank { user.optString("role") })
     }
 
+    /** Changes the signed-in employee's password through the existing server-owned route. */
+    fun changePassword(token: String, userId: String, currentPassword: String, newPassword: String) {
+        require(token.isNotBlank()) { "Your CRM session is missing. Please sign in again." }
+        require(userId.isNotBlank()) { "Your employee account could not be identified." }
+        require(currentPassword.isNotBlank()) { "Enter your temporary/current password." }
+        require(newPassword.length >= 6) { "Permanent password must be at least 6 characters long." }
+        val payload = JSONObject()
+            .put("userId", userId)
+            .put("currentPassword", currentPassword)
+            .put("newPassword", newPassword)
+        execute(Request.Builder().url(endpoint("api/auth/change-password"))
+            .header("Authorization", "Bearer $token")
+            .post(payload.toString().toRequestBody(JSON)).build())
+    }
+
     fun logout(token: String) {
         execute(Request.Builder().url(endpoint("api/auth/logout"))
             .header("Authorization", "Bearer $token").post("{}".toRequestBody(JSON)).build())
