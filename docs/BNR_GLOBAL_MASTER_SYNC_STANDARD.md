@@ -6,9 +6,27 @@
 
 ## Non-negotiable rule
 
-Every approved change merged or committed to `master` must be implemented consistently across the BNR CRM experience on iPhone, Android phones, iPad/tablets, laptops, desktops, and other supported screen sizes. This requirement remains in force permanently, including after the CRM is declared complete.
+Every approved change committed to `master` must be implemented consistently across exactly these three supported targets: (1) iPhone Safari/PWA with an Add to Home Screen icon, (2) Android phone browser/PWA with an Add to Home Screen icon, and (3) laptop/desktop browser. This scope is permanent unless the user explicitly changes it.
 
 The goal is one CRM, one feature set, one permission model, one authoritative data/backend system, and one consistent experience across devices—not separate mobile and desktop products.
+
+
+## PERMANENT THREE-TARGET SCOPE LOCK — USER APPROVED 2026-12-07
+
+**This section overrides every older device matrix or platform reference below.**
+
+Supported targets are exactly:
+1. **iPhone:** Safari-based CRM/PWA, installable through the iPhone Add to Home Screen action and represented by a home-screen icon.
+2. **Android phone:** browser-based CRM/PWA, installable through the Android browser Add to Home Screen / Install action and represented by a home-screen icon. This means the web/PWA experience, not a native Android application.
+3. **Laptop/Desktop:** full browser-based CRM experience with desktop workflows.
+
+**Permanently out of current scope:** iPad/tablets and tablet-specific layouts, development, acceptance testing, and support. Do not spend CRM completion time on tablet optimization or testing.
+
+**Native Android work is paused until the All-in-One CRM is complete:** no APK creation, signing, packaging, distribution, native Android app development, Android Studio work, Gradle feature work, Kotlin app work, Room database development/migrations, or native-app CI work. Existing native Android source, commits, workflows, and data are preserved; do not delete or damage them. Do not continue the paused native-app pipeline or count native-only features as completion of the three-target CRM. Android phone functionality must be delivered through the shared browser/PWA experience.
+
+All new CRM implementation, bug fixes, responsive work, and final acceptance must target only the three supported targets above. Preserve one backend, one login/permission model, one shared data model, and equivalent business workflows across those three targets. Test each target explicitly; deployment alone is not device acceptance.
+
+This lock does not authorize deleting existing code or data, changing authentication, replacing the current PWA, altering the approved design, or changing the ₹0 budget. Any future change to this platform scope requires the user's explicit instruction.
 
 ## Required implementation standards
 
@@ -31,7 +49,7 @@ For every change, record:
 
 - The MASTER commit and the deployed release/version.
 - The affected modules, roles, APIs, data structures, and client assets.
-- The device/browser/viewport combinations tested, including relevant iPhone Safari, Android browser, tablet, and laptop/desktop coverage.
+- The device/browser/viewport combinations tested, including iPhone Safari/PWA, Android phone browser/PWA, and laptop/desktop coverage. Tablet coverage is excluded.
 - Functional checks for the changed workflow, including role/permission behavior and data persistence/synchronization where relevant.
 - Responsive checks for dialogs, forms, navigation, scrolling, orientation, and touch/mouse/keyboard interaction where relevant.
 - Regression checks for unaffected critical workflows and existing data.
@@ -50,7 +68,7 @@ Use a status of **PASS**, **FAIL**, or **NOT TESTED** for each relevant check. N
 
 ## Permanent acceptance principle
 
-**One MASTER. One CRM. One consistent feature set. Every supported device. Every approved update. Always.**
+**One MASTER. One CRM. One consistent feature set. Every one of the three supported targets. Every approved update. Always.**
 
 This standard survives CRM completion and applies to every future feature, bug fix, security patch, UI change, backend change, dependency update, and maintenance release.
 
