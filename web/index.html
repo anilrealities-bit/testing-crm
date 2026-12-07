@@ -12528,7 +12528,7 @@ Owner Direct"></textarea>
         }
         return data;
       })
-      .then(data => {
+      .then(async data => {
         hideAuthLoading();
 
         if (!data.ok) {
@@ -12566,7 +12566,9 @@ Owner Direct"></textarea>
         // Map role to CRM roleKey
         const roleKey = (user.role === 'ADMIN') ? 'admin' : ((user.role === 'MANAGER') ? 'manager' : 'agent');
         resetLeadAssignmentState();
-        launchStagingSession(roleKey, user, true);
+        // Wait for secure CRM bootstrap. A rejected deletion-history sync must not
+        // look like a successful login that silently drops the user back at the form.
+        await launchStagingSession(roleKey, user, true);
         // launchStagingSession now owns assignment hydration for every login/restore path.
         // Centered luxury welcome replaces the transient success toast.
       })
@@ -13085,12 +13087,11 @@ Owner Direct"></textarea>
         // Fail closed: never hydrate CRM records until central deletion history is confirmed.
         try { await hydrateCentralDeletedIds(); }
         catch (error) {
-          console.error('CRM session paused because central deletion history could not be verified:', error);
+          console.error('CRM session bootstrap failed during central deletion-history verification:', error);
           hideAuthLoading();
-          showToast('Secure sync unavailable. CRM data was not loaded. Please retry when connection is restored.', 'error');
-          const loginScreen = document.getElementById('loginScreen');
-          if (loginScreen) loginScreen.style.setProperty('display', 'block', 'important');
-          return;
+          // Bubble the exact safe failure to the login handler so the user sees
+          // whether this is an auth/session rejection or a CRM data-sync failure.
+          throw new Error('Login was accepted, but CRM startup was blocked: ' + (error && error.message ? error.message : 'Central deletion history could not be verified.'));
         }
         loadPersistedData();
         window.__bnrPersistedDataHydrated = true;
