@@ -13023,7 +13023,7 @@ Owner Direct"></textarea>
     }
 
     async function hydrateCentralDeletedIds() {
-      const response = await fetch('/api/deleted-records', { credentials: 'same-origin', cache: 'no-store' });
+      const response = await apiFetch('/api/deleted-records', { method: 'GET', cache: 'no-store' });
       if (!response.ok) throw new Error('Central deletion history unavailable (' + response.status + ').');
       const payload = await response.json();
       if (!payload || !payload.ok || !Array.isArray(payload.records)) throw new Error('Central deletion history response was invalid.');
@@ -13042,7 +13042,7 @@ Owner Direct"></textarea>
           for (let offset = 0; offset < legacyIds.length; offset += 5000) {
             const ids = legacyIds.slice(offset, offset + 5000);
             if (!ids.length) continue;
-            const migrated = await fetch('/api/deleted-records', { method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ recordType: type, ids }) });
+            const migrated = await apiFetch('/api/deleted-records', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ recordType: type, ids }) });
             const result = await migrated.json().catch(() => ({}));
             if (!migrated.ok || !result.ok || Number(result.savedCount) !== ids.length) throw new Error('Existing local deletion history could not be migrated.');
           }
