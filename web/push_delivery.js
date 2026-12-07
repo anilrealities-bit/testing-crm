@@ -28,9 +28,17 @@ function hkdfExpand(prk, info, length) {
   return Buffer.concat(blocks).subarray(0, length);
 }
 function vapidKeys() {
-  const publicKey = fromB64url(process.env.BNR_VAPID_PUBLIC_KEY);
   const privateKey = fromB64url(process.env.BNR_VAPID_PRIVATE_KEY);
-  if (publicKey.length !== 65 || privateKey.length !== 32) throw new Error('VAPID keys are not configured or invalid.');
+  if (privateKey.length !== 32) throw new Error('VAPID private key is not configured or invalid.');
+
+  // The public key used for browser subscriptions MUST be the public half of
+  // the private key used to sign VAPID JWTs. Trusting a separately configured
+  // public-key environment variable can silently pair unrelated keys and
+  // causes push providers to reject every delivery with VapidPkHashMismatch.
+  const ecdh = crypto.createECDH('prime256v1');
+  ecdh.setPrivateKey(privateKey);
+  const publicKey = ecdh.getPublicKey();
+  if (publicKey.length !== 65) throw new Error('Derived VAPID public key is invalid.');
   return { publicKey, privateKey };
 }
 function vapidToken(audience) {
