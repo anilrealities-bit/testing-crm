@@ -222,8 +222,10 @@
     const absent = entries.filter(entry => entry.status === 'absent').length;
     const invalid = entries.filter(entry => entry.status === 'invalid_json').length;
     const failed = entries.filter(entry => entry.status === 'failed').length;
-    const validPresent = exported + empty;
-    const complete = validPresent === Object.keys(K).length && errors.length === 0;
+    // A key that is absent is a valid state: it means this browser profile has
+    // no value stored for that optional allowlisted key. Completeness means every
+    // allowlisted key was read and every present value parsed and hashed safely.
+    const complete = entries.length === Object.keys(K).length && invalid === 0 && failed === 0 && errors.length === 0;
     const manifest = {
       format: 'BNR_FULL_LOCAL_BACKUP',
       formatVersion: 1,
