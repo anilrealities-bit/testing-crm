@@ -75,16 +75,22 @@ jobs:
           const pathMatches = tracked.filter(path => taskWords.some(word => path.toLowerCase().includes(word)));
           // Search tracked source contents so feature files are found even when filenames are generic.
           const contentMatches = [];
-          const signal = /notification|pushsubscription|pushmanager|service.?worker|showNotification|requestPermission|Notification\\.permission|web-push|vapid/i;
+          const signalTerms = ["notification", "pushsubscription", "pushmanager", "serviceworker", "showNotification".toLowerCase(), "requestpermission", "notification.permission", "web-push", "vapid"];
           for (const path of tracked) {
             if (explicitPaths.includes(path) || pathMatches.includes(path)) continue;
             try {
               const stat = fs.statSync(path);
-              if (stat.size > 250000 || /(^|\\/)(node_modules|dist|build|coverage|backup|backups)(\\/|$)/i.test(path)) continue;
-              if (signal.test(fs.readFileSync(path, "utf8"))) contentMatches.push(path);
+              const segments = path.toLowerCase().split("/");
+              if (stat.size > 250000 || segments.some(part => ["node_modules", "dist", "build", "coverage", "backup", "backups"].includes(part))) continue;
+              const source = fs.readFileSync(path, "utf8").toLowerCase();
+              if (signalTerms.some(term => source.includes(term))) contentMatches.push(path);
             } catch {}
           }
-          const entryPaths = tracked.filter(path => /(^|\\/)(package\\.json|index\\.html|manifest\\.json|vite\\.config\\.|webpack\\.config\\.|server\\.js|app\\.js)$/i.test(path));
+          const entryNames = ["package.json", "index.html", "manifest.json", "server.js", "app.js"];
+          const entryPaths = tracked.filter(path => {
+            const base = path.split("/").pop().toLowerCase();
+            return entryNames.includes(base) || base.startsWith("vite.config.") || base.startsWith("webpack.config.");
+          });
           const prioritized = [...new Set([...explicitPaths, ...pathMatches, ...contentMatches, ...entryPaths])];
           const context = prioritized.slice(0, 55).map(path => {
             try { return "\\n\\n===== " + path + " =====\\n" + fs.readFileSync(path, "utf8").slice(0, 14000); }
