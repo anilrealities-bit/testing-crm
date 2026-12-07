@@ -1,7 +1,7 @@
 # BNR All-in-One CRM — Structural Completion Roadmap
 
 **Branch:** MASTER  
-**Reviewed:** 2026-12-07  
+**Reviewed:** 2026-12-07 (Android authentication and startup data-safety checkpoint)  
 **Priority:** Complete the All-in-One CRM structure before micro and mini-micro bug fixing.  
 **Overall completion baseline:** 50/100, locked until new verified evidence supports a change.  
 **This document only:** No application code, database schema, live records, deployment, or device state changed.
@@ -22,8 +22,8 @@ Minor spacing, styling, popup polish, and isolated cosmetic defects must not dis
 | Workstream | Verified current state | Status |
 |---|---|---|
 | Web authentication | Server-side sessions and Supabase-backed employee credential RPCs exist; local fallback behavior also exists | Partial |
-| Android authentication | Android authenticates against local Room users; local demo account seeding remains in startup | Not unified |
-| Role model | Web distinguishes Admin, Manager, Associate; Android currently models Admin and Sales Agent | Not at parity |
+| Android authentication | Android uses the existing server login/session/logout/password-change routes, encrypted bearer-token storage, server session validation, and first-login password gate; CI compile and unit tests passed | Implemented slice; live/device verification pending |
+| Role model | Android now includes Admin, Manager, Associate mapping from server role values; permission parity across all screens still requires acceptance tests | Partial |
 | Leads | Main web creation path writes browser-local staging data; canonical server API is isolated from legacy UI | Critical gap |
 | Canonical lead storage | Live public schema has no `bnr_leads`; staged DDL exists in MASTER but is not live-applied | Gated |
 | Lead assignments/actions | Central assignment, history, action, and tombstone tables exist | Partial; full lead record is not canonical |
@@ -33,7 +33,7 @@ Minor spacing, styling, popup polish, and isolated cosmetic defects must not dis
 | Employee activities | Central employee activity table exists (75 rows); local mirrors also exist | Partial |
 | Broker directory | Supabase broker storage exists (185 rows) with server-side adapter | Web foundation; Android parity unverified |
 | Notifications | Central notification table exists (1,534 rows) and push subscription table exists (3 rows) | Web/server foundation; device parity unverified |
-| Offline / conflict handling | Android Room is a separate local store; complete shared idempotent sync and conflict resolution is not implemented end-to-end | Critical gap |
+| Offline / conflict handling | Android Room is a separate local store; complete shared idempotent sync and conflict resolution is not implemented end-to-end. Room DB is version 2 and still uses `fallbackToDestructiveMigration()` | Critical gap / data-safety blocker |
 | Device parity | iPhone Safari, Android, tablet, laptop/desktop require the same role-authorized workflows and backend | Not verified |
 
 Live table counts are a read-only snapshot from 2026-12-07. They are not a reconciled total across every device and must not be treated as such.
@@ -58,7 +58,7 @@ The current web server already exposes a reusable session flow; a separate mobil
 - Android currently calls local `CrmRepository.authenticateUser()`; its `SessionManager` stores user ID and role in ordinary SharedPreferences and does not store a server token.
 - Android's current `UserRole` enum has only `ADMIN` and `SALES_AGENT`, so explicit Manager mapping is required.
 
-**Implementation decision:** Reuse the existing server login/session/revoke routes. Add secure Android token storage and an authenticated API client; obtain the user and role from server responses, not from local seed accounts. Keep the existing web cookie/login behavior unchanged. Gate any removal of Android demo seeding behind a verified remote-login path and test migration so existing local data is not wiped.
+**Implementation decision and current status:** The Android client now reuses the existing server login/session/revoke/password-change routes, stores the bearer token encrypted with Android Keystore, and obtains the user and role from server responses. The first-login password-change gate is implemented. The startup call that automatically seeded demo users/properties/leads has been removed; the seed helper remains in the repository but is no longer called at startup. Existing Room rows were not deleted. The existing web cookie/login behavior was not intentionally changed. CI passed for the seed-removal commit. Physical-device and live-server acceptance remain pending.
 
 ### P0 — One authoritative data backend
 - Make server-side records authoritative for leads, properties, employees, attendance, activities, brokers, notifications, and shared business data.
@@ -119,6 +119,6 @@ The current web server already exposes a reusable session flow; a separate mobil
 
 ## 6. Immediate next execution target
 
-Start with **P0 shared identity and cross-device data ownership**, while keeping canonical lead migration safely gated. The first implementation slice should establish Android-to-server authentication and map the current role model without changing the existing web login experience. Then implement domain synchronization in dependency order, beginning with leads and inventory.
+Continue **P0 shared identity and cross-device data ownership**, while keeping canonical lead migration safely gated. Android server authentication, role mapping, first-login password setup, and removal of automatic demo seeding have been implemented and CI-verified. The next safe implementation slice is a non-destructive Room migration and stable shared-ID/cache/outbox design. First audit current schema history and existing local rows; do not change the database schema or activate writes until a migration plan is tested. Then implement domain synchronization in dependency order, beginning with leads and inventory.
 
 **Decision: STRUCTURE FIRST. MICRO / MINI-MICRO FIXES AFTER STRUCTURAL COMPLETION.**
