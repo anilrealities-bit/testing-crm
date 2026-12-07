@@ -39,6 +39,16 @@ function projectRow(row) {
     version: Number(row.version || 1)
   };
 }
+function hasDuplicateAssignment(rows) {
+  const seen = new Set();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    const id = String(row?.lead_id || '').trim();
+    if (!id) continue;
+    if (seen.has(id)) return true;
+    seen.add(id);
+  }
+  return false;
+}
 function coreFromLead(lead) {
   return {
     client_name: String(lead.clientName || '').trim(),
@@ -92,6 +102,9 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
           db('lead_assignments', 'GET', '?select=lead_id,assignee_id,assignee_name&limit=5000'),
           db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&limit=5000')
         ]);
+        if (hasDuplicateAssignment(assignments)) {
+          return json(res, 409, { ok: false, error: 'Lead assignments need administrator reconciliation before this list can be read.' });
+        }
         const assignmentMap = new Map(assignments.map(x => [String(x.lead_id), x]));
         const deleted = new Set(tombstones.map(x => String(x.record_id)));
         const management = ['ADMIN','ROOT_ADMIN','MANAGER'].includes(actor.role);
@@ -112,6 +125,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
           db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
           db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
         ]);
+        if (assignments.length > 1) return json(res, 409, { ok: false, error: 'This lead has conflicting assignment records and needs administrator reconciliation.' });
         const assignment = assignments[0];
         const ownerId = assignment ? String(assignment.assignee_id || '') : String(rows[0].legacy_agent_id || '');
         if (tombstones.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
@@ -149,6 +163,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
               '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
           ]);
           if (deleted.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
+          if (assignments.length > 1) return json(res, 409, { ok: false, error: 'This lead has conflicting assignment records and needs administrator reconciliation.' });
           const assignment = assignments[0];
           const ownerId = assignment ? String(assignment.assignee_id || '') : String(row.legacy_agent_id || '');
           if (!['ADMIN', 'ROOT_ADMIN', 'MANAGER'].includes(actor.role) && ownerId !== actor.id) {
@@ -178,6 +193,7 @@ function createCanonicalLeadApi({ env = process.env, fetchImpl = fetch } = {}) {
           db('lead_assignments', 'GET', '?select=assignee_id&lead_id=eq.' + encodeURIComponent(id) + '&limit=1'),
           db('bnr_deleted_record_tombstones', 'GET', '?select=record_id&record_type=eq.lead&record_id=eq.' + encodeURIComponent(id) + '&limit=1')
         ]);
+        if (assignments.length > 1) return json(res, 409, { ok: false, error: 'This lead has conflicting assignment records and needs administrator reconciliation.' });
         const assignment = assignments[0];
         const ownerId = assignment ? String(assignment.assignee_id || '') : String(currentRows[0].legacy_agent_id || '');
         if (tombstones.length) return json(res, 404, { ok: false, error: 'Lead not found.' });
