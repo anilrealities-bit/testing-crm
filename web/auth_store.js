@@ -618,7 +618,12 @@ const supabaseEmployeeStore = require('./supabase_employee_store.js');
 async function authenticateUserDurable(identifier, password) {
   if (!supabaseEmployeeStore.isConfigured()) return authenticateUser(identifier, password);
   if (!identifier || !password) return { success: false, error: 'Identifier and password are required.' };
-  const user = await supabaseEmployeeStore.findAccount(identifier);
+  // Preserve the legacy Root Admin login alias while using the durable Supabase store.
+  // The canonical durable lookup accepts employee ID/email/mobile, so resolve "Admin"
+  // to the existing Root Admin ID before performing the same secure credential check.
+  const cleanIdentifier = String(identifier || '').trim();
+  const durableIdentifier = cleanIdentifier.toLowerCase() === 'admin' ? 'BNR-ADM-001' : cleanIdentifier;
+  const user = await supabaseEmployeeStore.findAccount(durableIdentifier);
   if (!user || user.status !== 'ACTIVE') {
     return { success: false, error: user ? 'Account is inactive.' : 'Invalid Credentials. User ID, Email, or Mobile Number not recognized.', suspended: Boolean(user) };
   }
