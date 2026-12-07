@@ -70,28 +70,37 @@ jobs:
           const cp = require('child_process');
           const task = process.env.TASK;
           const tracked = cp.execFileSync("git", ["ls-files"], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-          const explicitPaths = tracked.filter(path => task.includes(path));
+          const isArchive = path => {
+            const lower = path.toLowerCase();
+            const parts = lower.split("/");
+            const base = parts[parts.length - 1];
+            return parts.some(part => ["backup", "backups", "node_modules", "dist", "build", "coverage"].includes(part)) ||
+              /(^|[._-])(backup|bak|pre_|v[123]_)/i.test(base) || base.includes(".backup");
+          };
+          const activeTracked = tracked.filter(path => !isArchive(path));
+          const explicitPaths = activeTracked.filter(path => task.includes(path));
           const taskWords = task.toLowerCase().split(/[^a-z0-9_./-]+/).filter(word => word.length >= 5);
-          const pathMatches = tracked.filter(path => taskWords.some(word => path.toLowerCase().includes(word)));
-          // Search tracked source contents so feature files are found even when filenames are generic.
+          const pathMatches = activeTracked.filter(path => taskWords.some(word => path.toLowerCase().includes(word)));
+          // Search only active tracked source files; archive snapshots must never crowd out live web code.
           const contentMatches = [];
-          const signalTerms = ["notification", "pushsubscription", "pushmanager", "serviceworker", "showNotification".toLowerCase(), "requestpermission", "notification.permission", "web-push", "vapid"];
-          for (const path of tracked) {
+          const signalTerms = ["notification", "pushsubscription", "pushmanager", "serviceworker", "shownotification", "requestpermission", "notification.permission", "web-push", "vapid"];
+          for (const path of activeTracked) {
             if (explicitPaths.includes(path) || pathMatches.includes(path)) continue;
             try {
               const stat = fs.statSync(path);
-              const segments = path.toLowerCase().split("/");
-              if (stat.size > 250000 || segments.some(part => ["node_modules", "dist", "build", "coverage", "backup", "backups"].includes(part))) continue;
+              if (stat.size > 250000) continue;
               const source = fs.readFileSync(path, "utf8").toLowerCase();
               if (signalTerms.some(term => source.includes(term))) contentMatches.push(path);
             } catch {}
           }
+          const preferredPaths = ["web/index.html", "web/notification_engine.js", "web/push_delivery.js", "web/sw.js", "web/manifest.json", "web/server.js", "package.json"];
+          const preferred = preferredPaths.filter(path => activeTracked.includes(path));
           const entryNames = ["package.json", "index.html", "manifest.json", "server.js", "app.js"];
-          const entryPaths = tracked.filter(path => {
+          const entryPaths = activeTracked.filter(path => {
             const base = path.split("/").pop().toLowerCase();
             return entryNames.includes(base) || base.startsWith("vite.config.") || base.startsWith("webpack.config.");
           });
-          const prioritized = [...new Set([...explicitPaths, ...pathMatches, ...contentMatches, ...entryPaths])];
+          const prioritized = [...new Set([...preferred, ...explicitPaths, ...contentMatches, ...pathMatches, ...entryPaths])];
           const context = prioritized.slice(0, 55).map(path => {
             try { return "\\n\\n===== " + path + " =====\\n" + fs.readFileSync(path, "utf8").slice(0, 14000); }
             catch { return ""; }
