@@ -36,8 +36,8 @@ fun LoginScreen(
     viewModel: CrmViewModel,
     onLoginSuccess: () -> Unit
 ) {
-    var userIdOrEmail by remember { mutableStateOf("BNR-ADM-001") }
-    var password by remember { mutableStateOf("admin123") }
+    var userIdOrEmail by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     var rememberMe by remember { mutableStateOf(true) }
     var passwordVisible by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -354,51 +354,6 @@ fun LoginScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Minimal clean quick fill for testing
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Fill: ",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MutedText,
-                    fontSize = 12.sp
-                )
-                Text(
-                    text = "Admin (Anil)",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = PremiumGold,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 12.sp,
-                    modifier = Modifier
-                        .clickable {
-                            userIdOrEmail = "BNR-ADM-001"
-                            password = "admin123"
-                        }
-                        .testTag("quick_login_admin")
-                        .padding(horizontal = 6.dp, vertical = 4.dp)
-                )
-                Text("•", color = MutedText, fontSize = 12.sp)
-                Text(
-                    text = "Agent (Rohan)",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = PremiumGold,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 12.sp,
-                    modifier = Modifier
-                        .clickable {
-                            userIdOrEmail = "BNR-AGT-101"
-                            password = "agent123"
-                        }
-                        .testTag("quick_login_agent")
-                        .padding(horizontal = 6.dp, vertical = 4.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
             Text(
                 text = "Worli Head Office: Unit 115, Tv Industrial Estate, Mumbai 400030",
                 style = MaterialTheme.typography.bodySmall,
@@ -462,11 +417,6 @@ fun LoginScreen(
                         }
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Default passwords for initial setup:\nAdmin: admin123 | Agent: agent123",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = LightGold
-                    )
                 }
             },
             confirmButton = {
