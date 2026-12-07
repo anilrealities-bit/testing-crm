@@ -58,3 +58,14 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon
       - name: Run Android unit tests
         run: gradle :app:testDebugUnitTest --no-daemon
+      - name: Verify and retain generated Room schema
+        run: |
+          test -s app/schemas/2.json
+          echo "Room schema snapshot generated: app/schemas/2.json"
+      - name: Upload Room schema snapshot for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnr-room-schema-v2
+          path: app/schemas/2.json
+          if-no-files-found: error
+          retention-days: 30
