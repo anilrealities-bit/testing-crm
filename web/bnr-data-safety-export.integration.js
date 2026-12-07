@@ -10,7 +10,7 @@
     });
     if (!response.ok) return false;
     const payload = await response.json();
-    const role = String(payload.role || '').toUpperCase().replace(/[\\s-]+/g, '_');
+    const role = String(payload.role || '').toUpperCase().replace(/[\s-]+/g, '_');
     return payload.ok === true && (role === 'ADMIN' || role === 'ROOT_ADMIN');
   }
 
