@@ -116,6 +116,34 @@ class ExampleRobolectricTest {
   }
 
   @Test
+  fun `first login password change uses authenticated server endpoint`() {
+    var capturedRequest: okhttp3.Request? = null
+    val client = OkHttpClient.Builder().addInterceptor { chain ->
+      capturedRequest = chain.request()
+      Response.Builder()
+        .request(chain.request())
+        .protocol(Protocol.HTTP_1_1)
+        .code(200)
+        .message("OK")
+        .body("""{"ok":true,"success":true}"""
+          .toResponseBody("application/json".toMediaType()))
+        .build()
+    }.build()
+
+    BnrAuthApi("https://unit.test/", client).changePassword(
+      token = "pending-first-login-token",
+      userId = "BNR-AGT-109",
+      currentPassword = "temporary-password",
+      newPassword = "permanent-password"
+    )
+
+    assertEquals("POST", capturedRequest?.method)
+    assertEquals("/api/auth/change-password", capturedRequest?.url?.encodedPath)
+    assertEquals("Bearer pending-first-login-token", capturedRequest?.header("Authorization"))
+    assertEquals("application/json; charset=utf-8", capturedRequest?.body?.contentType()?.toString())
+  }
+
+  @Test
   fun `test WhatsApp parser extracts property details`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val repo = CrmRepository(context)
