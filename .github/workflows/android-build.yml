@@ -59,13 +59,17 @@ jobs:
       - name: Run Android unit tests
         run: gradle :app:testDebugUnitTest --no-daemon
       - name: Verify and retain generated Room schema
+        shell: bash
         run: |
-          test -s app/schemas/2.json
-          echo "Room schema snapshot generated: app/schemas/2.json"
+          SCHEMA_FILE="$(find app/schemas -type f -name '2.json' -print -quit)"
+          test -n "$SCHEMA_FILE"
+          test -s "$SCHEMA_FILE"
+          echo "ROOM_SCHEMA_FILE=$SCHEMA_FILE" >> "$GITHUB_ENV"
+          echo "Room schema snapshot generated: $SCHEMA_FILE"
       - name: Upload Room schema snapshot for review
         uses: actions/upload-artifact@v4
         with:
           name: bnr-room-schema-v2
-          path: app/schemas/2.json
+          path: app/schemas/**/2.json
           if-no-files-found: error
           retention-days: 30
