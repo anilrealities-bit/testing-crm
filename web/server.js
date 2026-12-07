@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 const crypto = require('crypto');
+const vm = require('vm');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -21,7 +22,35 @@ const { buildLeadReconciliationPreview } = require('./lead_reconciliation_previe
 const { handleLeadReconciliationPreview } = require('./lead_reconciliation_route.js');
 const { buildSafeLeadReconciliationReport } = require('./lead_reconciliation_report.js');
 const { createCentralLeadSnapshotLoader } = require('./central_lead_snapshot.js');
+
 const loadCentralLeadSnapshot = createCentralLeadSnapshotLoader();
+
+// Validate inline browser scripts at server startup. This catches Safari-breaking
+// syntax errors that npm install/build cannot detect, and logs a file line number
+// without executing client code or exposing any credentials.
+function validateInlineClientScripts() {
+  try {
+    const indexPath = path.join(WEB_DIR, 'index.html');
+    const html = fs.readFileSync(indexPath, 'utf8');
+    const scriptPattern = /<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi;
+    let match;
+    let scriptNumber = 0;
+    while ((match = scriptPattern.exec(html))) {
+      const attributes = match[1] || '';
+      const source = match[2] || '';
+      if (/\\bsrc\\s*=/.test(attributes) || !source.trim()) continue;
+      scriptNumber += 1;
+      try {
+        new vm.Script(source, { filename: 'web/index.html:inline-' + scriptNumber });
+      } catch (error) {
+        console.error('[BNR_CLIENT_SCRIPT_SYNTAX_ERROR]', error && error.stack ? error.stack : String(error));
+      }
+    }
+  } catch (error) {
+    console.error('[BNR_CLIENT_SCRIPT_VALIDATION_FAILED]', error && error.message ? error.message : String(error));
+  }
+}
+validateInlineClientScripts();
 
 // Session expiry timeout: 5 minutes without heartbeat expires the session at lastHeartbeatMs
 const SESSION_EXPIRY_MS = 5 * 60 * 1000;
