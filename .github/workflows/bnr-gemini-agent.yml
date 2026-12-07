@@ -67,7 +67,16 @@ jobs:
           const fs = require('fs');
           const task = process.env.TASK;
           const tracked = require("child_process").execFileSync("git", ["ls-files", "web", "tests", "docs", "BNR_RULEBOOK.md"], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-          const context = tracked.slice(0, 90).map(path => {
+          // Put task-named files first so large repositories do not omit the exact target
+          // merely because it sorts after the fixed context-file limit.
+          const explicitPaths = tracked.filter(path => task.includes(path));
+          const taskWords = task.toLowerCase().split(/[^a-z0-9_./-]+/).filter(word => word.length >= 5);
+          const relevantPaths = tracked.filter(path =>
+            !explicitPaths.includes(path) &&
+            taskWords.some(word => path.toLowerCase().includes(word))
+          );
+          const prioritized = [...new Set([...explicitPaths, ...relevantPaths, ...tracked])];
+          const context = prioritized.slice(0, 90).map(path => {
             try { const content = fs.readFileSync(path, "utf8"); return "\n\n===== " + path + " =====\n" + content.slice(0, 9000); }
             catch { return ""; }
           }).join("").slice(0, 100000);
