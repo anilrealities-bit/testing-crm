@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.CrmViewModel
 import com.example.ui.theme.*
 
@@ -43,6 +44,9 @@ fun LoginScreen(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(false) }
     var showForgotPasswordDialog by remember { mutableStateOf(false) }
+    var newPassword by remember { mutableStateOf("") }
+    var confirmNewPassword by remember { mutableStateOf("") }
+    val pendingPasswordUser by viewModel.passwordChangeRequired.collectAsStateWithLifecycle()
 
     Box(
         modifier = Modifier
@@ -135,6 +139,104 @@ fun LoginScreen(
                     modifier = Modifier.padding(22.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    if (pendingPasswordUser != null) {
+                        Text(
+                            text = "FIRST LOGIN: SET PERMANENT PASSWORD",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = PrimaryNavyBlue,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.7.sp,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Welcome ${pendingPasswordUser?.name.orEmpty()}. Your temporary password is verified. Create a permanent password to continue.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = LightMutedText,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(18.dp))
+                        OutlinedTextField(
+                            value = newPassword,
+                            onValueChange = { newPassword = it; errorMessage = null },
+                            label = { Text("New permanent password") },
+                            leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = PrimaryNavyBlue) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().testTag("first_login_new_password"),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = PrimaryNavyBlue,
+                                unfocusedBorderColor = Color(0xFFD6DCE7),
+                                focusedLabelColor = PrimaryNavyBlue,
+                                unfocusedLabelColor = LightMutedText,
+                                focusedTextColor = DarkText,
+                                unfocusedTextColor = DarkText,
+                                focusedContainerColor = Color(0xFFF9FAFC),
+                                unfocusedContainerColor = Color(0xFFF9FAFC)
+                            )
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        OutlinedTextField(
+                            value = confirmNewPassword,
+                            onValueChange = { confirmNewPassword = it; errorMessage = null },
+                            label = { Text("Confirm permanent password") },
+                            leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = PrimaryNavyBlue) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().testTag("first_login_confirm_password"),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = PrimaryNavyBlue,
+                                unfocusedBorderColor = Color(0xFFD6DCE7),
+                                focusedLabelColor = PrimaryNavyBlue,
+                                unfocusedLabelColor = LightMutedText,
+                                focusedTextColor = DarkText,
+                                unfocusedTextColor = DarkText,
+                                focusedContainerColor = Color(0xFFF9FAFC),
+                                unfocusedContainerColor = Color(0xFFF9FAFC)
+                            )
+                        )
+                        errorMessage?.let { err ->
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(text = err, color = AlertRed, style = MaterialTheme.typography.bodySmall)
+                        }
+                        Spacer(modifier = Modifier.height(18.dp))
+                        Button(
+                            onClick = {
+                                when {
+                                    newPassword.length < 6 -> errorMessage = "Permanent password must be at least 6 characters long."
+                                    newPassword != confirmNewPassword -> errorMessage = "The passwords do not match."
+                                    else -> {
+                                        isLoading = true
+                                        errorMessage = null
+                                        viewModel.completeFirstLoginPasswordChange(
+                                            temporaryPassword = password,
+                                            newPassword = newPassword,
+                                            onSuccess = {
+                                                isLoading = false
+                                                password = ""
+                                                newPassword = ""
+                                                confirmNewPassword = ""
+                                                onLoginSuccess()
+                                            },
+                                            onError = {
+                                                isLoading = false
+                                                errorMessage = it
+                                            }
+                                        )
+                                    }
+                                }
+                            },
+                            enabled = !isLoading,
+                            colors = ButtonDefaults.buttonColors(containerColor = PremiumGold, contentColor = DeepNavy),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(50.dp).testTag("first_login_save_password")
+                        ) {
+                            if (isLoading) CircularProgressIndicator(color = DeepNavy, modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                            else Text("SAVE PASSWORD & CONTINUE", color = DeepNavy, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        }
+                    } else {
                     Text(
                         text = "EMPLOYEE PORTAL LOGIN",
                         style = MaterialTheme.typography.labelLarge,
@@ -348,6 +450,7 @@ fun LoginScreen(
                                 )
                             }
                         }
+                    }
                     }
                 }
             }
