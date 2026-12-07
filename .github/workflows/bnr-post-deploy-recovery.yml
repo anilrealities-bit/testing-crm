@@ -32,21 +32,15 @@ jobs:
             echo "enabled=false" >> "$GITHUB_OUTPUT"
             {
               echo "## Automatic rollback is not enabled yet"
-              echo "Add the Render API key as the GitHub Actions secret RENDER_API_KEY. Grant the key Deploys: Read and Run permissions (Run is required for rollback)."
+              echo "Add the Render API key as the GitHub Actions secret RENDER_API_KEY. Grant Deploys: Read and Run permissions."
             } >> "$GITHUB_STEP_SUMMARY"
             echo "::warning::Post-deploy recovery skipped: RENDER_API_KEY secret is not configured."
           else
             echo "enabled=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Skip unless the quality gate passed
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success'
-        run: |
-          echo "Quality gate did not pass; no deployment should be released. Recovery workflow will not run smoke tests." >> "$GITHUB_STEP_SUMMARY"
-          exit 0
-
       - name: Wait for Render release and smoke-test it
-        if: steps.credentials.outputs.enabled == 'true'
+        if: steps.credentials.outputs.enabled == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_SERVICE_ID: srv-dbureiqjnfac73e3vdag
@@ -58,30 +52,31 @@ jobs:
           api="https://api.render.com/v1/services/$RENDER_SERVICE_ID"
           headers=(-H "Authorization: Bearer $RENDER_API_KEY" -H "Accept: application/json")
 
-          # Capture a previous successful live deploy, excluding this commit.
-          previous_deploy_id=""
+          # Capture the newest previous successful deployment, even if Render has already marked it deactivated.
+          previous_info=""
           for attempt in $(seq 1 10); do
             response=$(curl --silent --show-error --fail "${api}/deploys?limit=20" "${headers[@]}")
-            previous_deploy_id=$(printf '%s' "$response" | node -e '
+            previous_info=$(printf '%s' "$response" | TARGET_SHA="$TARGET_SHA" node -e '
               let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
                 const rows=JSON.parse(s);
-                const item=rows.map(x=>x.deploy).find(d=>d && d.status==="live" && d.commit && d.commit.id!==process.env.TARGET_SHA);
-                process.stdout.write(item ? item.id : "");
+                const item=rows.map(x=>x.deploy).find(d=>d && ["live","deactivated"].includes(d.status) && d.commit && d.commit.id!==process.env.TARGET_SHA);
+                process.stdout.write(item ? item.id+" "+item.commit.id : "");
               });')
-            if [ -n "$previous_deploy_id" ]; then break; fi
+            if [ -n "$previous_info" ]; then break; fi
             sleep 10
           done
-          if [ -z "$previous_deploy_id" ]; then
-            echo "::error::No prior live deploy found; refusing an unsafe rollback target."
+          if [ -z "$previous_info" ]; then
+            echo "::error::No previous successful deployment found; refusing an unsafe rollback target."
             exit 1
           fi
-          echo "Previous known-good deploy: $previous_deploy_id" >> "$GITHUB_STEP_SUMMARY"
+          read -r previous_deploy_id previous_commit_sha <<< "$previous_info"
+          echo "Previous known-good deploy: $previous_deploy_id ($previous_commit_sha)" >> "$GITHUB_STEP_SUMMARY"
 
           # Wait for this exact commit to become live; never test an older version by mistake.
           target_status=""
           for attempt in $(seq 1 60); do
             response=$(curl --silent --show-error --fail "${api}/deploys?limit=20" "${headers[@]}")
-            target_status=$(printf '%s' "$response" | node -e '
+            target_status=$(printf '%s' "$response" | TARGET_SHA="$TARGET_SHA" node -e '
               let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
                 const rows=JSON.parse(s);
                 const item=rows.map(x=>x.deploy).find(d=>d && d.commit && d.commit.id===process.env.TARGET_SHA);
@@ -90,7 +85,7 @@ jobs:
             if [ "$target_status" = "live" ]; then break; fi
             case "$target_status" in
               build_failed|update_failed|canceled|pre_deploy_failed)
-                echo "::error::Render deployment ended in $target_status. Render keeps the previous live instance; no rollback request was sent."
+                echo "::error::Render deployment ended in $target_status. Render retains the previous live instance; no rollback request was sent."
                 exit 1
                 ;;
             esac
@@ -119,21 +114,22 @@ jobs:
 
           if [ "$smoke_ok" = true ]; then
             echo "## Live smoke test passed" >> "$GITHUB_STEP_SUMMARY"
-            echo "The target commit is live; homepage returned HTTP 200 and /api/health returned status=ok." >> "$GITHUB_STEP_SUMMARY"
+            echo "Target commit is live; homepage returned HTTP 200 and /api/health returned status=ok." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
-          echo "::error::Live smoke test failed. Requesting rollback to the last known-good live deploy $previous_deploy_id."
+          echo "::error::Live smoke test failed. Requesting rollback to $previous_deploy_id."
           rollback=$(curl --silent --show-error --fail --request POST "${api}/rollback" "${headers[@]}" -H "Content-Type: application/json" --data "{\"deployId\":\"$previous_deploy_id\"}")
-          echo "Rollback request accepted: $(printf '%s' "$rollback" | node -pe 'const x=JSON.parse(require("fs").readFileSync(0,"utf8")); x.id || "unknown"')" >> "$GITHUB_STEP_SUMMARY"
+          rollback_request_id=$(printf '%s' "$rollback" | node -pe 'const x=JSON.parse(require("fs").readFileSync(0,"utf8")); x.id || "unknown"')
+          echo "Rollback request accepted: $rollback_request_id" >> "$GITHUB_STEP_SUMMARY"
 
           rollback_ok=false
           for attempt in $(seq 1 60); do
             response=$(curl --silent --show-error --fail "${api}/deploys?limit=20" "${headers[@]}")
-            rollback_status=$(printf '%s' "$response" | node -e '
+            rollback_status=$(printf '%s' "$response" | PREVIOUS_COMMIT_SHA="$previous_commit_sha" node -e '
               let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
                 const rows=JSON.parse(s);
-                const item=rows.map(x=>x.deploy).find(d=>d && d.id===process.env.PREVIOUS_DEPLOY_ID);
+                const item=rows.map(x=>x.deploy).find(d=>d && d.trigger==="rollback" && d.commit && d.commit.id===process.env.PREVIOUS_COMMIT_SHA);
                 process.stdout.write(item ? item.status : "not_found");
               });')
             if [ "$rollback_status" = "live" ]; then
@@ -152,5 +148,5 @@ jobs:
             exit 1
           fi
           echo "## Automatic rollback verified" >> "$GITHUB_STEP_SUMMARY"
-          echo "The previous known-good deployment is live and /api/health is healthy." >> "$GITHUB_STEP_SUMMARY"
+          echo "The previous known-good commit is live again and /api/health is healthy." >> "$GITHUB_STEP_SUMMARY"
           exit 1
