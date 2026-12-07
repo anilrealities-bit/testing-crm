@@ -12505,12 +12505,31 @@ Owner Direct"></textarea>
 
       const deviceLabel = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iPhone Safari' : 'Web/Mobile';
 
+      // Prevent duplicate submissions while the secure login chain is running.
+      const loginButton = document.querySelector('#loginScreen button[type="submit"]');
+      if (window.__bnrLoginInFlight) return;
+      window.__bnrLoginInFlight = true;
+      if (loginButton) loginButton.disabled = true;
+
       apiFetch('/api/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ identifier: ident, password: pass, device: deviceLabel })
       })
-      .then(res => res.json())
+      .then(async res => {
+        const contentType = String(res.headers.get('content-type') || '').toLowerCase();
+        const raw = await res.text();
+        let data = {};
+        try { data = raw ? JSON.parse(raw) : {}; }
+        catch (parseError) {
+          throw new Error('Security server returned an unreadable response (' + res.status + '). Please retry.');
+        }
+        if (!res.ok && !data.error) data.error = 'Login request failed (' + res.status + ').';
+        if (!contentType.includes('application/json')) {
+          throw new Error('Security server response was not JSON. Please refresh and retry.');
+        }
+        return data;
+      })
       .then(data => {
         hideAuthLoading();
 
@@ -12554,10 +12573,14 @@ Owner Direct"></textarea>
         // Centered luxury welcome replaces the transient success toast.
       })
       .catch(err => {
-        console.error("Auth login network error:", err);
+        console.error("Auth login flow error:", err);
         hideAuthLoading();
         showLoginScreen();
-        showToast("Network error connecting to security server. Please retry.", "error");
+        showToast(err && err.message ? err.message : "Login could not be completed. Please retry.", "error");
+      })
+      .finally(() => {
+        window.__bnrLoginInFlight = false;
+        if (loginButton) loginButton.disabled = false;
       });
     }
 
