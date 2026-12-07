@@ -12253,7 +12253,7 @@ Owner Direct"></textarea>
 
     let authLoadingSafetyTimeout = null;
 
-    function showAuthLoading(msg = "Verifying Credentials...", maxWaitMs = 1500) {
+    function showAuthLoading(msg = "Verifying Credentials...", maxWaitMs = 30000) {
       const el = document.getElementById('authLoadingScreen');
       if (el) el.style.setProperty('display', 'flex', 'important');
       const status = document.getElementById('authLoadingStatus');
@@ -12262,7 +12262,9 @@ Owner Direct"></textarea>
       if (retryWrap) retryWrap.style.display = 'none';
 
       if (authLoadingSafetyTimeout) clearTimeout(authLoadingSafetyTimeout);
-      // Hard safety timeout: Guarantee auth loading screen ALWAYS terminates within maxWaitMs (default 1500ms max)
+      // Safety ceiling for a slow mobile/Supabase round trip. A 1.5-second timeout
+      // was hiding the login loader and returning users to the blank login form
+      // before the real authentication response arrived.
       authLoadingSafetyTimeout = setTimeout(() => {
         hideAuthLoading();
         const active = getActiveSession();
