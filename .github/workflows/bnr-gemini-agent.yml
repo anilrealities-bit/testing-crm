@@ -1,0 +1,149 @@
+name: BNR Gemini Coding Agent
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Coding task for Gemini (read-only or patch generation)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: read
+  actions: write
+
+concurrency:
+  group: bnr-gemini-agent-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  gemini-agent:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null &&
+       startsWith(github.event.comment.body, '/gemini '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate free-tier secret and task
+        id: input
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_TASK: ${{ inputs.task }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::GEMINI_API_KEY repository Actions secret is missing. No API request was made."
+            exit 1
+          fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then task="$DISPATCH_TASK"; else task="${COMMENT_BODY#/gemini }"; fi
+          if [ -z "${task//[[:space:]]/}" ] || [ "${#task}" -gt 12000 ]; then
+            echo "::error::Task is empty or exceeds 12,000 characters."
+            exit 1
+          fi
+          printf '%s' "$task" > /tmp/bnr-gemini-task.txt
+          echo "Task accepted (${#task} characters)."
+
+      - name: Checkout MASTER snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Generate proposed patch (no repository write access)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          TASK="$(cat /tmp/bnr-gemini-task.txt)"
+          export TASK
+          node <<'NODE'
+          const fs = require('fs');
+          const task = process.env.TASK;
+          const prompt = [
+            "You are the BNR CRM coding agent. The repository is private business software.",
+            "Return ONLY a unified diff patch, no markdown fences or explanations.",
+            "Use paths relative to repository root. Do not modify .github/workflows, package lockfiles, secrets, credentials, real customer data, or deployment configuration.",
+            "Do not weaken/delete tests, authentication, authorization, validation, security controls, or quality gates.",
+            "Preserve existing UI, theme, workflows, login, permissions, backend, email, media and data unless the task explicitly requires a narrowly scoped change.",
+            "Never add paid dependencies/services. No network calls beyond the Gemini request.",
+            "If task is unsafe, ambiguous, or cannot be implemented safely, return exactly: NO_SAFE_PATCH",
+            "Task: " + task
+          ].join("\n\n");
+          const body = {
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.1, maxOutputTokens: 12000 }
+          };
+          (async () => {
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+            const response = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+              body: JSON.stringify(body)
+            });
+            const raw = await response.text();
+            if (!response.ok) throw new Error("Gemini API HTTP " + response.status + ": " + raw.slice(0, 1000));
+            const data = JSON.parse(raw);
+            const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+            if (!text || text.trim() === "NO_SAFE_PATCH") throw new Error("Gemini did not produce a safe patch.");
+            if (!text.startsWith("diff --git ") && !text.startsWith("--- ")) throw new Error("Gemini response is not a unified diff; refusing to apply.");
+            fs.writeFileSync("/tmp/bnr-gemini.patch", text);
+          })().catch(e => { console.error(e.message); process.exit(1); });
+          NODE
+
+      - name: Apply patch in disposable workspace
+        run: |
+          set -euo pipefail
+          git apply --check /tmp/bnr-gemini.patch
+          git apply /tmp/bnr-gemini.patch
+          git diff --check
+          git diff --binary > bnr-gemini-proposal.patch
+          git diff --stat > bnr-gemini-change-summary.txt
+          if [ ! -s bnr-gemini-proposal.patch ]; then
+            echo "::error::Patch produced no repository changes."
+            exit 1
+          fi
+
+      - name: Run mandatory BNR quality and regression gates
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run test:quality
+          npm run test:persistence
+          npm run test:ai
+
+      - name: Publish review artifact (no commit, merge, or deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: bnr-gemini-proposal-${{ github.run_number }}
+          path: |
+            bnr-gemini-proposal.patch
+            bnr-gemini-change-summary.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Post completion summary
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          EVENT_NAME: ${{ github.event_name }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          {
+            echo "## BNR Gemini Agent"
+            echo "- Result: $JOB_STATUS"
+            echo "- MASTER commit/merge/deploy: **not performed**"
+            echo "- Changes, if successful, are available as a 7-day workflow artifact for review."
+            echo "- Gemini is only a patch proposer; ChatGPT/user review and explicit approval remain mandatory."
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$EVENT_NAME" = "issue_comment" ] && [ -n "$ISSUE_NUMBER" ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body "Gemini agent result: **$JOB_STATUS**. No repository commit, merge, or deployment was performed. Check the workflow run summary/artifacts for details."
+          fi
