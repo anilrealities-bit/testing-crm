@@ -19,5 +19,7 @@ test('new lead initial activity references the exact ID assigned to the lead', (
   assert.match(handler, /STAGING_LEADS\.unshift\(\{\s*id: leadId,/);
   assert.match(handler, /STAGING_ACTIVITIES\.unshift\(\{\s*id: activityId,/);
   assert.match(handler, /leadId: leadId,/);
+  assert.match(handler, /email: email,/);
+  assert.match(handler, /source: source,/);
   assert.doesNotMatch(handler, /leadId: 'lead_' \+ Date\.now\(\)/);
 });
