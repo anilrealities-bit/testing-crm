@@ -29,6 +29,7 @@ test('full-fidelity backup preserves contact fields and never mutates source Loc
   assert.equal(values.get(api.DATA_KEYS.leads), original);
   assert.equal(backup.manifest.completeness, 'complete', 'absent optional keys are valid when all keys were checked');
   assert.equal(backup.manifest.storageKeysAbsent, Object.keys(api.DATA_KEYS).length - 1);
+  assert.equal(backup.manifest.storageKeysPresent, 1);
 });
 
 test('full-fidelity backup requires explicit admin authorization', async () => {
