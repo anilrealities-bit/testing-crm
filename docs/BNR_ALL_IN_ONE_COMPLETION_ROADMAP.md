@@ -1,10 +1,10 @@
 # BNR All-in-One CRM — Structural Completion Roadmap
 
 **Branch:** MASTER  
-**Reviewed:** 2026-12-07 (Android authentication and startup data-safety checkpoint)  
+**Reviewed:** 2026-12-07 (Android auth, CI, and Render preview deployment checkpoint)  
 **Priority:** Complete the All-in-One CRM structure before micro and mini-micro bug fixing.  
-**Overall completion baseline:** 50/100, locked until new verified evidence supports a change.  
-**This document only:** No application code, database schema, live records, deployment, or device state changed.
+**Overall completion:** 50/100 (last verified structural baseline; not a ceiling. Re-score after each material implementation milestone using the evidence ledger below).  
+**Change scope:** Roadmap documentation only. No application code, database schema, or live records changed in this update.
 
 ## 1. Locked execution order
 
@@ -22,7 +22,7 @@ Minor spacing, styling, popup polish, and isolated cosmetic defects must not dis
 | Workstream | Verified current state | Status |
 |---|---|---|
 | Web authentication | Server-side sessions and Supabase-backed employee credential RPCs exist; local fallback behavior also exists | Partial |
-| Android authentication | Android uses the existing server login/session/logout/password-change routes, encrypted bearer-token storage, server session validation, and first-login password gate; CI compile and unit tests passed | Implemented slice; live/device verification pending |
+| Android authentication | Server login/session/logout/password-change routes, encrypted bearer-token storage, server session validation, Manager role mapping, and first-login password gate implemented; Android CI passed on commit `2104b174` | Implementation slice complete; live/device acceptance pending |
 | Role model | Android now includes Admin, Manager, Associate mapping from server role values; permission parity across all screens still requires acceptance tests | Partial |
 | Leads | Main web creation path writes browser-local staging data; canonical server API is isolated from legacy UI | Critical gap |
 | Canonical lead storage | Live public schema has no `bnr_leads`; staged DDL exists in MASTER but is not live-applied | Gated |
@@ -33,7 +33,7 @@ Minor spacing, styling, popup polish, and isolated cosmetic defects must not dis
 | Employee activities | Central employee activity table exists (75 rows); local mirrors also exist | Partial |
 | Broker directory | Supabase broker storage exists (185 rows) with server-side adapter | Web foundation; Android parity unverified |
 | Notifications | Central notification table exists (1,534 rows) and push subscription table exists (3 rows) | Web/server foundation; device parity unverified |
-| Offline / conflict handling | Android Room is a separate local store; complete shared idempotent sync and conflict resolution is not implemented end-to-end. Room DB is version 2 and still uses `fallbackToDestructiveMigration()` | Critical gap / data-safety blocker |
+| Offline / conflict handling | Android Room remains a separate local store; shared idempotent sync and conflict resolution are not implemented. `CrmDatabase.kt` declares version 2, `exportSchema = false`, and `fallbackToDestructiveMigration()`; no explicit migration is registered in the current builder | Critical data-safety blocker; migration design required before schema changes |
 | Device parity | iPhone Safari, Android, tablet, laptop/desktop require the same role-authorized workflows and backend | Not verified |
 
 Live table counts are a read-only snapshot from 2026-12-07. They are not a reconciled total across every device and must not be treated as such.
@@ -113,7 +113,7 @@ The current web server already exposes a reusable session flow; a separate mobil
 - Preserve approved BNR Hero navy-and-gold design, existing login/account workflow, permissions, data, intro media, notification behavior, and email workflow.
 - No destructive migration, bulk import, data reset, or live workflow cutover without reconciliation and explicit approval.
 - Permanent ₹0 constraint: no paid services, billing, or paid AI credits.
-- No live release without explicit approval.
+- The MASTER branch is connected to the Render free development-preview service with auto-deploy on commit. Preview deployment may occur automatically after MASTER commits; verify the resulting deployment before calling it live. No production release, live data migration, bulk import, or irreversible cutover without explicit approval.
 - A code commit, CI pass, deployment, and device test are separate evidence categories.
 - Do not increase the 50/100 baseline for documentation-only work, isolated unit tests, or unverified implementation.
 
