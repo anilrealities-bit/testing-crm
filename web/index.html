@@ -12422,10 +12422,20 @@ Owner Direct"></textarea>
     // second, potentially stale copy of the authenticated identity.
     function apiFetch(url, options = {}) {
       const headers = { ...options.headers };
-      const token = sessionStorage.getItem('bnr_session_token');
       const requestPath = String(url || '').split('?')[0];
+      let token = '';
 
-      // Never attach a previous session's bearer token to a new login attempt.
+      // Login is a public endpoint: do not touch browser storage before sending it.
+      // On iOS Safari, storage access can throw in restricted browsing contexts.
+      // Other authenticated calls can still use the HttpOnly same-origin cookie.
+      if (requestPath !== '/api/auth/login') {
+        try {
+          token = window.sessionStorage.getItem('bnr_session_token') || '';
+        } catch (storageError) {
+          console.warn('BNR session storage unavailable; relying on the secure session cookie.', storageError && storageError.message);
+        }
+      }
+
       if (token && requestPath !== '/api/auth/login' && !headers['Authorization']) {
         headers['Authorization'] = `Bearer ${token}`;
       }
@@ -12509,11 +12519,14 @@ Owner Direct"></textarea>
       window.__bnrLoginInFlight = true;
       if (loginButton) loginButton.disabled = true;
 
-      apiFetch('/api/auth/login', {
+      // Defer request construction into the promise chain so synchronous browser
+      // errors are handled by the same catch/finally path as network failures.
+      Promise.resolve()
+      .then(() => apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({ identifier: ident, password: pass, device: deviceLabel })
-      })
+      }))
       .then(async res => {
         const contentType = String(res.headers.get('content-type') || '').toLowerCase();
         const raw = await res.text();
@@ -12545,8 +12558,14 @@ Owner Direct"></textarea>
         }
         // Store the server-authenticated identity beside its token before any
         // authenticated API request (including first-login password change).
-        sessionStorage.setItem('bnr_session_token', data.token);
-        sessionStorage.setItem('bnr_authenticated_agent_id', String(user.id));
+        // The server also issues an HttpOnly same-origin cookie. Browser storage
+        // is a convenience for bearer headers, never a prerequisite for login.
+        try {
+          window.sessionStorage.setItem('bnr_session_token', data.token);
+          window.sessionStorage.setItem('bnr_authenticated_agent_id', String(user.id));
+        } catch (storageError) {
+          console.warn('BNR session storage unavailable; continuing with the secure session cookie.', storageError && storageError.message);
+        }
         currentAgentId = String(user.id);
         currentAgentName = String(user.name || '');
 
