@@ -107,7 +107,7 @@ jobs:
           }).join("").slice(0, 400000);
           console.log("Repository discovery: " + tracked.length + " tracked files; " + contentMatches.length + " notification-related content matches; " + prioritized.length + " context candidates.");
           const prompt = [
-            "You are the BNR CRM coding agent. This is an implementation task. Return one JSON object only; do not return a unified diff or markdown fences.",
+            "You are the BNR CRM coding agent. Return one JSON object only; use a minimal unified Git patch where possible, or complete file contents.",
             "Exact schema: { mode: \"patch\", summary: string, findings: [{severity: string, file: string, evidence: string, recommendation: string}], files: [{path: string, content: string}] }.",
             "Implement the requested change and return complete file contents for every created or modified file in files. Include only files that need changes. Do not return partial snippets, placeholders, or ellipses. If impossible, return { mode: \"blocked\", summary: string, findings: [], files: [] }.",
             "You have full coding rights across the entire repository. You may modify any repository file needed for this task. Do not expose secrets, credentials, tokens, or real customer data. Do not make unrelated changes.",
