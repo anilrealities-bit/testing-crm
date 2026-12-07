@@ -72,12 +72,25 @@ jobs:
           const tracked = cp.execFileSync("git", ["ls-files"], { encoding: "utf8" }).trim().split("\n").filter(Boolean);
           const explicitPaths = tracked.filter(path => task.includes(path));
           const taskWords = task.toLowerCase().split(/[^a-z0-9_./-]+/).filter(word => word.length >= 5);
-          const relevantPaths = tracked.filter(path => !explicitPaths.includes(path) && taskWords.some(word => path.toLowerCase().includes(word)));
-          const prioritized = [...new Set([...explicitPaths, ...relevantPaths, ...tracked])];
-          const context = prioritized.slice(0, 90).map(path => {
-            try { return "\n\n===== " + path + " =====\n" + fs.readFileSync(path, "utf8").slice(0, 9000); }
+          const pathMatches = tracked.filter(path => taskWords.some(word => path.toLowerCase().includes(word)));
+          // Search tracked source contents so feature files are found even when filenames are generic.
+          const contentMatches = [];
+          const signal = /notification|pushsubscription|pushmanager|service.?worker|showNotification|requestPermission|Notification\\.permission|web-push|vapid/i;
+          for (const path of tracked) {
+            if (explicitPaths.includes(path) || pathMatches.includes(path)) continue;
+            try {
+              const stat = fs.statSync(path);
+              if (stat.size > 250000 || /(^|\\/)(node_modules|dist|build|coverage|backup|backups)(\\/|$)/i.test(path)) continue;
+              if (signal.test(fs.readFileSync(path, "utf8"))) contentMatches.push(path);
+            } catch {}
+          }
+          const entryPaths = tracked.filter(path => /(^|\\/)(package\\.json|index\\.html|manifest\\.json|vite\\.config\\.|webpack\\.config\\.|server\\.js|app\\.js)$/i.test(path));
+          const prioritized = [...new Set([...explicitPaths, ...pathMatches, ...contentMatches, ...entryPaths])];
+          const context = prioritized.slice(0, 55).map(path => {
+            try { return "\\n\\n===== " + path + " =====\\n" + fs.readFileSync(path, "utf8").slice(0, 14000); }
             catch { return ""; }
-          }).join("").slice(0, 100000);
+          }).join("").slice(0, 180000);
+          console.log("Repository discovery: " + tracked.length + " tracked files; " + contentMatches.length + " notification-related content matches; " + prioritized.length + " context candidates.");
           const prompt = [
             "You are the BNR CRM coding agent. This is an implementation task. Return one JSON object only; do not return a unified diff or markdown fences.",
             "Exact schema: { mode: \"patch\", summary: string, findings: [{severity: string, file: string, evidence: string, recommendation: string}], files: [{path: string, content: string}] }.",
