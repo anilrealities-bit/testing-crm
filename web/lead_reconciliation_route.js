@@ -73,6 +73,9 @@ async function handleLeadReconciliationPreview(req, res, dependencies = {}) {
       }
       const combinedSnapshot = {
         ...snapshot,
+        // Canonical rows must come only from the trusted server-side loader.
+        // The browser supplies legacy exports, never authoritative canonical data.
+        canonicalLeads: Array.isArray(central.canonicalLeads) ? central.canonicalLeads : [],
         assignments: central.assignments,
         actions: central.actions,
         tombstones: [...(Array.isArray(snapshot.tombstones) ? snapshot.tombstones : []), ...(Array.isArray(central.tombstones) ? central.tombstones : [])]
