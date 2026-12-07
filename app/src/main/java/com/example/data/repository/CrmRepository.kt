@@ -746,13 +746,47 @@ class CrmRepository(context: Context) {
             }
             val login = authApi.login(identifier, plainPassword)
             if (login.user.mustChangePassword) {
-                runCatching { authApi.logout(login.token) }
-                throw IllegalStateException("This temporary password must be changed through the web CRM before Android access. Please sign in on the web and set a permanent password first.")
+                // Keep only the encrypted server token while the first-login gate is active.
+                // A pending password-change session must never restore directly into the CRM.
+                sessionManager.saveSession("", "", rememberMe = false)
+                sessionManager.saveServerToken(login.token)
+                return@withContext Result.success(
+                    toLocalAuthenticatedUser(login.user)
+                )
             }
             val existing = userDao.getUserById(login.user.id)
             val user = toLocalAuthenticatedUser(login.user, existing)
             userDao.insertUser(user)
             sessionManager.saveSession(user.userId, user.role.name, rememberMe = true)
+            sessionManager.saveServerToken(login.token)
+            Result.success(user)
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+    }
+
+    suspend fun completeFirstLoginPasswordChange(
+        userId: String,
+        temporaryPassword: String,
+        newPassword: String,
+        rememberMe: Boolean
+    ): Result<User> = withContext(Dispatchers.IO) {
+        try {
+            require(userId.isNotBlank()) { "Your employee account could not be identified." }
+            require(temporaryPassword.isNotBlank()) { "Enter your temporary password again." }
+            require(newPassword.length >= 6) { "Permanent password must be at least 6 characters long." }
+            val pendingToken = sessionManager.getServerToken()
+                ?: throw IllegalStateException("Your first-login session expired. Please sign in again.")
+            authApi.changePassword(pendingToken, userId, temporaryPassword, newPassword)
+            // Obtain a fresh session using the newly established permanent password.
+            val login = authApi.login(userId, newPassword)
+            if (login.user.mustChangePassword) {
+                throw IllegalStateException("The CRM server still requires a password change. Please contact Admin.")
+            }
+            val existing = userDao.getUserById(login.user.id)
+            val user = toLocalAuthenticatedUser(login.user, existing)
+            userDao.insertUser(user)
+            sessionManager.saveSession(user.userId, user.role.name, rememberMe)
             sessionManager.saveServerToken(login.token)
             Result.success(user)
         } catch (error: Exception) {
