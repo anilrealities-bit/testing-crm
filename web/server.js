@@ -1951,6 +1951,9 @@ verifyButton.addEventListener('click',async()=>{
     // AUTHENTICATION & ADMIN-CONTROLLED CREDENTIALS MANAGEMENT (PHASES 2 - 6)
     // ========================================================================
     if (pathname === '/api/auth/login' && req.method === 'POST') {
+      // Password-free checkpoints let us distinguish a browser/network failure
+      // from a durable credential lookup or session-persistence failure.
+      console.info('[BNR_AUTH_TRACE] login_request_received');
       let body = '';
       req.on('data', chunk => { body += chunk; });
       req.on('end', async () => {
@@ -1960,15 +1963,25 @@ verifyButton.addEventListener('click',async()=>{
           const password = String(payload.password || '').trim();
           const device = String(payload.device || 'Mobile App / Web').trim();
 
+          console.info('[BNR_AUTH_TRACE] credential_lookup_started');
           const authRes = await authStore.authenticateUserDurable(identifier, password);
+          console.info('[BNR_AUTH_TRACE] credential_lookup_finished', JSON.stringify({
+            success: Boolean(authRes && authRes.success),
+            suspended: Boolean(authRes && authRes.suspended)
+          }));
           if (!authRes.success) {
-            res.writeHead(authRes.suspended ? 403 : 401, { 'Content-Type': 'application/json' });
+            res.writeHead(authRes.suspended ? 403 : 401, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
             res.end(JSON.stringify({ ok: false, error: authRes.error, suspended: authRes.suspended || false }));
             return;
           }
 
           const user = authRes.user;
+          console.info('[BNR_AUTH_TRACE] session_persistence_started');
           const sessionData = await authStore.createSessionToken(user, device);
+          console.info('[BNR_AUTH_TRACE] session_persistence_finished', JSON.stringify({
+            userId: String(user.id || ''),
+            role: String(user.role || '')
+          }));
 
           // Issue HttpOnly cookie for browser security
           const isHttps = req.headers['x-forwarded-proto'] === 'https';
@@ -2022,8 +2035,10 @@ verifyButton.addEventListener('click',async()=>{
             sessionId: activeSess.sessionId,
             mustChangePassword: user.mustChangePassword
           }));
+          console.info('[BNR_AUTH_TRACE] login_response_sent', JSON.stringify({ status: 200, userId: String(user.id || '') }));
         } catch (err) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
+          console.error('[BNR_AUTH_TRACE] login_route_error', String(err && err.message ? err.message : 'Unknown login error').slice(0, 240));
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: err.message }));
         }
       });
