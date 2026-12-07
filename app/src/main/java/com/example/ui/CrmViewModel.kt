@@ -88,7 +88,8 @@ class CrmViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
-            repository.initializePreloadedDataIfEmpty()
+            // Do not seed demo users, properties or leads into a production-authenticated app.
+            // Local Room data is retained; shared server-backed sync is introduced in the next phase.
             // Check for existing persistent login session
             val savedUser = repository.restoreSavedSession()
             if (savedUser != null) {
