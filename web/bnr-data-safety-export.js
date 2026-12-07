@@ -172,7 +172,7 @@
       storageKeysExpected: Object.keys(K).length,
       storageKeysExported: exported,
       storageKeysEmpty: empty,
-      storageKeysPresent: validPresent,
+      storageKeysPresent: exported + empty,
       storageKeysAbsent: absent,
       storageKeysInvalid: invalid,
       storageKeysFailed: failed,
