@@ -7048,6 +7048,52 @@ input[placeholder*="Search" i]:focus, input[aria-label*="Search" i]:focus {
   background: transparent !important;
 }
 /* Search text remains visible and inherits the surrounding field styling. */
+
+/* Approved reference: single compact Admin card on the Team tab.
+   Scoped to Admin only; employee cards and their actions remain unchanged. */
+#viewTeam .team-workload-card.team-admin-single-card{
+  grid-template-columns:minmax(0,1.35fr) minmax(86px,.8fr) minmax(130px,1fr) 18px!important;
+  min-height:116px!important;
+  padding:12px 14px!important;
+  gap:10px!important;
+  border:1px solid rgba(243,198,106,.42)!important;
+  border-radius:20px!important;
+  background:linear-gradient(90deg,#0e2346 0%,#122b54 50%,#0d2142 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.20)!important;
+}
+#viewTeam .team-admin-single-card>div:first-of-type{align-items:center!important;gap:14px!important}
+#viewTeam .team-admin-single-card .team-avatar-gold{
+  width:70px!important;height:70px!important;min-width:70px!important;
+  font-size:21px!important;border-width:3px!important;
+}
+#viewTeam .team-admin-single-card>div:first-of-type>div:last-child>div:first-child{
+  font-size:18px!important;line-height:1.2!important;
+}
+#viewTeam .team-admin-single-card .bnr-team-role-badge{font-size:13px!important}
+#viewTeam .team-admin-single-card .team-leads-col{padding:0 12px!important;gap:7px!important}
+#viewTeam .team-admin-single-card .team-leads-col span{font-size:20px!important}
+#viewTeam .team-admin-single-card .team-leads-col div div:first-child{font-size:18px!important}
+#viewTeam .team-admin-single-card .team-leads-col div div:last-child{font-size:12px!important}
+#viewTeam .team-admin-single-card .team-presence-col{font-size:14px!important;gap:5px!important}
+#viewTeam .team-admin-single-card .bnr-team-status-line{font-size:14px!important}
+#viewTeam .team-admin-single-card .bnr-team-time-line{font-size:12px!important}
+#viewTeam .team-admin-card-arrow{font-size:30px;line-height:1;color:#f3c66a;font-weight:700;justify-self:end}
+@media(max-width:640px){
+  #viewTeam .team-workload-card.team-admin-single-card{
+    grid-template-columns:minmax(0,1.25fr) minmax(72px,.72fr) minmax(105px,1fr) 12px!important;
+    min-height:116px!important;padding:11px 12px!important;gap:7px!important;
+  }
+  #viewTeam .team-admin-single-card>div:first-of-type{gap:10px!important}
+  #viewTeam .team-admin-single-card .team-avatar-gold{
+    width:68px!important;height:68px!important;min-width:68px!important;font-size:20px!important;
+  }
+  #viewTeam .team-admin-single-card>div:first-of-type>div:last-child>div:first-child{font-size:17px!important}
+  #viewTeam .team-admin-single-card .team-leads-col{padding:0 7px!important;gap:5px!important}
+  #viewTeam .team-admin-single-card .team-presence-col{font-size:12px!important;overflow-wrap:anywhere}
+  #viewTeam .team-admin-single-card .bnr-team-status-line{font-size:12px!important}
+  #viewTeam .team-admin-single-card .bnr-team-time-line{font-size:10px!important;line-height:1.25!important}
+}
+
 input[placeholder*="Search" i]::placeholder { opacity: 1; }
 
 
@@ -17549,7 +17595,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
             const pres = getEmployeePresenceMeta(t);
             const isFeatured = (idx === 0 && !isSelected);
             return `
-              <div class="team-workload-card ${isFeatured ? 'featured-gold' : ''} ${isSelected ? 'selected' : ''}" data-team-id="${t.id}"
+              <div class="team-workload-card ${String(t.role || '').toUpperCase() === 'ADMIN' ? 'team-admin-single-card' : ''} ${isFeatured ? 'featured-gold' : ''} ${isSelected ? 'selected' : ''}" data-team-id="${t.id}"
                    onclick="handleTeamCardClick('${t.id}', event)"
                    ontouchstart="handleTeamCardPressStart('${t.id}', event)"
                    ontouchmove="handleTeamCardPressMove(event)"
@@ -17572,9 +17618,11 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
                     <div style="font-size:14px; font-weight:800; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(t.name)}</div>
                     ${getRoleIconAndBadgeHtml(t.role)}
-                    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:3px;">
-                      <span style="font-size:9px;font-weight:800;color:${t.status === 'ACTIVE' ? '#86EFAC' : '#FCA5A5'};background:${t.status === 'ACTIVE' ? 'rgba(34,197,94,.12)' : 'rgba(220,38,38,.12)'};border:1px solid ${t.status === 'ACTIVE' ? 'rgba(34,197,94,.35)' : 'rgba(220,38,38,.35)'};border-radius:10px;padding:2px 6px;">${escapeHtml(t.status || 'UNKNOWN')}</span>
-                    </div>
+                    ${String(t.role || '').toUpperCase() === 'ADMIN' ? '' : `
+                      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:3px;">
+                        <span style="font-size:9px;font-weight:800;color:${t.status === 'ACTIVE' ? '#86EFAC' : '#FCA5A5'};background:${t.status === 'ACTIVE' ? 'rgba(34,197,94,.12)' : 'rgba(220,38,38,.12)'};border:1px solid ${t.status === 'ACTIVE' ? 'rgba(34,197,94,.35)' : 'rgba(220,38,38,.35)'};border-radius:10px;padding:2px 6px;">${escapeHtml(t.status || 'UNKNOWN')}</span>
+                      </div>
+                    `}`
                   </div>
                 </div>
                 <div class="team-leads-col">
@@ -17588,6 +17636,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   ${pres.statusHtml}
                   ${pres.timeHtml}
                 </div>
+                ${String(t.role || '').toUpperCase() === 'ADMIN' ? '<span class="team-admin-card-arrow" aria-hidden="true">›</span>' : ''}
               </div>
             `;
           }).join('');
