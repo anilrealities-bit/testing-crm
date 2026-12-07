@@ -12266,13 +12266,11 @@ Owner Direct"></textarea>
       // was hiding the login loader and returning users to the blank login form
       // before the real authentication response arrived.
       authLoadingSafetyTimeout = setTimeout(() => {
+        // A cached browser role is not proof of a valid server session.
+        // Never open protected CRM views when authentication has timed out.
         hideAuthLoading();
-        const active = getActiveSession();
-        if (active && active.role) {
-          launchStagingSession(active.role, { id: active.agentId, name: active.agentName });
-        } else {
-          showLoginScreen();
-        }
+        showLoginScreen();
+        showToast('Secure session verification timed out. Please sign in again.', 'error');
       }, maxWaitMs);
     }
 
@@ -22019,11 +22017,10 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     // Strict Authentication Gate & Session Verification (Hardened for iPhone Safari, Android & PWA)
-    function initAuthGate() {
-      // Mark successful execution so the early boot fail-safe does not interrupt
-      // the normal authenticated-session restoration path.
+    async function initAuthGate() {
+      // A browser-cached role is only a hint. Restore the CRM only after the
+      // server confirms the corresponding, unexpired and non-revoked session.
       window.__bnrAuthGateInitialized = true;
-      // 0. If user explicitly clicked Logout, immediately show login in 0ms
       try {
         if (localStorage.getItem('bnr_explicit_logout') === 'true') {
           showLoginScreen();
@@ -22031,26 +22028,41 @@ Contact: +91 98200 18559 Direct Owner`;
         }
       } catch (e) {}
 
-      // 1. Check local/session storage first
-      const active = getActiveSession();
-      if (!active || !active.role) {
-        // No saved session: immediately display login screen without network delay
+      const cached = getActiveSession();
+      if (!cached || !cached.role) {
         showLoginScreen();
         return;
       }
 
-      // 2. Active session exists: show brief restoring status with 800ms ceiling
-      showAuthLoading("Restoring secure session...", 800);
-
+      showAuthLoading("Verifying saved secure session...", 30000);
       try {
-        launchStagingSession(active.role, {
-          id: active.agentId || 'BNR-ADM-001',
-          name: active.agentName || 'Anil Patil',
-          email: active.email || (active.role === 'admin' ? 'anilrealities@gmail.com' : undefined)
+        const response = await apiFetch('/api/auth/session', {
+          method: 'GET',
+          cache: 'no-store',
+          headers: { 'Accept': 'application/json' }
         });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok || !data.user || !data.user.id) {
+          throw new Error('Saved session is no longer valid. Please sign in again.');
+        }
+        if (cached.agentId && String(cached.agentId) !== String(data.user.id)) {
+          throw new Error('Saved session identity does not match the server account.');
+        }
 
+        const role = String(data.role || data.user.role || '').toUpperCase();
+        const roleKey = role === 'ADMIN' || role === 'ROOT_ADMIN'
+          ? 'admin'
+          : (role === 'MANAGER' ? 'manager' : 'agent');
+        sessionStorage.setItem('bnr_authenticated_agent_id', String(data.user.id));
+        launchStagingSession(roleKey, data.user, false);
       } catch (err) {
-        console.error("Session restore error caught safely:", err);
+        console.warn('Saved BNR session rejected by server:', err);
+        try {
+          sessionStorage.removeItem('bnr_session_token');
+          sessionStorage.removeItem('bnr_authenticated_agent_id');
+          sessionStorage.removeItem('bnr_active_session');
+          localStorage.removeItem('bnr_active_session');
+        } catch (storageError) {}
         showLoginScreen();
       }
     }
