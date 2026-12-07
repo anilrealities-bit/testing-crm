@@ -1,0 +1,36 @@
+name: BNR MASTER Quality Gate
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bnr-master-quality-gate
+  cancel-in-progress: false
+
+jobs:
+  quality-gate:
+    name: Syntax, login contract and regression tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout MASTER
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run browser syntax and login contract checks
+        run: npm run test:quality
+      - name: Run persistence and authentication regression tests
+        run: npm run test:persistence
+      - name: Run AI engine regression tests
+        run: npm run test:ai
