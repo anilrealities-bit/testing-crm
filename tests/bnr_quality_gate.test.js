@@ -24,8 +24,8 @@ test('all first-party browser JavaScript files parse', () => {
 
 test('all inline JavaScript blocks in the CRM page parse', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
-  const scripts = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi)]
-    .filter((match) => !/\\bsrc\\s*=/.test(match[1] || '') && (match[2] || '').trim());
+  const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+    .filter((match) => !/\bsrc\s*=/.test(match[1] || '') && (match[2] || '').trim());
   assert.ok(scripts.length > 0, 'expected inline CRM scripts');
   scripts.forEach((match, index) => {
     new vm.Script(match[2], { filename: 'web/index.html:inline-script-' + (index + 1) });
