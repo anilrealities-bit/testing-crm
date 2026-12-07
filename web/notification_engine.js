@@ -37,8 +37,6 @@ async function createForRecipients(event) {
   const eventKey = safeId(event.eventKey);
   const recipients = Array.isArray(event.recipients) ? event.recipients : [];
   if (!eventKey || !recipients.length) throw new Error('An event key and at least one recipient are required.');
-  // Every event gets a stable lifecycle key. Explicit lifecycle IDs group
-  // multi-step workflows (such as site visits); event keys cover general events.
   const suppliedMetadata = event.metadata && typeof event.metadata === 'object' ? event.metadata : {};
   const lifecycleId = safeId(suppliedMetadata.lifecycleId || eventKey);
   const rows = recipients.map(recipient => ({
@@ -58,8 +56,6 @@ async function createForRecipients(event) {
   })).filter(row => row.recipient_id);
   if (!rows.length) throw new Error('No valid notification recipients were supplied.');
   const created = await dbRequest('bnr_notifications', 'POST', '?on_conflict=event_key,recipient_id', rows);
-  // Deliver immediately to every registered device for active notifications.
-  // Push failures must never roll back or block the central in-app notification.
   if (!event.scheduledAt && Array.isArray(created)) {
     await Promise.all(created.map(async notification => {
       try { await sendPushToRecipient(notification.recipient_id, notification); }
@@ -106,8 +102,6 @@ async function updateForUser(notificationId, userId, action) {
       (current[0].metadata && current[0].metadata.lifecycleId) || current[0].event_key
     );
     if (lifecycleId) {
-      // Completing the underlying action closes every reminder/escalation in
-      // this lifecycle, including already delivered or read management copies.
       await dbRequest('bnr_notifications', 'PATCH',
         '?metadata->>lifecycleId=eq.' + encodeURIComponent(lifecycleId) +
         '&id=neq.' + encodeURIComponent(id) +
@@ -151,9 +145,6 @@ async function savePushSubscription(employeeId, subscription, deviceLabel) {
   const p256dh = String(subscription && subscription.keys && subscription.keys.p256dh || '').trim();
   const auth = String(subscription && subscription.keys && subscription.keys.auth || '').trim();
   if (!id || !endpoint.startsWith('https://') || !p256dh || !auth) throw new Error('A valid authenticated push subscription is required.');
-  // A browser push endpoint identifies one physical browser/app installation.
-  // It must have exactly one employee owner, even when employees share a device.
-  // Transfer ownership to the currently authenticated employee before upserting.
   await dbRequest(
     'bnr_push_subscriptions',
     'DELETE',
@@ -268,8 +259,6 @@ async function activateDue(now = new Date(), managementRecipients = []) {
     }
   }
 
-  // READ and ACKNOWLEDGED are deliberately still eligible. Only ACTION_COMPLETED
-  // closes the lifecycle and removes the next escalation deadline.
   const pending = await getPendingActionEscalations(now);
   for (const row of pending) {
     const nextLevel = (Number(row.escalation_level) || 0) + 1;
@@ -297,7 +286,7 @@ async function activateDue(now = new Date(), managementRecipients = []) {
     const management = (Array.isArray(managementRecipients) ? managementRecipients : [])
       .filter(x => x && safeId(x.id) && safeId(x.id) !== escalated.recipient_id);
     if (management.length && lifecycleId) {
-      const managementRows = await createForRecipients({
+      await createForRecipients({
         eventKey: escalated.event_key + '.escalation.' + nextLevel,
         recipients: management,
         title: 'Escalation: ' + escalated.title,
@@ -309,16 +298,24 @@ async function activateDue(now = new Date(), managementRecipients = []) {
           ...(escalated.metadata || {}),
           lifecycleId,
           escalationLevel: nextLevel,
-          escalatedRecipientId: escalated.recipient_id,
-          escalatedNotificationId: escalated.id
+          escalatedRecipientId: escalated.recipient_id
         }
       });
-      for (const managementRow of managementRows) {
-        await sendPushToRecipient(managementRow.recipient_id, managementRow);
-      }
     }
   }
   return activated;
 }
 
-module.exports = { createForRecipients, listForUser, updateForUser, createLeadActionRecord, completeLeadActionLifecycle, getDueEscalations, activateDue, savePushSubscription, removePushSubscriptionForEmployee, pushDelivery };
+module.exports = {
+  createForRecipients,
+  listForUser,
+  updateForUser,
+  createLeadActionRecord,
+  completeLeadActionLifecycle,
+  savePushSubscription,
+  listPushSubscriptions,
+  removePushSubscription,
+  removePushSubscriptionForEmployee,
+  sendPushToRecipient,
+  activateDue
+};
