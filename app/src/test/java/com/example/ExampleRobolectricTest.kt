@@ -5,10 +5,16 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.model.PropertyCategory
 import com.example.data.model.UserRole
 import com.example.data.repository.CrmRepository
+import com.example.data.remote.BnrAuthApi
 import com.example.data.security.SecurityUtils
 import com.example.data.security.SessionManager
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -56,30 +62,57 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `test secure authentication in repository`() = runBlocking {
-    val context = ApplicationProvider.getApplicationContext<Context>()
-    val repo = CrmRepository(context)
-    repo.initializePreloadedDataIfEmpty()
+  fun `server authentication API parses employee identity and rejects invalid credentials`() {
+    val successClient = OkHttpClient.Builder().addInterceptor { chain ->
+      val payload = """
+        {
+          "ok": true,
+          "token": "test-server-session-token",
+          "user": {
+            "id": "BNR-MGR-007",
+            "name": "Test Manager",
+            "role": "MANAGER",
+            "email": "manager@example.test",
+            "phone": "+910000000000"
+          }
+        }
+      """.trimIndent()
+      Response.Builder()
+        .request(chain.request())
+        .protocol(Protocol.HTTP_1_1)
+        .code(200)
+        .message("OK")
+        .body(payload.toResponseBody("application/json".toMediaType()))
+        .build()
+    }.build()
 
-    // Test valid Admin authentication
-    val adminAuth = repo.authenticateUser("BNR-ADM-001", "admin123")
-    assertTrue(adminAuth.isSuccess)
-    assertEquals("Anil Patil", adminAuth.getOrNull()?.name)
-    assertEquals(UserRole.ADMIN, adminAuth.getOrNull()?.role)
+    val login = BnrAuthApi("https://unit.test/", successClient)
+      .login("manager@example.test", "server-controlled-password")
 
-    // Test valid Sales Agent authentication
-    val agentAuth = repo.authenticateUser("BNR-AGT-101", "agent123")
-    assertTrue(agentAuth.isSuccess)
-    assertEquals("Rohan Mehta", agentAuth.getOrNull()?.name)
-    assertEquals(UserRole.SALES_AGENT, agentAuth.getOrNull()?.role)
+    assertEquals("test-server-session-token", login.token)
+    assertEquals("BNR-MGR-007", login.user.id)
+    assertEquals("Test Manager", login.user.name)
+    assertEquals("MANAGER", login.user.role)
+    assertEquals("manager@example.test", login.user.email)
+    assertFalse(login.user.mustChangePassword)
 
-    // Test invalid password rejection
-    val invalidPass = repo.authenticateUser("BNR-ADM-001", "wrongpass")
-    assertTrue(invalidPass.isFailure)
+    val rejectedClient = OkHttpClient.Builder().addInterceptor { chain ->
+      Response.Builder()
+        .request(chain.request())
+        .protocol(Protocol.HTTP_1_1)
+        .code(401)
+        .message("Unauthorized")
+        .body("""{"ok":false,"error":"Invalid credentials"}"""
+          .toResponseBody("application/json".toMediaType()))
+        .build()
+    }.build()
 
-    // Test non-existent user rejection
-    val nonExistent = repo.authenticateUser("UNKNOWN-USER", "admin123")
-    assertTrue(nonExistent.isFailure)
+    val rejected = runCatching {
+      BnrAuthApi("https://unit.test/", rejectedClient)
+        .login("BNR-ADM-001", "obsolete-local-demo-password")
+    }
+    assertTrue("Server rejection must fail authentication", rejected.isFailure)
+    assertEquals("Invalid credentials", rejected.exceptionOrNull()?.message)
   }
 
   @Test
