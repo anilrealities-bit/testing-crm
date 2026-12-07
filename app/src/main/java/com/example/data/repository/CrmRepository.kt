@@ -783,6 +783,8 @@ class CrmRepository(context: Context) {
             if (login.user.mustChangePassword) {
                 throw IllegalStateException("The CRM server still requires a password change. Please contact Admin.")
             }
+            // Revoke the temporary-password session after the permanent-password session is issued.
+            runCatching { authApi.logout(pendingToken) }
             val existing = userDao.getUserById(login.user.id)
             val user = toLocalAuthenticatedUser(login.user, existing)
             userDao.insertUser(user)
