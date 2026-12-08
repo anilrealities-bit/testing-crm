@@ -20,6 +20,18 @@ Every code change must pass the GitHub Actions workflow `.github/workflows/bnr-m
 
 The same checks must be expanded when new critical modules or user journeys are introduced. A feature is not considered verified merely because it compiles.
 
+## Step 5 — Deployment & Live Verification (canonical order)
+
+The following five checks must be completed in this exact order for every release. This order supersedes any informal or older sequencing of these verification activities.
+
+1. **MASTER Quality Gate:** Run the mandatory GitHub Actions quality and regression checks against the intended MASTER commit. A failed or incomplete gate blocks deployment.
+2. **Render Deployment:** Only after the Quality Gate passes, allow the existing CI-gated Render service to deploy the intended MASTER commit. Confirm the deployment reaches a completed/live state.
+3. **Deployment SHA Verification:** Compare the exact deployed Render commit SHA with the intended, approved MASTER commit SHA. They must match exactly.
+4. **Live Health & Smoke Test:** Verify the homepage returns HTTP 200 and `/api/health` returns HTTP success with JSON `status: ok`. If smoke checks fail, stop and follow the post-deploy recovery procedure; do not continue to device acceptance.
+5. **Actual Device Verification:** Test the affected live user journey on the relevant supported devices: iPhone Safari, Android Chrome, and laptop/desktop browsers. Record only tests actually performed; never claim device verification without real-device evidence.
+
+A release is not fully verified until all five checks pass. Report each check separately as PASS, FAIL, or PENDING. A green deployment indicator alone does not establish a passing SHA, health check, or device test.
+
 ## Deployment gate
 - The existing Render service must use `After CI Checks Pass` for Auto-Deploy.
 - Render Health Check Path must remain `/api/health`.
