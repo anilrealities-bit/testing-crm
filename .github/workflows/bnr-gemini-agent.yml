@@ -105,7 +105,7 @@ jobs:
             try {
               const source = fs.readFileSync(path, "utf8");
               if (source.length <= 50000) return source;
-              const lines = source.split(/\\r?\\n/);
+              const lines = source.split(/\r?\n/);
               const selectors = [...new Set([...task.matchAll(/[.#][A-Za-z_][A-Za-z0-9_-]*/g)].map(match => match[0].toLowerCase()))];
               const selected = new Set();
               for (const selector of selectors) {
@@ -125,11 +125,11 @@ jobs:
                   }
                 }
               }
-              return [...selected].sort((a, b) => a - b).map(i => String(i + 1).padStart(7, " ") + ": " + lines[i]).join("\\n");
+              return [...selected].sort((a, b) => a - b).map(i => lines[i]).join("\n");
             } catch { return ""; }
           }
           const context = prioritized.slice(0, 150).map(path => {
-            return "\\n\\n===== " + path + " =====\\n" + contextFor(path);
+            return "\n\n===== " + path + " =====\n" + contextFor(path);
           }).join("").slice(0, 400000);
           console.log("Repository discovery: " + tracked.length + " tracked files; " + contentMatches.length + " notification-related content matches; " + prioritized.length + " context candidates.");
           const prompt = [
