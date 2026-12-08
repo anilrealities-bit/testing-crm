@@ -1,10 +1,11 @@
 // Bombay Nest Realities CRM - Service Worker for iPhone Safari PWA
-const CACHE_NAME = 'bombay-nest-crm-v6-central-push';
+const CACHE_NAME = 'bombay-nest-crm-v7-notification-recovery';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/data_properties.js',
   '/manifest.json',
+  '/bnr-notification-recovery.js',
   '/assets/aistudio/WhatsApp_Image_2026-10-29_at_1.01.14_AM_6f200bbe.jpeg',
   '/assets/aistudio/bnr_direct_owner_card.jpeg',
   '/assets/aistudio/bnr_broker_property_card.jpeg'
