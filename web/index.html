@@ -14961,15 +14961,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (!lead) return;
 
       activeDossierLeadId = leadId;
-
       const leadIdEl = document.getElementById('dossierLeadId');
       if (leadIdEl) leadIdEl.textContent = String(lead.id);
       const avatarEl = document.getElementById('dossierAvatar');
       if (avatarEl) avatarEl.textContent = String(lead.clientName || 'C').trim().charAt(0).toUpperCase();
       const prioritySelect = document.getElementById('dossierPrioritySelect');
       if (prioritySelect) prioritySelect.value = String(lead.priority || 'MEDIUM').toUpperCase();
-      renderDossierNotes(lead);
 
+      renderDossierNotes(lead);
       document.getElementById('dossierClientName').innerText = lead.clientName;
       // Dossier header removed by design; lead ID and status remain in the Leads list.
       document.getElementById('dossierPhone').innerText = maskContact(lead.phone);
@@ -15020,104 +15019,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       }
 
       const btnWA = document.getElementById('dossierBtnWhatsApp');
-      btnWA.onclick = () => initiateWhatsAppChat(lead.phone, lea    function getDossierNotes(lead) {
-      const raw = lead && lead.remarks;
-      if (Array.isArray(raw)) return raw.filter(x => x && typeof x === 'object' && String(x.text || '').trim());
-      if (typeof raw === 'string' && raw.trim()) {
-        try {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed.filter(x => x && typeof x === 'object' && String(x.text || '').trim());
-        } catch (_) {}
-        return [{ id: 'legacy-remark', text: raw.trim(), createdAt: '', createdBy: 'Existing remark' }];
-      }
-      return [];
-    }
-
-    function renderDossierNotes(lead) {
-      const host = document.getElementById('dossierNotesList');
-      if (!host) return;
-      const notes = getDossierNotes(lead);
-      if (!notes.length) { host.innerHTML = '<div class="bnr-notes-empty">No notes added yet.</div>'; return; }
-      host.innerHTML = notes.map((note, index) => {
-        const text = String(note.text || '');
-        const safeText = typeof escapeHtml === 'function' ? escapeHtml(text) : text.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-        const meta = [note.createdAt ? new Date(note.createdAt).toLocaleString() : '', note.createdBy || ''].filter(Boolean).join(' • ');
-        const safeMeta = typeof escapeHtml === 'function' ? escapeHtml(meta) : meta;
-        return '<article class="bnr-note-item"><span class="bnr-note-icon">▤</span><div><button type="button" class="bnr-note-open" onclick="showDossierNoteRemark(' + index + ')"><span class="bnr-note-text">' + safeText + '</span></button><div class="bnr-note-meta">' + safeMeta + '</div></div><button type="button" class="bnr-note-edit" aria-label="Edit note" onclick="openDossierNoteEditor(' + index + ')">✎</button></article>';
-      }).join('');
-    }
-
-    function showDossierNoteRemark(index) {
-      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-      const note = getDossierNotes(lead)[index];
-      if (note && typeof showToast === 'function') showToast('Remark: ' + String(note.text || ''), 'info');
-    }
-
-    function openDossierNoteEditor(index = -1) {
-      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-      if (!lead) return;
-      const notes = getDossierNotes(lead);
-      const existing = index >= 0 ? notes[index] : null;
-      const overlay = document.createElement('div');
-      overlay.className = 'bnr-note-editor-overlay';
-      overlay.setAttribute('role', 'dialog');
-      overlay.setAttribute('aria-modal', 'true');
-      overlay.innerHTML = '<div class="bnr-note-editor"><h3>' + (existing ? 'Edit Remark' : 'Add Remark') + '</h3><textarea id="bnrDossierNoteInput" rows="5" maxlength="2000" placeholder="Write a lead remark..."></textarea><div class="bnr-note-editor-actions"><button type="button" data-note-cancel>Cancel</button><button type="button" data-note-save>Save Note</button></div></div>';
-      document.body.appendChild(overlay);
-      const input = overlay.querySelector('#bnrDossierNoteInput');
-      input.value = existing ? String(existing.text || '') : '';
-      const close = () => overlay.remove();
-      overlay.addEventListener('click', async event => {
-        if (event.target === overlay || event.target.closest('[data-note-cancel]')) { close(); return; }
-        if (!event.target.closest('[data-note-save]')) return;
-        const text = input.value.trim();
-        if (!text) { showToast('Enter a remark before saving.', 'error'); return; }
-        const latest = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-        if (!latest) { close(); return; }
-        const updatedNotes = getDossierNotes(latest);
-        const record = { id: existing ? existing.id : 'note_' + Date.now(), text, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: existing?.createdBy || (currentAgentId || 'Team member') };
-        if (index >= 0 && updatedNotes[index]) updatedNotes[index] = record;
-        else updatedNotes.unshift(record);
-        const saved = await saveDossierLeadPatch(latest, { remarks: updatedNotes });
-        if (saved) { close(); renderDossierNotes(latest); showToast('Remark saved.', 'success'); }
-      });
-      input.focus();
-    }
-
-    async function saveDossierLeadPatch(lead, patch) {
-      try {
-        if (!Number.isInteger(Number(lead.version)) || Number(lead.version) < 1) {
-          const read = await apiFetch('/api/leads/' + encodeURIComponent(lead.id), { method: 'GET', cache: 'no-store' });
-          const payload = await read.json();
-          if (!read.ok || !payload.ok || !payload.lead) throw new Error(payload.error || 'Could not load the latest lead version.');
-          Object.assign(lead, payload.lead);
-        }
-        const response = await apiFetch('/api/leads/' + encodeURIComponent(lead.id), {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ version: Number(lead.version), patch })
-        });
-        const payload = await response.json().catch(() => ({}));
-        if (!response.ok || !payload.ok || !payload.lead) throw new Error(payload.error || 'Lead update could not be saved.');
-        Object.assign(lead, payload.lead);
-        return true;
-      } catch (error) {
-        showToast(error.message || 'Could not save this lead update.', 'error');
-        return false;
-      }
-    }
-
-    async function saveDossierPriority() {
-      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-      const select = document.getElementById('dossierPrioritySelect');
-      if (!lead || !select) return;
-      const oldValue = String(lead.priority || 'MEDIUM').toUpperCase();
-      const nextValue = String(select.value || 'MEDIUM').toUpperCase();
-      if (oldValue === nextValue) return;
-      if (await saveDossierLeadPatch(lead, { priority: nextValue })) showToast('Priority updated.', 'success');
-      else select.value = oldValue;
-    }
-
-d.clientName, lead.req);
+      btnWA.onclick = () => initiateWhatsAppChat(lead.phone, lead.clientName, lead.req);
 
       const btnCall = document.getElementById('dossierBtnCall');
       btnCall.onclick = () => initiatePhoneCall(lead.phone, lead.clientName);
@@ -15130,7 +15032,88 @@ d.clientName, lead.req);
       if (dossierPanel) dossierPanel.scrollTop = 0;
     }
 
-    document.addEventListener('change', event => { if (event.target && event.target.id === 'dossierPrioritySelect') saveDossierPriority(); });
+
+    function getDossierNotes(lead) {
+      const raw = lead && lead.remarks;
+      if (Array.isArray(raw)) return raw.filter(x => x && typeof x === 'object' && String(x.text || '').trim());
+      if (typeof raw === 'string' && raw.trim()) {
+        try { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed.filter(x => x && typeof x === 'object' && String(x.text || '').trim()); } catch (_) {}
+        return [{ id: 'legacy-remark', text: raw.trim(), createdAt: '', createdBy: 'Existing remark' }];
+      }
+      return [];
+    }
+    function renderDossierNotes(lead) {
+      const host = document.getElementById('dossierNotesList');
+      if (!host) return;
+      const notes = getDossierNotes(lead);
+      if (!notes.length) { host.innerHTML = '<div class="bnr-notes-empty">No notes added yet.</div>'; return; }
+      host.innerHTML = notes.map((note,index) => {
+        const text = String(note.text || '');
+        const safeText = escapeHtml(text);
+        const meta = [note.createdAt ? new Date(note.createdAt).toLocaleString() : '', note.createdBy || ''].filter(Boolean).join(' • ');
+        return '<article class="bnr-note-item"><span class="bnr-note-icon">▤</span><div><button type="button" class="bnr-note-open" onclick="showDossierNoteRemark(' + index + ')"><span class="bnr-note-text">' + safeText + '</span></button><div class="bnr-note-meta">' + escapeHtml(meta) + '</div></div><button type="button" class="bnr-note-edit" aria-label="Edit note" onclick="openDossierNoteEditor(' + index + ')">✎</button></article>';
+      }).join('');
+    }
+    function showDossierNoteRemark(index) {
+      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
+      const note = getDossierNotes(lead)[index];
+      if (note) showToast('Remark: ' + String(note.text || ''), 'info');
+    }
+    function openDossierNoteEditor(index = -1) {
+      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
+      if (!lead) return;
+      const notes = getDossierNotes(lead);
+      const existing = index >= 0 ? notes[index] : null;
+      const overlay = document.createElement('div');
+      overlay.className = 'bnr-note-editor-overlay';
+      overlay.setAttribute('role','dialog');
+      overlay.setAttribute('aria-modal','true');
+      overlay.innerHTML = '<div class="bnr-note-editor"><h3>' + (existing ? 'Edit Remark' : 'Add Remark') + '</h3><textarea id="bnrDossierNoteInput" rows="5" maxlength="2000" placeholder="Write a lead remark..."></textarea><div class="bnr-note-editor-actions"><button type="button" data-note-cancel>Cancel</button><button type="button" data-note-save>Save Note</button></div></div>';
+      document.body.appendChild(overlay);
+      const input = overlay.querySelector('#bnrDossierNoteInput');
+      input.value = existing ? String(existing.text || '') : '';
+      const close = () => overlay.remove();
+      overlay.addEventListener('click', async event => {
+        if (event.target === overlay || event.target.closest('[data-note-cancel]')) { close(); return; }
+        if (!event.target.closest('[data-note-save]')) return;
+        const text = input.value.trim();
+        if (!text) { showToast('Enter a remark before saving.','error'); return; }
+        const latest = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
+        if (!latest) { close(); return; }
+        const nextNotes = getDossierNotes(latest);
+        const record = { id: existing ? existing.id : 'note_' + Date.now(), text, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: existing?.createdBy || String(currentAgentId || 'Team member') };
+        if (index >= 0 && nextNotes[index]) nextNotes[index] = record; else nextNotes.unshift(record);
+        if (await saveDossierLeadPatch(latest,{remarks:nextNotes})) { close(); renderDossierNotes(latest); showToast('Remark saved.','success'); }
+      });
+      input.focus();
+    }
+    async function saveDossierLeadPatch(lead,patch) {
+      try {
+        if (!Number.isInteger(Number(lead.version)) || Number(lead.version) < 1) {
+          const read = await apiFetch('/api/leads/' + encodeURIComponent(lead.id),{method:'GET',cache:'no-store'});
+          const data = await read.json();
+          if (!read.ok || !data.ok || !data.lead) throw new Error(data.error || 'Could not load the latest lead version.');
+          Object.assign(lead,data.lead);
+        }
+        const response = await apiFetch('/api/leads/' + encodeURIComponent(lead.id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:Number(lead.version),patch})});
+        const data = await response.json().catch(()=>({}));
+        if (!response.ok || !data.ok || !data.lead) throw new Error(data.error || 'Lead update could not be saved.');
+        Object.assign(lead,data.lead);
+        return true;
+      } catch(error) { showToast(error.message || 'Could not save this lead update.','error'); return false; }
+    }
+    async function saveDossierPriority() {
+      const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
+      const select = document.getElementById('dossierPrioritySelect');
+      if (!lead || !select) return;
+      const oldValue = String(lead.priority || 'MEDIUM').toUpperCase();
+      const nextValue = String(select.value || 'MEDIUM').toUpperCase();
+      if (oldValue === nextValue) return;
+      if (await saveDossierLeadPatch(lead,{priority:nextValue})) showToast('Priority updated.','success');
+      else select.value = oldValue;
+    }
+    document.addEventListener('change',event=>{if(event.target && event.target.id==='dossierPrioritySelect')saveDossierPriority();});
+
     let dossierStageUpdateInFlight = false;
     async function saveDossierStageUpdate() {
       if (!activeDossierLeadId || dossierStageUpdateInFlight) return;
