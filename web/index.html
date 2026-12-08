@@ -11232,7 +11232,7 @@ Owner Direct"></textarea>
 <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
 <main class="bnr-dossier-sheet">
 <div class="bnr-dossier-page-heading"><h2>Lead Details</h2><span>Lead ID: <b id="dossierLeadId">—</b></span></div>
-<section class="bnr-dossier-contact"><div class="bnr-dossier-avatar" id="dossierAvatar">●</div><div class="bnr-dossier-client"><strong id="dossierClientName">Client</strong><span id="dossierPhone">••••••••••</span></div><div class="bnr-dossier-assignee"><span class="bnr-dossier-section-icon">👥</span><div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div></div></section>
+<section class="bnr-dossier-contact"><div class="bnr-dossier-avatar" id="dossierAvatar">●</div><div class="bnr-dossier-client"><strong id="dossierClientName" data-dossier-edit-field="clientName" role="button" tabindex="0" aria-label="Long press to edit client name">Client</strong><span id="dossierPhone" data-dossier-edit-field="phone" role="button" tabindex="0" aria-label="Long press to edit mobile number">••••••••••</span></div><div class="bnr-dossier-assignee"><span class="bnr-dossier-section-icon">👥</span><div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div></div></section>
 <div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
 <section class="bnr-dossier-controls"><label>Pipeline Stage<select id="dossierNewStageSelect" class="select-input"><option value="NEW">📥 New Lead</option><option value="CONTACTED">📞 Contacted</option><option value="INTERESTED">⭐ Interested</option><option value="NEGOTIATION">🤝 Negotiation</option><option value="SITE_VISIT">🚗 Site Visit Scheduled</option><option value="CONVERTED">🏆 Converted / Closed Deal</option></select></label><label>Priority<select id="dossierPrioritySelect" class="select-input"><option value="LOW">⚑ Low</option><option value="MEDIUM">⚑ Medium</option><option value="HIGH">⚑ High</option><option value="URGENT">⚑ Urgent</option></select></label></section>
 <section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;"><h3>👥 Lead Assignment <i></i></h3><div id="dossierAssignmentManagement"></div></section>
@@ -15578,6 +15578,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       }
     }
     const dossierEditableFields = {
+      clientName:{label:'Name',key:'clientName',display:'dossierClientName'},
+      phone:{label:'Mobile Number',key:'phone',display:'dossierPhone'},
       leadType:{label:'Lead Type',key:'leadType',display:'dossierLeadType'},
       location:{label:'Preferred Location',key:'location',display:'dossierLocation'},
       req:{label:'Requirement (e.g. 4BHK)',key:'req',display:'dossierReq'},
@@ -15606,7 +15608,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         try{
           const patch={};patch[field.key]=value;
           if(!await saveDossierLeadPatch(lead,patch)){status.textContent='Save failed. Please retry.';return;}
-          const display=document.getElementById(field.display);if(display){display.textContent=value;display.style.color='#071F43';display.title='Saved lead requirement';}
+          if(field.key==='clientName')lead.clientName=value;
+          if(field.key==='phone')lead.phone=value;
+          if(typeof renderAllViews==='function')renderAllViews();
+          const display=document.getElementById(field.display);
+          if(display){display.textContent=field.key==='phone'?maskContact(value):value;display.style.color='#071F43';display.title='Long press to edit '+field.label;}
+          if(field.key==='clientName'){const avatar=document.getElementById('dossierAvatar');if(avatar)avatar.textContent=value.trim().charAt(0).toUpperCase()||'C';}
           showToast(field.label+' updated and verified.','success');overlay.remove();
         }catch(error){status.textContent=error.message||'Could not save this field.';}
         finally{if(overlay.isConnected){save.disabled=false;save.textContent='Save';}}
@@ -15615,7 +15622,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
     document.addEventListener('pointerdown',event=>{
       const cell=event.target.closest&&event.target.closest('#modalLeadDetails [data-dossier-edit-field]');
-      if(!cell||event.pointerType==='mouse')return;
+      if(!cell)return;
       cancelDossierLongPress();
       dossierLongPressTimer=setTimeout(()=>{dossierLongPressTimer=null;if(navigator.vibrate)navigator.vibrate(18);openDossierFieldEditor(cell.getAttribute('data-dossier-edit-field'));},550);
     },{passive:true});
