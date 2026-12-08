@@ -108,7 +108,7 @@ jobs:
           console.log("Repository discovery: " + tracked.length + " tracked files; " + contentMatches.length + " notification-related content matches; " + prioritized.length + " context candidates.");
           const prompt = [
             "You are the BNR CRM coding agent. Return one JSON object only; use a minimal unified Git patch where possible, or complete file contents.",
-            "Exact schema: { mode: \\"patch\\", summary: string, findings: [{severity: string, file: string, evidence: string, recommendation: string}], files: [{path: string, content: string}], patch?: string, restores?: [{commit: string, path: string}] }.",
+            'Exact schema: { mode: "patch", summary: string, findings: [{severity: string, file: string, evidence: string, recommendation: string}], files: [{path: string, content: string}], patch?: string, restores?: [{commit: string, path: string}] }.',
             "Implement the requested change. Prefer a minimal unified Git patch in patch for existing files; alternatively return complete file contents in files. For historical restoration, use restores with exact commit SHA and repository path; workflow executes git restore --source=<commit> -- <path>. You may combine restores with a patch. No partial snippets, placeholders, or ellipses. If impossible, return blocked mode.",
             "You have full coding rights across the entire repository. You may modify any repository file needed for this task. Do not expose secrets, credentials, tokens, or real customer data. Do not make unrelated changes.",
             "Preserve existing UI, theme, workflows, login, permissions, backend, email, media and data unless explicitly requested. No paid dependencies/services.",
