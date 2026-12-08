@@ -51,3 +51,16 @@ test('notification cards open their linked CRM record and whole-card taps activa
   assert.match(html, /notificationEngine|enableBnrPhoneNotifications/,
     'notification enable flow must remain present');
 });
+
+test('notification card swipe dismisses local and central cards without pointer capture', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  assert.match(html, /Math\.abs\(dx\) > 48 && Math\.abs\(dx\) > Math\.abs\(dy\) \* 1\.2/,
+    'horizontal swipe should use a practical movement threshold');
+  assert.match(html, /notificationId\.startsWith\('central:'\)[\s\S]*?dismissBnrCentralNotification/,
+    'central notifications must use the persisted CLOSED action');
+  assert.match(html, /dismissBnrNotification\(notificationId, row\)/,
+    'local activity notifications must retain local dismissal');
+  assert.doesNotMatch(html.slice(html.indexOf("panel.querySelectorAll('.bnr-notif-item')"), html.indexOf('function dismissBnrNotification')),
+    /setPointerCapture/,
+    'notification swipe must not capture pointers and interfere with iOS touch scrolling');
+});
