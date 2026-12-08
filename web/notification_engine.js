@@ -326,5 +326,6 @@ module.exports = {
   removePushSubscription,
   removePushSubscriptionForEmployee,
   sendPushToRecipient,
-  activateDue
+  activateDue,
+  pushDelivery
 };
