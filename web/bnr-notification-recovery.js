@@ -90,12 +90,12 @@
       if (!('Notification' in window) || !('PushManager' in window) || !('serviceWorker' in navigator)) {
         throw new Error('This browser cannot receive push notifications. Use the installed BNR CRM app on a supported device.');
       }
-      if (isIOS() && !isStandalone()) throw new Error('On iPhone, choose Share → Add to Home Screen, then open BNR CRM from its Home Screen icon.');
+      if (isIOS() && !isStandalone()) throw new Error('On iPhone, first open BNR CRM in Safari, tap Share → Add to Home Screen, then launch the “Bombay Nest” Home Screen icon and tap Enable Notifications.');
       // Permission is requested immediately from the user's click, before any async network work.
       let permission = Notification.permission;
       if (permission === 'default') permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        if (permission === 'denied') throw new Error('Notifications are blocked in iPhone Settings. Allow notifications for BNR CRM, then return and tap Enable Notifications.');
+        if (permission === 'denied') throw new Error('iPhone has already blocked this web app. Open Settings → Apps → Bombay Nest → Notifications, turn on Allow Notifications, then return to the Bombay Nest Home Screen app.');
         throw new Error('Notification permission was not granted. Please retry.');
       }
       const [key, registration] = await Promise.all([serverKey(), registrationReady()]);
@@ -129,7 +129,7 @@
         show('This browser cannot receive push notifications. Open BNR CRM in a supported browser or installed app.'); return;
       }
       if (Notification.permission === 'denied') {
-        show('Notifications are blocked in device settings. Allow notifications for BNR CRM, then return and tap Enable.'); return;
+        show('iPhone has blocked notifications for this web app. Open Settings → Apps → Bombay Nest → Notifications and turn on Allow Notifications.'); return;
       }
       if (Notification.permission !== 'granted') {
         show('Tap Enable Notifications and allow the iPhone permission prompt to register this device.'); return;
