@@ -6412,6 +6412,20 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     html body.bnr-dossier-open .bnr-dossier-assignment,
     html body.bnr-dossier-open .bnr-dossier-section,
     html body.bnr-dossier-open .bnr-dossier-notes,
+    html body.bnr-dossier-open .bnr-dossier-pipeline {
+      position:sticky!important; bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+      z-index:35!important; display:block!important; visibility:visible!important; opacity:1!important;
+      width:100%!important; box-sizing:border-box!important; padding:14px 0 10px!important;
+      margin-top:14px!important; background:linear-gradient(to bottom,rgba(255,248,235,0),#fff8eb 24%)!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-pipeline .btn-gold {
+      display:flex!important; visibility:visible!important; opacity:1!important; width:100%!important;
+      min-height:60px!important; align-items:center!important; justify-content:center!important;
+      cursor:pointer!important; pointer-events:auto!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-pipeline .btn-gold:disabled {
+      opacity:.72!important; cursor:wait!important;
+    }
     html body.bnr-dossier-open .bnr-dossier-pipeline { background-color:transparent!important; }
     html body.bnr-dossier-open .bnr-lead-assignment-actions .bnr-lead-assign-btn,
     html body.bnr-dossier-open .bnr-lead-assign-btn {
@@ -15604,19 +15618,22 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     let dossierStageUpdateInFlight = false;
     async function saveDossierStageUpdate() {
       if (!activeDossierLeadId || dossierStageUpdateInFlight) return;
-      const lead = STAGING_LEADS.find(l => l.id === activeDossierLeadId);
-      if (!lead) return;
+      const lead = STAGING_LEADS.find(l => String(l.id) === String(activeDossierLeadId));
+      if (!lead) { showToast('Lead record could not be found. Please reopen it.', 'error'); return; }
 
-      const newStage = document.getElementById('dossierNewStageSelect').value;
+      const stageSelect = document.getElementById('dossierNewStageSelect');
+      const updateButton = document.querySelector('#modalLeadDetails .bnr-dossier-pipeline .btn-gold');
+      if (!stageSelect) { showToast('Stage selector is unavailable. Please reopen Lead Details.', 'error'); return; }
+      const newStage = stageSelect.value;
       const oldStage = lead.status;
-      if (!newStage || String(newStage) === String(oldStage)) {
-        closeModal('modalLeadDetails');
+      if (!newStage) { showToast('Please select a pipeline stage.', 'error'); return; }
+      if (String(newStage) === String(oldStage)) {
+        showToast('No changes to save.', 'info');
         return;
       }
 
       dossierStageUpdateInFlight = true;
-      // Persist the stage update centrally first. The server enforces forward-only
-      // progression; Seen is not confirmation and cannot complete First Contact.
+      if (updateButton) { updateButton.disabled = true; updateButton.dataset.originalText = updateButton.textContent; updateButton.textContent = 'Saving…'; }
       try {
         const response = await fetch('/api/lead-actions', {
           method: 'POST', credentials: 'same-origin',
@@ -15652,17 +15669,14 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         }
         persistAllData();
         renderAllViews();
-        closeModal('modalLeadDetails');
-        activeDossierLeadId = null;
         await loadBnrCentralNotifications();
-        showToast(result.completedActions
-          ? `Lead updated. ${result.completedActions} pending action reminder(s) confirmed and stopped.`
-          : `Lead stage updated to ${newStage} and saved centrally.`, 'success');
+        showToast('Successfully saved', 'success');
       } catch (error) {
         console.warn('Central lead stage confirmation failed:', error.message);
         showToast(error.message || 'Lead stage could not be saved. Please retry.', 'error');
       } finally {
         dossierStageUpdateInFlight = false;
+        if (updateButton) { updateButton.disabled = false; updateButton.textContent = updateButton.dataset.originalText || '⟳ Update Stage'; }
       }
     }
 
