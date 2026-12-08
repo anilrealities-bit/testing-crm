@@ -24236,8 +24236,12 @@ html body .bnr-dossier-overlay .bnr-dossier-sheet{
      directly beneath the full-bleed hero without changing either section. */
   @media (max-width: 600px) {
     body.bnr-dashboard-active #appShell.active-session #viewDashboard > #roleIntelligenceContainer {
-      margin-top: -72px !important;
+      /* Keep a small 12px visual gap after the hero; do not slide the
+         overview underneath the sticky hero or clip its gold top border. */
+      margin-top: -4px !important;
       padding-top: 0 !important;
+      position: relative !important;
+      z-index: 1501 !important;
     }
   }
 </style>
