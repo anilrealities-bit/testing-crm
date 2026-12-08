@@ -15314,6 +15314,10 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
             status.textContent = 'Save failed. Your text is still here; you can retry.';
             return;
           }
+          const persistedNote = getDossierNotes(latest).find(note => String(note.id || '') === record.id);
+          if (!persistedNote || String(persistedNote.text || '') !== noteText) {
+            throw new Error('The server response did not contain the saved remark. Your editor is still open; please retry.');
+          }
           renderDossierNotes(latest);
           status.textContent = 'Saved and verified.';
           showToast(existing ? 'Remark updated and verified.' : 'Remark saved and verified.','success');
@@ -16372,11 +16376,15 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const originalText=button ? button.textContent : '';
       if(button){button.disabled=true;button.textContent='Saving…';button.setAttribute('aria-busy','true');}
       try{
-        const saved=await submitLeadAssignment(id,'ASSIGN',el.value);
-        if(!saved && button){button.disabled=false;button.textContent=originalText;button.removeAttribute('aria-busy');}
+        await submitLeadAssignment(id,'ASSIGN',el.value);
       }catch(error){
-        if(button){button.disabled=false;button.textContent=originalText;button.removeAttribute('aria-busy');}
         showToast(error.message||'Unable to update assignment.','error');
+      }finally{
+        if(button && button.isConnected){
+          button.disabled=false;
+          button.textContent=originalText;
+          button.removeAttribute('aria-busy');
+        }
       }
     }
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
