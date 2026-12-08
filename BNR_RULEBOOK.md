@@ -53,3 +53,25 @@ The same checks must be expanded when new critical modules or user journeys are 
 
 ## Rule lock
 This document is the permanent BNR quality/release policy. Any future instruction or implementation must follow it unless the user explicitly changes the policy.
+
+## Permanent successful repair workflow — Gemini/GitHub bridge
+
+This is the mandatory workflow for future CRM repairs and feature work. It is based on the successful December 8, 2026 notification-enable repair.
+
+1. Start from the current MASTER commit and inspect the real source files, relevant tests, runtime logs, and configuration. Diagnose the root cause before editing. Do not guess from screenshots alone.
+2. Use the existing connected GitHub Gemini workflow (issue #38 / the repository's configured Gemini bridge) to delegate implementation. Give Gemini a precise task: repository, MASTER-only restriction, exact failure evidence, relevant files, preservation constraints, minimal scope, tests, release requirements, and required final report.
+3. Preserve the existing CRM. Make the smallest safe correction. Do not redesign, rebuild, replace services, change unrelated modules, weaken authentication/authorization, bypass consent, skip tests, or fake a successful response.
+4. Require a valid machine-applicable patch response in the repository workflow's expected format. Prefer complete updated file content when patch application has previously failed. Inspect patch-application results; never blindly apply malformed output.
+5. If the Gemini bridge itself fails, diagnose and repair the bridge separately, run its checks, and only then retry the original task. Do not confuse bridge failures with application-code failures.
+6. Add a focused regression test for every repaired root cause when the test setup supports it. Keep all existing quality checks enabled. The BNR MASTER Quality Gate is mandatory; a failed or unrun gate blocks release.
+7. Keep all approved source changes on the existing MASTER branch only. Do not create branches, force-push, reset, or bypass the gate. Respect the user's explicit approval requirement for MASTER updates.
+8. Deploy only through the existing Render CI-gated workflow. Verify the exact deployed commit SHA and /api/health. Report code changes, tests, deployment, runtime/API checks, and real-device verification as separate statuses.
+9. Test the affected journey on the relevant supported devices (iPhone, Android, laptop). Never claim real-device success without user/device evidence. If a required runtime secret or setting cannot be inspected through authorized access, report the exact action needed; never invent or expose secrets.
+10. Keep the ₹0 budget, existing service, current security posture, CRM data, UI/theme, login, permissions, email, integrations, and all unaffected workflows intact. Stop on an unexpected regression and recover using the established release policy.
+
+### Notification enable-flow preservation lock
+- The working iPhone notification enable flow verified by the user on December 8, 2026 is a protected, known-good workflow.
+- Preserve the current notificationEngine.pushDelivery export and its vapidKeys() access path, the existing VAPID configuration, authenticated server-session ownership of subscriptions, per-user/per-device subscription behavior, service-worker registration, permission/consent handling, server-side subscription persistence, and central notification delivery/lifecycle.
+- Do not replace this flow, reimplement it, remove its regression assertion, alter its VAPID algorithm/configuration, or change its permission/authentication semantics as part of unrelated work.
+- Any future change that touches notification registration or delivery must first inspect and run the notification-specific regression checks, then the full BNR MASTER Quality Gate, and finally verify the deployed API and the affected real-device journey. A passing build alone is not sufficient.
+- The user-confirmed working behavior is the baseline. If a proposed change risks breaking it, stop and explain the risk before changing code.
