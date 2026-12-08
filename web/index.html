@@ -15075,7 +15075,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const latest = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
         if (!latest) { close(); return; }
         const updatedNotes = getDossierNotes(latest);
-        const record = { id: existing ? existing.id : 'note_' + Date.now(), text, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: existing?.createdBy || (currentAgentName || currentAgentId || 'Team member') };
+        const record = { id: existing ? existing.id : 'note_' + Date.now(), text, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: existing?.createdBy || (currentAgentId || 'Team member') };
         if (index >= 0 && updatedNotes[index]) updatedNotes[index] = record;
         else updatedNotes.unshift(record);
         const saved = await saveDossierLeadPatch(latest, { remarks: updatedNotes });
