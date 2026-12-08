@@ -116,7 +116,11 @@ async function send(subscription, payload) {
     const providerError = new Error('Push provider rejected delivery (' + response.status + ')' +
       (providerMessage ? ': ' + providerMessage : '.'));
     providerError.statusCode = response.status;
-    providerError.providerCode = /VapidPkHashMismatch/i.test(providerMessage) ? 'VapidPkHashMismatch' : '';
+    const vapidHashMismatch = /VapidPkHashMismatch/i.test(providerMessage);
+    const vapidCredentialMismatch = /vapid/i.test(providerMessage) &&
+      /(credentials?|keys?).{0,160}(do not correspond|not match|mismatch|subscription)|(subscription).{0,160}(credentials?|keys?)/i.test(providerMessage);
+    providerError.providerCode = vapidHashMismatch ? 'VapidPkHashMismatch'
+      : (vapidCredentialMismatch ? 'VapidCredentialMismatch' : '');
     providerError.retryable = response.status === 429 || response.status >= 500;
     throw providerError;
   }
