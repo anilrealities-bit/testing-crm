@@ -67,3 +67,34 @@ test('notification card swipe dismisses local and central cards without pointer 
     /setPointerCapture/,
     'notification swipe must not capture pointers and interfere with iOS touch scrolling');
 });
+
+
+test('approved lead dossier redesign removes activity panel and exposes notes workflow', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  const start = html.indexOf('id="modalLeadDetails"');
+  const end = html.indexOf('<!-- MODAL 7: ONE-TAP RESCHEDULE ACTIVITY MODAL -->', start);
+  const dossier = html.slice(start, end);
+  assert.ok(start >= 0 && end > start, 'lead details modal should exist');
+  assert.doesNotMatch(dossier, /Activity Timeline|Recent Activity|dossierActivity/);
+  assert.ok(dossier.includes('dossierNotesList'));
+  assert.ok(dossier.includes('openDossierNoteEditor'));
+  assert.ok(html.includes('showDossierNoteRemark'));
+  assert.ok(html.includes('saveDossierLeadPatch'));
+  assert.ok(html.includes('dossierPrioritySelect'));
+});
+
+test('lead assignment dossier shows Assign or Reassign without Unassign control', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  const start = html.indexOf('function leadAssignmentControl');
+  const end = html.indexOf('async function saveLeadAssignment', start);
+  const control = html.slice(start, end);
+  assert.ok(control.includes("(hasAssignment?'Reassign':'Assign')"));
+  assert.ok(!control.includes('bnr-lead-unassign-btn') && !control.includes('>Unassign<'));
+});
+
+test('canonical lead patch allows priority while preserving version checks', () => {
+  const api = fs.readFileSync(path.join(__dirname, '..', 'web', 'canonical_lead_api.js'), 'utf8');
+  assert.ok(api.includes("'remarks', 'priority'"));
+  assert.ok(api.includes('expectedVersion'));
+  assert.ok(api.includes('version: expectedVersion + 1'));
+});
