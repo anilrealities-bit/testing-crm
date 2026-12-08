@@ -15228,7 +15228,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const explicitType = String(lead.leadType || lead.lead_type || lead.transactionCategory || '').trim();
         const sourceText = [lead.req, lead.notes, lead.requirement, lead.propertyType, lead.category, lead.transactionType, lead.budget].filter(Boolean).join(' ').toUpperCase();
         const category = /COMMERCIAL|OFFICE|RETAIL|WAREHOUSE|BARE SHELL|CORPORATE/.test(sourceText) ? 'Commercial' : (/RESIDENTIAL|BHK|PENTHOUSE|VILLA|APARTMENT|DUPLEX/.test(sourceText) ? 'Residential' : '');
-        const transaction = /LEASE|RENT|RENTAL|PER MONTH|\\bL\\s*\\/\\s*MO\\b|\\bL\\s*PM\\b/.test(sourceText) ? 'Lease' : (/OUTRIGHT|SALE|PURCHASE|BUY|\\bCR\\b/.test(sourceText) ? 'Outright' : '');
+        const transaction = /LEASE|RENT|RENTAL|PER MONTH|\bL\s*\/\s*MO\b|\bL\s*PM\b/.test(sourceText) ? 'Lease' : (/OUTRIGHT|SALE|PURCHASE|BUY|\bCR\b/.test(sourceText) ? 'Outright' : '');
         const inferredType = category && transaction ? category + ' ' + transaction : '';
         const normalizedExplicit = explicitType.replace(/_/g,' ').replace(/\\s+/g,' ').trim();
         leadTypeEl.textContent = normalizedExplicit || inferredType || 'Not specified';
