@@ -14333,6 +14333,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                 void section.offsetWidth;
                 section.classList.add('section-attention-pulse');
               }
+              if (a.leadId && typeof openLeadDetailsModal === 'function') {
+                window.setTimeout(() => openLeadDetailsModal(String(a.leadId)), 180);
+              }
             }
           };
         });
@@ -14349,6 +14352,9 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
             closeBnrNotificationPanel();
             navigateTab('leads');
             filterLeadsView('NEW');
+            if (l.id && typeof openLeadDetailsModal === 'function') {
+              window.setTimeout(() => openLeadDetailsModal(String(l.id)), 180);
+            }
           }
         }));
       const centralItems = BNR_CENTRAL_NOTIFICATIONS
@@ -14445,6 +14451,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         });
       });
       panel.querySelectorAll('.bnr-notif-item').forEach(row => {
+        // The whole card is an activation target, not only its inner title/button.
+        row.addEventListener('click', event => {
+          if (event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm], [data-notification-dismiss-central]')) return;
+          const openButton = row.querySelector('[data-notification-open]');
+          if (openButton) openButton.click();
+        });
         let startX = 0, startY = 0, tracking = false;
         row.addEventListener('pointerdown', event => {
           // Do not capture pointer events from nested action buttons: pointer capture
