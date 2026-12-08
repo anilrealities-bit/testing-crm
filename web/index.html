@@ -6525,14 +6525,40 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     html body.bnr-dossier-open #dossierNotesList .bnr-note-item { flex:0 0 auto!important; }
     @media(max-width:380px) {
       html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions {
-        grid-template-columns:minmax(0,1fr) 96px!important; gap:7px!important;
+        grid-template-columns:minmax(0,1fr) 88px!important; gap:7px!important;
       }
-      html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions select {
-        font-size:12px!important; padding:0 8px!important;
-      }
-      html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions .bnr-lead-assign-btn {
-        font-size:12px!important;
-      }
+      html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions select { font-size:12px!important; padding:0 8px!important; }
+      html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions .bnr-lead-assign-btn { font-size:12px!important; }
+    }
+    html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions { grid-template-columns:minmax(0,1fr) 100px!important; }
+    html body.bnr-dossier-open #modalLeadDetails > .bnr-client-dossier {
+      height:100%!important; max-height:100%!important; padding-bottom:0!important;
+      scroll-padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))!important; overscroll-behavior-y:contain!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-sheet {
+      box-sizing:border-box!important; min-height:100%!important; padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-grid {
+      display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important; align-items:stretch!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-data-row[data-dossier-edit-field] {
+      min-width:0!important; min-height:100px!important; box-sizing:border-box!important;
+      cursor:context-menu; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; touch-action:pan-y!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-notes {
+      grid-column:1/-1!important; min-width:0!important; box-sizing:border-box!important;
+      margin:0!important; padding:14px!important; border:1px solid #eadcc6!important; border-radius:16px!important;
+      background:rgba(255,255,255,.36)!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-notes-heading {
+      display:flex!important; align-items:center!important; justify-content:space-between!important; gap:10px!important; flex-wrap:wrap!important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails #dossierNotesList { max-height:none!important; overflow:visible!important; margin-top:12px!important; }
+    html body.bnr-dossier-open #modalLeadDetails #dossierNotesList .bnr-note-item { width:100%!important; box-sizing:border-box!important; }
+    @media(max-width:360px) {
+      html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-grid { grid-template-columns:minmax(0,1fr)!important; }
+      html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-notes { grid-column:1!important; }
+      html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions { grid-template-columns:minmax(0,1fr) 82px!important; }
     }
   </style>
 </head>
@@ -11194,8 +11220,7 @@ Owner Direct"></textarea>
 <div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
 <section class="bnr-dossier-controls"><label>Pipeline Stage<select id="dossierNewStageSelect" class="select-input"><option value="NEW">📥 New Lead</option><option value="CONTACTED">📞 Contacted</option><option value="INTERESTED">⭐ Interested</option><option value="NEGOTIATION">🤝 Negotiation</option><option value="SITE_VISIT">🚗 Site Visit Scheduled</option><option value="CONVERTED">🏆 Converted / Closed Deal</option></select></label><label>Priority<select id="dossierPrioritySelect" class="select-input"><option value="LOW">⚑ Low</option><option value="MEDIUM">⚑ Medium</option><option value="HIGH">⚑ High</option><option value="URGENT">⚑ Urgent</option></select></label></section>
 <section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;"><h3>👥 Lead Assignment <i></i></h3><div id="dossierAssignmentManagement"></div></section>
-<section class="bnr-dossier-section"><h3><span>⌂</span> Property Requirement <i></i></h3><div class="bnr-dossier-grid"><div class="bnr-dossier-data-row"><span>🏷️ Lead Type</span><strong id="dossierLeadType">Not specified</strong></div><div class="bnr-dossier-data-row"><span>₹ Budget</span><strong id="dossierBudget">—</strong></div><div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div><div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div><div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div></div></section>
-<section class="bnr-dossier-notes"><div class="bnr-dossier-notes-heading"><h3>▤ Notes <i></i></h3><button type="button" class="bnr-note-add" onclick="openDossierNoteEditor()">＋ Add Note</button></div><div id="dossierNotesList" class="bnr-dossier-notes-list"><div class="bnr-notes-empty">No notes added yet.</div></div></section>
+<section class="bnr-dossier-section"><h3><span>⌂</span> Property Requirement <i></i></h3><div class="bnr-dossier-grid"><div class="bnr-dossier-data-row" data-dossier-edit-field="leadType" role="button" tabindex="0" aria-label="Long press to edit Lead Type"><span>🏷️ Lead Type</span><strong id="dossierLeadType">Not specified</strong></div><div class="bnr-dossier-data-row" data-dossier-edit-field="location" role="button" tabindex="0" aria-label="Long press to edit Preferred Location"><span>📍 Preferred Location</span><strong id="dossierLocation">—</strong></div><div class="bnr-dossier-data-row" data-dossier-edit-field="req" role="button" tabindex="0" aria-label="Long press to edit Requirement"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div><div class="bnr-dossier-data-row" data-dossier-edit-field="carpetArea" role="button" tabindex="0" aria-label="Long press to edit Carpet Area"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div><div class="bnr-dossier-data-row" data-dossier-edit-field="budget" role="button" tabindex="0" aria-label="Long press to edit Budget"><span>₹ Budget</span><strong id="dossierBudget">—</strong></div><section class="bnr-dossier-notes" aria-label="Lead notes"><div class="bnr-dossier-notes-heading"><h3>▤ Notes</h3><button type="button" class="bnr-note-add" onclick="openDossierNoteEditor()">＋ Add Note</button></div><div id="dossierNotesList" class="bnr-dossier-notes-list"><div class="bnr-notes-empty">No notes added yet.</div></div></section></div></section>
 <section class="bnr-dossier-pipeline"><button class="btn-gold" onclick="saveDossierStageUpdate()">⟳ &nbsp; Update Stage</button></section>
 </main></div></div>
 
@@ -15493,6 +15518,53 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         return false;
       }
     }
+    const dossierEditableFields = {
+      leadType:{label:'Lead Type',key:'leadType',display:'dossierLeadType'},
+      location:{label:'Preferred Location',key:'location',display:'dossierLocation'},
+      req:{label:'Requirement (e.g. 4BHK)',key:'req',display:'dossierReq'},
+      carpetArea:{label:'Carpet Area',key:'carpetArea',display:'dossierCarpetArea'},
+      budget:{label:'Budget',key:'budget',display:'dossierBudget'}
+    };
+    let dossierLongPressTimer=null;
+    function cancelDossierLongPress(){if(dossierLongPressTimer){clearTimeout(dossierLongPressTimer);dossierLongPressTimer=null;}}
+    function openDossierFieldEditor(fieldName){
+      const field=dossierEditableFields[fieldName];
+      const lead=STAGING_LEADS.find(item=>String(item.id)===String(activeDossierLeadId));
+      if(!field||!lead)return;
+      const overlay=document.createElement('div');
+      overlay.className='bnr-note-editor-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+      overlay.setAttribute('aria-label','Edit '+field.label);
+      overlay.innerHTML='<div class="bnr-note-editor"><h3>Edit '+escapeHtml(field.label)+'</h3><textarea id="bnrDossierFieldInput" rows="3" maxlength="500" placeholder="Enter '+escapeHtml(field.label)+'"></textarea><div class="bnr-note-editor-actions"><button type="button" data-field-cancel>Cancel</button><button type="button" data-field-save>Save</button></div><p class="bnr-note-save-status" role="status" aria-live="polite"></p></div>';
+      document.body.appendChild(overlay);
+      const input=overlay.querySelector('#bnrDossierFieldInput'),save=overlay.querySelector('[data-field-save]'),status=overlay.querySelector('.bnr-note-save-status');
+      input.value=String(lead[field.key]??'');
+      overlay.addEventListener('click',async event=>{
+        const target=event.target&&event.target.nodeType===1?event.target:event.target.parentElement;if(!target)return;
+        if(target===overlay||target.closest('[data-field-cancel]')){overlay.remove();return;}
+        if(!target.closest('[data-field-save]')||save.disabled)return;
+        const value=input.value.trim();if(!value){status.textContent='Enter a value before saving.';input.focus();return;}
+        save.disabled=true;save.textContent='Saving…';status.textContent='Saving securely…';
+        try{
+          const patch={};patch[field.key]=value;
+          if(!await saveDossierLeadPatch(lead,patch)){status.textContent='Save failed. Please retry.';return;}
+          const display=document.getElementById(field.display);if(display){display.textContent=value;display.style.color='#071F43';display.title='Saved lead requirement';}
+          showToast(field.label+' updated and verified.','success');overlay.remove();
+        }catch(error){status.textContent=error.message||'Could not save this field.';}
+        finally{if(overlay.isConnected){save.disabled=false;save.textContent='Save';}}
+      });
+      input.focus();
+    }
+    document.addEventListener('pointerdown',event=>{
+      const cell=event.target.closest&&event.target.closest('#modalLeadDetails [data-dossier-edit-field]');
+      if(!cell||event.pointerType==='mouse')return;
+      cancelDossierLongPress();
+      dossierLongPressTimer=setTimeout(()=>{dossierLongPressTimer=null;if(navigator.vibrate)navigator.vibrate(18);openDossierFieldEditor(cell.getAttribute('data-dossier-edit-field'));},550);
+    },{passive:true});
+    document.addEventListener('pointerup',cancelDossierLongPress,{passive:true});
+    document.addEventListener('pointercancel',cancelDossierLongPress,{passive:true});
+    document.addEventListener('pointermove',event=>{if(dossierLongPressTimer&&(Math.abs(event.movementX||0)>8||Math.abs(event.movementY||0)>8))cancelDossierLongPress();},{passive:true});
+    document.addEventListener('contextmenu',event=>{if(event.target.closest&&event.target.closest('#modalLeadDetails [data-dossier-edit-field]'))event.preventDefault();});
+
     async function saveDossierPriority() {
       const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
       const select = document.getElementById('dossierPrioritySelect');
