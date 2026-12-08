@@ -24230,5 +24230,16 @@ html body .bnr-dossier-overlay .bnr-dossier-sheet{
       #viewTeam #mobileTeamCards .team-workload-card .team-presence-col {font-size:10px!important}
     }
   </style>
+
+<style id="bnr-dashboard-hero-to-overview-gap-fix">
+  /* Match the approved iPhone reference: bring the first dashboard panel
+     directly beneath the full-bleed hero without changing either section. */
+  @media (max-width: 600px) {
+    body.bnr-dashboard-active #appShell.active-session #viewDashboard > #roleIntelligenceContainer {
+      margin-top: -72px !important;
+      padding-top: 0 !important;
+    }
+  }
+</style>
 </body>
 </html>
