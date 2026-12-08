@@ -25,12 +25,12 @@ The same checks must be expanded when new critical modules or user journeys are 
 The following five checks must be completed in this exact order for every release. This order supersedes any informal or older sequencing of these verification activities.
 
 1. **MASTER Quality Gate:** Run the mandatory GitHub Actions quality and regression checks against the intended MASTER commit. A failed or incomplete gate blocks deployment.
-2. **Render Deployment:** Only after the Quality Gate passes, allow the existing CI-gated Render service to deploy the intended MASTER commit. Confirm the deployment reaches a completed/live state.
-3. **Deployment SHA Verification:** Compare the exact deployed Render commit SHA with the intended, approved MASTER commit SHA. They must match exactly.
-4. **Live Health & Smoke Test:** Verify the homepage returns HTTP 200 and `/api/health` returns HTTP success with JSON `status: ok`. If smoke checks fail, stop and follow the post-deploy recovery procedure; do not continue to device acceptance.
-5. **Actual Device Verification:** Test the affected live user journey on the relevant supported devices: iPhone Safari, Android Chrome, and laptop/desktop browsers. Record only tests actually performed; never claim device verification without real-device evidence.
+2. **Pre-deployment Live Health Check:** Before starting a new deployment, verify that the currently running live CRM is healthy. Check the homepage and `/api/health` for HTTP success and JSON `status: ok`. Record the currently live commit SHA. If the existing live CRM is unhealthy, stop and diagnose it before proceeding; do not attribute a pre-existing issue to the candidate update.
+3. **Render Deployment:** Only after the MASTER Quality Gate and pre-deployment Live Health Check pass, allow the existing CI-gated Render service to deploy the intended MASTER commit. Confirm the deployment reaches a completed/live state.
+4. **Post-deployment Verification & Tests:** Verify that the exact deployed Render commit SHA matches the intended, approved MASTER commit SHA. Then verify the newly deployed homepage returns HTTP 200, `/api/health` returns HTTP success with JSON `status: ok`, and run the relevant smoke tests and affected CRM workflows. If any check fails, stop and follow the post-deploy recovery procedure; do not continue to device acceptance.
+5. **Actual Device Testing:** Test the affected live user journey on the relevant supported devices: iPhone Safari, Android Chrome, and laptop/desktop browsers. Record only tests actually performed; never claim device verification without real-device evidence.
 
-A release is not fully verified until all five checks pass. Report each check separately as PASS, FAIL, or PENDING. A green deployment indicator alone does not establish a passing SHA, health check, or device test.
+A release is not fully verified until all five checks pass. Report each check separately as PASS, FAIL, or PENDING. A green deployment indicator alone does not establish a passing SHA, health check, smoke test, or device test.
 
 ## Deployment gate
 - The existing Render service must use `After CI Checks Pass` for Auto-Deploy.
