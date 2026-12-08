@@ -200,10 +200,10 @@ async function sendPushToRecipient(employeeId, notification) {
           await new Promise(resolve => setTimeout(resolve, attempt === 0 ? 300 : 900));
           continue;
         }
-        if (error && error.providerCode === 'VapidPkHashMismatch') {
+        if (error && ['VapidPkHashMismatch', 'VapidCredentialMismatch'].includes(error.providerCode)) {
           try {
             await removePushSubscription(subscription.id);
-            console.warn('Removed stale push subscription rejected by the current VAPID key.');
+            console.warn('Removed stale push subscription rejected by the current VAPID credentials.');
           } catch (cleanupError) {
             console.warn('Could not remove stale VAPID subscription:', cleanupError.message);
           }
