@@ -14147,6 +14147,30 @@ th{background:#eef2f7}
 }
 </style>
 
+
+  <style id="bnr-sticky-update-stage-restoration">
+    /* Keep the existing Update Stage action visible while the Lead Details sheet scrolls. */
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-pipeline {
+      position: sticky !important;
+      bottom: 0 !important;
+      z-index: 80 !important;
+      box-sizing: border-box !important;
+      margin: 16px -16px 0 !important;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+      border-top: 1px solid rgba(201, 153, 59, .55) !important;
+      background: linear-gradient(180deg, rgba(255, 248, 235, .94), #fff8eb 28%) !important;
+      box-shadow: 0 -8px 20px rgba(7, 31, 67, .08) !important;
+    }
+    html body.bnr-dossier-open #modalLeadDetails .bnr-dossier-pipeline .btn-gold {
+      display: flex !important;
+      width: 100% !important;
+      min-height: 54px !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+    }
+  </style>
+
 </body>
 </html>`;
   reportWindow.document.open();
