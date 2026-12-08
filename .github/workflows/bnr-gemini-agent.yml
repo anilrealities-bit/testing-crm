@@ -164,7 +164,6 @@ jobs:
               cp.execFileSync("git", ["apply", "--check", "/tmp/bnr-gemini.patch"], {stdio:"inherit"});
               cp.execFileSync("git", ["apply", "/tmp/bnr-gemini.patch"], {stdio:"inherit"});
             }
-            const changed = [];
             for (const file of result.files) {
               if (!file || typeof file.path !== "string" || typeof file.content !== "string") throw new Error("Gemini returned an invalid file edit.");
               const target = file.path.replace(/\\\\/g, "/");
