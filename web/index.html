@@ -6494,7 +6494,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 
     /* Assignment select and action share identical height and balanced columns. */
     html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions {
-      display:grid!important; grid-template-columns:minmax(0,1fr) minmax(108px,132px)!important;
+      display:grid!important; grid-template-columns:minmax(0,1fr) 112px!important;
       align-items:stretch!important; gap:10px!important; width:100%!important;
     }
     html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions select,
@@ -6525,7 +6525,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     html body.bnr-dossier-open #dossierNotesList .bnr-note-item { flex:0 0 auto!important; }
     @media(max-width:380px) {
       html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions {
-        grid-template-columns:minmax(0,1fr) 104px!important; gap:7px!important;
+        grid-template-columns:minmax(0,1fr) 96px!important; gap:7px!important;
       }
       html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions select {
         font-size:12px!important; padding:0 8px!important;
@@ -11194,7 +11194,7 @@ Owner Direct"></textarea>
 <div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
 <section class="bnr-dossier-controls"><label>Pipeline Stage<select id="dossierNewStageSelect" class="select-input"><option value="NEW">📥 New Lead</option><option value="CONTACTED">📞 Contacted</option><option value="INTERESTED">⭐ Interested</option><option value="NEGOTIATION">🤝 Negotiation</option><option value="SITE_VISIT">🚗 Site Visit Scheduled</option><option value="CONVERTED">🏆 Converted / Closed Deal</option></select></label><label>Priority<select id="dossierPrioritySelect" class="select-input"><option value="LOW">⚑ Low</option><option value="MEDIUM">⚑ Medium</option><option value="HIGH">⚑ High</option><option value="URGENT">⚑ Urgent</option></select></label></section>
 <section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;"><h3>👥 Lead Assignment <i></i></h3><div id="dossierAssignmentManagement"></div></section>
-<section class="bnr-dossier-section"><h3><span>⌂</span> Property Requirement <i></i></h3><div class="bnr-dossier-grid"><div class="bnr-dossier-data-row"><span>₹ Budget</span><strong id="dossierBudget">—</strong></div><div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div><div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div><div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div></div></section>
+<section class="bnr-dossier-section"><h3><span>⌂</span> Property Requirement <i></i></h3><div class="bnr-dossier-grid"><div class="bnr-dossier-data-row"><span>🏷️ Lead Type</span><strong id="dossierLeadType">Not specified</strong></div><div class="bnr-dossier-data-row"><span>₹ Budget</span><strong id="dossierBudget">—</strong></div><div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div><div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div><div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div></div></section>
 <section class="bnr-dossier-notes"><div class="bnr-dossier-notes-heading"><h3>▤ Notes <i></i></h3><button type="button" class="bnr-note-add" onclick="openDossierNoteEditor()">＋ Add Note</button></div><div id="dossierNotesList" class="bnr-dossier-notes-list"><div class="bnr-notes-empty">No notes added yet.</div></div></section>
 <section class="bnr-dossier-pipeline"><button class="btn-gold" onclick="saveDossierStageUpdate()">⟳ &nbsp; Update Stage</button></section>
 </main></div></div>
@@ -15223,6 +15223,16 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       document.getElementById('dossierAgent').innerText = (typeof leadAssignmentDisplayName === 'function') ? leadAssignmentDisplayName(lead) : (lead.agentName || 'Unassigned');
       const dossierRole = document.querySelector('#dossierAgent + .bnr-dossier-role');
       if (dossierRole) dossierRole.innerText = (typeof leadAssignmentFor === 'function' && leadAssignmentFor(lead.id) ? 'Assigned' : (lead.agentName ? 'Associate' : 'Unassigned'));
+      const leadTypeEl = document.getElementById('dossierLeadType');
+      if (leadTypeEl) {
+        const explicitType = String(lead.leadType || lead.lead_type || lead.transactionCategory || '').trim();
+        const sourceText = [lead.req, lead.notes, lead.requirement, lead.propertyType, lead.category, lead.transactionType, lead.budget].filter(Boolean).join(' ').toUpperCase();
+        const category = /COMMERCIAL|OFFICE|RETAIL|WAREHOUSE|BARE SHELL|CORPORATE/.test(sourceText) ? 'Commercial' : (/RESIDENTIAL|BHK|PENTHOUSE|VILLA|APARTMENT|DUPLEX/.test(sourceText) ? 'Residential' : '');
+        const transaction = /LEASE|RENT|RENTAL|PER MONTH|\\bL\\s*\\/\\s*MO\\b|\\bL\\s*PM\\b/.test(sourceText) ? 'Lease' : (/OUTRIGHT|SALE|PURCHASE|BUY|\\bCR\\b/.test(sourceText) ? 'Outright' : '');
+        const inferredType = category && transaction ? category + ' ' + transaction : '';
+        const normalizedExplicit = explicitType.replace(/_/g,' ').replace(/\\s+/g,' ').trim();
+        leadTypeEl.textContent = normalizedExplicit || inferredType || 'Not specified';
+      }
       document.getElementById('dossierBudget').innerText = lead.budget;
       document.getElementById('dossierLocation').innerText = lead.location;
       document.getElementById('dossierReq').innerText = lead.req;
