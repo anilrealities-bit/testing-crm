@@ -18347,7 +18347,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                   ${pres.statusHtml}
                   ${pres.timeHtml}
                 </div>
-                ${String(t.role || '').toUpperCase() === 'ADMIN' ? '<span class="team-admin-card-arrow" aria-hidden="true">›</span>' : ''}
+                <span class="team-admin-card-arrow" aria-hidden="true">›</span>
               </div>
             `;
           }).join('');
@@ -24169,5 +24169,66 @@ html body .bnr-dossier-overlay .bnr-dossier-sheet{
 <script src="/bnr-data-safety-export.js" defer></script>
 <script src="/bnr-data-safety-export.integration.js" defer></script>
 <script src="/bnr-notification-recovery.js" defer></script>
+
+  <style id="bnr-team-reference-card-unification">
+    /* Team member cards: match the compact horizontal profile-card reference. */
+    #viewTeam #mobileTeamCards .team-workload-card,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card {
+      display:grid!important;
+      grid-template-columns:minmax(0,1.2fr) minmax(58px,.58fr) minmax(0,.9fr) 14px!important;
+      align-items:center!important;
+      gap:8px!important;
+      min-height:78px!important;
+      height:auto!important;
+      padding:9px 11px!important;
+      border:1px solid rgba(148,163,184,.58)!important;
+      border-radius:18px!important;
+      background:linear-gradient(105deg,#102747 0%,#102b50 52%,#0a1d38 100%)!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 14px rgba(0,0,0,.18)!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card>div:first-of-type,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card>div:first-of-type {
+      min-width:0!important;gap:8px!important;align-items:center!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card .team-avatar-gold,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card .team-avatar-gold {
+      width:42px!important;height:42px!important;min-width:42px!important;
+      font-size:14px!important;border-width:2px!important;flex:0 0 42px!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card>div:first-of-type>div:last-child>div:first-child,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card>div:first-of-type>div:last-child>div:first-child {
+      font-size:14px!important;line-height:1.15!important;max-width:100%!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card .bnr-team-role-badge,
+    #viewTeam #mobileTeamCards .team-workload-card .team-emp-role-pill {font-size:10px!important;line-height:1.2!important}
+    #viewTeam #mobileTeamCards .team-workload-card .team-leads-col,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card .team-leads-col {
+      min-width:0!important;padding:0 5px!important;gap:5px!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card .team-leads-col>span {font-size:15px!important}
+    #viewTeam #mobileTeamCards .team-workload-card .team-leads-col div div:first-child,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card .team-leads-col div div:first-child {font-size:14px!important;line-height:1.1!important}
+    #viewTeam #mobileTeamCards .team-workload-card .team-leads-col div div:last-child,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card .team-leads-col div div:last-child {font-size:10px!important}
+    #viewTeam #mobileTeamCards .team-workload-card .team-presence-col,
+    #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card .team-presence-col {
+      min-width:0!important;padding-left:2px!important;gap:3px!important;font-size:11px!important;overflow-wrap:anywhere!important;
+    }
+    #viewTeam #mobileTeamCards .team-workload-card .bnr-team-status-line {font-size:11px!important;line-height:1.2!important}
+    #viewTeam #mobileTeamCards .team-workload-card .bnr-team-time-line {font-size:10px!important;line-height:1.2!important}
+    #viewTeam #mobileTeamCards .team-workload-card .team-admin-card-arrow {
+      display:block!important;justify-self:end!important;font-size:26px!important;line-height:1!important;color:#f3c66a!important;
+    }
+    @media(max-width:430px){
+      #viewTeam #mobileTeamCards .team-workload-card,
+      #viewTeam #mobileTeamCards .team-workload-card.team-admin-single-card {
+        grid-template-columns:minmax(0,1.12fr) minmax(52px,.55fr) minmax(0,.86fr) 12px!important;
+        min-height:76px!important;padding:8px 9px!important;gap:6px!important;border-radius:17px!important;
+      }
+      #viewTeam #mobileTeamCards .team-workload-card .team-avatar-gold {width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+      #viewTeam #mobileTeamCards .team-workload-card>div:first-of-type {gap:7px!important}
+      #viewTeam #mobileTeamCards .team-workload-card .team-presence-col {font-size:10px!important}
+    }
+  </style>
 </body>
 </html>
