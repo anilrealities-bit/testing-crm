@@ -14150,6 +14150,38 @@ th{background:#eef2f7}
 
   
 
+<!-- BNR Lead Details Update Stage visibility safeguard -->
+
+<style id="bnr-update-stage-visibility-safeguard">
+  /* Keep Update Stage visible in the ordinary Lead Details scroll flow. */
+  html body #modalLeadDetails .bnr-dossier-pipeline {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 16px 0 0 !important;
+    padding: 14px 0 calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+    border-top: 1px solid #d9c7a6 !important;
+  }
+  html body #modalLeadDetails .bnr-dossier-pipeline .btn-gold {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: static !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: auto !important;
+    margin: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+</style>
+
 </body>
 </html>`;
   reportWindow.document.open();
