@@ -6294,6 +6294,58 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       #toastContainer.toast-center-active .toast-pill.bnr-centred-feedback { animation: none; }
     }
   </style>
+
+  <style id="bnr-lead-details-shared-header-notes-fix">
+    html body.bnr-dossier-open .top-app-bar {
+      display:flex!important; position:fixed!important; top:0!important; left:0!important; right:0!important;
+      z-index:10001!important;
+    }
+    html body.bnr-dossier-open .header-profile-capsule,
+    html body.bnr-dossier-open .header-action-cluster .btn-header-icon { display:none!important; }
+    .bnr-header-dossier-close {
+      display:none; align-items:center; justify-content:center; flex:0 0 52px;
+      width:52px; min-width:52px; height:52px; box-sizing:border-box;
+      border:1px solid #f8dfa0; border-radius:17px;
+      color:#142440; background:linear-gradient(145deg,#fff0b8 0%,#e5b957 48%,#b77b22 100%);
+      font-size:35px; font-weight:900; line-height:1; cursor:pointer;
+      box-shadow:0 5px 0 #80551b,0 8px 18px rgba(0,0,0,.32),inset 0 2px 3px rgba(255,255,255,.8);
+      text-shadow:0 1px 0 rgba(255,255,255,.45);
+    }
+    html body.bnr-dossier-open .bnr-header-dossier-close { display:flex!important; }
+    .bnr-header-dossier-close:active {
+      transform:translateY(4px);
+      box-shadow:0 1px 0 #80551b,0 3px 8px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.6);
+    }
+    html body.bnr-dossier-open .bnr-dossier-overlay {
+      top:var(--bnr-shared-header-height,70px)!important; bottom:0!important; height:auto!important;
+      z-index:9999!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-overlay>.bnr-client-dossier {
+      height:100%!important; min-height:100%!important; max-height:100%!important;
+    }
+    .bnr-note-editor-overlay {
+      position:fixed!important; top:var(--bnr-note-viewport-offset,0px)!important; bottom:auto!important;
+      left:0!important; right:0!important; width:100vw!important;
+      height:var(--bnr-note-viewport-height,100dvh)!important; max-height:var(--bnr-note-viewport-height,100dvh)!important;
+      box-sizing:border-box!important; display:flex!important; align-items:center!important; justify-content:center!important;
+      overflow-y:auto!important; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+      padding:max(10px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))!important;
+    }
+    .bnr-note-editor {
+      box-sizing:border-box!important; width:min(100%,420px)!important; max-width:420px!important; min-width:0!important;
+      max-height:calc(var(--bnr-note-viewport-height,100dvh) - 24px)!important;
+      overflow-y:auto!important; overflow-x:hidden!important; margin:auto!important;
+    }
+    .bnr-note-editor textarea {
+      display:block!important; box-sizing:border-box!important; width:100%!important; max-width:100%!important; min-width:0!important;
+      min-height:120px; font:inherit!important; font-size:16px!important; line-height:1.45!important;
+    }
+    .bnr-note-editor-actions { display:flex!important; width:100%!important; min-width:0!important; gap:10px!important; }
+    .bnr-note-editor-actions button {
+      box-sizing:border-box!important; flex:1 1 0!important; min-width:0!important; white-space:normal!important;
+      min-height:44px!important; padding:8px 10px!important;
+    }
+  </style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -8289,6 +8341,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <button class="btn-header-icon" title="Settings & Preferences" onclick="navigateTab('settings')">
             <span style="font-size:20px;">⚙️</span>
           </button>
+          <button type="button" class="bnr-header-dossier-close" onclick="closeModal('modalLeadDetails')" aria-label="Close lead details" title="Close lead details">×</button>
         </div>
       </header>
 
@@ -10942,7 +10995,6 @@ Owner Direct"></textarea>
   <!-- MODAL 6: BNR SIGNATURE CONTINUOUS LEAD DOSSIER -->
   <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails" onclick="if(event.target===this) closeModal('modalLeadDetails')">
 <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
-<header class="bnr-dossier-hero"><div class="bnr-dossier-brand"><span class="bnr-dossier-mark">⌂</span><div class="bnr-dossier-brand-name">BOMBAY NEST<span>REALITIES</span></div></div><div class="bnr-dossier-hero-title"><div><h2>Lead Details</h2><span>Lead ID: <b id="dossierLeadId">—</b></span></div><button type="button" class="bnr-dossier-close" onclick="closeModal('modalLeadDetails')" aria-label="Close lead details">×</button></div></header>
 <main class="bnr-dossier-sheet">
 <section class="bnr-dossier-contact"><div class="bnr-dossier-avatar" id="dossierAvatar">●</div><div class="bnr-dossier-client"><strong id="dossierClientName">Client</strong><span id="dossierPhone">••••••••••</span></div><div class="bnr-dossier-assignee"><span class="bnr-dossier-section-icon">👥</span><div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div></div></section>
 <div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
@@ -15027,6 +15079,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       // Lead dossier intentionally excludes the Recent Activity & History panel.
 
       const dossierModal = document.getElementById('modalLeadDetails');
+      document.body.classList.add('bnr-dossier-open');
+      const sharedHeader = document.querySelector('.top-app-bar');
+      if (sharedHeader) {
+        const sharedHeaderHeight = Math.ceil(sharedHeader.getBoundingClientRect().height || 70);
+        document.body.style.setProperty('--bnr-shared-header-height', sharedHeaderHeight + 'px');
+      }
       dossierModal.classList.add('active');
       const dossierPanel = dossierModal.querySelector('.bnr-client-dossier');
       if (dossierPanel) dossierPanel.scrollTop = 0;
@@ -15051,7 +15109,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const text = String(note.text || '');
         const safeText = escapeHtml(text);
         const meta = [note.createdAt ? new Date(note.createdAt).toLocaleString() : '', note.createdBy || ''].filter(Boolean).join(' • ');
-        return '<article class="bnr-note-item"><span class="bnr-note-icon">▤</span><div><button type="button" class="bnr-note-open" onclick="showDossierNoteRemark(' + index + ')"><span class="bnr-note-text">' + safeText + '</span></button><div class="bnr-note-meta">' + escapeHtml(meta) + '</div></div><button type="button" class="bnr-note-edit" aria-label="Edit note" onclick="openDossierNoteEditor(' + index + ')">✎</button></article>';
+        return '<article class="bnr-note-item"><span class="bnr-note-icon">▤</span><div><button type="button" class="bnr-note-open" onclick="openDossierNoteEditor(' + index + ')"><span class="bnr-note-text">' + safeText + '</span></button><div class="bnr-note-meta">' + escapeHtml(meta) + '</div></div><button type="button" class="bnr-note-edit" aria-label="Edit note" onclick="openDossierNoteEditor(' + index + ')">✎</button></article>';
       }).join('');
     }
     function showDossierNoteRemark(index) {
@@ -15064,27 +15122,83 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (!lead) return;
       const notes = getDossierNotes(lead);
       const existing = index >= 0 ? notes[index] : null;
+      const priorEditor = document.querySelector('.bnr-note-editor-overlay');
+      if (priorEditor) priorEditor.remove();
+
       const overlay = document.createElement('div');
       overlay.className = 'bnr-note-editor-overlay';
-      overlay.setAttribute('role','dialog');
-      overlay.setAttribute('aria-modal','true');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', existing ? 'Edit lead note' : 'Add lead note');
       overlay.innerHTML = '<div class="bnr-note-editor"><h3>' + (existing ? 'Edit Remark' : 'Add Remark') + '</h3><textarea id="bnrDossierNoteInput" rows="5" maxlength="2000" placeholder="Write a lead remark..."></textarea><div class="bnr-note-editor-actions"><button type="button" data-note-cancel>Cancel</button><button type="button" data-note-save>Save Note</button></div></div>';
       document.body.appendChild(overlay);
+
       const input = overlay.querySelector('#bnrDossierNoteInput');
       input.value = existing ? String(existing.text || '') : '';
-      const close = () => overlay.remove();
+      let saving = false;
+      const visualViewportRef = window.visualViewport || null;
+      const syncViewport = () => {
+        const viewportHeight = Math.max(240, Math.round(visualViewportRef ? visualViewportRef.height : window.innerHeight));
+        const viewportOffset = Math.max(0, Math.round(visualViewportRef ? visualViewportRef.offsetTop : 0));
+        overlay.style.setProperty('--bnr-note-viewport-height', viewportHeight + 'px');
+        overlay.style.setProperty('--bnr-note-viewport-offset', viewportOffset + 'px');
+      };
+      const close = () => {
+        if (visualViewportRef) {
+          visualViewportRef.removeEventListener('resize', syncViewport);
+          visualViewportRef.removeEventListener('scroll', syncViewport);
+        }
+        window.removeEventListener('resize', syncViewport);
+        overlay.remove();
+      };
+      if (visualViewportRef) {
+        visualViewportRef.addEventListener('resize', syncViewport);
+        visualViewportRef.addEventListener('scroll', syncViewport);
+      }
+      window.addEventListener('resize', syncViewport, { passive: true });
+
       overlay.addEventListener('click', async event => {
-        if (event.target === overlay || event.target.closest('[data-note-cancel]')) { close(); return; }
-        if (!event.target.closest('[data-note-save]')) return;
+        const target = event.target && event.target.nodeType === 1 ? event.target : event.target.parentElement;
+        if (!target) return;
+        if (target === overlay || target.closest('[data-note-cancel]')) { close(); return; }
+        const clickedSave = target.closest('[data-note-save]');
+        if (!clickedSave || saving) return;
         const text = input.value.trim();
-        if (!text) { showToast('Enter a remark before saving.','error'); return; }
+        if (!text) { showToast('Enter a remark before saving.', 'error'); input.focus(); return; }
         const latest = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-        if (!latest) { close(); return; }
+        if (!latest) { showToast('This lead is no longer available. Reopen Lead Details and try again.', 'error'); return; }
         const nextNotes = getDossierNotes(latest);
-        const record = { id: existing ? existing.id : 'note_' + Date.now(), text, createdAt: existing?.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString(), createdBy: existing?.createdBy || String(currentAgentId || 'Team member') };
-        if (index >= 0 && nextNotes[index]) nextNotes[index] = record; else nextNotes.unshift(record);
-        if (await saveDossierLeadPatch(latest,{remarks:nextNotes})) { close(); renderDossierNotes(latest); showToast('Remark saved.','success'); }
+        const record = {
+          id: existing ? existing.id : 'note_' + Date.now(),
+          text,
+          createdAt: existing && existing.createdAt ? existing.createdAt : new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          createdBy: existing && existing.createdBy ? existing.createdBy : String(currentAgentId || 'Team member')
+        };
+        if (index >= 0 && nextNotes[index]) nextNotes[index] = record;
+        else nextNotes.unshift(record);
+        saving = true;
+        clickedSave.disabled = true;
+        clickedSave.textContent = 'Saving…';
+        try {
+          if (await saveDossierLeadPatch(latest, { remarks: nextNotes })) {
+            close();
+            renderDossierNotes(latest);
+            showToast(existing ? 'Remark updated.' : 'Remark saved.', 'success');
+          }
+        } finally {
+          if (overlay.isConnected) {
+            saving = false;
+            clickedSave.disabled = false;
+            clickedSave.textContent = 'Save Note';
+          }
+        }
       });
+      input.addEventListener('focus', () => {
+        syncViewport();
+        window.requestAnimationFrame(() => input.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+      });
+      syncViewport();
       input.focus();
     }
     async function saveDossierLeadPatch(lead,patch) {
@@ -21978,6 +22092,11 @@ Contact: +91 98200 18559 Direct Owner`;
     function closeModal(id) { 
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
+      if (id === 'modalLeadDetails') {
+        document.body.classList.remove('bnr-dossier-open');
+        document.body.style.removeProperty('--bnr-shared-header-height');
+        activeDossierLeadId = null;
+      }
       if (id === 'modalForgotPassword') resetForgotPasswordModal();
     }
 
