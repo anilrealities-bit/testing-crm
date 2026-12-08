@@ -61,7 +61,7 @@ test('notification card swipe dismisses local and central cards without pointer 
   assert.match(html, /dismissBnrNotification\(notificationId, row\)/,
     'local activity notifications must retain local dismissal');
   const swipeHandler = html.slice(html.indexOf("row.addEventListener('pointerdown'"), html.indexOf("row.addEventListener('pointerup'"));
-  assert.match(swipeHandler, /button:not\\(\\.bnr-notif-item-main\\)/,
+  assert.ok(swipeHandler.includes('button:not(.bnr-notif-item-main)'),
     'the main notification card button must remain swipe-trackable');
   assert.doesNotMatch(html.slice(html.indexOf("panel.querySelectorAll('.bnr-notif-item')"), html.indexOf('function dismissBnrNotification')),
     /setPointerCapture/,
