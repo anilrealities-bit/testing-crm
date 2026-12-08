@@ -6363,6 +6363,88 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       min-height:44px!important; padding:8px 10px!important;
     }
   </style>
+
+  <style id="bnr-lead-details-ivory-header-assignment-notes">
+    html body.bnr-dossier-open .top-app-bar {
+      background:linear-gradient(145deg,#071a35,#102b4d)!important;
+      border-bottom:2px solid #c99a3b!important;
+    }
+    html body.bnr-dossier-open .header-brand-col {
+      flex:1 1 auto!important; min-width:0!important; justify-content:flex-start!important;
+      align-items:center!important; padding:0 12px!important;
+    }
+    html body.bnr-dossier-open .header-brand-col > .reference-logo-wrap,
+    html body.bnr-dossier-open .header-brand-col > .header-brand-info { display:none!important; }
+    .bnr-header-dossier-title {
+      display:none; min-width:0; flex:1 1 auto; flex-direction:column; justify-content:center;
+      gap:3px; color:#f5e5bf; padding:4px 0;
+    }
+    html body.bnr-dossier-open .bnr-header-dossier-title { display:flex!important; }
+    .bnr-header-dossier-title > span {
+      font:700 clamp(22px,5.5vw,29px)/1.08 Georgia,serif; letter-spacing:.1px;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .bnr-header-dossier-title small { color:#d6c39c; font-size:11px; line-height:1.2; }
+    .bnr-header-dossier-title b { color:#fff3d4; font-weight:800; }
+    html body.bnr-dossier-open .bnr-dossier-overlay {
+      position:fixed!important; top:var(--bnr-shared-header-height,70px)!important;
+      left:0!important; right:0!important; bottom:0!important; width:100vw!important;
+      height:auto!important; padding:0!important; margin:0!important; display:block!important;
+      overflow:hidden!important; align-items:stretch!important; justify-content:stretch!important;
+      background:#fff8eb!important; backdrop-filter:none!important; z-index:9999!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-overlay > .bnr-client-dossier {
+      display:block!important; position:absolute!important; inset:0!important;
+      width:100%!important; min-width:0!important; max-width:none!important;
+      height:100%!important; min-height:100%!important; max-height:100%!important;
+      margin:0!important; padding:0!important; border:0!important; border-radius:0!important;
+      background:#fff8eb!important; color:#071f43!important;
+      overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior-y:contain!important;
+      -webkit-overflow-scrolling:touch!important; box-shadow:none!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-sheet {
+      min-height:100%!important; margin:0!important; padding:16px 16px max(28px,env(safe-area-inset-bottom,0px))!important;
+      border-radius:0!important; background:#fff8eb!important;
+    }
+    html body.bnr-dossier-open .bnr-dossier-contact,
+    html body.bnr-dossier-open .bnr-dossier-actions,
+    html body.bnr-dossier-open .bnr-dossier-controls,
+    html body.bnr-dossier-open .bnr-dossier-assignment,
+    html body.bnr-dossier-open .bnr-dossier-section,
+    html body.bnr-dossier-open .bnr-dossier-notes,
+    html body.bnr-dossier-open .bnr-dossier-pipeline { background-color:transparent!important; }
+    html body.bnr-dossier-open .bnr-lead-assignment-actions .bnr-lead-assign-btn,
+    html body.bnr-dossier-open .bnr-lead-assign-btn {
+      display:inline-flex!important; align-items:center!important; justify-content:center!important;
+      min-height:48px!important; padding:10px 18px!important; border:1px solid #f8dfa0!important;
+      border-radius:14px!important; color:#10213b!important;
+      background:linear-gradient(145deg,#fff0b8 0%,#e7bd65 48%,#bd842c 100%)!important;
+      font-weight:850!important; letter-spacing:.15px!important; text-shadow:0 1px rgba(255,255,255,.45)!important;
+      box-shadow:0 5px 0 #81551b,0 8px 16px rgba(46,31,8,.22),inset 0 2px 3px rgba(255,255,255,.8)!important;
+      transition:transform .12s ease,box-shadow .12s ease,filter .12s ease!important;
+    }
+    html body.bnr-dossier-open .bnr-lead-assignment-actions .bnr-lead-assign-btn:active,
+    html body.bnr-dossier-open .bnr-lead-assign-btn:active {
+      transform:translateY(4px)!important;
+      box-shadow:0 1px 0 #81551b,0 3px 7px rgba(46,31,8,.2),inset 0 2px 3px rgba(255,255,255,.5)!important;
+    }
+    html body.bnr-dossier-open .bnr-lead-assign-btn:disabled { opacity:.72!important; filter:saturate(.75)!important; cursor:wait!important; }
+    html body.bnr-dossier-open .bnr-dossier-notes-list {
+      display:flex!important; flex-direction:column!important; gap:9px!important;
+      max-height:min(38dvh,340px)!important; overflow-y:auto!important; overflow-x:hidden!important;
+      padding:2px 3px 8px 0!important; overscroll-behavior:contain!important;
+      -webkit-overflow-scrolling:touch!important; scrollbar-width:thin!important;
+    }
+    html body.bnr-dossier-open .bnr-note-item { flex:0 0 auto!important; align-items:start!important; }
+    .bnr-note-save-status { min-height:16px; margin:8px 0 0; color:#6d5a37; font-size:12px; }
+    .bnr-note-editor-actions [data-note-save] {
+      color:#10213b!important; font-weight:850!important; border:1px solid #f8dfa0!important;
+      background:linear-gradient(145deg,#fff0b8 0%,#e7bd65 48%,#bd842c 100%)!important;
+      box-shadow:0 4px 0 #81551b,0 7px 14px rgba(46,31,8,.2),inset 0 2px 3px rgba(255,255,255,.75)!important;
+    }
+    .bnr-note-editor-actions [data-note-save]:active { transform:translateY(3px); box-shadow:0 1px 0 #81551b!important; }
+    .bnr-note-editor-actions [data-note-save]:disabled { opacity:.7; cursor:wait; }
+  </style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -8335,6 +8417,10 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <div class="header-brand-info">
             <div class="header-brand-title">BOMBAY NEST</div>
             <div class="header-brand-sub-title">REALITIES</div>
+          </div>
+          <div class="bnr-header-dossier-title" aria-live="polite">
+            <span>Lead Details</span>
+            <small>Lead ID: <b id="bnrHeaderDossierLeadId">—</b></small>
           </div>
         </div>
 
@@ -15033,6 +15119,8 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       activeDossierLeadId = leadId;
       const leadIdEl = document.getElementById('dossierLeadId');
       if (leadIdEl) leadIdEl.textContent = String(lead.id);
+      const sharedHeaderLeadId = document.getElementById('bnrHeaderDossierLeadId');
+      if (sharedHeaderLeadId) sharedHeaderLeadId.textContent = String(lead.id);
       const avatarEl = document.getElementById('dossierAvatar');
       if (avatarEl) avatarEl.textContent = String(lead.clientName || 'C').trim().charAt(0).toUpperCase();
       const prioritySelect = document.getElementById('dossierPrioritySelect');
@@ -15140,6 +15228,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       if (!lead) return;
       const notes = getDossierNotes(lead);
       const existing = index >= 0 ? notes[index] : null;
+      const existingNoteId = existing ? String(existing.id || '') : '';
       const priorEditor = document.querySelector('.bnr-note-editor-overlay');
       if (priorEditor) priorEditor.remove();
 
@@ -15148,10 +15237,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       overlay.setAttribute('role', 'dialog');
       overlay.setAttribute('aria-modal', 'true');
       overlay.setAttribute('aria-label', existing ? 'Edit lead note' : 'Add lead note');
-      overlay.innerHTML = '<div class="bnr-note-editor"><h3>' + (existing ? 'Edit Remark' : 'Add Remark') + '</h3><textarea id="bnrDossierNoteInput" rows="5" maxlength="2000" placeholder="Write a lead remark..."></textarea><div class="bnr-note-editor-actions"><button type="button" data-note-cancel>Cancel</button><button type="button" data-note-save>Save Note</button></div></div>';
+      overlay.innerHTML = '<div class="bnr-note-editor"><h3>' + (existing ? 'Edit Remark' : 'Add Remark') + '</h3><textarea id="bnrDossierNoteInput" rows="5" maxlength="2000" placeholder="Write a lead remark..."></textarea><div class="bnr-note-editor-actions"><button type="button" data-note-cancel>Cancel</button><button type="button" data-note-save>Save Note</button></div><p class="bnr-note-save-status" role="status" aria-live="polite"></p></div>';
       document.body.appendChild(overlay);
 
       const input = overlay.querySelector('#bnrDossierNoteInput');
+      const saveButton = overlay.querySelector('[data-note-save]');
+      const status = overlay.querySelector('.bnr-note-save-status');
       input.value = existing ? String(existing.text || '') : '';
       let saving = false;
       const visualViewportRef = window.visualViewport || null;
@@ -15178,37 +15269,63 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       overlay.addEventListener('click', async event => {
         const target = event.target && event.target.nodeType === 1 ? event.target : event.target.parentElement;
         if (!target) return;
-        if (target === overlay || target.closest('[data-note-cancel]')) { close(); return; }
-        const clickedSave = target.closest('[data-note-save]');
-        if (!clickedSave || saving) return;
-        const text = input.value.trim();
-        if (!text) { showToast('Enter a remark before saving.', 'error'); input.focus(); return; }
+        if (target === overlay || target.closest('[data-note-cancel]')) { if (!saving) close(); return; }
+        if (!target.closest('[data-note-save]') || saving) return;
+        const noteText = input.value.trim();
+        if (!noteText) {
+          status.textContent = 'Enter a remark before saving.';
+          input.focus();
+          return;
+        }
         const latest = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
-        if (!latest) { showToast('This lead is no longer available. Reopen Lead Details and try again.', 'error'); return; }
-        const nextNotes = getDossierNotes(latest);
-        const record = {
-          id: existing ? existing.id : 'note_' + Date.now(),
-          text,
-          createdAt: existing && existing.createdAt ? existing.createdAt : new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          createdBy: existing && existing.createdBy ? existing.createdBy : String(currentAgentId || 'Team member')
-        };
-        if (index >= 0 && nextNotes[index]) nextNotes[index] = record;
-        else nextNotes.unshift(record);
+        if (!latest) {
+          status.textContent = 'This lead is no longer available. Reopen Lead Details.';
+          return;
+        }
+
         saving = true;
-        clickedSave.disabled = true;
-        clickedSave.textContent = 'Saving…';
+        saveButton.disabled = true;
+        saveButton.textContent = 'Saving…';
+        status.textContent = 'Saving securely…';
         try {
-          if (await saveDossierLeadPatch(latest, { remarks: nextNotes })) {
-            close();
-            renderDossierNotes(latest);
-            showToast(existing ? 'Remark updated.' : 'Remark saved.', 'success');
+          const latestResponse = await apiFetch('/api/leads/' + encodeURIComponent(latest.id),{method:'GET',cache:'no-store'});
+          const latestData = await latestResponse.json().catch(()=>({}));
+          if (!latestResponse.ok || !latestData.ok || !latestData.lead) {
+            throw new Error(latestData.error || 'Could not load the latest lead before saving this remark.');
           }
+          Object.assign(latest,latestData.lead);
+          const nextNotes = getDossierNotes(latest);
+          const existingIndex = existingNoteId
+            ? nextNotes.findIndex(note => String(note.id || '') === existingNoteId)
+            : index;
+          const now = new Date().toISOString();
+          const record = {
+            id: existingNoteId || 'note_' + Date.now(),
+            text: noteText,
+            createdAt: existing && existing.createdAt ? existing.createdAt : now,
+            updatedAt: now,
+            createdBy: existing && existing.createdBy ? existing.createdBy : String(currentAgentId || 'Team member')
+          };
+          if (existing && existingIndex >= 0) nextNotes[existingIndex] = record;
+          else nextNotes.unshift(record);
+
+          const saved = await saveDossierLeadPatch(latest,{remarks:nextNotes});
+          if (!saved) {
+            status.textContent = 'Save failed. Your text is still here; you can retry.';
+            return;
+          }
+          renderDossierNotes(latest);
+          status.textContent = 'Saved and verified.';
+          showToast(existing ? 'Remark updated and verified.' : 'Remark saved and verified.','success');
+          close();
+        } catch(error) {
+          status.textContent = error.message || 'The remark could not be saved. Please retry.';
+          showToast(status.textContent,'error');
         } finally {
           if (overlay.isConnected) {
             saving = false;
-            clickedSave.disabled = false;
-            clickedSave.textContent = 'Save Note';
+            saveButton.disabled = false;
+            saveButton.textContent = 'Save Note';
           }
         }
       });
@@ -15221,18 +15338,34 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
     async function saveDossierLeadPatch(lead,patch) {
       try {
-        if (!Number.isInteger(Number(lead.version)) || Number(lead.version) < 1) {
-          const read = await apiFetch('/api/leads/' + encodeURIComponent(lead.id),{method:'GET',cache:'no-store'});
-          const data = await read.json();
-          if (!read.ok || !data.ok || !data.lead) throw new Error(data.error || 'Could not load the latest lead version.');
-          Object.assign(lead,data.lead);
+        const endpoint = '/api/leads/' + encodeURIComponent(lead.id);
+        const latestResponse = await apiFetch(endpoint,{method:'GET',cache:'no-store'});
+        const latestData = await latestResponse.json().catch(()=>({}));
+        if (!latestResponse.ok || !latestData.ok || !latestData.lead) {
+          throw new Error(latestData.error || 'Could not load the latest lead before saving.');
         }
-        const response = await apiFetch('/api/leads/' + encodeURIComponent(lead.id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:Number(lead.version),patch})});
+        Object.assign(lead,latestData.lead);
+        const expectedVersion = Number(lead.version);
+        if (!Number.isInteger(expectedVersion) || expectedVersion < 1) {
+          throw new Error('The latest lead version is invalid. Please reopen Lead Details and retry.');
+        }
+        const response = await apiFetch(endpoint,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:expectedVersion,patch})});
         const data = await response.json().catch(()=>({}));
-        if (!response.ok || !data.ok || !data.lead) throw new Error(data.error || 'Lead update could not be saved.');
+        if (!response.ok || !data.ok || !data.lead) {
+          throw new Error(data.error || (data.conflict ? 'This lead changed elsewhere. Reopen Lead Details and retry.' : 'Lead update could not be saved.'));
+        }
         Object.assign(lead,data.lead);
+        const verifyResponse = await apiFetch(endpoint,{method:'GET',cache:'no-store'});
+        const verifyData = await verifyResponse.json().catch(()=>({}));
+        if (!verifyResponse.ok || !verifyData.ok || !verifyData.lead) {
+          throw new Error('The server accepted the update, but its saved value could not be verified. Reopen Lead Details before retrying.');
+        }
+        Object.assign(lead,verifyData.lead);
         return true;
-      } catch(error) { showToast(error.message || 'Could not save this lead update.','error'); return false; }
+      } catch(error) {
+        showToast(error.message || 'Could not save this lead update.','error');
+        return false;
+      }
     }
     async function saveDossierPriority() {
       const lead = STAGING_LEADS.find(item => String(item.id) === String(activeDossierLeadId));
@@ -16232,9 +16365,19 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
     }
 
     async function saveLeadAssignment(id,surface='desktop'){
-      const el=document.getElementById('leadAssignTarget_'+(surface==='mobile'?'mobile':(surface==='dossier'?'dossier':'desktop'))+'_'+id);
+      const suffix=surface==='mobile'?'mobile':(surface==='dossier'?'dossier':'desktop');
+      const el=document.getElementById('leadAssignTarget_'+suffix+'_'+id);
       if(!el||!el.value){showToast('Choose a team member first.','error');return;}
-      await submitLeadAssignment(id,'ASSIGN',el.value);
+      const button=el.parentElement ? el.parentElement.querySelector('.bnr-lead-assign-btn') : null;
+      const originalText=button ? button.textContent : '';
+      if(button){button.disabled=true;button.textContent='Saving…';button.setAttribute('aria-busy','true');}
+      try{
+        const saved=await submitLeadAssignment(id,'ASSIGN',el.value);
+        if(!saved && button){button.disabled=false;button.textContent=originalText;button.removeAttribute('aria-busy');}
+      }catch(error){
+        if(button){button.disabled=false;button.textContent=originalText;button.removeAttribute('aria-busy');}
+        showToast(error.message||'Unable to update assignment.','error');
+      }
     }
     async function unassignLead(id){await submitLeadAssignment(id,'UNASSIGN','');}
     function requestLeadReassignmentReason(){
@@ -16279,27 +16422,40 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         let reason='';
         if(isReassignment){
           reason=await requestLeadReassignmentReason();
-          if(!reason){showToast('Reassignment cancelled. A reason is required.','info');return;}
+          if(!reason){showToast('Reassignment cancelled. A reason is required.','info');return false;}
         }
         const response=await apiFetch('/api/leads/assignments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({leadId,action,targetId,reason,leadName:leadRecord?.clientName||'Assigned lead',leadStage:leadRecord?.status||'NEW'})});
         const data=await response.json();
         if(!response.ok||!data.ok)throw new Error(data.error||'Assignment failed');
-        if(data.stageReset && leadRecord){
-          leadRecord.status='NEW';
-          persistAllData();
-          renderAllViews();
-        }
+
+        const selectedMember=action==='ASSIGN' ? leadAssignmentEmployees.find(member=>String(member.id)===String(targetId)) : null;
+        const optimisticRow={
+          ...(currentAssignment||{}),
+          lead_id:String(leadId),
+          manager_id:action==='ASSIGN' ? (String(currentRole).toLowerCase()==='manager' ? String(currentAgentId) : (String(selectedMember?.role||'').toUpperCase()==='MANAGER' ? String(targetId) : null)) : null,
+          assignee_id:action==='ASSIGN' ? String(targetId) : null,
+          assignee_name:action==='ASSIGN' ? String(selectedMember?.name||currentAssignment?.assignee_name||'Assigned') : null,
+          assignee_role:action==='ASSIGN' ? String(selectedMember?.role||'') : null,
+          updated_at:new Date().toISOString()
+        };
+        leadAssignmentRows=leadAssignmentRows.filter(row=>String(row.lead_id)!==String(leadId));
+        leadAssignmentRows.push(optimisticRow);
+        leadAssignmentKnownLeadIds.add(String(leadId));
         leadAssignmentLoadAt=0;
-        const refreshed=await loadLeadAssignments(true);
-        if(!refreshed)showToast('Assignment was saved, but the latest assignment list could not be loaded. Tap Retry.','error');
-        else {
-          if (activeDossierLeadId === leadId) openLeadDetailsModal(leadId);
-          await loadBnrCentralNotifications();
-          if (data.leadActionWorkflowWarning) showToast(data.leadActionWorkflowWarning,'warning');
-          else showToast(action==='ASSIGN'?(data.stageReset?'Lead reassigned. Stage reset to NEW; fresh first-contact notification created.':'Lead assigned. First-action notification created centrally.'):'Lead unassigned successfully.','success');
-          if(data.historySaved===false) setTimeout(()=>showToast('Assignment history could not be recorded; the lead change itself was saved.','info'), 2100);
-        }
-      }catch(error){showToast(error.message||'Unable to update assignment.','error');}
+        if(data.stageReset && leadRecord){leadRecord.status='NEW';persistAllData();renderAllViews();}
+        if(activeDossierLeadId===leadId) openLeadDetailsModal(leadId);
+        showToast(action==='ASSIGN'?(data.stageReset?'Lead reassigned. Stage reset to NEW.':'Lead assignment saved.'):'Lead unassigned successfully.','success');
+
+        // Confirm the server-authoritative assignment list in the background;
+        // the dossier already reflects the confirmed POST response immediately.
+        loadLeadAssignments(true).then(refreshed=>{
+          if(!refreshed) showToast('Assignment was saved, but background refresh failed. Tap Retry to sync the latest owner.','warning');
+          else if(data.historySaved===false) showToast('Assignment saved, but assignment history could not be recorded.','warning');
+        }).catch(error=>showToast(error.message||'Assignment saved; refresh is still pending.','warning'));
+        await loadBnrCentralNotifications();
+        if(data.leadActionWorkflowWarning) showToast(data.leadActionWorkflowWarning,'warning');
+        return true;
+      }catch(error){showToast(error.message||'Unable to update assignment.','error');return false;}
     }
     function openLeadAssignmentHistory(){
       if(!isLeadAssignmentAdmin())return;
