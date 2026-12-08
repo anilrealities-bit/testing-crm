@@ -224,7 +224,7 @@ jobs:
             ].join("\\n");
             fs.writeFileSync("bnr-gemini-audit-report.md", report);
             fs.writeFileSync("/tmp/bnr-gemini-mode", result.mode);
-            fs.writeFileSync("/tmp/bnr-gemini-changed-files.json", JSON.stringify([...new Set(changed.map(item => item.split(" (restored from ")[0]))]));
+            const diffPaths = cp.execFileSync("git", ["diff", "--name-only"], {encoding:"utf8"}).trim().split("\\n").filter(Boolean);\n            const untrackedPaths = cp.execFileSync("git", ["ls-files", "--others", "--exclude-standard"], {encoding:"utf8"}).trim().split("\\n").filter(Boolean);\n            fs.writeFileSync("/tmp/bnr-gemini-changed-files.json", JSON.stringify([...new Set([...changed.map(item => item.split(" (restored from ")[0]), ...diffPaths, ...untrackedPaths])]));
             fs.appendFileSync(process.env.GITHUB_OUTPUT, "mode=" + result.mode + "\n");
             console.log("Gemini completed in " + result.mode + " mode. Changed/restored paths: " + changed.length + ".");
           })().catch(e => { console.error(e.message); process.exit(1); });
