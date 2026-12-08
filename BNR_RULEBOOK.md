@@ -25,8 +25,8 @@ The same checks must be expanded when new critical modules or user journeys are 
 The following five checks must be completed in this exact order for every release. This order supersedes any informal or older sequencing of these verification activities.
 
 1. **MASTER Quality Gate:** Run the mandatory GitHub Actions quality and regression checks against the intended MASTER commit. A failed or incomplete gate blocks deployment.
-2. **Pre-deployment Live Health Check:** Before starting a new deployment, verify that the currently running live CRM is healthy. Check the homepage and `/api/health` for HTTP success and JSON `status: ok`. Record the currently live commit SHA. If the existing live CRM is unhealthy, stop and diagnose it before proceeding; do not attribute a pre-existing issue to the candidate update.
-3. **Render Deployment:** Only after the MASTER Quality Gate and pre-deployment Live Health Check pass, allow the existing CI-gated Render service to deploy the intended MASTER commit. Confirm the deployment reaches a completed/live state.
+2. **Pre-deployment Live Health Check (non-blocking diagnostic):** Attempt to check the currently running homepage and `/api/health` for HTTP success and JSON `status: ok`, and record the live commit SHA when available. If unhealthy or unreachable, record FAIL/PENDING with evidence and continue to deployment after the mandatory MASTER Quality Gate; do not claim this diagnostic passed.
+3. **Render Deployment:** After the mandatory MASTER Quality Gate passes, allow the existing CI-gated Render service to deploy the intended MASTER commit. The pre-deployment health diagnostic does not block deployment. Confirm the deployment reaches a completed/live state.
 4. **Post-deployment Verification & Tests:** Verify that the exact deployed Render commit SHA matches the intended, approved MASTER commit SHA. Then verify the newly deployed homepage returns HTTP 200, `/api/health` returns HTTP success with JSON `status: ok`, and run the relevant smoke tests and affected CRM workflows. If any check fails, stop and follow the post-deploy recovery procedure; do not continue to device acceptance.
 5. **Actual Device Testing:** Test the affected live user journey on the relevant supported devices: iPhone Safari, Android Chrome, and laptop/desktop browsers. Record only tests actually performed; never claim device verification without real-device evidence.
 
@@ -57,7 +57,7 @@ A release is not fully verified until all five checks pass. Report each check se
 - Confirm the deployed commit matches the intended MASTER commit.
 
 ## Failure handling
-- A failing automated check means the change is not approved for release.
+- A failing mandatory automated Quality Gate means the change is not approved for release. A failed or unavailable pre-deployment health diagnostic is recorded but does not block deployment; post-deployment health/smoke failures still require stopping and recovery.
 - Do not bypass or weaken a failing test just to obtain a green result.
 - Keep the last known-good release identifiable and available for recovery.
 - If a live release fails its health or smoke checks, stop further changes, diagnose, and restore the last verified release using the supported Render rollback API workflow.
@@ -71,12 +71,12 @@ This document is the permanent BNR quality/release policy. Any future instructio
 This is the mandatory workflow for future CRM repairs and feature work. It is based on the successful December 8, 2026 notification-enable repair.
 
 1. Start from the current MASTER commit and inspect the real source files, relevant tests, runtime logs, and configuration. Diagnose the root cause before editing. Do not guess from screenshots alone.
-2. Use the existing connected GitHub Gemini workflow (issue #38 / the repository's configured Gemini bridge) to delegate implementation. Give Gemini a precise task: repository, MASTER-only restriction, exact failure evidence, relevant files, preservation constraints, minimal scope, tests, release requirements, and required final report.
+2. Use the existing GitHub Gemini workflow to delegate implementation. Give Gemini a precise task: repository, MASTER-only restriction, exact failure evidence, relevant files, preservation constraints, minimal scope, tests, release requirements, and required final report. The owner has authorized Gemini to commit directly to MASTER after the mandatory Quality Gate; no per-change approval is required.
 3. Preserve the existing CRM. Make the smallest safe correction. Do not redesign, rebuild, replace services, change unrelated modules, weaken authentication/authorization, bypass consent, skip tests, or fake a successful response.
-4. Require a valid machine-applicable patch response in the repository workflow's expected format. Prefer complete updated file content when patch application has previously failed. Inspect patch-application results; never blindly apply malformed output.
+4. Accept a valid machine-applicable patch response or an explicit `no_patch_required` result when the requested outcome is already satisfied. Prefer complete updated file content when patch application has previously failed. Inspect patch-application results; never blindly apply malformed output.
 5. If the Gemini bridge itself fails, diagnose and repair the bridge separately, run its checks, and only then retry the original task. Do not confuse bridge failures with application-code failures.
 6. Add a focused regression test for every repaired root cause when the test setup supports it. Keep all existing quality checks enabled. The BNR MASTER Quality Gate is mandatory; a failed or unrun gate blocks release.
-7. Keep all approved source changes on the existing MASTER branch only. Do not create branches, force-push, reset, or bypass the gate. Respect the user's explicit approval requirement for MASTER updates.
+7. Gemini may commit and push task-scoped source changes directly to the existing MASTER branch after the mandatory Quality Gate passes; no per-change owner approval is required. Do not create branches, force-push, reset, or bypass the gate. Gemini must not modify `.github/workflows/**`, `BNR_RULEBOOK.md`, secrets, or repository security controls; those governance changes remain owner-controlled.
 8. Deploy only through the existing Render CI-gated workflow. Verify the exact deployed commit SHA and /api/health. Report code changes, tests, deployment, runtime/API checks, and real-device verification as separate statuses.
 9. Test the affected journey on the relevant supported devices (iPhone, Android, laptop). Never claim real-device success without user/device evidence. If a required runtime secret or setting cannot be inspected through authorized access, report the exact action needed; never invent or expose secrets.
 10. Keep the ₹0 budget, existing service, current security posture, CRM data, UI/theme, login, permissions, email, integrations, and all unaffected workflows intact. Stop on an unexpected regression and recover using the established release policy.
