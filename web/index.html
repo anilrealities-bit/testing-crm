@@ -23454,9 +23454,19 @@ html body .modal-overlay > .bnr-reset-modal .modal-close-danger-btn{
     if(Notification.permission==='denied')message('Notifications are blocked in device settings. Allow notifications for BNR CRM in your browser or phone settings, then return here.');
   };
   if(button)button.addEventListener('click',async()=>{
-    button.disabled=true;button.textContent='Setting up…';
-    if(Notification.permission==='denied'){message('Notifications are blocked. Open your phone/browser Settings, allow notifications for BNR CRM, then reopen the app.');button.disabled=false;button.textContent='♧  Enable Notifications';return;}
-    try{await window.enableBnrPhoneNotifications?.();}finally{button.disabled=false;button.textContent='♧  Enable Notifications';}
+    if(button.disabled)return;
+    button.disabled=true;button.textContent='Checking…';
+    try{
+      if(typeof window.enableBnrPhoneNotifications!=='function'){
+        message('Notification setup did not load. Close and reopen BNR CRM, then tap Enable Notifications again.');
+        return;
+      }
+      await window.enableBnrPhoneNotifications();
+    }catch(error){
+      message(error&&error.message?error.message:'Notification setup could not start. Please close and reopen BNR CRM, then retry.');
+    }finally{
+      button.disabled=false;button.textContent='♧  Enable Notifications';
+    }
   });
 })();
 </script>
