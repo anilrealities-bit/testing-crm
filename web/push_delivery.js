@@ -115,6 +115,8 @@ async function send(subscription, payload) {
     const providerMessage = (await response.text()).replace(/[\\r\\n\\t]+/g, ' ').slice(0, 180);
     const providerError = new Error('Push provider rejected delivery (' + response.status + ')' +
       (providerMessage ? ': ' + providerMessage : '.'));
+    providerError.statusCode = response.status;
+    providerError.providerCode = /VapidPkHashMismatch/i.test(providerMessage) ? 'VapidPkHashMismatch' : '';
     providerError.retryable = response.status === 429 || response.status >= 500;
     throw providerError;
   }
