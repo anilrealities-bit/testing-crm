@@ -39,3 +39,15 @@ test('login and application entry points remain present', () => {
   assert.match(html, /handleEmployeeLogin/, 'login handler binding must remain');
   assert.match(html, /id="appShell"/, 'main CRM shell must remain');
 });
+
+test('notification cards open their linked CRM record and whole-card taps activate', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  assert.match(html, /a\.leadId && typeof openLeadDetailsModal === 'function'/,
+    'follow-up and site-visit notifications must open their linked lead');
+  assert.match(html, /l\.id && typeof openLeadDetailsModal === 'function'/,
+    'new-lead notifications must open the individual lead');
+  assert.match(html, /const openButton = row\.querySelector\('\[data-notification-open\]'\)/,
+    'tapping the notification card outside its inner button must activate it');
+  assert.match(html, /notificationEngine|enableBnrPhoneNotifications/,
+    'notification enable flow must remain present');
+});
