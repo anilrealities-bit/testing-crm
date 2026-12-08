@@ -1362,6 +1362,7 @@ const server = http.createServer(async (req, res) => {
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: true, publicKey: keys.publicKey.toString('base64').replace(/=/g, '').replace(/\+/g, '-').replace(/\//g, '_') }));
       } catch (error) {
+        console.warn('Phone push public key unavailable:', error.message);
         res.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
         res.end(JSON.stringify({ ok: false, error: 'Phone push is not configured on the server yet.' }));
       }
