@@ -5854,6 +5854,20 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 #viewSettings .bnr-notification-status{font-size:12px;color:#8be3a6;min-height:16px}
 @media(max-width:480px){#viewSettings .bnr-notification-card{gap:9px;padding:10px;min-height:78px}#viewSettings .bnr-notification-icon{width:50px;height:50px;flex-basis:50px}#viewSettings .bnr-notification-copy strong{font-size:13px}#viewSettings .bnr-notification-copy small{font-size:11px}#viewSettings .bnr-switch{flex-basis:58px;width:58px;height:34px}#viewSettings .bnr-switch span:before{width:26px;height:26px;top:4px}#viewSettings .bnr-switch input:checked+span:before{transform:translateX(24px)}}
 
+/* Approved BNR Lead Details redesign */
+.bnr-dossier-hero{background:linear-gradient(155deg,#03132b,#09274b 70%,#06172f);color:#fff;padding:16px 22px 18px;border-bottom:2px solid #d9a441}
+.bnr-dossier-hero .bnr-dossier-brand{padding:0 0 12px}.bnr-dossier-hero .bnr-dossier-mark{font-size:40px;color:#e7bd63}
+.bnr-dossier-hero-title{display:flex;justify-content:space-between;align-items:center}.bnr-dossier-hero-title h2{font:700 27px/1.1 Georgia,serif;margin:0 0 5px;color:#fff}.bnr-dossier-hero-title span{font-size:13px;color:#e5eaf2}
+.bnr-dossier-close{width:38px;height:38px;border:1px solid #d9a441;border-radius:50%;background:transparent;color:#f4d58e;font-size:25px}
+.bnr-dossier-sheet{padding:16px 18px 22px}.bnr-dossier-contact{grid-template-columns:58px minmax(0,1fr) minmax(115px,.9fr);padding:4px 0 15px;gap:10px}.bnr-dossier-avatar{width:56px;height:56px;font-family:Georgia,serif;font-size:28px;font-weight:800}
+.bnr-dossier-actions{padding:14px 0;gap:10px}.bnr-dossier-actions button{min-height:46px;border-radius:13px}
+.bnr-dossier-controls{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;padding:4px 0 14px;border-bottom:1px solid #e5d8c2}.bnr-dossier-controls label{font-size:12px;font-weight:750;color:#142744;display:flex;flex-direction:column;gap:6px}.bnr-dossier-controls .select-input{min-height:42px;padding:8px 10px;border:1px solid #d8d0c2;border-radius:12px;background:#fffdf8;color:#071f43;font-weight:750}
+.bnr-dossier-assignment{padding:14px 0;border-bottom:1px solid #e5d8c2}.bnr-dossier-assignment h3,.bnr-dossier-notes h3{display:flex;align-items:center;gap:9px;margin:0;color:#071f43;font:700 19px Georgia,serif}.bnr-dossier-assignment h3 i,.bnr-dossier-notes h3 i{height:2px;background:linear-gradient(90deg,#e5c36f,#a9781c);flex:1}
+.bnr-dossier-section{padding:16px 0 8px}.bnr-dossier-section h3{font:700 19px Georgia,serif}.bnr-dossier-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e5d8c2}.bnr-dossier-grid .bnr-dossier-data-row{display:block;padding:10px 9px;border-bottom:1px solid #e5d8c2}.bnr-dossier-grid .bnr-dossier-data-row:nth-child(odd){border-right:1px solid #e5d8c2}.bnr-dossier-grid .bnr-dossier-data-row>span{display:block;font-size:12px;margin-bottom:3px}.bnr-dossier-grid .bnr-dossier-data-row>strong{display:block;text-align:left;max-width:none;font-size:14px}
+.bnr-dossier-notes{padding:15px 0 10px;border-top:1px solid #e5d8c2}.bnr-dossier-notes-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px}.bnr-note-add{border:1px solid #b8872b;border-radius:12px;background:linear-gradient(135deg,#fff5d9,#f5d88d);color:#071f43;padding:9px 12px;font-weight:800;white-space:nowrap}
+.bnr-dossier-notes-list{display:grid;gap:8px}.bnr-note-item{display:grid;grid-template-columns:34px minmax(0,1fr) 38px;gap:9px;align-items:center;padding:11px;border:1px solid #eee3d1;border-radius:15px;background:#fffaf1}.bnr-note-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f8edcf;color:#93620d}.bnr-note-text{font-size:13px;line-height:1.35;color:#101d33;overflow-wrap:anywhere}.bnr-note-meta{font-size:10px;color:#737373;margin-top:4px}.bnr-note-edit{border:0;border-radius:50%;width:36px;height:36px;background:#f8edcf;color:#95660f;font-size:18px}.bnr-note-open{border:0;background:transparent;text-align:left;padding:0;color:inherit;font:inherit}.bnr-notes-empty{font-size:12px;color:#737373;padding:12px;border:1px dashed #d8c9ac;border-radius:12px}
+.bnr-dossier-pipeline{padding:14px 0 0}.bnr-dossier-pipeline .btn-gold{width:100%;min-height:54px;border-radius:16px;font-size:20px}
+@media(max-width:430px){.bnr-client-dossier{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}.bnr-dossier-hero{padding:14px 18px}.bnr-dossier-sheet{padding:13px 15px 20px}.bnr-dossier-contact{grid-template-columns:50px minmax(0,1fr) minmax(105px,.85fr);gap:8px}.bnr-dossier-avatar{width:48px;height:48px}.bnr-dossier-client strong{font-size:17px}.bnr-dossier-assignee strong{font-size:12px}.bnr-dossier-section h3{font-size:18px}}
 </style>
 
 <style id="bnr-royal-mumbai-header-official-preview">
@@ -10926,54 +10940,19 @@ Owner Direct"></textarea>
 
   <!-- MODAL 6: BNR SIGNATURE CONTINUOUS LEAD DOSSIER -->
   <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails" onclick="if(event.target===this) closeModal('modalLeadDetails')">
-    <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
-      <main class="bnr-dossier-sheet">
-        <div class="bnr-dossier-actions">
-          <button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button>
-          <button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button>
-        </div>
+<div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
+<header class="bnr-dossier-hero"><div class="bnr-dossier-brand"><span class="bnr-dossier-mark">⌂</span><div class="bnr-dossier-brand-name">BOMBAY NEST<span>REALITIES</span></div></div><div class="bnr-dossier-hero-title"><div><h2>Lead Details</h2><span>Lead ID: <b id="dossierLeadId">—</b></span></div><button type="button" class="bnr-dossier-close" onclick="closeModal('modalLeadDetails')" aria-label="Close lead details">×</button></div></header>
+<main class="bnr-dossier-sheet">
+<section class="bnr-dossier-contact"><div class="bnr-dossier-avatar" id="dossierAvatar">●</div><div class="bnr-dossier-client"><strong id="dossierClientName">Client</strong><span id="dossierPhone">••••••••••</span></div><div class="bnr-dossier-assignee"><span class="bnr-dossier-section-icon">👥</span><div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div></div></section>
+<div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
+<section class="bnr-dossier-controls"><label>Pipeline Stage<select id="dossierNewStageSelect" class="select-input"><option value="NEW">📥 New Lead</option><option value="CONTACTED">📞 Contacted</option><option value="INTERESTED">⭐ Interested</option><option value="NEGOTIATION">🤝 Negotiation</option><option value="SITE_VISIT">🚗 Site Visit Scheduled</option><option value="CONVERTED">🏆 Converted / Closed Deal</option></select></label><label>Priority<select id="dossierPrioritySelect" class="select-input"><option value="LOW">⚑ Low</option><option value="MEDIUM">⚑ Medium</option><option value="HIGH">⚑ High</option><option value="URGENT">⚑ Urgent</option></select></label></section>
+<section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;"><h3>👥 Lead Assignment <i></i></h3><div id="dossierAssignmentManagement"></div></section>
+<section class="bnr-dossier-section"><h3><span>⌂</span> Property Requirement <i></i></h3><div class="bnr-dossier-grid"><div class="bnr-dossier-data-row"><span>₹ Budget</span><strong id="dossierBudget">—</strong></div><div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div><div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div><div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div></div></section>
+<section class="bnr-dossier-notes"><div class="bnr-dossier-notes-heading"><h3>▤ Notes <i></i></h3><button type="button" class="bnr-note-add" onclick="openDossierNoteEditor()">＋ Add Note</button></div><div id="dossierNotesList" class="bnr-dossier-notes-list"><div class="bnr-notes-empty">No notes added yet.</div></div></section>
+<section class="bnr-dossier-pipeline"><button class="btn-gold" onclick="saveDossierStageUpdate()">⟳ &nbsp; Update Stage</button></section>
+</main></div></div>
 
-        <section class="bnr-dossier-contact">
-          <div class="bnr-dossier-avatar">●</div>
-          <div class="bnr-dossier-client">
-            <strong id="dossierClientName">Client</strong>
-            <span id="dossierPhone">••••••••••</span>
-          </div>
-          <div class="bnr-dossier-assignee">
-            <span class="bnr-dossier-section-icon">👥</span>
-            <div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div>
-          </div>
-        </section>
-
-        <section class="bnr-dossier-assignment" id="dossierAssignmentSection" style="display:none;">
-          <div id="dossierAssignmentManagement"></div>
-        </section>
-
-        <section class="bnr-dossier-section">
-          <h3><span>▥</span> Property Requirement <i></i></h3>
-          <div class="bnr-dossier-data-row"><span><b>₹</b> Budget</span><strong id="dossierBudget">—</strong></div>
-          <div class="bnr-dossier-data-row"><span>📍 Preferred Suburb</span><strong id="dossierLocation">—</strong></div>
-          <div class="bnr-dossier-data-row"><span>🏠 Requirement</span><strong id="dossierReq">—</strong></div>
-          <div class="bnr-dossier-data-row"><span>📐 Carpet Area</span><strong id="dossierCarpetArea">Not specified</strong></div>
-        </section>
-
-        <section class="bnr-dossier-section bnr-dossier-pipeline">
-          <h3><span>⟳</span> Pipeline Stage <i></i></h3>
-          <select id="dossierNewStageSelect" class="select-input">
-            <option value="NEW">📥 New Lead</option>
-            <option value="CONTACTED">📞 Contacted</option>
-            <option value="INTERESTED">⭐ Interested</option>
-            <option value="NEGOTIATION">🤝 Negotiation</option>
-            <option value="SITE_VISIT">🚗 Site Visit Scheduled</option>
-            <option value="CONVERTED">🏆 Converted / Closed Deal</option>
-          </select>
-          <button class="btn-gold" onclick="saveDossierStageUpdate()">⟳ &nbsp; Update Stage</button>
-        </section>
-      </main>
-    </div>
-  </div>
-
-  <!-- MODAL 7: ONE-TAP RESCHEDULE ACTIVITY MODAL -->
+<!-- MODAL 7: ONE-TAP RESCHEDULE ACTIVITY MODAL -->
   <div class="modal-overlay" id="modalRescheduleActivity">
     <div class="modal-box" style="max-width: 480px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
@@ -16027,7 +16006,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         const statusLabel=String(member.status||'').toUpperCase()==='INACTIVE'?' · Inactive':' · Active';
         return '<option value="'+escapeHtml(member.id)+'"'+(selectedAssigneeId&&String(selectedAssigneeId)===String(member.id)?' selected':'')+'>'+escapeHtml(member.name||member.id)+roleLabel+statusLabel+'</option>';
       }).join('');
-      return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+suffix+'_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose '+(isLeadAssignmentAdmin()?'Manager / Associate':'Associate')+'…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(&quot;'+escapeHtml(lead.id)+'&quot;,&quot;'+suffix+'&quot;)">Assign</button>'+(hasAssignment?'<button type="button" class="btn-header-action bnr-lead-unassign-btn" onclick="unassignLead(&quot;'+escapeHtml(lead.id)+'&quot;)">Unassign</button>':'')+'</div></div>';
+      return '<div class="bnr-lead-assignment" onclick="event.stopPropagation()"><span class="bnr-lead-assignment-label">ASSIGNED: '+escapeHtml(assignedName)+'</span><div class="bnr-lead-assignment-actions"><select id="leadAssignTarget_'+suffix+'_'+escapeHtml(lead.id)+'" aria-label="Assign lead to team member"><option value="">Choose '+(isLeadAssignmentAdmin()?'Manager / Associate':'Associate')+'…</option>'+opts+'</select><button type="button" class="btn-header-action bnr-lead-assign-btn" onclick="saveLeadAssignment(&quot;'+escapeHtml(lead.id)+'&quot;,&quot;'+suffix+'&quot;)">'+(hasAssignment?'Reassign':'Assign')+'</button>'+'</div></div>';
     }
 
     async function saveLeadAssignment(id,surface='desktop'){
