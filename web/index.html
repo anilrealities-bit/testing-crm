@@ -14459,24 +14459,31 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         });
         let startX = 0, startY = 0, tracking = false;
         row.addEventListener('pointerdown', event => {
-          // Do not capture pointer events from nested action buttons: pointer capture
-          // retargets the click to the card and prevents "Mark as read" from firing.
-          if (event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm], [data-notification-dismiss-central]') || String(row.getAttribute('data-notification-id') || '').startsWith('central:')) {
+          // Track horizontal gestures on the card itself; do not capture the pointer,
+          // so iOS Safari can retain native vertical scrolling and nested controls.
+          if (event.button !== 0 || event.target.closest('button, a, input, select, textarea, [data-notification-read], [data-notification-confirm], [data-notification-dismiss-central]')) {
             tracking = false;
             return;
           }
-          startX = event.clientX; startY = event.clientY; tracking = true;
-          row.setPointerCapture?.(event.pointerId);
+          startX = event.clientX;
+          startY = event.clientY;
+          tracking = true;
         });
         row.addEventListener('pointerup', event => {
           if (!tracking) return;
           tracking = false;
           const dx = event.clientX - startX;
           const dy = event.clientY - startY;
-          if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
             row.dataset.swiped = '1';
-            dismissBnrNotification(row.getAttribute('data-notification-id'), row);
-            window.setTimeout(() => { delete row.dataset.swiped; }, 450);
+            row.classList.add('is-dismissing');
+            const notificationId = row.getAttribute('data-notification-id') || '';
+            if (notificationId.startsWith('central:')) {
+              window.setTimeout(() => dismissBnrCentralNotification(notificationId.slice('central:'.length)), 180);
+            } else {
+              window.setTimeout(() => dismissBnrNotification(notificationId, row), 180);
+            }
+            window.setTimeout(() => { delete row.dataset.swiped; }, 500);
           }
         });
         row.addEventListener('click', event => {
