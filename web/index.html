@@ -6295,6 +6295,23 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
   </style>
 
+  <style id="bnr-lead-details-page-heading">
+    .bnr-dossier-page-heading {
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+      padding:12px 0 10px; margin:0 0 4px; border-bottom:1px solid #e5d8c2;
+    }
+    .bnr-dossier-page-heading h2 {
+      margin:0; color:#071f43; font:700 24px/1.15 Georgia,serif;
+    }
+    .bnr-dossier-page-heading span {
+      color:#65738a; font-size:11px; overflow-wrap:anywhere; text-align:right;
+    }
+    .bnr-dossier-page-heading b { color:#071f43; }
+    @media(max-width:430px) {
+      .bnr-dossier-page-heading h2 { font-size:22px; }
+      .bnr-dossier-page-heading span { font-size:10px; }
+    }
+  </style>
   <style id="bnr-lead-details-shared-header-notes-fix">
     html body.bnr-dossier-open .top-app-bar {
       display:flex!important; position:fixed!important; top:0!important; left:0!important; right:0!important;
@@ -10996,6 +11013,7 @@ Owner Direct"></textarea>
   <div class="modal-overlay bnr-dossier-overlay" id="modalLeadDetails" onclick="if(event.target===this) closeModal('modalLeadDetails')">
 <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Lead details">
 <main class="bnr-dossier-sheet">
+<div class="bnr-dossier-page-heading"><h2>Lead Details</h2><span>Lead ID: <b id="dossierLeadId">—</b></span></div>
 <section class="bnr-dossier-contact"><div class="bnr-dossier-avatar" id="dossierAvatar">●</div><div class="bnr-dossier-client"><strong id="dossierClientName">Client</strong><span id="dossierPhone">••••••••••</span></div><div class="bnr-dossier-assignee"><span class="bnr-dossier-section-icon">👥</span><div><small>Assigned To</small><strong id="dossierAgent">Unassigned</strong><span class="bnr-dossier-role">Associate</span></div></div></section>
 <div class="bnr-dossier-actions"><button class="btn-act-chip btn-wa-action" id="dossierBtnWhatsApp"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"> WhatsApp</button><button class="btn-act-chip btn-call-action" id="dossierBtnCall"><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"> Call</button></div>
 <section class="bnr-dossier-controls"><label>Pipeline Stage<select id="dossierNewStageSelect" class="select-input"><option value="NEW">📥 New Lead</option><option value="CONTACTED">📞 Contacted</option><option value="INTERESTED">⭐ Interested</option><option value="NEGOTIATION">🤝 Negotiation</option><option value="SITE_VISIT">🚗 Site Visit Scheduled</option><option value="CONVERTED">🏆 Converted / Closed Deal</option></select></label><label>Priority<select id="dossierPrioritySelect" class="select-input"><option value="LOW">⚑ Low</option><option value="MEDIUM">⚑ Medium</option><option value="HIGH">⚑ High</option><option value="URGENT">⚑ Urgent</option></select></label></section>
