@@ -9,7 +9,7 @@ const CORE_FIELDS = {
   location: 'location',
   source: 'lead_source'
 };
-const EDITABLE_FIELDS = new Set(['clientName', 'phone', 'email', 'req', 'budget', 'location', 'source', 'carpetArea', 'carpetSize', 'image', 'remarks']);
+const EDITABLE_FIELDS = new Set(['clientName', 'phone', 'email', 'req', 'budget', 'location', 'source', 'carpetArea', 'carpetSize', 'image', 'remarks', 'priority']);
 
 function roleOf(session) {
   return String(session.role || session.user?.role || '').trim().toUpperCase().replace(/[\s-]+/g, '_');
