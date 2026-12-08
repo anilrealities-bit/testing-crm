@@ -60,6 +60,9 @@ test('notification card swipe dismisses local and central cards without pointer 
     'central notifications must use the persisted CLOSED action');
   assert.match(html, /dismissBnrNotification\(notificationId, row\)/,
     'local activity notifications must retain local dismissal');
+  const swipeHandler = html.slice(html.indexOf("row.addEventListener('pointerdown'"), html.indexOf("row.addEventListener('pointerup'"));
+  assert.match(swipeHandler, /button:not\\(\\.bnr-notif-item-main\\)/,
+    'the main notification card button must remain swipe-trackable');
   assert.doesNotMatch(html.slice(html.indexOf("panel.querySelectorAll('.bnr-notif-item')"), html.indexOf('function dismissBnrNotification')),
     /setPointerCapture/,
     'notification swipe must not capture pointers and interfere with iOS touch scrolling');
