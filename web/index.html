@@ -24615,5 +24615,43 @@ body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload #teamSe
 }
 </style>
 
+
+
+<style id="bnr-team-search-flat-no-highlight-final">
+/* Team Workload search: remove the glossy highlight layer from the OUTER
+   search pill itself. Preserve its dimensions, rounded shape, gold border,
+   search icon, placeholder and input behavior. */
+html body #appShell.active-session #viewTeam #teamSubScreenWorkload .team-search-filter-row .team-search-box,
+html body #appShell.active-session #viewTeam .team-search-filter-row .team-search-box {
+  background: #0D2347 !important;
+  background-color: #0D2347 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+}
+html body #appShell.active-session #viewTeam .team-search-filter-row .team-search-box::before,
+html body #appShell.active-session #viewTeam .team-search-filter-row .team-search-box::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+html body #appShell.active-session #viewTeam .team-search-filter-row .team-search-box input,
+html body #appShell.active-session #viewTeam .team-search-filter-row .team-search-box input:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+</style>
+
 </body>
 </html>
