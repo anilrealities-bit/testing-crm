@@ -14182,6 +14182,20 @@ th{background:#eef2f7}
   }
 </style>
 
+
+<style id="bnr-team-workload-transparent-outer-surface">
+  /* Team > Workload only: neutralize the global frosted surface on the outer wrapper.
+     Keep the search field, KPI cards, employee cards, their spacing and interactions intact. */
+  body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload.team-lux-frame {
+    background: transparent !important;
+    border: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+</style>
+
 </body>
 </html>`;
   reportWindow.document.open();
