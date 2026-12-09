@@ -8696,36 +8696,23 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
            VIEW 3: LUXURY INVENTORY (5 COMPARTMENTS & WORKING ACTIONS)
            ==================================================================== -->
       <div class="dashboard-content-scroll" id="viewInventory" style="display: none; background: var(--bg-page) !important; min-height: 100vh; padding: 14px 14px 120px 14px;">
-        <!-- 1. Top Navigation Row: Dashboard Back + South Mumbai Luxury Inventory Badge -->
-        <div class="inv-top-nav-bar">
-          <button class="btn-dash-back" onclick="navigateTab('dashboard')">
-            ← Dashboard
-          </button>
-          <div class="inv-heading-badge">
-            🏛️ South Mumbai Luxury Inventory
+        <!-- Inventory header mirrors the Leads page: back navigation and compact actions. -->
+        <div class="view-header-row inv-view-header">
+          <button class="btn-back-nav" type="button" onclick="navigateTab('dashboard')">← Back to Dashboard</button>
+          <div class="inv-header-actions">
+            <button class="btn-secondary inv-header-action" type="button" onclick="openBulkUploadModal()" title="Import properties from Excel (XLSX/XLS) or CSV file">☁️ Bulk Upload</button>
+            <button class="btn-gold inv-header-action" type="button" onclick="openNewPropModal()" title="Add single property listing">+ Add Property</button>
           </div>
         </div>
 
-        <!-- 2. Action Buttons Row: Bulk Upload (Excel/CSV) + Add Property -->
-        <div class="inv-action-row">
-          <button class="btn-bulk-upload-white" onclick="openBulkUploadModal()" title="Import properties from Excel (XLSX/XLS) or CSV file">
-            <span style="font-size: 14px;">☁️</span> Bulk Upload (Excel/CSV)
-          </button>
-          <button class="btn-add-prop-gold" onclick="openNewPropModal()" title="Add single property listing">
-            + Add Property
-          </button>
-        </div>
-
-        <!-- 3. Title Row: SOUTH MUMBAI PROPERTY INVENTORY + All Inventory Filter Toggle -->
-        <div class="inv-title-section">
-          <div class="inv-title-stack">
-            <div class="inv-title-eyebrow">SOUTH MUMBAI</div>
-            <div class="inv-title-gold">PROPERTY INVENTORY</div>
+        <section class="panel-card-v2 inv-main-panel" aria-label="Property inventory">
+          <div class="panel-header-v2 inv-panel-heading">
+            <div class="inv-panel-title">
+              <div class="section-eyebrow">PROPERTY PORTFOLIO</div>
+              <h3 class="panel-title-v2">Property Inventory</h3>
+            </div>
+            <button class="act-pill active inv-all-filter" id="btnAllInventory" type="button" onclick="resetInventoryFilterToAll()" title="Reset category filter and show all inventory">All Inventory</button>
           </div>
-          <button class="btn-all-inventory active" id="btnAllInventory" onclick="resetInventoryFilterToAll()" title="Reset category filter and show all inventory">
-            All Inventory
-          </button>
-        </div>
 
         <!-- 4. FOUR INVENTORY CATEGORY CARDS IN 2-COLUMN × 2-ROW GRID (2 × 2) -->
         <div class="inv-grid-2x2" id="inventoryCategoryGrid">
@@ -8812,10 +8799,11 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
 
         <!-- Load More indicator if user wishes to load more items -->
         <div id="invLoadMoreContainer" style="text-align: center; margin-top: 16px; margin-bottom: 24px; display: none;">
-          <button class="btn-dash-back" id="btnLoadMoreProps" onclick="loadMoreProperties()">
+          <button class="btn-back-nav" id="btnLoadMoreProps" onclick="loadMoreProperties()">
             Load More Properties
           </button>
         </div>
+        </section>
       </div>
 
 
@@ -14284,6 +14272,150 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
   body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-black-orange):not(.theme-bnr-black-white):not(.theme-bnr-bloody-red):not(.theme-bnr-champagne-gold):not(.theme-bnr-deep-teal):not(.theme-bnr-electric-blue):not(.theme-bnr-graphite-silver):not(.theme-bnr-lemon-green):not(.theme-bnr-royal-purple):not(.theme-bnr-turquoise):not(.theme-bnr-pastel-ivory):not(.theme-bnr-pastel-lavender):not(.theme-bnr-pastel-powder-blue):not(.theme-bnr-pastel-rose-blush):not(.theme-bnr-pastel-sage-mint):not(.theme-bnr-pastel-sky-teal) #appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry > .bnr-settings-card-label{font-size:16px!important}
   body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-black-orange):not(.theme-bnr-black-white):not(.theme-bnr-bloody-red):not(.theme-bnr-champagne-gold):not(.theme-bnr-deep-teal):not(.theme-bnr-electric-blue):not(.theme-bnr-graphite-silver):not(.theme-bnr-lemon-green):not(.theme-bnr-royal-purple):not(.theme-bnr-turquoise):not(.theme-bnr-pastel-ivory):not(.theme-bnr-pastel-lavender):not(.theme-bnr-pastel-powder-blue):not(.theme-bnr-pastel-rose-blush):not(.theme-bnr-pastel-sage-mint):not(.theme-bnr-pastel-sky-teal) #appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab > .bnr-settings-card-arrow,
   body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-black-orange):not(.theme-bnr-black-white):not(.theme-bnr-bloody-red):not(.theme-bnr-champagne-gold):not(.theme-bnr-deep-teal):not(.theme-bnr-electric-blue):not(.theme-bnr-graphite-silver):not(.theme-bnr-lemon-green):not(.theme-bnr-royal-purple):not(.theme-bnr-turquoise):not(.theme-bnr-pastel-ivory):not(.theme-bnr-pastel-lavender):not(.theme-bnr-pastel-powder-blue):not(.theme-bnr-pastel-rose-blush):not(.theme-bnr-pastel-sage-mint):not(.theme-bnr-pastel-sky-teal) #appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry > .bnr-settings-card-arrow{font-size:23.25px!important}
+}
+</style>
+
+<style id="bnr-inventory-leads-alignment-v1">
+/* Inventory page shell aligned with the Leads page; all existing data/actions remain in place. */
+#appShell.active-session #viewInventory.dashboard-content-scroll{
+  background:transparent!important;
+  color:var(--text-main)!important;
+  padding:14px 16px 34px!important;
+  box-sizing:border-box!important;
+}
+#viewInventory > .inv-view-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:10px!important;margin:0 0 12px!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#viewInventory .inv-view-header>.btn-back-nav{min-height:36px!important;padding:8px 12px!important;border-radius:10px!important}
+#viewInventory .inv-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#viewInventory .inv-header-action{min-height:36px!important;padding:8px 12px!important;border-radius:10px!important;font-size:12px!important;font-weight:800!important;white-space:nowrap!important}
+#viewInventory .inv-main-panel{
+  width:100%;min-width:0;box-sizing:border-box;overflow:visible;
+  padding:16px;border:1px solid var(--border-card);border-radius:16px;
+  background:var(--surface-white);box-shadow:var(--shadow-sm);
+}
+body.dark-mode #viewInventory .inv-main-panel{
+  background:linear-gradient(145deg,#0D1B33 0%,#0A162B 100%)!important;
+  border-color:rgba(198,166,104,.22)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+#viewInventory .inv-panel-heading{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 14px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#viewInventory .inv-panel-title{min-width:0}
+#viewInventory .inv-panel-title .section-eyebrow{margin-bottom:3px}
+#viewInventory .inv-panel-title .panel-title-v2{font-size:17px!important;line-height:1.2!important}
+#viewInventory .inv-all-filter{
+  flex:0 0 auto;min-width:100px;padding:8px 13px!important;border:1px solid var(--border-subtle)!important;
+  border-radius:9px!important;background:var(--surface-subtle)!important;color:var(--text-main)!important;
+}
+#viewInventory .inv-all-filter.active{
+  background:linear-gradient(145deg,#E8CC91 0%,#D8B979 48%,#B88B45 100%)!important;
+  color:#101B2D!important;border-color:#D8B979!important;box-shadow:0 4px 12px rgba(198,166,104,.18)!important;
+}
+#viewInventory .inv-grid-2x2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0 0 14px!important}
+#viewInventory .inv-cat-card{
+  min-width:0;min-height:132px;padding:12px!important;border-radius:14px!important;
+  background:var(--surface-subtle)!important;border:1px solid var(--border-subtle)!important;
+  box-shadow:var(--shadow-sm)!important;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease!important;
+}
+body.dark-mode #viewInventory .inv-cat-card{
+  background:linear-gradient(145deg,#142947 0%,#0D1B33 100%)!important;
+  border-color:rgba(183,205,229,.22)!important;color:#F5F7FB!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 14px rgba(0,0,0,.20)!important;
+}
+#viewInventory .inv-cat-card.active{
+  border:1.5px solid #D8B979!important;
+  box-shadow:0 0 0 2px rgba(216,185,121,.12),0 6px 16px rgba(0,0,0,.12)!important;
+}
+#viewInventory .inv-cat-title{font-size:13px!important;line-height:1.25!important;color:var(--text-main)!important}
+body.dark-mode #viewInventory .inv-cat-title{color:#F7F9FC!important}
+#viewInventory .inv-cat-count{font-size:24px!important;color:var(--gold-500)!important}
+#viewInventory .inv-cat-desc{font-size:10px!important;color:var(--text-muted)!important;line-height:1.35!important}
+#viewInventory .btn-cat-view{
+  min-height:30px;padding:6px 9px!important;border-radius:8px!important;
+  background:var(--surface-white)!important;border:1px solid var(--border-subtle)!important;
+  color:var(--text-main)!important;font-size:10px!important;
+}
+body.dark-mode #viewInventory .btn-cat-view{
+  background:#10233D!important;border-color:rgba(216,185,121,.32)!important;color:#E8CC91!important;
+}
+#viewInventory .inv-cat-card.active .btn-cat-view{
+  background:linear-gradient(145deg,#E8CC91,#B88B45)!important;color:#101B2D!important;border-color:#D8B979!important;
+}
+#viewInventory .inv-global-search-container{
+  margin:0 0 14px!important;padding:5px 12px!important;border-radius:11px!important;
+  background:var(--surface-white)!important;border:1px solid var(--border-subtle)!important;box-shadow:none!important;
+}
+body.dark-mode #viewInventory .inv-global-search-container{
+  background:#0B1B31!important;border-color:rgba(198,166,104,.30)!important;
+}
+#viewInventory .inv-global-search-container:focus-within{border-color:var(--gold-500)!important;box-shadow:0 0 0 3px rgba(216,185,121,.12)!important}
+#viewInventory .inv-global-search-input{min-width:0;color:var(--text-main)!important;font-size:13px!important}
+body.dark-mode #viewInventory .inv-global-search-input{color:#F5F7FB!important}
+#viewInventory .inv-global-search-input::placeholder{color:var(--text-muted)!important}
+#viewInventory .inv-results-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:0 0 10px!important;padding:0 1px!important;
+}
+#viewInventory .inv-results-count-title{font-size:13px!important;color:var(--text-main)!important}
+body.dark-mode #viewInventory .inv-results-count-title{color:#F5F7FB!important}
+#viewInventory .inv-sort-select{
+  min-height:34px;padding:6px 10px!important;border-radius:9px!important;
+  background:var(--surface-white)!important;color:var(--text-main)!important;border:1px solid var(--border-subtle)!important;
+}
+body.dark-mode #viewInventory .inv-sort-select{
+  background:#10233D!important;color:#E8CC91!important;border-color:rgba(198,166,104,.30)!important;
+}
+#viewInventory .luxury-prop-card-horizontal{
+  min-width:0;padding:11px!important;margin:0 0 9px!important;gap:11px!important;
+  border-radius:14px!important;background:var(--surface-white)!important;border:1px solid var(--border-subtle)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+body.dark-mode #viewInventory .luxury-prop-card-horizontal{
+  background:linear-gradient(145deg,#142947 0%,#0D1B33 100%)!important;
+  border-color:rgba(183,205,229,.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.18)!important;
+}
+#viewInventory .luxury-prop-thumb{width:68px!important;height:64px!important;min-width:68px!important;border-radius:10px!important;object-fit:cover!important}
+#viewInventory .luxury-prop-title-row{font-size:13px!important;line-height:1.25!important}
+#viewInventory .luxury-prop-loc{font-size:11px!important;line-height:1.3!important}
+#viewInventory .luxury-prop-specs{font-size:11px!important;line-height:1.3!important}
+#viewInventory .luxury-prop-chevron{width:26px!important;height:26px!important;flex:0 0 26px!important}
+#viewInventory .inv-results-bar,
+#viewInventory #inventoryListingsContainer,
+#viewInventory #propsBulkActionBar{scroll-margin-top:170px}
+@media(max-width:600px){
+  #appShell.active-session #viewInventory.dashboard-content-scroll{
+    padding:150px 10px calc(120px + env(safe-area-inset-bottom,12px))!important;
+  }
+  #viewInventory .inv-view-header{align-items:center!important;flex-wrap:nowrap!important;gap:7px!important;margin-bottom:10px!important}
+  #viewInventory .inv-view-header>.btn-back-nav{flex:0 0 auto!important;font-size:11px!important;padding:7px 9px!important}
+  #viewInventory .inv-header-actions{flex:1 1 auto;min-width:0;gap:6px}
+  #viewInventory .inv-header-action{flex:1 1 auto;min-width:0;padding:8px 8px!important;font-size:10px!important}
+  #viewInventory .inv-main-panel{padding:11px!important;border-radius:14px!important}
+  #viewInventory .inv-panel-heading{align-items:center!important;margin-bottom:11px!important}
+  #viewInventory .inv-panel-title .panel-title-v2{font-size:15px!important}
+  #viewInventory .inv-all-filter{min-width:92px;padding:7px 9px!important;font-size:10px!important}
+  #viewInventory .inv-grid-2x2{gap:8px!important;margin-bottom:12px!important}
+  #viewInventory .inv-cat-card{min-height:124px!important;padding:10px!important;border-radius:12px!important}
+  #viewInventory .inv-cat-icon{font-size:22px!important;margin-bottom:4px!important}
+  #viewInventory .inv-cat-title{font-size:12px!important}
+  #viewInventory .inv-cat-count{font-size:22px!important}
+  #viewInventory .inv-cat-desc{font-size:9px!important;margin-bottom:8px!important}
+  #viewInventory .btn-cat-view{min-height:28px!important;font-size:9px!important;padding:5px 7px!important}
+  #viewInventory .luxury-prop-card-horizontal{gap:9px!important;padding:9px!important}
+  #viewInventory .luxury-prop-thumb{width:58px!important;height:58px!important;min-width:58px!important}
+  #viewInventory .luxury-prop-title-row{font-size:12px!important}
+  #viewInventory .luxury-prop-loc,#viewInventory .luxury-prop-specs{font-size:10px!important}
+}
+@media(max-width:360px){
+  #viewInventory .inv-view-header>.btn-back-nav{font-size:10px!important;padding:7px 7px!important}
+  #viewInventory .inv-header-action{font-size:9px!important;padding:7px 5px!important}
+  #viewInventory .inv-main-panel{padding:9px!important}
 }
 </style>
 
@@ -20223,7 +20355,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
           // Format location string cleanly with Mumbai
           const rawLoc = p.location || '';
-          const locDisplay = rawLoc.toLowerCase().includes('mumbai') ? rawLoc : (rawLoc ? `${rawLoc}, Mumbai` : 'South Mumbai');
+          const locDisplay = rawLoc.toLowerCase().includes('mumbai') ? rawLoc : (rawLoc ? `${rawLoc}, Mumbai` : 'Location not specified');
 
           // Status badge
           const statusText = p.status || 'Available';
