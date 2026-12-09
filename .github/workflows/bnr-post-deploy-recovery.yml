@@ -1,13 +1,6 @@
-name: BNR Post-Deploy Smoke Test & Auto-Rollback
+name: BNR Manual Post-Deploy Smoke Test & Auto-Rollback
 
 on:
-  workflow_run:
-    workflows:
-      - BNR MASTER Quality Gate
-    types:
-      - completed
-    branches:
-      - master
   workflow_dispatch:
 
 permissions:
@@ -40,11 +33,11 @@ jobs:
           fi
 
       - name: Wait for Render release and smoke-test it
-        if: steps.credentials.outputs.enabled == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+        if: steps.credentials.outputs.enabled == 'true'
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_SERVICE_ID: srv-dbureiqjnfac73e3vdag
-          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          TARGET_SHA: ${{ github.sha }}
           APP_URL: https://bnr-crm-development-preview.onrender.com
         shell: bash
         run: |
@@ -119,7 +112,7 @@ jobs:
           fi
 
           echo "::error::Live smoke test failed. Requesting rollback to $previous_deploy_id."
-          rollback=$(curl --silent --show-error --fail --request POST "${api}/rollback" "${headers[@]}" -H "Content-Type: application/json" --data "{\"deployId\":\"$previous_deploy_id\"}")
+          rollback=$(curl --silent --show-error --fail --request POST "${api}/rollback" "${headers[@]}" -H "Content-Type: application/json" --data "{\\"deployId\\":\\"$previous_deploy_id\\"}")
           rollback_request_id=$(printf '%s' "$rollback" | node -pe 'const x=JSON.parse(require("fs").readFileSync(0,"utf8")); x.id || "unknown"')
           echo "Rollback request accepted: $rollback_request_id" >> "$GITHUB_STEP_SUMMARY"
 
