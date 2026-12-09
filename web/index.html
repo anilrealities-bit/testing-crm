@@ -25122,5 +25122,55 @@ body.dark-mode #viewInventory .luxury-prop-loc{color:#B8C7D9!important}
 body.dark-mode #viewInventory .luxury-prop-specs{color:#D5DFEA!important}
 
 </style>
+<!-- BNR INVENTORY DETAIL READABILITY + MOBILE TITLE WRAP -->
+
+<style id="bnr-inventory-detail-readability-v1">
+/* Match property-card titles to the readable wrapping used in the Leads cards. */
+#viewInventory .luxury-prop-title-row{
+  min-width:0!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  align-items:flex-start!important;
+}
+#viewInventory .luxury-prop-title-text{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  line-clamp:2;
+  white-space:normal!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  overflow-wrap:anywhere!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  line-height:1.25!important;
+}
+/* BNR Hero dark mode globally brightens legacy navy inline text. The Property
+   Details dossier intentionally keeps pale information panels, so restore
+   dark, high-contrast text only inside those panels—not on dark modal chrome
+   or the Call / WhatsApp / Save / Edit / Delete controls. */
+body.dark-mode #modalPropDetails .modal-box [style*="color: #071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#071F43"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #475569"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#475569"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #64748B"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#64748B"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #0F172A"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#0F172A"],
+body.dark-mode #modalPropDetails .modal-box [style*="color: #946200"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#946200"]{
+  color:#10243F!important;
+}
+body.dark-mode #modalPropDetails .modal-box #dossierPrice,
+body.dark-mode #modalPropDetails .modal-box [style*="color: #D9A441"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#D9A441"]{
+  color:#946B18!important;
+}
+body.dark-mode #modalPropDetails .modal-box [style*="color: #DC2626"],
+body.dark-mode #modalPropDetails .modal-box [style*="color:#DC2626"]{
+  color:#B91C1C!important;
+}
+</style>
 </body>
 </html>
