@@ -24653,5 +24653,36 @@ html body #appShell.active-session #viewTeam .team-search-filter-row .team-searc
 }
 </style>
 
+
+<style id="bnr-settings-overview-cards-30-percent-smaller">
+/* Settings overview only: reduce each horizontal navigation card and its contents by 30%.
+   Keep full available width, order, colors, borders, and click targets/workflows. */
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry{
+  min-height:39.3px!important;
+  height:39.3px!important;
+  padding:9.83px 12.1px!important;
+  border-radius:11.34px!important;
+  box-sizing:border-box!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab > .bnr-settings-card-icon,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry > .bnr-settings-card-icon{
+  flex:0 0 43.4px!important;
+  width:43.4px!important;
+  height:43.4px!important;
+  border-radius:13.3px!important;
+  font-size:21px!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab > .bnr-settings-card-label,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry > .bnr-settings-card-label{
+  font-size:clamp(11.2px,2.94vw,14px)!important;
+  line-height:1.25!important;
+}
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-tab > .bnr-settings-card-arrow,
+#appShell.active-session #viewSettings .bnr-settings-tabs > .bnr-settings-logout-entry > .bnr-settings-card-arrow{
+  font-size:23.8px!important;
+}
+</style>
+
 </body>
 </html>
