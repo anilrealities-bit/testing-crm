@@ -14183,22 +14183,23 @@ th{background:#eef2f7}
 </style>
 
 
-<style id="bnr-team-workload-transparent-outer-surface">
-  /* Team > Workload only: neutralize the global frosted surface on the outer wrapper.
-     Keep the search field, KPI cards, employee cards, their spacing and interactions intact. */
+<style id="bnr-team-workload-background-cleanup">
+  /* Team > Workload only: remove the unwanted outer wrapper and page canvas.
+     Preserve the search control, role buttons, KPI cards and employee cards. */
+  body.dark-mode #appShell.active-session #viewTeam {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
   body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload.team-lux-frame {
     background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
     border: 0 !important;
     border-color: transparent !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-  }
-<style id="bnr-team-workload-content-canvas-transparent">
-  /* Team > Workload: remove only the blue canvas behind the marked content area.
-     Keep all controls and individual KPI/employee cards styled by their own rules. */
-  body.dark-mode #appShell.active-session #viewTeam {
-    background: transparent !important;
   }
 </style>
 
