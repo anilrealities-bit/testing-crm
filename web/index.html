@@ -6375,6 +6375,8 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
     }
     html body.bnr-dossier-open .header-brand-col > .reference-logo-wrap,
     html body.bnr-dossier-open .header-brand-col > .header-brand-info { display:none!important; }
+    html body.bnr-dossier-open .header-profile-capsule,
+    html body.bnr-dossier-open .header-action-cluster .btn-header-icon { display:none!important; }
     .bnr-header-dossier-title {
       display:none; min-width:0; flex:1 1 auto; flex-direction:column; justify-content:center;
       gap:3px; color:#f5e5bf; padding:4px 0;
@@ -8683,8 +8685,8 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <div class="header-brand-sub-title">REALITIES</div>
           </div>
           <div class="bnr-header-dossier-title" aria-live="polite">
-            <span>Lead Details</span>
-            <small>Lead ID: <b id="bnrHeaderDossierLeadId">—</b></small>
+            <span id="bnrHeaderDossierTitleText">Lead Details</span>
+            <small><span id="bnrHeaderDossierIdLabel">Lead ID:</span> <b id="bnrHeaderDossierLeadId">—</b></small>
           </div>
         </div>
 
@@ -8708,7 +8710,7 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
           <button class="btn-header-icon" title="Settings & Preferences" onclick="navigateTab('settings')">
             <span style="font-size:20px;">⚙️</span>
           </button>
-          <button type="button" class="bnr-header-dossier-close" onclick="closeModal('modalLeadDetails')" aria-label="Close lead details" title="Close lead details">×</button>
+          <button type="button" class="bnr-header-dossier-close" onclick="closeActiveDossierFromHeader()" aria-label="Close dossier" title="Close dossier">×</button>
         </div>
       </header>
 
@@ -10806,20 +10808,15 @@ Owner Direct"></textarea>
   </div>
 
   <!-- MODAL 2C: PROPERTY DETAILS POPUP (V1 MASTER CORRECTIONS REFERENCE DESIGN) -->
-  <div class="modal-overlay" id="modalPropDetails">
-    <div class="modal-box" style="max-width: 540px; max-height: 92vh; overflow-y: auto; background: #071A36; border: 1.5px solid #D9A441; border-radius: 22px; padding: 18px; color: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.75);">
-      <!-- Header -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:10px;">
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px;">
-            <span id="dossierPropId" style="color: #F3C66A; font-weight: 800; font-size: 14px; letter-spacing: 0.3px;">BNR-RO-026</span>
-            <span id="dossierCompartmentBadge" style="background: rgba(15, 35, 66, 0.95); border: 1px solid rgba(243, 198, 106, 0.65); color: #FFFFFF; padding: 3px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;">Residential Outright</span>
-            <span id="dossierStatusBadge" style="background: rgba(30, 58, 138, 0.7); color: #93C5FD; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">AVAILABLE</span>
-          </div>
-          <h3 id="dossierPropTitle" style="display: none;"></h3>
-          <p style="font-size: 14px; font-weight: 600; color: #F1F5F9; margin: 0;" id="dossierPropSubtitle">Beaumonde Tower B • Prabhadevi</p>
-        </div>
-        <button onclick="closeModal('modalPropDetails')" style="background:transparent; border:none; font-size:20px; cursor:pointer; color:#CBD5E1; padding: 0 4px; line-height: 1;" title="Close">✕</button>
+  <div class="modal-overlay bnr-dossier-overlay" id="modalPropDetails">
+    <div class="modal-box bnr-client-dossier" role="dialog" aria-modal="true" aria-label="Property details">
+      <main class="bnr-dossier-sheet">
+      <div class="bnr-dossier-property-meta" hidden>
+        <span id="dossierPropId">BNR-RO-026</span>
+        <span id="dossierCompartmentBadge">Residential Outright</span>
+        <span id="dossierStatusBadge">AVAILABLE</span>
+        <h3 id="dossierPropTitle"></h3>
+        <p id="dossierPropSubtitle">Beaumonde Tower B • Prabhadevi</p>
       </div>
 
       <!-- 1. Property Image / Branding Card (Strictly ONE Branding Card Based on Source + Real Uploaded Photos) -->
@@ -10912,6 +10909,7 @@ Owner Direct"></textarea>
           Close
         </button>
       </div>
+      </main>
     </div>
   </div>
 
@@ -15554,7 +15552,11 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       activeDossierLeadId = leadId;
       const leadIdEl = document.getElementById('dossierLeadId');
       if (leadIdEl) leadIdEl.textContent = String(lead.id);
+      const sharedHeaderTitle = document.getElementById('bnrHeaderDossierTitleText');
+      const sharedHeaderIdLabel = document.getElementById('bnrHeaderDossierIdLabel');
       const sharedHeaderLeadId = document.getElementById('bnrHeaderDossierLeadId');
+      if (sharedHeaderTitle) sharedHeaderTitle.textContent = 'Lead Details';
+      if (sharedHeaderIdLabel) sharedHeaderIdLabel.textContent = 'Lead ID:';
       if (sharedHeaderLeadId) sharedHeaderLeadId.textContent = String(lead.id);
       const avatarEl = document.getElementById('dossierAvatar');
       if (avatarEl) avatarEl.textContent = String(lead.clientName || 'C').trim().charAt(0).toUpperCase();
@@ -22193,13 +22195,21 @@ Contact: +91 98200 18559 Direct Owner`;
       }
 
       const propertyDossierModal = document.getElementById('modalPropDetails');
-      // Move this overlay outside the app shell so fixed positioning is viewport-relative on iOS.
-      if (propertyDossierModal && propertyDossierModal.parentElement !== document.body) {
-        document.body.appendChild(propertyDossierModal);
+      const sharedHeaderTitle = document.getElementById('bnrHeaderDossierTitleText');
+      const sharedHeaderIdLabel = document.getElementById('bnrHeaderDossierIdLabel');
+      const sharedHeaderPropertyId = document.getElementById('bnrHeaderDossierLeadId');
+      if (sharedHeaderTitle) sharedHeaderTitle.textContent = 'Property Details';
+      if (sharedHeaderIdLabel) sharedHeaderIdLabel.textContent = 'Property ID:';
+      if (sharedHeaderPropertyId) sharedHeaderPropertyId.textContent = String(prop.id);
+      document.body.classList.add('bnr-dossier-open');
+      const sharedHeader = document.querySelector('.top-app-bar');
+      if (sharedHeader) {
+        const sharedHeaderHeight = Math.ceil(sharedHeader.getBoundingClientRect().height || 70);
+        document.body.style.setProperty('--bnr-shared-header-height', sharedHeaderHeight + 'px');
       }
       if (propertyDossierModal) {
         propertyDossierModal.classList.add('active');
-        const propertyDossierPanel = propertyDossierModal.querySelector(':scope > .modal-box');
+        const propertyDossierPanel = propertyDossierModal.querySelector('.bnr-client-dossier');
         if (propertyDossierPanel) propertyDossierPanel.scrollTop = 0;
       }
     }
@@ -22809,13 +22819,28 @@ Contact: +91 98200 18559 Direct Owner`;
       document.getElementById('modalLead').classList.add('active'); 
     }
 
-    function closeModal(id) { 
+    function closeActiveDossierFromHeader() {
+      if (activeDossierPropId && document.getElementById('modalPropDetails')?.classList.contains('active')) {
+        closeModal('modalPropDetails');
+        return;
+      }
+      closeModal('modalLeadDetails');
+    }
+
+    function closeModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
-      if (id === 'modalLeadDetails') {
+      if (id === 'modalLeadDetails' || id === 'modalPropDetails') {
         document.body.classList.remove('bnr-dossier-open');
         document.body.style.removeProperty('--bnr-shared-header-height');
-        activeDossierLeadId = null;
+        const sharedHeaderTitle = document.getElementById('bnrHeaderDossierTitleText');
+        const sharedHeaderIdLabel = document.getElementById('bnrHeaderDossierIdLabel');
+        const sharedHeaderRecordId = document.getElementById('bnrHeaderDossierLeadId');
+        if (sharedHeaderTitle) sharedHeaderTitle.textContent = 'Lead Details';
+        if (sharedHeaderIdLabel) sharedHeaderIdLabel.textContent = 'Lead ID:';
+        if (sharedHeaderRecordId) sharedHeaderRecordId.textContent = '—';
+        if (id === 'modalLeadDetails') activeDossierLeadId = null;
+        if (id === 'modalPropDetails') activeDossierPropId = null;
       }
       if (id === 'modalForgotPassword') resetForgotPasswordModal();
     }
@@ -25480,71 +25505,7 @@ body.dark-mode #viewInventory .luxury-prop-loc,body.dark-mode #viewInventory .lu
 </style>
 
 
-<style id="bnr-inventory-dossier-frozen-lead-header">
-/* Reference-matched Inventory header: viewport-fixed, independent of the scrolling dossier panel. */
-html body #modalPropDetails.modal-overlay.active{
-  position:fixed!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
-  display:block!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;
-  margin:0!important;padding:0!important;overflow:hidden!important;z-index:20000!important;
-  background:#fff8eb!important;transform:none!important;filter:none!important;
-}
-html body #modalPropDetails>.modal-box{
-  position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;min-width:0!important;max-width:none!important;
-  height:100%!important;min-height:100%!important;max-height:100%!important;
-  box-sizing:border-box!important;margin:0!important;
-  padding:258px 16px calc(30px + env(safe-area-inset-bottom,0px))!important;
-  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;
-  -webkit-overflow-scrolling:touch!important;scroll-behavior:smooth!important;
-  background:#fff8eb!important;color:#071f43!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  transform:none!important;filter:none!important;
-}
-html body #modalPropDetails>.modal-box>div:first-child{
-  position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:20001!important;
-  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:12px!important;
-  box-sizing:border-box!important;width:100vw!important;height:244px!important;min-height:244px!important;max-height:244px!important;
-  margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 104px) 16px 24px!important;
-  border:0!important;border-bottom:7px solid #071a35!important;border-radius:0 0 24px 24px!important;
-  background:linear-gradient(155deg,#03132b 0%,#09274b 70%,#06172f 100%)!important;
-  color:#fff!important;box-shadow:0 5px 14px rgba(2,13,29,.16)!important;
-  transform:none!important;
-}
-html body #modalPropDetails>.modal-box>div:first-child>div:first-child{
-  position:relative!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
-  justify-content:center!important;align-items:flex-start!important;gap:3px!important;
-  min-width:0!important;min-height:88px!important;box-sizing:border-box!important;padding:9px 14px!important;
-  border:1px solid rgba(217,164,65,.42)!important;border-radius:17px 17px 17px 0!important;
-  background:rgba(2,15,33,.34)!important;
-  box-shadow:inset 0 1px 5px rgba(255,255,255,.06),0 1px 5px rgba(0,0,0,.16)!important;
-}
-html body #modalPropDetails>.modal-box>div:first-child>div:first-child:before{
-  content:"Property Details"!important;display:block!important;margin:0 0 2px!important;
-  color:#f2d99f!important;font:700 clamp(27px,7.4vw,40px)/1.08 Georgia,serif!important;letter-spacing:-.35px!important;
-}
-html body #modalPropDetails #dossierPropId{
-  display:block!important;margin:0!important;color:#e5eaf2!important;font:500 13px/1.2 Arial,sans-serif!important;
-}
-html body #modalPropDetails #dossierPropId:before{content:"Property ID: "!important;color:#c4cfdd!important}
-html body #modalPropDetails #dossierCompartmentBadge,
-html body #modalPropDetails #dossierStatusBadge{display:none!important}
-html body #modalPropDetails #dossierPropSubtitle{
-  display:block!important;margin:2px 0 0!important;color:#fff!important;
-  font:600 12px/1.25 Arial,sans-serif!important;overflow-wrap:anywhere!important;
-}
-html body #modalPropDetails>.modal-box>div:first-child>button{
-  display:flex!important;flex:0 0 54px!important;align-items:center!important;justify-content:center!important;
-  width:54px!important;min-width:54px!important;height:58px!important;padding:0!important;margin:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;color:#ff3038!important;
-  font:1000 52px/1 Arial,sans-serif!important;
-  text-shadow:0 1px 0 #ff9a9e,0 3px 0 #a9000a,0 5px 0 #680008,0 8px 12px rgba(0,0,0,.45)!important;
-  box-shadow:none!important;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))!important;cursor:pointer!important;
-}
-html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important}
-@media(max-width:430px){
- html body #modalPropDetails>.modal-box{padding-left:13px!important;padding-right:13px!important}
- html body #modalPropDetails>.modal-box>div:first-child{height:244px!important;min-height:244px!important;max-height:244px!important;padding-left:16px!important;padding-right:12px!important}
-}
-</style>
+
 
 </body>
 </html>
