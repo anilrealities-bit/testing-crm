@@ -6657,6 +6657,56 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       }
       #modalPropDetails .modal-box #dossierOwnerActionBtns button { min-height: 42px; }
     }
+
+    /* Match the continuous, page-fitted Lead Details dossier; remove the extra navy modal shell. */
+    #modalPropDetails.modal-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      padding: 0 !important;
+      align-items: stretch !important;
+      justify-content: center !important;
+      background: rgba(3,13,30,.82) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      overflow: hidden !important;
+    }
+    #modalPropDetails > .modal-box {
+      width: min(100%, 560px) !important;
+      max-width: 560px !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      min-height: 0 !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+      padding: max(env(safe-area-inset-top), 10px) 14px max(env(safe-area-inset-bottom), 14px) !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      overscroll-behavior: contain !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      scrollbar-width: none !important;
+    }
+    #modalPropDetails > .modal-box::-webkit-scrollbar { display: none !important; }
+    #modalPropDetails > .modal-box > div:first-child {
+      margin-top: 0 !important;
+    }
+    #modalPropDetails > .modal-box > div[style*="background: #FCF8F0"],
+    #modalPropDetails > .modal-box > div[style*="background: #F8FAFC"] {
+      box-shadow: 0 2px 8px rgba(7,31,67,.07) !important;
+    }
+    #modalPropDetails #dossierHeroImage {
+      height: clamp(150px, 25dvh, 210px) !important;
+      object-fit: contain !important;
+    }
+    @media (max-width: 480px) {
+      #modalPropDetails > .modal-box {
+        width: 100% !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+    }
   </style>
 
 </head>
