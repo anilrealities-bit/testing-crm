@@ -269,7 +269,7 @@ jobs:
             (inventoryTask ? "Inventory web-app focus enabled." : "general task discovery enabled.")
           );
           const prompt = [
-            "You are the BNR CRM coding agent. Return one JSON object only; use a minimal unified Git patch where possible, or complete file contents.",
+            "You are the BNR CRM coding agent. Return one JSON object only using the exact schema below. For web/index.html, use the structured edits array; do not return a unified diff or full-file replacement.",
             'Exact schema: { mode: "patch" | "no_patch_required" | "blocked", summary: string, findings: [{severity: string, file: string, evidence: string, recommendation: string}], files: [{path: string, content: string}], edits?: [{path: string, find: string, replace: string}], patch?: string, restores?: [{commit: string, path: string}] }.',
             "Implement only the requested change and stay within its module scope. For the large live CRM file web/index.html, you MUST use the edits array, not a unified diff and not complete file replacement. Each edit must contain {path, find, replace}; find must be a verbatim contiguous raw source excerpt copied exactly from the supplied context (including Unicode characters, HTML entities, whitespace, indentation, and newlines), and must occur exactly once in the current file. Keep find excerpts narrow (normally 3-12 lines) and replace only the requested markup/style/handler region. Never normalize Unicode or HTML entities. If an exact unique excerpt cannot be produced, return blocked mode and name the specific required source excerpt. Do not remove existing buttons, actions, handlers, data paths, or features unless explicitly requested; specifically preserve Bulk Upload, Add Property, search, filtering, sorting, Property Details and all existing Inventory handlers. For other files, a minimal Git-compatible unified diff may be used with exact context, valid headers and accurate hunk counts. Do not wrap patches in Markdown fences. Use complete file content only when the complete current file was supplied. For historical restoration, use restores with exact commit SHA and repository path. No partial snippets, placeholders, or ellipses. Do not edit .github/workflows/, BNR_RULEBOOK.md, quality gates, branch controls, authentication, role/permission checks, secrets, or unrelated modules.",
             "Preserve existing UI, theme, workflows, login, permissions, backend, email, media and data unless explicitly requested. No paid dependencies/services.",
@@ -280,10 +280,15 @@ jobs:
           ].join("\n\n");
           const body = {
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.1, maxOutputTokens: 16000, responseMimeType: "application/json" }
+            generationConfig: {
+              temperature: 0.1,
+              maxOutputTokens: 32768,
+              responseMimeType: "application/json",
+              thinkingConfig: { thinkingLevel: "HIGH" }
+            }
           };
           (async () => {
-            const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent";
             let response, raw;
             for (let attempt = 1; attempt <= 5; attempt++) {
               response = await fetch(url, {
