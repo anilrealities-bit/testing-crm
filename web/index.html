@@ -24584,5 +24584,36 @@ body.dark-mode #appShell.active-session #viewTeam #teamSubScreenProfile .emp-sub
 }
 </style>
 
+
+
+<style id="bnr-team-search-remove-inner-highlights">
+/* Remove the bright inner glass/highlight treatment from the Team search
+   shell. Keep its pill shape, size, border, icon, text and search behavior. */
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload .team-search-box {
+  background: #0D2347 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload .team-search-box input,
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload #teamSearchInput {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-box-shadow: none !important;
+}
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload #teamSearchInput:-webkit-autofill,
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload #teamSearchInput:-webkit-autofill:hover,
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenWorkload #teamSearchInput:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0D2347 inset !important;
+  box-shadow: 0 0 0 1000px #0D2347 inset !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+</style>
+
 </body>
 </html>
