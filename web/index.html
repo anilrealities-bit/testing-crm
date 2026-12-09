@@ -24551,5 +24551,38 @@ html body .bnr-dossier-overlay .bnr-dossier-sheet{
   }
 </style>
 
+
+
+<style id="bnr-team-profile-vertical-background-cleanup">
+/* Team > Employee Profile: remove only parent/background layers through the
+   full vertical content area. Preserve the profile hero, KPI cards, tab
+   buttons, session controls and all individual content cards. */
+body.dark-mode #appShell.active-session #viewTeam {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenProfile.team-lux-frame {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* The tabs' outer blue tray is a parent surface; keep each tab button intact. */
+body.dark-mode #appShell.active-session #viewTeam #teamSubScreenProfile .emp-subtabs-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+</style>
+
 </body>
 </html>
