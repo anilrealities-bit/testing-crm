@@ -6577,6 +6577,88 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
       html body.bnr-dossier-open #dossierAssignmentSection .bnr-lead-assignment-actions { grid-template-columns:minmax(0,1fr) 82px!important; }
     }
   </style>
+
+  <style id="bnr-property-dossier-mobile-readability-v1">
+    /* Property dossier: isolate its approved ivory information cards from global theme text overrides. */
+    #modalPropDetails .modal-box {
+      box-sizing: border-box !important;
+      width: min(540px, calc(100vw - 24px)) !important;
+      max-width: 540px !important;
+      padding: clamp(12px, 3.2vw, 18px) !important;
+      overflow-x: hidden !important;
+    }
+    #modalPropDetails .modal-box > div[style*="background: #FCF8F0"],
+    #modalPropDetails .modal-box > div[style*="background: #F8FAFC"] {
+      color: #071F43 !important;
+    }
+    #modalPropDetails .modal-box #dossierPropSubtitle,
+    #modalPropDetails .modal-box #dossierAgentRole,
+    #modalPropDetails .modal-box #dossierRemarks,
+    #modalPropDetails .modal-box #dossierOwnerName,
+    #modalPropDetails .modal-box #dossierOwnerPhone,
+    #modalPropDetails .modal-box #dossierAgentName,
+    #modalPropDetails .modal-box #dossierPrice,
+    #modalPropDetails .modal-box #dossierArea,
+    #modalPropDetails .modal-box #dossierFurnishing,
+    #modalPropDetails .modal-box #dossierQuickStatusSelect {
+      opacity: 1 !important;
+      visibility: visible !important;
+      text-shadow: none !important;
+    }
+    #modalPropDetails .modal-box #dossierQuickStatusSelect {
+      color: #FFFFFF !important;
+      background: #071F43 !important;
+      border-color: #071F43 !important;
+      flex: 0 1 180px;
+      width: 100%;
+      min-width: 0 !important;
+      max-width: 190px;
+    }
+    #modalPropDetails .modal-box #dossierPrice { color: #946200 !important; }
+    #modalPropDetails .modal-box #dossierArea,
+    #modalPropDetails .modal-box #dossierFurnishing,
+    #modalPropDetails .modal-box #dossierOwnerPhone,
+    #modalPropDetails .modal-box #dossierAgentName { color: #071F43 !important; }
+    #modalPropDetails .modal-box #dossierAgentRole { color: #475569 !important; }
+    #modalPropDetails .modal-box #dossierRemarks { color: #0F172A !important; }
+    #modalPropDetails .modal-box #dossierHeroImage {
+      object-fit: contain !important;
+      object-position: center !important;
+      background: #FFFFFF !important;
+    }
+    #modalPropDetails .modal-box #dossierOwnerActionBtns {
+      flex: 0 0 clamp(116px, 36%, 160px) !important;
+      min-width: 0 !important;
+      width: auto !important;
+    }
+    #modalPropDetails .modal-box #dossierOwnerActionBtns button { width: 100%; }
+    @media (max-width: 480px) {
+      #modalPropDetails .modal-box > div[style*="justify-content: space-between"][style*="background: #FCF8F0"] {
+        align-items: stretch !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+      #modalPropDetails .modal-box #dossierQuickStatusSelect {
+        flex: 1 1 auto !important;
+        max-width: none !important;
+      }
+      #modalPropDetails .modal-box > div[style*="display: grid"][style*="repeat(3, 1fr)"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+      }
+      #modalPropDetails .modal-box > div[style*="display: grid"][style*="repeat(3, 1fr)"] > div {
+        min-width: 0 !important;
+        padding: 9px 7px !important;
+        overflow-wrap: anywhere !important;
+      }
+      #modalPropDetails .modal-box #dossierOwnerActionBtns {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+      }
+      #modalPropDetails .modal-box #dossierOwnerActionBtns button { min-height: 42px; }
+    }
+  </style>
+
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
