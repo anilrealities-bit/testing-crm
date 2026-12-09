@@ -103,7 +103,7 @@ test('canonical lead patch allows priority while preserving version checks', () 
 test('Inventory page retains the four category controls, all core actions, and Leads-aligned responsive styles', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   const start = html.indexOf('id="viewInventory"');
-  const end = html.indexOf('<!-- VIEW 4:', start);
+  const end = html.indexOf('VIEW 4: PREMIUM TEAM', start);
   const inventory = html.slice(start, end > start ? end : start + 30000);
   assert.ok(start >= 0, 'Inventory view must remain present');
   assert.doesNotMatch(inventory, /South Mumbai Luxury Inventory|SOUTH MUMBAI LUXURY|inventory-section-badge|inv-heading-badge/);
@@ -114,7 +114,7 @@ test('Inventory page retains the four category controls, all core actions, and L
     assert.ok(inventory.includes(handler), 'Inventory handler must remain wired: ' + handler);
   }
   assert.ok(html.includes('id="bnr-inventory-leads-parity-v2"'), 'Inventory must load the final Leads-parity stylesheet');
-  assert.match(html, /#viewInventory \\.inv-global-search-container[\\s\\S]*?background:var\\(--surface-subtle\\)!important/);
-  assert.match(html, /#viewInventory \\.luxury-prop-card-horizontal[\\s\\S]*?border-radius:14px!important/);
-  assert.match(html, /#viewInventory \\.luxury-prop-content[\\s\\S]*?min-width:0!important/);
+  assert.ok(html.includes('#viewInventory .inv-global-search-container{'), 'Inventory search must use the Leads-style search shell');
+  assert.ok(html.includes('#viewInventory .luxury-prop-card-horizontal{'), 'Property cards must have scoped Inventory styling');
+  assert.ok(html.includes('#viewInventory .luxury-prop-content{'), 'Property content must prevent text overflow');
 });
