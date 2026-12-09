@@ -14267,6 +14267,20 @@ body:not(.theme-obsidian-orange):not(.theme-obsidian-emerald):not(.theme-bnr-bla
 }
 </style>
 
+<style id="bnr-transparent-lead-card-logo">
+/* Approved BNR transparent PNG treatment for default lead-card branding only.
+   Keep real property-photo thumbnails unchanged. */
+#viewLeads .mobile-lead-thumb.bnr-transparent-logo,
+#viewDashboard .recent-lead-thumb.bnr-transparent-logo {
+  object-fit:contain!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  box-shadow:none!important;
+}
+</style>
 </body>
 </html>`;
   reportWindow.document.open();
@@ -16058,7 +16072,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                              ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${lead.id}', this.checked)">
                     </div>
                   ` : ''}
-                  <img src="${thumbUrl}" alt="Property" class="recent-lead-thumb" onerror="this.src='${BRAND_CARD_DIRECT_OWNER}'">
+                  <img src="${thumbUrl}" alt="Property" class="recent-lead-thumb ${thumbUrl === BRAND_CARD_DIRECT_OWNER ? 'bnr-transparent-logo' : ''}" onerror="this.onerror=null;this.src='${BRAND_CARD_DIRECT_OWNER}';this.classList.add('bnr-transparent-logo')">
                   <div class="recent-lead-meta">
                     <div class="recent-lead-name">${lead.clientName}</div>
                     <div class="recent-lead-detail">${lead.req} • ${lead.location} • ${lead.budget}</div>
@@ -16917,7 +16931,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                     <input type="checkbox" class="bulk-cb-custom lead-item-cb" data-id="${l.id}" ${isSelected ? 'checked' : ''} onchange="toggleLeadSelection('${l.id}', this.checked)">
                   </div>
                 ` : ''}
-                <img src="${leadImg}" class="mobile-lead-thumb" alt="${escapeHtml(l.clientName)}" onerror="this.src='${BRAND_CARD_DIRECT_OWNER}'">
+                <img src="${leadImg}" class="mobile-lead-thumb ${leadImg === BRAND_CARD_DIRECT_OWNER ? 'bnr-transparent-logo' : ''}" alt="${escapeHtml(l.clientName)}" onerror="this.onerror=null;this.src='${BRAND_CARD_DIRECT_OWNER}';this.classList.add('bnr-transparent-logo')">
                 <div class="bnr-mobile-lead-content">
                   <div class="mobile-lead-card-header">
                     <span class="mobile-lead-client-name">${escapeHtml(l.clientName)}</span>
