@@ -112,7 +112,7 @@ jobs:
           fi
 
           echo "::error::Live smoke test failed. Requesting rollback to $previous_deploy_id."
-          rollback=$(curl --silent --show-error --fail --request POST "${api}/rollback" "${headers[@]}" -H "Content-Type: application/json" --data "{\\"deployId\\":\\"$previous_deploy_id\\"}")
+          rollback=$(curl --silent --show-error --fail --request POST "${api}/rollback" "${headers[@]}" -H "Content-Type: application/json" --data "{\"deployId\":\"$previous_deploy_id\"}")
           rollback_request_id=$(printf '%s' "$rollback" | node -pe 'const x=JSON.parse(require("fs").readFileSync(0,"utf8")); x.id || "unknown"')
           echo "Rollback request accepted: $rollback_request_id" >> "$GITHUB_STEP_SUMMARY"
 
