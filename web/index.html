@@ -10683,7 +10683,7 @@ Owner Direct"></textarea>
       <div class="settings-grid-row">
         <div class="input-field-group">
           <label class="input-label">Property Category *</label>
-          <select id="editPropCategory" class="select-input" onchange="updateEditPropCompartmentPreview()">
+          <select id="editPropCategory" class="select-input" onchange="updateEditPropCompartmentPreview(); updateEditPropTypeOptions();">
             <option value="COMMERCIAL">Commercial (Offices, Bare Shell, Tech Parks)</option>
             <option value="RESIDENTIAL">Residential (Sky Villas, Apartments, Penthouses)</option>
           </select>
@@ -10697,6 +10697,10 @@ Owner Direct"></textarea>
         </div>
       </div>
 
+      <div class="settings-grid-row">
+        <div class="input-field-group"><label class="input-label">Property Type</label><select id="editPropType" class="select-input"><option value="">Select Property Type</option></select></div>
+        <div class="input-field-group"><label class="input-label">Configuration</label><select id="editPropConfiguration" class="select-input"><option value="">Select Configuration</option></select></div>
+      </div>
       <div class="input-field-group">
         <label class="input-label">Property Title / Building Name *</label>
         <input type="text" id="editPropTitle" class="text-input">
@@ -10784,6 +10788,10 @@ Owner Direct"></textarea>
         </div>
       </div>
 
+      <div class="settings-grid-row">
+        <div class="input-field-group"><label class="input-label">Brokerage</label><select id="editPropBrokerage" class="select-input"><option value="">Not specified</option><option value="1 month">1 Month</option><option value="15 days">15 Days</option><option value="1%">1%</option><option value="2%">2%</option><option value="As Agreed">As Agreed</option><option value="No Brokerage">No Brokerage</option></select></div>
+        <div class="input-field-group"><label class="input-label">Price Negotiable</label><select id="editPropNegotiable" class="select-input"><option value="">Not specified</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+      </div>
       <div class="input-field-group">
         <label class="input-label">Remarks / Exclusive Amenities</label>
         <input type="text" id="editPropRemarks" class="text-input">
@@ -10812,113 +10820,37 @@ Owner Direct"></textarea>
     </div>
   </div>
 
-  <!-- MODAL 2C: PROPERTY DETAILS POPUP (V1 MASTER CORRECTIONS REFERENCE DESIGN) -->
+  <!-- MODAL 2C: PROPERTY DETAILS POPUP - COLLAPSIBLE INVENTORY DOSSIER -->
   <div class="modal-overlay" id="modalPropDetails">
-    <div class="modal-box" style="max-width: 540px; max-height: 92vh; overflow-y: auto; background: #071A36; border: 1.5px solid #D9A441; border-radius: 22px; padding: 18px; color: #FFFFFF; box-shadow: 0 24px 60px rgba(0,0,0,0.75);">
-      <!-- Header -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:10px;">
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px;">
-            <span id="dossierPropId" style="color: #F3C66A; font-weight: 800; font-size: 14px; letter-spacing: 0.3px;">BNR-RO-026</span>
-            <span id="dossierCompartmentBadge" style="background: rgba(15, 35, 66, 0.95); border: 1px solid rgba(243, 198, 106, 0.65); color: #FFFFFF; padding: 3px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;">Residential Outright</span>
-            <span id="dossierStatusBadge" style="background: rgba(30, 58, 138, 0.7); color: #93C5FD; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">AVAILABLE</span>
-          </div>
-          <h3 id="dossierPropTitle" style="display: none;"></h3>
-          <p style="font-size: 14px; font-weight: 600; color: #F1F5F9; margin: 0;" id="dossierPropSubtitle">Beaumonde Tower B • Prabhadevi</p>
-        </div>
-        <button onclick="closeModal('modalPropDetails')" style="background:transparent; border:none; font-size:20px; cursor:pointer; color:#CBD5E1; padding: 0 4px; line-height: 1;" title="Close">✕</button>
+    <div class="modal-box bnr-inventory-dossier" style="max-width:540px;max-height:92vh;overflow-y:auto;background:#071A36;border:1.5px solid #D9A441;border-radius:22px;padding:18px;color:#FFFFFF;box-shadow:0 24px 60px rgba(0,0,0,.75);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:10px;">
+        <div style="flex:1;min-width:0;"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;">
+          <span id="dossierPropId" style="color:#F3C66A;font-weight:800;font-size:14px;">BNR-RO-026</span><span id="dossierCompartmentBadge" style="background:rgba(15,35,66,.95);border:1px solid rgba(243,198,106,.65);color:#FFF;padding:3px 11px;border-radius:8px;font-size:12px;font-weight:700;">Residential Outright</span><span id="dossierStatusBadge" style="background:rgba(30,58,138,.7);color:#93C5FD;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:800;">AVAILABLE</span>
+        </div><h3 id="dossierPropTitle" style="font-size:18px;font-weight:800;color:#FFF;margin:0 0 3px;"></h3><p id="dossierPropSubtitle" style="font-size:13px;font-weight:600;color:#F1F5F9;margin:0;">Building • Location</p></div>
+        <button onclick="closeModal('modalPropDetails')" style="background:transparent;border:none;font-size:20px;cursor:pointer;color:#CBD5E1;padding:0 4px;" title="Close">✕</button>
       </div>
-
-      <!-- 1. Property Image / Branding Card (Strictly ONE Branding Card Based on Source + Real Uploaded Photos) -->
-      <div style="position: relative; border-radius: 14px; overflow: hidden; background: #041226; border: 1.5px solid rgba(243, 198, 106, 0.55); margin-bottom: 12px;">
-        <img id="dossierHeroImage" src="/assets/aistudio/bnr_direct_owner_card.jpeg" alt="Property Branding" style="width: 100%; height: 210px; object-fit: cover; display: block;">
-        <!-- Subtle Upload Real Photo Trigger -->
-        <input type="file" id="dossierDirectPhotoInput" accept="image/*" multiple style="display: none;" onchange="handleDossierDirectPhotoUpload(event)">
-        <button type="button" onclick="document.getElementById('dossierDirectPhotoInput').click()" style="position: absolute; top: 8px; right: 8px; background: rgba(7, 26, 54, 0.82); color: #F3C66A; border: 1px solid rgba(243, 198, 106, 0.55); border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; backdrop-filter: blur(4px);" title="Upload actual property photographs">
-          📷 + Photo
-        </button>
-        <div id="dossierThumbsRow" style="display: none; gap: 6px; overflow-x: auto; padding: 6px 8px; background: rgba(4, 18, 38, 0.85); border-top: 1px solid rgba(243, 198, 106, 0.25);"></div>
+      <div style="position:relative;border-radius:14px;overflow:hidden;background:#041226;border:1.5px solid rgba(243,198,106,.55);margin-bottom:12px;">
+        <img id="dossierHeroImage" src="/assets/aistudio/bnr_direct_owner_card.jpeg" alt="Property" style="width:100%;height:190px;object-fit:cover;display:block;">
+        <input type="file" id="dossierDirectPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDossierDirectPhotoUpload(event)">
+        <button type="button" onclick="document.getElementById('dossierDirectPhotoInput').click()" style="position:absolute;top:8px;right:8px;background:rgba(7,26,54,.88);color:#F3C66A;border:1px solid rgba(243,198,106,.55);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;">＋ Photo</button>
+        <div id="dossierThumbsRow" style="display:none;gap:6px;overflow-x:auto;padding:6px 8px;background:rgba(4,18,38,.85);"></div>
       </div>
-
-      <!-- 2. Update Availability (Preserved Exact Positioning & Functionality) -->
-      <div style="display: flex; justify-content: space-between; align-items: center; background: #FCF8F0; border: 1px solid #D9A441; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; gap: 12px;">
-        <div style="flex: 1;">
-          <div style="font-size: 15px; font-weight: 800; color: #071F43; line-height: 1.25;">Update Availability</div>
-          <div style="font-size: 14px; font-weight: 800; color: #071F43; margin-top: 2px;">Status:</div>
-          <div style="font-size: 11px; color: #475569; line-height: 1.3; margin-top: 2px;">Changes reflect across all compartments in real time</div>
-        </div>
-        <select id="dossierQuickStatusSelect" style="background: #071F43; color: #FFFFFF; border: 1px solid #071F43; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700; min-width: 170px; cursor: pointer;" onchange="handleDossierStatusUpdate(this.value)">
-          <option value="Available">Available</option>
-          <option value="Unavailable">Unavailable</option>
-          <option value="Under Negotiation">Under Negotiation</option>
-          <option value="On Hold">On Hold</option>
-          <option value="Rented">Rented</option>
-          <option value="Sold">Sold</option>
-          <option value="Withdrawn">Withdrawn</option>
-        </select>
+      <div class="bnr-dossier-quick-status"><label for="dossierQuickStatusSelect">Availability</label><select id="dossierQuickStatusSelect" onchange="handleDossierStatusUpdate(this.value)">
+        <option value="Available">Available</option><option value="Unavailable">Unavailable</option><option value="Under Negotiation">Under Negotiation</option><option value="On Hold">On Hold</option><option value="Rented">Rented</option><option value="Sold">Sold</option><option value="Withdrawn">Withdrawn</option>
+      </select></div>
+      <div class="bnr-dossier-accordion-list">
+        <details class="bnr-dossier-accordion" open><summary><span>🏢 Property Information</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows">
+          <div><span>Category</span><strong id="dossierCategory">—</strong></div><div><span>Property Type</span><strong id="dossierPropertyType">—</strong></div><div><span>Configuration</span><strong id="dossierConfiguration">—</strong></div><div><span>Listing Type</span><strong id="dossierTransaction">—</strong></div><div><span>Building / Project</span><strong id="dossierBuilding">—</strong></div><div><span>Location</span><strong id="dossierLocation">—</strong></div>
+        </div></details>
+        <details class="bnr-dossier-accordion"><summary><span>📐 Area & Specifications</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows"><div><span>Carpet Area</span><strong id="dossierArea">—</strong></div><div><span>Furnishing</span><strong id="dossierFurnishing">—</strong></div><div><span>Floor</span><strong id="dossierFloor">—</strong></div><div><span>Parking</span><strong id="dossierParking">—</strong></div></div></details>
+        <details class="bnr-dossier-accordion"><summary><span>💰 Pricing & Brokerage</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-price" id="dossierPrice">Price on Request</div><div class="bnr-dossier-rows"><div><span>Brokerage</span><strong id="dossierBrokerage">Not specified</strong></div><div><span>Negotiable</span><strong id="dossierNegotiable">Not specified</strong></div></div></details>
+        <details class="bnr-dossier-accordion"><summary><span>👤 Owner / Broker Details</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows">
+          <div><span>Source</span><strong id="dossierSource">—</strong></div><div><span>Contact Person</span><strong id="dossierOwnerName">Not provided</strong></div><div><span>Contact Number</span><strong id="dossierOwnerPhone">—</strong></div><div><span>Assigned Agent</span><strong id="dossierAgentName">—</strong></div><div><span>Designation</span><strong id="dossierAgentRole">—</strong></div>
+        </div><div class="bnr-dossier-contact-actions"><button type="button" id="btnDossierCallOwner">☎ Call</button><button type="button" id="btnDossierWaOwner">WhatsApp</button></div></details>
+        <details class="bnr-dossier-accordion"><summary><span>✨ Amenities & Remarks</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierRemarks" class="bnr-dossier-remarks">No additional remarks provided.</div></details>
+        <details class="bnr-dossier-accordion"><summary><span>🖼 Property Photos</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierPhotosInfo" class="bnr-dossier-photos-info">No additional property photos uploaded.</div></details>
       </div>
-
-      <!-- 3. Core Specifications Grid: Price / Carpet Area / Furnishing -->
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px;">
-        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 10px 12px;">
-          <div style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase; line-height: 1.2;">PRICE /<br>DEMAND</div>
-          <div style="font-size: 17px; font-weight: 800; color: #D9A441; margin-top: 4px;" id="dossierPrice">₹ 21.0 Cr</div>
-        </div>
-        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 10px 12px;">
-          <div style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase;">CARPET AREA</div>
-          <div style="font-size: 16px; font-weight: 800; color: #071F43; margin-top: 4px;" id="dossierArea">3,200 sq.ft</div>
-        </div>
-        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 10px 12px;">
-          <div style="font-size: 11px; color: #475569; font-weight: 700; text-transform: uppercase;">FURNISHING</div>
-          <div style="font-size: 15px; font-weight: 800; color: #071F43; margin-top: 4px;" id="dossierFurnishing">Fully Furnished</div>
-        </div>
-      </div>
-
-      <!-- 4. Owner Contact Section – Simplified (No Mandate Client / No Mandate Ref Numbers) -->
-      <div style="background: #FCF8F0; border: 1.5px solid #D9A441; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
-        <div style="min-width: 0; flex: 1;">
-          <div style="font-size: 12px; color: #946200; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;">🔒 OWNER CONTACT (VAULT)</div>
-          <div style="font-size: 15px; font-weight: 800; color: #071F43; margin-top: 4px; display: none;" id="dossierOwnerName"></div>
-          <div style="font-size: 15px; font-weight: 800; color: #071F43; margin-top: 4px;" id="dossierOwnerPhone">+91 98200 17925</div>
-        </div>
-        <div id="dossierOwnerActionBtns" style="display: flex; flex-direction: column; gap: 6px; min-width: 148px;">
-          <button type="button" id="btnDossierCallOwner" style="background: #071F43; color: #FFFFFF; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <span><img class="bnr-contact-action-icon" src="/assets/icons/bnr-call-headset.svg" alt="" aria-hidden="true"></span> Call
-          </button>
-          <button type="button" id="btnDossierWaOwner" style="background: #1B633E; color: #FFFFFF; border: none; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
-            <span><img class="bnr-contact-action-icon" src="/assets/icons/bnr-whatsapp-premium.svg" alt="" aria-hidden="true"></span> WhatsApp
-          </button>
-        </div>
-      </div>
-
-      <!-- 5. Assigned Executive (Kept Unchanged) -->
-      <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 16px; margin-bottom: 12px;">
-        <div style="font-size: 11px; color: #64748B; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px;">👤 ASSIGNED EXECUTIVE</div>
-        <div style="font-size: 15px; font-weight: 800; color: #071F43; margin-top: 4px;" id="dossierAgentName">Priya Desai</div>
-        <div style="font-size: 12px; color: #64748B; margin-top: 1px;" id="dossierAgentRole">Branch Manager</div>
-      </div>
-
-      <!-- 6. Exclusive Remarks & Amenities (Kept Unchanged) -->
-      <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;">
-        <div style="font-size: 11px; color: #64748B; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;">EXCLUSIVE REMARKS & AMENITIES</div>
-        <div style="font-size: 13px; color: #0F172A; line-height: 1.45;" id="dossierRemarks">Exclusive South Mumbai portfolio listing. 100% verified legal clear title, private elevator lobby, and premium amenities.</div>
-      </div>
-
-      <!-- 9. Action Footer with Gold Save Button Before Edit Listing -->
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch;">
-        <button type="button" id="btnDossierSave" class="btn-gold" style="flex: 1; min-width: 92px; background: #E2AE4B; color: #071F43; border: none; border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="savePropertyFromDossier()">
-          <span>💾</span> Save
-        </button>
-        <button type="button" id="btnDossierEdit" class="btn-gold" style="flex: 1.25; min-width: 115px; background: #E2AE4B; color: #071F43; border: none; border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;" onclick="openEditPropFromDossier()">
-          <span>✏️</span> Edit Listing
-        </button>
-        <button type="button" id="btnDossierDelete" style="flex: 1.25; min-width: 120px; background: #F8FAFC; color: #DC2626; border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;" onclick="confirmDeleteFromDossier()">
-          <span>🗑️</span> Delete Property
-        </button>
-        <button type="button" id="btnDossierClose" style="flex: 0.7; min-width: 72px; background: #F8FAFC; color: #071F43; border: 1px solid #E2E8F0; border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="closeModal('modalPropDetails')">
-          Close
-        </button>
-      </div>
+      <div class="bnr-dossier-actions"><button type="button" id="btnDossierEdit" onclick="openEditPropFromDossier()">✏ Edit Property</button><button type="button" id="btnDossierDelete" onclick="confirmDeleteFromDossier()">Delete Property</button><button type="button" id="btnDossierClose" onclick="closeModal('modalPropDetails')">Close</button></div>
     </div>
   </div>
 
@@ -21677,6 +21609,27 @@ Contact: +91 98200 18559 Direct Owner`;
       if (previewEl) previewEl.textContent = compLabel;
     }
 
+    function updateEditPropTypeOptions(selectedValue) {
+      const category = document.getElementById('editPropCategory')?.value || 'RESIDENTIAL';
+      const typeSelect = document.getElementById('editPropType'), configSelect = document.getElementById('editPropConfiguration');
+      if (!typeSelect || !configSelect) return;
+      const types = category === 'COMMERCIAL' ? ['Office','Retail Shop','Showroom','Bare Shell','Warehouse','Industrial'] : ['Apartment','Villa','Penthouse','Duplex','Independent House'];
+      const currentType = selectedValue !== undefined ? selectedValue : typeSelect.value;
+      typeSelect.innerHTML = '<option value="">Select Property Type</option>' + types.map(v => '<option value="' + v + '">' + v + '</option>').join('');
+      if (types.includes(currentType)) typeSelect.value = currentType;
+      const configs = category === 'COMMERCIAL' ? ['Bare Shell','Warm Shell','Furnished Office','Retail Unit','Showroom','Warehouse'] : ['1 RK','1 BHK','2 BHK','3 BHK','4 BHK','5 BHK','6 BHK','Duplex','Penthouse'];
+      const currentConfig = configSelect.value;
+      configSelect.innerHTML = '<option value="">Select Configuration</option>' + configs.map(v => '<option value="' + v + '">' + v + '</option>').join('');
+      if (configs.includes(currentConfig)) configSelect.value = currentConfig;
+    }
+    function updateEditPropCommercialLabels() {
+      const trans = document.getElementById('editPropTransType')?.value || 'OUTRIGHT', brokerage = document.getElementById('editPropBrokerage');
+      if (!brokerage) return;
+      const previous = brokerage.value, options = trans === 'LEASE' ? ['1 month','15 days','As Agreed','No Brokerage'] : ['1%','2%','As Agreed','No Brokerage'];
+      brokerage.innerHTML = '<option value="">Not specified</option>' + options.map(v => '<option value="' + v + '">' + v + '</option>').join('');
+      if (options.includes(previous)) brokerage.value = previous;
+    }
+
     function updateEditPropCompartmentPreview() {
       const cat = document.getElementById('editPropCategory')?.value || 'COMMERCIAL';
       const trans = document.getElementById('editPropTransType')?.value || 'LEASE';
@@ -21887,6 +21840,11 @@ Contact: +91 98200 18559 Direct Owner`;
       document.getElementById('editPropId').value = prop.id;
       document.getElementById('editPropSubheader').textContent = `Editing: ${prop.title} (${prop.id})`;
       document.getElementById('editPropCategory').value = (prop.category || 'RESIDENTIAL').toUpperCase();
+       updateEditPropTypeOptions(prop.propertyType || '');
+       document.getElementById('editPropConfiguration').value = prop.configuration || '';
+       document.getElementById('editPropBrokerage').value = prop.brokerage || '';
+       document.getElementById('editPropNegotiable').value = prop.negotiable || '';
+       updateEditPropCommercialLabels();
       document.getElementById('editPropTransType').value = (prop.transactionType || 'OUTRIGHT').toUpperCase();
       document.getElementById('editPropTitle').value = prop.title || '';
       document.getElementById('editPropLocation').value = prop.location || 'Worli Sea Face';
@@ -21939,6 +21897,10 @@ Contact: +91 98200 18559 Direct Owner`;
       prop.price = document.getElementById('editPropPrice').value.trim() || prop.price;
       prop.status = document.getElementById('editPropStatus').value;
       prop.furnishing = document.getElementById('editPropFurnishing').value;
+       prop.propertyType = document.getElementById('editPropType')?.value || '';
+       prop.configuration = document.getElementById('editPropConfiguration')?.value || '';
+       prop.brokerage = document.getElementById('editPropBrokerage')?.value || '';
+       prop.negotiable = document.getElementById('editPropNegotiable')?.value || '';
       const editSourceEl = document.getElementById('editPropSource');
       if (editSourceEl) prop.source = editSourceEl.value || prop.source || 'Direct Owner';
       prop.ownerName = cleanOwnerName(document.getElementById('editPropOwnerName').value.trim());
@@ -25619,6 +25581,12 @@ html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important
     line-height: 1.15 !important;
   }
 }
+</style>
+
+<style id="bnr-inventory-dropdown-system">
+.bnr-dossier-quick-status{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;padding:9px 12px;margin:0 0 10px;color:#071F43}.bnr-dossier-quick-status label{font-size:12px;font-weight:800}.bnr-dossier-quick-status select{max-width:190px;background:#071F43;color:#fff;border:1px solid #D9A441;border-radius:9px;padding:8px 10px;font-weight:700}
+.bnr-dossier-accordion-list{display:flex;flex-direction:column;gap:8px}.bnr-dossier-accordion{background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;overflow:hidden;color:#071F43}.bnr-dossier-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;font-size:13px;font-weight:800;cursor:pointer;color:#071F43}.bnr-dossier-accordion summary::-webkit-details-marker{display:none}.bnr-dossier-accordion[open] summary{border-bottom:1px solid rgba(7,31,67,.14)}.bnr-accordion-chevron{font-size:19px;color:#A87516;transition:transform .18s ease}.bnr-dossier-accordion[open] .bnr-accordion-chevron{transform:rotate(180deg)}
+.bnr-dossier-rows{padding:5px 12px 9px}.bnr-dossier-rows>div{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:7px 0;border-bottom:1px solid rgba(7,31,67,.12);font-size:12px}.bnr-dossier-rows>div:last-child{border-bottom:0}.bnr-dossier-rows span{color:#64748B;flex:0 0 42%}.bnr-dossier-rows strong{text-align:right;color:#071F43;flex:1;overflow-wrap:anywhere}.bnr-dossier-price{padding:10px 13px 2px;color:#946200;font-size:20px;font-weight:900}.bnr-dossier-remarks,.bnr-dossier-photos-info{padding:10px 13px;font-size:12px;line-height:1.5;color:#334155}.bnr-dossier-contact-actions{display:flex;gap:8px;padding:0 12px 12px}.bnr-dossier-contact-actions button{flex:1;border:0;border-radius:9px;padding:9px;background:#071F43;color:#fff;font-weight:800}.bnr-dossier-contact-actions button:last-child{background:#168344}.bnr-dossier-actions{display:flex;gap:8px;margin-top:12px}.bnr-dossier-actions button{flex:1;border:1px solid #D9A441;border-radius:10px;padding:11px 8px;font-size:12px;font-weight:800;background:#E2AE4B;color:#071F43}.bnr-dossier-actions #btnDossierDelete{background:#FFF;color:#B91C1C;border-color:#FECACA}.bnr-dossier-actions #btnDossierClose{background:#071F43;color:#F3C66A}@media(max-width:420px){.bnr-dossier-rows span{flex-basis:40%}.bnr-dossier-rows>div{font-size:11px}.bnr-dossier-actions button{font-size:11px;padding:10px 5px}}
 </style>
 
 </body>
