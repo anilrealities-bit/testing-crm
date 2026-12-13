@@ -22107,27 +22107,39 @@ Contact: +91 98200 18559 Direct Owner`;
       const root = document.getElementById('bnrInventoryAccordionList');
       if (!root || root.dataset.tapHandlerBound === 'true') return;
 
-      // iOS Safari can suppress/defer a bubbling click when a modal is moved
-      // between stacking contexts. Handle the physical tap in the capture phase
-      // so no descendant/ancestor click handler can swallow the accordion action.
-      root.addEventListener('pointerup', function(event) {
+      // Use capture-phase pointer handling where supported, with a touchend
+      // fallback for iOS standalone/WebKit paths that do not deliver pointerup.
+      // A short activation guard prevents pointerup + touchend + click from
+      // toggling the same physical tap more than once.
+      let lastPhysicalActivationAt = 0;
+      const findTrigger = (event) => {
         const trigger = event.target && event.target.closest
           ? event.target.closest('.bnr-dossier-accordion-trigger')
           : null;
-        if (!trigger || !root.contains(trigger)) return;
-        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        return trigger && root.contains(trigger) ? trigger : null;
+      };
+
+      root.addEventListener('pointerup', function(event) {
+        const trigger = findTrigger(event);
+        if (!trigger || (event.pointerType === 'mouse' && event.button !== 0)) return;
+        lastPhysicalActivationAt = Date.now();
         event.preventDefault();
         toggleInventoryDetailsSection(trigger);
       }, true);
 
-      // Keep keyboard activation accessible; pointer-generated click events are
-      // intentionally ignored because pointerup already performed the toggle.
+      root.addEventListener('touchend', function(event) {
+        const trigger = findTrigger(event);
+        if (!trigger || Date.now() - lastPhysicalActivationAt < 700) return;
+        lastPhysicalActivationAt = Date.now();
+        event.preventDefault();
+        toggleInventoryDetailsSection(trigger);
+      }, { capture: true, passive: false });
+
+      // Native button click remains the fallback for mouse and keyboard input.
       root.addEventListener('click', function(event) {
-        if (event.detail !== 0) return;
-        const trigger = event.target && event.target.closest
-          ? event.target.closest('.bnr-dossier-accordion-trigger')
-          : null;
-        if (!trigger || !root.contains(trigger)) return;
+        const trigger = findTrigger(event);
+        if (!trigger) return;
+        if (event.detail !== 0 && Date.now() - lastPhysicalActivationAt < 700) return;
         event.preventDefault();
         toggleInventoryDetailsSection(trigger);
       }, true);

@@ -119,9 +119,11 @@ test('Inventory property dossier accordion responds to capture-phase iPhone taps
 
   const handlers = html.slice(handlerStart, handlerEnd);
   assert.match(handlers, /root\.addEventListener\('pointerup'[\s\S]*?\}, true\)/,
-    'physical taps must be handled in capture phase for iPhone Safari');
-  assert.match(handlers, /root\.addEventListener\('click'[\s\S]*?event\.detail !== 0[\s\S]*?\}, true\)/,
-    'keyboard activation must remain available without double toggling pointer taps');
+    'pointer-capable browsers must handle physical taps in capture phase');
+  assert.match(handlers, /root\.addEventListener\('touchend'[\s\S]*?passive: false[\s\S]*?\}/,
+    'iOS standalone/WebKit must have a non-passive touchend fallback');
+  assert.match(handlers, /root\.addEventListener\('click'[\s\S]*?lastPhysicalActivationAt/,
+    'native click must remain a fallback while duplicate physical activations are suppressed');
   assert.match(handlers, /panel\.hidden = !nextExpanded/,
     'each tap must independently show or hide its controlled panel');
   assert.doesNotMatch(handlers, /querySelectorAll\(['"]\.bnr-dossier-accordion-trigger/,
