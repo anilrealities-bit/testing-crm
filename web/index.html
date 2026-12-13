@@ -6714,40 +6714,7 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
   </style>
 
 
-<style id="bnr-leads-card-compact-approved">
-/* Approved Leads-card compact pass: reduce card height while preserving the existing design. */
-@media (max-width: 600px) {
-  #viewLeads .mobile-lead-card {
-    padding: 11px !important;
-    gap: 8px !important;
-  }
-  #viewLeads .bnr-mobile-lead-main {
-    gap: 10px !important;
-  }
-  #viewLeads .mobile-lead-thumb {
-    width: 42px !important;
-    height: 42px !important;
-    flex-basis: 42px !important;
-  }
-  #viewLeads .mobile-lead-card-header {
-    margin-bottom: 4px !important;
-  }
-  #viewLeads .mobile-lead-card .badge-status {
-    min-height: 26px !important;
-    padding: 5px 10px !important;
-  }
-  #viewLeads .mobile-lead-req {
-    line-height: 1.3 !important;
-  }
-  #viewLeads .bnr-mobile-lead-budget {
-    margin-top: 4px !important;
-  }
-  #viewLeads .bnr-mobile-lead-footer {
-    margin-top: 6px !important;
-    padding-top: 6px !important;
-  }
-}
-</style>
+
 
 </head>
 <body>
@@ -25605,6 +25572,53 @@ html body #modalPropDetails>.modal-box{
    now come from the exact same shared header markup and CSS as Lead Details. */
 html body #modalPropDetails>.modal-box>div:first-child{display:none!important}
 html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important}
+</style>
+
+
+<style id="bnr-leads-card-compact-approved-v2">
+/* Final, late-loaded override for the approved ~20% shorter Leads cards.
+   Keep card structure, content order, colours, and actions unchanged. */
+@media (max-width: 600px) {
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-card {
+    box-sizing: border-box !important;
+    padding: 8px 11px !important;
+    gap: 6px !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .bnr-mobile-lead-main {
+    gap: 10px !important;
+    align-items: flex-start !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-thumb {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    flex: 0 0 42px !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-card-header {
+    margin: 0 0 2px !important;
+    gap: 7px !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-client-name {
+    line-height: 1.12 !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-card .badge-status {
+    min-height: 24px !important;
+    padding: 4px 9px !important;
+    line-height: 1.05 !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .mobile-lead-req {
+    line-height: 1.2 !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .bnr-mobile-lead-budget {
+    margin-top: 2px !important;
+    line-height: 1.12 !important;
+  }
+  #appShell.active-session #viewLeads #mobileFullLeadCards .bnr-mobile-lead-footer {
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+    line-height: 1.15 !important;
+  }
+}
 </style>
 
 </body>
