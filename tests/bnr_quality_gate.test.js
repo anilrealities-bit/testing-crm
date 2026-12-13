@@ -100,6 +100,34 @@ test('canonical lead patch allows priority while preserving version checks', () 
 });
 
 
+
+test('Inventory property dossier accordion responds to capture-phase iPhone taps and keeps sections independent', () => {
+  const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+  const markupStart = html.indexOf('id="bnrInventoryAccordionList"');
+  const handlerStart = html.indexOf('function toggleInventoryDetailsSection');
+  const handlerEnd = html.indexOf('// Property Details Popup', handlerStart);
+  assert.ok(markupStart >= 0 && handlerStart > markupStart && handlerEnd > handlerStart,
+    'Inventory dossier accordion markup and handlers must exist');
+
+  const markup = html.slice(markupStart, handlerStart);
+  const controls = [...markup.matchAll(/aria-controls="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(controls.length, 6, 'all six property detail sections must have independent triggers');
+  assert.equal(new Set(controls).size, 6, 'each section must control a unique information panel');
+  for (const panelId of controls) {
+    assert.ok(markup.includes('id="' + panelId + '"'), 'accordion panel must exist: ' + panelId);
+  }
+
+  const handlers = html.slice(handlerStart, handlerEnd);
+  assert.match(handlers, /root\.addEventListener\('pointerup'[\s\S]*?\}, true\)/,
+    'physical taps must be handled in capture phase for iPhone Safari');
+  assert.match(handlers, /root\.addEventListener\('click'[\s\S]*?event\.detail !== 0[\s\S]*?\}, true\)/,
+    'keyboard activation must remain available without double toggling pointer taps');
+  assert.match(handlers, /panel\.hidden = !nextExpanded/,
+    'each tap must independently show or hide its controlled panel');
+  assert.doesNotMatch(handlers, /querySelectorAll\(['"]\.bnr-dossier-accordion-trigger/,
+    'opening one section must not force-close other sections');
+});
+
 test('Inventory page retains the four category controls, all core actions, and Leads-aligned responsive styles', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   const start = html.indexOf('id="viewInventory"');
