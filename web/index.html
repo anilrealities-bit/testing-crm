@@ -10833,14 +10833,14 @@ Owner Direct"></textarea>
         <img id="dossierHeroImage" src="/assets/aistudio/bnr_direct_owner_card.jpeg" alt="Property" style="width:100%;height:190px;object-fit:cover;display:block;">
         <input type="file" id="dossierDirectPhotoInput" accept="image/*" multiple style="display:none;" onchange="handleDossierDirectPhotoUpload(event)">
         <button type="button" onclick="document.getElementById('dossierDirectPhotoInput').click()" style="position:absolute;top:8px;right:8px;background:rgba(7,26,54,.88);color:#F3C66A;border:1px solid rgba(243,198,106,.55);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;">＋ Photo</button>
-        <div id="dossierThumbsRow" style="display:none;gap:6px;overflow-x:auto;padding:6px 8px;background:rgba(4,18,38,.85);"></div>
+
       </div>
       <div class="bnr-dossier-quick-status"><label for="dossierQuickStatusSelect">Availability</label><select id="dossierQuickStatusSelect" onchange="handleDossierStatusUpdate(this.value)">
         <option value="Available">Available</option><option value="Unavailable">Unavailable</option><option value="Under Negotiation">Under Negotiation</option><option value="On Hold">On Hold</option><option value="Rented">Rented</option><option value="Sold">Sold</option><option value="Withdrawn">Withdrawn</option>
       </select></div>
       <div class="bnr-dossier-accordion-list">
         <details class="bnr-dossier-accordion" open><summary><span>🏢 Property Information</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows">
-          <div><span>Category</span><strong id="dossierCategory">—</strong></div><div><span>Property Type</span><strong id="dossierPropertyType">—</strong></div><div><span>Configuration</span><strong id="dossierConfiguration">—</strong></div><div><span>Listing Type</span><strong id="dossierTransaction">—</strong></div><div><span>Building / Project</span><strong id="dossierBuilding">—</strong></div><div><span>Location</span><strong id="dossierLocation">—</strong></div>
+          <div><span>Category</span><strong id="dossierCategory">—</strong></div><div><span>Property Type</span><strong id="dossierPropertyType">—</strong></div><div><span>Configuration</span><strong id="dossierConfiguration">—</strong></div><div><span>Listing Type</span><strong id="dossierTransaction">—</strong></div><div><span>Building / Project</span><strong id="dossierBuilding">—</strong></div><div><span>Location</span><strong id="dossierInvLocation">—</strong></div>
         </div></details>
         <details class="bnr-dossier-accordion"><summary><span>📐 Area & Specifications</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows"><div><span>Carpet Area</span><strong id="dossierArea">—</strong></div><div><span>Furnishing</span><strong id="dossierFurnishing">—</strong></div><div><span>Floor</span><strong id="dossierFloor">—</strong></div><div><span>Parking</span><strong id="dossierParking">—</strong></div></div></details>
         <details class="bnr-dossier-accordion"><summary><span>💰 Pricing & Brokerage</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-price" id="dossierPrice">Price on Request</div><div class="bnr-dossier-rows"><div><span>Brokerage</span><strong id="dossierBrokerage">Not specified</strong></div><div><span>Negotiable</span><strong id="dossierNegotiable">Not specified</strong></div></div></details>
@@ -10848,9 +10848,9 @@ Owner Direct"></textarea>
           <div><span>Source</span><strong id="dossierSource">—</strong></div><div><span>Contact Person</span><strong id="dossierOwnerName">Not provided</strong></div><div><span>Contact Number</span><strong id="dossierOwnerPhone">—</strong></div><div><span>Assigned Agent</span><strong id="dossierAgentName">—</strong></div><div><span>Designation</span><strong id="dossierAgentRole">—</strong></div>
         </div><div class="bnr-dossier-contact-actions"><button type="button" id="btnDossierCallOwner">☎ Call</button><button type="button" id="btnDossierWaOwner">WhatsApp</button></div></details>
         <details class="bnr-dossier-accordion"><summary><span>✨ Amenities & Remarks</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierRemarks" class="bnr-dossier-remarks">No additional remarks provided.</div></details>
-        <details class="bnr-dossier-accordion"><summary><span>🖼 Property Photos</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierPhotosInfo" class="bnr-dossier-photos-info">No additional property photos uploaded.</div></details>
+        <details class="bnr-dossier-accordion"><summary><span>🖼 Property Photos</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierPhotosInfo" class="bnr-dossier-photos-info">No additional property photos uploaded.</div><div id="dossierThumbsRow" style="display:none;gap:6px;overflow-x:auto;padding:8px 10px 12px;background:#FCF8F0;"></div></details>
       </div>
-      <div class="bnr-dossier-actions"><button type="button" id="btnDossierEdit" onclick="openEditPropFromDossier()">✏ Edit Property</button><button type="button" id="btnDossierDelete" onclick="confirmDeleteFromDossier()">Delete Property</button><button type="button" id="btnDossierClose" onclick="closeModal('modalPropDetails')">Close</button></div>
+      <div class="bnr-dossier-actions"><button type="button" id="btnDossierSave" onclick="savePropertyFromDossier()">Save</button><button type="button" id="btnDossierEdit" onclick="openEditPropFromDossier()">✏ Edit Property</button><button type="button" id="btnDossierDelete" onclick="confirmDeleteFromDossier()">Delete Property</button><button type="button" id="btnDossierClose" onclick="closeModal('modalPropDetails')">Close</button></div>
     </div>
   </div>
 
@@ -22122,7 +22122,7 @@ Contact: +91 98200 18559 Direct Owner`;
        setDossierText('dossierConfiguration', prop.configuration);
        setDossierText('dossierTransaction', (prop.transactionType || '').toUpperCase() === 'LEASE' ? 'Rent / Lease' : 'Outright Sale');
        setDossierText('dossierBuilding', prop.building || prop.title);
-       setDossierText('dossierLocation', prop.location);
+       setDossierText('dossierInvLocation', prop.location);
        setDossierText('dossierFloor', prop.floor);
        setDossierText('dossierParking', prop.carParks);
        setDossierText('dossierBrokerage', prop.brokerage, 'Not specified');
