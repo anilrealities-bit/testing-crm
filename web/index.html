@@ -14442,6 +14442,15 @@ body.dark-mode #modalPropDetails.modal-overlay.active,body.dark-mode #modalPropD
 </style>
 
 
+
+<style id="bnr-property-details-ivory-body-clear">
+/* Approved change: keep the shared navy Property Details header intact and
+   clear only the ivory content area of the Property Details popup. */
+html body #modalPropDetails > .modal-box > :not(:first-child) {
+  display: none !important;
+}
+</style>
+
 </body>
 </html>`;
   reportWindow.document.open();
