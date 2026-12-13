@@ -10690,7 +10690,7 @@ Owner Direct"></textarea>
         </div>
         <div class="input-field-group">
           <label class="input-label">Transaction Type *</label>
-          <select id="editPropTransType" class="select-input" onchange="updateEditPropCompartmentPreview()">
+          <select id="editPropTransType" class="select-input" onchange="updateEditPropCompartmentPreview(); updateEditPropCommercialLabels()">
             <option value="OUTRIGHT">Outright Sale</option>
             <option value="LEASE">Lease / Rent</option>
           </select>
@@ -21845,6 +21845,11 @@ Contact: +91 98200 18559 Direct Owner`;
        document.getElementById('editPropBrokerage').value = prop.brokerage || '';
        document.getElementById('editPropNegotiable').value = prop.negotiable || '';
        updateEditPropCommercialLabels();
+       updateEditPropTypeOptions(prop.propertyType || '');
+       document.getElementById('editPropConfiguration').value = prop.configuration || '';
+       document.getElementById('editPropBrokerage').value = prop.brokerage || '';
+       document.getElementById('editPropNegotiable').value = prop.negotiable || '';
+       updateEditPropCommercialLabels();
       document.getElementById('editPropTransType').value = (prop.transactionType || 'OUTRIGHT').toUpperCase();
       document.getElementById('editPropTitle').value = prop.title || '';
       document.getElementById('editPropLocation').value = prop.location || 'Worli Sea Face';
@@ -21897,6 +21902,10 @@ Contact: +91 98200 18559 Direct Owner`;
       prop.price = document.getElementById('editPropPrice').value.trim() || prop.price;
       prop.status = document.getElementById('editPropStatus').value;
       prop.furnishing = document.getElementById('editPropFurnishing').value;
+       prop.propertyType = document.getElementById('editPropType')?.value || '';
+       prop.configuration = document.getElementById('editPropConfiguration')?.value || '';
+       prop.brokerage = document.getElementById('editPropBrokerage')?.value || '';
+       prop.negotiable = document.getElementById('editPropNegotiable')?.value || '';
        prop.propertyType = document.getElementById('editPropType')?.value || '';
        prop.configuration = document.getElementById('editPropConfiguration')?.value || '';
        prop.brokerage = document.getElementById('editPropBrokerage')?.value || '';
@@ -22104,6 +22113,23 @@ Contact: +91 98200 18559 Direct Owner`;
       // 3. Core Specifications: Price / Carpet Area / Furnishing
       const priceEl = document.getElementById('dossierPrice');
       if (priceEl) priceEl.textContent = prop.price || 'Price on Request';
+       const setDossierText = (id, value, fallback = '—') => {
+         const el = document.getElementById(id);
+         if (el) el.textContent = value || fallback;
+       };
+       setDossierText('dossierCategory', (prop.category || '').toUpperCase() === 'COMMERCIAL' ? 'Commercial' : 'Residential');
+       setDossierText('dossierPropertyType', prop.propertyType);
+       setDossierText('dossierConfiguration', prop.configuration);
+       setDossierText('dossierTransaction', (prop.transactionType || '').toUpperCase() === 'LEASE' ? 'Rent / Lease' : 'Outright Sale');
+       setDossierText('dossierBuilding', prop.building || prop.title);
+       setDossierText('dossierLocation', prop.location);
+       setDossierText('dossierFloor', prop.floor);
+       setDossierText('dossierParking', prop.carParks);
+       setDossierText('dossierBrokerage', prop.brokerage, 'Not specified');
+       setDossierText('dossierNegotiable', prop.negotiable, 'Not specified');
+       setDossierText('dossierSource', isBrokerProperty(prop) ? 'Broker' : 'Direct Owner');
+       setDossierText('dossierPhotosInfo', allImgs.length > 1 ? (allImgs.length - 1) + ' additional photo(s) uploaded.' : 'No additional property photos uploaded.');
+
 
       const areaEl = document.getElementById('dossierArea');
       if (areaEl) areaEl.textContent = prop.area || 'N/A';
