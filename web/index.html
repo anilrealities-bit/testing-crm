@@ -22106,14 +22106,32 @@ Contact: +91 98200 18559 Direct Owner`;
     function bindInventoryDetailsAccordionClicks() {
       const root = document.getElementById('bnrInventoryAccordionList');
       if (!root || root.dataset.tapHandlerBound === 'true') return;
+
+      // iOS Safari can suppress/defer a bubbling click when a modal is moved
+      // between stacking contexts. Handle the physical tap in the capture phase
+      // so no descendant/ancestor click handler can swallow the accordion action.
+      root.addEventListener('pointerup', function(event) {
+        const trigger = event.target && event.target.closest
+          ? event.target.closest('.bnr-dossier-accordion-trigger')
+          : null;
+        if (!trigger || !root.contains(trigger)) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        event.preventDefault();
+        toggleInventoryDetailsSection(trigger);
+      }, true);
+
+      // Keep keyboard activation accessible; pointer-generated click events are
+      // intentionally ignored because pointerup already performed the toggle.
       root.addEventListener('click', function(event) {
+        if (event.detail !== 0) return;
         const trigger = event.target && event.target.closest
           ? event.target.closest('.bnr-dossier-accordion-trigger')
           : null;
         if (!trigger || !root.contains(trigger)) return;
         event.preventDefault();
         toggleInventoryDetailsSection(trigger);
-      });
+      }, true);
+
       root.dataset.tapHandlerBound = 'true';
     }
 
