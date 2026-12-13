@@ -107,19 +107,19 @@ test('Inventory property dossier uses native independent HTML details accordions
   const markupEnd = html.indexOf('<div class="bnr-dossier-actions">', markupStart);
   assert.ok(markupStart >= 0 && markupEnd > markupStart, 'Inventory dossier accordion markup must exist');
   const markup = html.slice(markupStart, markupEnd);
-  const sections = [...markup.matchAll(/<details class="bnr-dossier-accordion"([^>]*)>([\\s\\S]*?)<\\/details>/g)];
+  const sections = [...markup.matchAll(/<details class="bnr-dossier-accordion"([^>]*)>([\s\S]*?)<\/details>/g)];
   assert.equal(sections.length, 6, 'all six property detail sections must use native details elements');
-  assert.match(sections[0][1], /\\bopen\\b/, 'Property Information remains initially expanded');
-  assert.doesNotMatch(sections.slice(1).map(x => x[1]).join(' '), /\\bopen\\b/, 'other sections start collapsed');
+  assert.match(sections[0][1], /\bopen\b/, 'Property Information remains initially expanded');
+  assert.doesNotMatch(sections.slice(1).map(x => x[1]).join(' '), /\bopen\b/, 'other sections start collapsed');
   for (const section of sections) {
     assert.match(section[2], /<summary class="bnr-dossier-accordion-trigger">/, 'each section must have a native tap target');
     assert.match(section[2], /<div class="bnr-dossier-accordion-panel"/, 'each section must retain its information panel');
   }
   assert.doesNotMatch(html, /function toggleInventoryDetailsSection|function bindInventoryDetailsAccordionClicks/,
     'accordion behaviour must not depend on manually bound JavaScript pointer handlers');
-  assert.match(html, /\\.bnr-dossier-accordion:not\\(\\[open\\]\\)>\\.bnr-dossier-accordion-panel\\{display:none!important\\}/,
+  assert.match(html, /\.bnr-dossier-accordion:not\(\[open\]\)>\.bnr-dossier-accordion-panel\{display:none!important\}/,
     'closed native details sections must hide their panels');
-  assert.match(html, /\\.bnr-dossier-accordion\\[open\\]>\\.bnr-dossier-accordion-panel\\{display:block!important\\}/,
+  assert.match(html, /\.bnr-dossier-accordion\[open\]>\.bnr-dossier-accordion-panel\{display:block!important\}/,
     'open native details sections must show their panels');
 });
 
