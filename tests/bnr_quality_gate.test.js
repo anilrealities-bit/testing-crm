@@ -101,31 +101,26 @@ test('canonical lead patch allows priority while preserving version checks', () 
 
 
 
-test('Inventory property dossier accordion responds to capture-phase iPhone taps and keeps sections independent', () => {
+test('Inventory property dossier uses native independent HTML details accordions for reliable iPhone taps', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   const markupStart = html.indexOf('id="bnrInventoryAccordionList"');
-  const handlerStart = html.indexOf('function toggleInventoryDetailsSection');
-  const handlerEnd = html.indexOf('// Property Details Popup', handlerStart);
-  assert.ok(markupStart >= 0 && handlerStart > markupStart && handlerEnd > handlerStart,
-    'Inventory dossier accordion markup and handlers must exist');
-
-  const markup = html.slice(markupStart, handlerStart);
-  const controls = [...markup.matchAll(/aria-controls="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(controls.length, 6, 'all six property detail sections must have independent triggers');
-  assert.equal(new Set(controls).size, 6, 'each section must control a unique information panel');
-  for (const panelId of controls) {
-    assert.ok(markup.includes('id="' + panelId + '"'), 'accordion panel must exist: ' + panelId);
+  const markupEnd = html.indexOf('<div class="bnr-dossier-actions">', markupStart);
+  assert.ok(markupStart >= 0 && markupEnd > markupStart, 'Inventory dossier accordion markup must exist');
+  const markup = html.slice(markupStart, markupEnd);
+  const sections = [...markup.matchAll(/<details class="bnr-dossier-accordion"([^>]*)>([\\s\\S]*?)<\\/details>/g)];
+  assert.equal(sections.length, 6, 'all six property detail sections must use native details elements');
+  assert.match(sections[0][1], /\\bopen\\b/, 'Property Information remains initially expanded');
+  assert.doesNotMatch(sections.slice(1).map(x => x[1]).join(' '), /\\bopen\\b/, 'other sections start collapsed');
+  for (const section of sections) {
+    assert.match(section[2], /<summary class="bnr-dossier-accordion-trigger">/, 'each section must have a native tap target');
+    assert.match(section[2], /<div class="bnr-dossier-accordion-panel"/, 'each section must retain its information panel');
   }
-
-  const handlers = html.slice(handlerStart, handlerEnd);
-  assert.match(handlers, /root\.addEventListener\('pointerup'[\s\S]*?\}, true\)/,
-    'physical taps must be handled in capture phase for iPhone Safari');
-  assert.match(handlers, /root\.addEventListener\('click'[\s\S]*?event\.detail !== 0[\s\S]*?\}, true\)/,
-    'keyboard activation must remain available without double toggling pointer taps');
-  assert.match(handlers, /panel\.hidden = !nextExpanded/,
-    'each tap must independently show or hide its controlled panel');
-  assert.doesNotMatch(handlers, /querySelectorAll\(['"]\.bnr-dossier-accordion-trigger/,
-    'opening one section must not force-close other sections');
+  assert.doesNotMatch(html, /function toggleInventoryDetailsSection|function bindInventoryDetailsAccordionClicks/,
+    'accordion behaviour must not depend on manually bound JavaScript pointer handlers');
+  assert.match(html, /\\.bnr-dossier-accordion:not\\(\\[open\\]\\)>\\.bnr-dossier-accordion-panel\\{display:none!important\\}/,
+    'closed native details sections must hide their panels');
+  assert.match(html, /\\.bnr-dossier-accordion\\[open\\]>\\.bnr-dossier-accordion-panel\\{display:block!important\\}/,
+    'open native details sections must show their panels');
 });
 
 test('Inventory page retains the four category controls, all core actions, and Leads-aligned responsive styles', () => {
