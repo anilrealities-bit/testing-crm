@@ -10839,17 +10839,67 @@ Owner Direct"></textarea>
       <div class="bnr-dossier-quick-status"><label for="dossierQuickStatusSelect">Availability</label><select id="dossierQuickStatusSelect" onchange="handleDossierStatusUpdate(this.value)">
         <option value="Available">Available</option><option value="Unavailable">Unavailable</option><option value="Under Negotiation">Under Negotiation</option><option value="On Hold">On Hold</option><option value="Rented">Rented</option><option value="Sold">Sold</option><option value="Withdrawn">Withdrawn</option>
       </select></div>
-      <div class="bnr-dossier-accordion-list">
-        <details class="bnr-dossier-accordion" open><summary><span>🏢 Property Information</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows">
-          <div><span>Category</span><strong id="dossierCategory">—</strong></div><div><span>Property Type</span><strong id="dossierPropertyType">—</strong></div><div><span>Configuration</span><strong id="dossierConfiguration">—</strong></div><div><span>Listing Type</span><strong id="dossierTransaction">—</strong></div><div><span>Building / Project</span><strong id="dossierBuilding">—</strong></div><div><span>Location</span><strong id="dossierInvLocation">—</strong></div>
-        </div></details>
-        <details class="bnr-dossier-accordion"><summary><span>📐 Area & Specifications</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows"><div><span>Carpet Area</span><strong id="dossierArea">—</strong></div><div><span>Furnishing</span><strong id="dossierFurnishing">—</strong></div><div><span>Floor</span><strong id="dossierFloor">—</strong></div><div><span>Parking</span><strong id="dossierParking">—</strong></div></div></details>
-        <details class="bnr-dossier-accordion"><summary><span>💰 Pricing & Brokerage</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-price" id="dossierPrice">Price on Request</div><div class="bnr-dossier-rows"><div><span>Brokerage</span><strong id="dossierBrokerage">Not specified</strong></div><div><span>Negotiable</span><strong id="dossierNegotiable">Not specified</strong></div></div></details>
-        <details class="bnr-dossier-accordion"><summary><span>👤 Owner / Broker Details</span><span class="bnr-accordion-chevron">⌄</span></summary><div class="bnr-dossier-rows">
-          <div><span>Source</span><strong id="dossierSource">—</strong></div><div><span>Contact Person</span><strong id="dossierOwnerName">Not provided</strong></div><div><span>Contact Number</span><strong id="dossierOwnerPhone">—</strong></div><div><span>Assigned Agent</span><strong id="dossierAgentName">—</strong></div><div><span>Designation</span><strong id="dossierAgentRole">—</strong></div>
-        </div><div class="bnr-dossier-contact-actions"><button type="button" id="btnDossierCallOwner">☎ Call</button><button type="button" id="btnDossierWaOwner">WhatsApp</button></div></details>
-        <details class="bnr-dossier-accordion"><summary><span>✨ Amenities & Remarks</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierRemarks" class="bnr-dossier-remarks">No additional remarks provided.</div></details>
-        <details class="bnr-dossier-accordion"><summary><span>🖼 Property Photos</span><span class="bnr-accordion-chevron">⌄</span></summary><div id="dossierPhotosInfo" class="bnr-dossier-photos-info">No additional property photos uploaded.</div><div id="dossierThumbsRow" style="display:none;gap:6px;overflow-x:auto;padding:8px 10px 12px;background:#FCF8F0;"></div></details>
+      <div class="bnr-dossier-accordion-list" id="bnrInventoryAccordionList">
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="true" aria-controls="dossierPanelPropertyInfo" onclick="toggleInventoryDetailsSection(this)"><span>🏢 Property Information</span><span class="bnr-accordion-chevron" aria-hidden="true">⌃</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelPropertyInfo">
+            <div class="bnr-dossier-rows">
+              <div><span>Category</span><strong id="dossierCategory">—</strong></div>
+              <div><span>Property Type</span><strong id="dossierPropertyType">—</strong></div>
+              <div><span>Configuration</span><strong id="dossierConfiguration">—</strong></div>
+              <div><span>Listing Type</span><strong id="dossierTransaction">—</strong></div>
+              <div><span>Building / Project</span><strong id="dossierBuilding">—</strong></div>
+              <div><span>Location</span><strong id="dossierInvLocation">—</strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="false" aria-controls="dossierPanelArea" onclick="toggleInventoryDetailsSection(this)"><span>📐 Area & Specifications</span><span class="bnr-accordion-chevron" aria-hidden="true">⌄</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelArea" hidden>
+            <div class="bnr-dossier-rows">
+              <div><span>Carpet Area</span><strong id="dossierArea">—</strong></div>
+              <div><span>Furnishing</span><strong id="dossierFurnishing">—</strong></div>
+              <div><span>Floor</span><strong id="dossierFloor">—</strong></div>
+              <div><span>Parking</span><strong id="dossierParking">—</strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="false" aria-controls="dossierPanelPricing" onclick="toggleInventoryDetailsSection(this)"><span>💰 Pricing & Brokerage</span><span class="bnr-accordion-chevron" aria-hidden="true">⌄</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelPricing" hidden>
+            <div class="bnr-dossier-price" id="dossierPrice">Price on Request</div>
+            <div class="bnr-dossier-rows">
+              <div><span>Brokerage</span><strong id="dossierBrokerage">Not specified</strong></div>
+              <div><span>Negotiable</span><strong id="dossierNegotiable">Not specified</strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="false" aria-controls="dossierPanelOwner" onclick="toggleInventoryDetailsSection(this)"><span>👤 Owner / Broker Details</span><span class="bnr-accordion-chevron" aria-hidden="true">⌄</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelOwner" hidden>
+            <div class="bnr-dossier-rows">
+              <div><span>Source</span><strong id="dossierSource">—</strong></div>
+              <div><span>Contact Person</span><strong id="dossierOwnerName">Not provided</strong></div>
+              <div><span>Contact Number</span><strong id="dossierOwnerPhone">—</strong></div>
+              <div><span>Assigned Agent</span><strong id="dossierAgentName">—</strong></div>
+              <div><span>Designation</span><strong id="dossierAgentRole">—</strong></div>
+            </div>
+            <div class="bnr-dossier-contact-actions"><button type="button" id="btnDossierCallOwner">☎ Call</button><button type="button" id="btnDossierWaOwner">WhatsApp</button></div>
+          </div>
+        </section>
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="false" aria-controls="dossierPanelAmenities" onclick="toggleInventoryDetailsSection(this)"><span>✨ Amenities & Remarks</span><span class="bnr-accordion-chevron" aria-hidden="true">⌄</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelAmenities" hidden>
+            <div id="dossierRemarks" class="bnr-dossier-remarks">No additional remarks provided.</div>
+          </div>
+        </section>
+        <section class="bnr-dossier-accordion">
+          <button type="button" class="bnr-dossier-accordion-trigger" aria-expanded="false" aria-controls="dossierPanelPhotos" onclick="toggleInventoryDetailsSection(this)"><span>🖼 Property Photos</span><span class="bnr-accordion-chevron" aria-hidden="true">⌄</span></button>
+          <div class="bnr-dossier-accordion-panel" id="dossierPanelPhotos" hidden>
+            <div id="dossierPhotosInfo" class="bnr-dossier-photos-info">No additional property photos uploaded.</div>
+            <div id="dossierThumbsRow" style="display:none;gap:6px;overflow-x:auto;padding:8px 10px 12px;background:#FCF8F0;"></div>
+          </div>
+        </section>
       </div>
       <div class="bnr-dossier-actions"><button type="button" id="btnDossierSave" onclick="savePropertyFromDossier()">Save</button><button type="button" id="btnDossierEdit" onclick="openEditPropFromDossier()">✏ Edit Property</button><button type="button" id="btnDossierDelete" onclick="confirmDeleteFromDossier()">Delete Property</button><button type="button" id="btnDossierClose" onclick="closeModal('modalPropDetails')">Close</button></div>
     </div>
@@ -22042,6 +22092,19 @@ Contact: +91 98200 18559 Direct Owner`;
       return roleStr || 'Branch Manager';
     }
 
+    function toggleInventoryDetailsSection(trigger) {
+      if (!trigger || !trigger.getAttribute) return;
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+      const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !isExpanded;
+      trigger.setAttribute('aria-expanded', String(nextExpanded));
+      panel.hidden = !nextExpanded;
+      const chevron = trigger.querySelector('.bnr-accordion-chevron');
+      if (chevron) chevron.textContent = nextExpanded ? '⌃' : '⌄';
+    }
+
     // Property Details Popup (Task 1 Master Corrections Implementation)
     function openPropDetailsModal(propId) {
       const prop = STAGING_PROPERTIES.find(p => p.id === propId);
@@ -22105,7 +22168,6 @@ Contact: +91 98200 18559 Direct Owner`;
       }
 
       // 2. Update Availability Selector
-      const originalProp = JSON.parse(JSON.stringify(prop));
       const quickSel = document.getElementById('dossierQuickStatusSelect');
       if (quickSel) {
         quickSel.value = prop.status || 'Available';
@@ -25614,7 +25676,16 @@ html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important
 <style id="bnr-inventory-dropdown-system">
 .bnr-dossier-property-heading{margin:0 0 10px;color:#fff}.bnr-dossier-property-heading h3{font-size:17px;font-weight:850;margin:0 0 4px;line-height:1.2}.bnr-dossier-property-heading>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.bnr-dossier-property-heading p{font-size:12px;color:#CBD5E1;margin:0}.bnr-dossier-property-heading #dossierStatusBadge{display:inline-block;background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:900;white-space:nowrap}
 .bnr-dossier-quick-status{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;padding:9px 12px;margin:0 0 10px;color:#071F43}.bnr-dossier-quick-status label{font-size:12px;font-weight:800}.bnr-dossier-quick-status select{max-width:190px;background:#071F43;color:#fff;border:1px solid #D9A441;border-radius:9px;padding:8px 10px;font-weight:700}
-.bnr-dossier-accordion-list{display:flex;flex-direction:column;gap:8px}.bnr-dossier-accordion{background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;overflow:hidden;color:#071F43}.bnr-dossier-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;font-size:13px;font-weight:800;cursor:pointer;color:#071F43}.bnr-dossier-accordion summary::-webkit-details-marker{display:none}.bnr-dossier-accordion[open] summary{border-bottom:1px solid rgba(7,31,67,.14)}.bnr-accordion-chevron{font-size:19px;color:#A87516;transition:transform .18s ease}.bnr-dossier-accordion[open] .bnr-accordion-chevron{transform:rotate(180deg)}
+.bnr-dossier-accordion-list{display:flex;flex-direction:column;gap:8px}
+.bnr-dossier-accordion{background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;overflow:hidden;color:#071F43}
+.bnr-dossier-accordion-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:0;background:transparent;color:#071F43;text-align:left;font:inherit;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(217,164,65,.18)}
+.bnr-dossier-accordion-trigger:focus-visible{outline:2px solid #D9A441;outline-offset:-3px}
+.bnr-dossier-accordion-trigger[aria-expanded="true"]{border-bottom:1px solid rgba(7,31,67,.14)}
+.bnr-dossier-accordion-panel[hidden]{display:none!important}
+.bnr-dossier-accordion-panel:not([hidden]){display:block!important}
+.bnr-dossier-accordion-trigger .bnr-accordion-chevron{font-size:19px;color:#A87516;flex:0 0 auto}
+.bnr-dossier-accordion-panel .bnr-dossier-rows{padding:5px 12px 9px}
+.bnr-dossier-accordion-panel .bnr-dossier-remarks,.bnr-dossier-accordion-panel .bnr-dossier-photos-info{padding:10px 13px}.bnr-dossier-accordion{background:#FCF8F0;border:1px solid #D9A441;border-radius:12px;overflow:hidden;color:#071F43}.bnr-dossier-accordion summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;font-size:13px;font-weight:800;cursor:pointer;color:#071F43}.bnr-dossier-accordion summary::-webkit-details-marker{display:none}.bnr-dossier-accordion[open] summary{border-bottom:1px solid rgba(7,31,67,.14)}.bnr-accordion-chevron{font-size:19px;color:#A87516;transition:transform .18s ease}.bnr-dossier-accordion[open] .bnr-accordion-chevron{transform:rotate(180deg)}
 .bnr-dossier-rows{padding:5px 12px 9px}.bnr-dossier-rows>div{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:7px 0;border-bottom:1px solid rgba(7,31,67,.12);font-size:12px}.bnr-dossier-rows>div:last-child{border-bottom:0}.bnr-dossier-rows span{color:#64748B;flex:0 0 42%}.bnr-dossier-rows strong{text-align:right;color:#071F43;flex:1;overflow-wrap:anywhere}.bnr-dossier-price{padding:10px 13px 2px;color:#946200;font-size:20px;font-weight:900}.bnr-dossier-remarks,.bnr-dossier-photos-info{padding:10px 13px;font-size:12px;line-height:1.5;color:#334155}.bnr-dossier-contact-actions{display:flex;gap:8px;padding:0 12px 12px}.bnr-dossier-contact-actions button{flex:1;border:0;border-radius:9px;padding:9px;background:#071F43;color:#fff;font-weight:800}.bnr-dossier-contact-actions button:last-child{background:#168344}.bnr-dossier-actions{display:flex;gap:8px;margin-top:12px}.bnr-dossier-actions button{flex:1;border:1px solid #D9A441;border-radius:10px;padding:11px 8px;font-size:12px;font-weight:800;background:#E2AE4B;color:#071F43}.bnr-dossier-actions #btnDossierDelete{background:#FFF;color:#B91C1C;border-color:#FECACA}.bnr-dossier-actions #btnDossierClose{background:#071F43;color:#F3C66A}@media(max-width:420px){.bnr-dossier-rows span{flex-basis:40%}.bnr-dossier-rows>div{font-size:11px}.bnr-dossier-actions button{font-size:11px;padding:10px 5px}}
 </style>
 
