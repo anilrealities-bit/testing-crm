@@ -24,6 +24,23 @@ function parseWhatsAppListing(rawText) {
   const lower = raw.toLowerCase();
   const lines = raw.split(/\r?\n/).map(clean).filter(Boolean);
   const title = clean(lines[0]).replace(/^(available|for sale|for rent|exclusive|direct owner)[:\s-]*/i, '') || null;
+  const building = firstMatch(raw, [
+    /(?:building|tower|society|project)\s*[:=-]\s*([^\n,;]+)/i,
+    /\b(Samudra Mahal|Beaumonde|World One|Ahuja Towers|Imperial|Vivarea|Lodha Altamount|One Avighna|Omkar 1973|Three Sixty West|Palais Royale|Maker Maxity|One World Center|Express Towers|Godrej BKC|Raheja Artesia|Oberoi 360|Kanakia Paris|Shreepati Rise|Naman Midtown)\b/i
+  ]) || title;
+  const propertyType = firstMatch(raw, [
+    /(?:property\s*type|type)\s*[:=-]\s*([^\n,;]+)/i,
+    /\b(Apartment|Villa|Penthouse|Duplex|Office|Retail Shop|Showroom|Warehouse|Industrial)\b/i
+  ]);
+  const configuration = firstMatch(raw, [
+    /(?:configuration|config|bhk)\s*[:=-]?\s*([1-6]\s*BHK|1\s*RK|Duplex|Penthouse|Bare Shell|Furnished Office)/i,
+    /\b([1-6]\s*BHK|1\s*RK)\b/i
+  ]);
+  const brokerage = firstMatch(raw, [
+    /(?:brokerage|commission)\s*[:=-]\s*([^\n,;]+)/i,
+    /\b(1\s*month|15\s*days|1%|2%|As Agreed|No Brokerage)\b/i
+  ]);
+  const negotiable = /negotiable|neg\b/i.test(raw) ? 'Yes' : /fixed\b/i.test(raw) ? 'No' : null;
   const location = firstMatch(raw, [
     /(?:location|loc|area)\s*[:=-]\s*([^\n,;]+)/i,
     /\b(Worli Sea Face|Worli|Lower Parel|Prabhadevi|Bandra Kurla Complex|BKC|Marine Drive|Malabar Hill|Cuffe Parade|Mahalaxmi|Nariman Point|Parel|Colaba|Bandra West|Bandra East|Bandra|Juhu|Peddar Road|Altamount Road|Tardeo|Santacruz|Andheri West|Andheri East|Powai|Goregaon East|Goregaon West|Thane West|Navi Mumbai)\b/i
@@ -42,7 +59,8 @@ function parseWhatsAppListing(rawText) {
   const parking = firstMatch(raw, [/(\d+\s*(?:car parks?|parking|cp|covered))/i]);
   const furnishing = /bare shell/i.test(raw) ? 'Bare Shell'
     : /semi[- ]furnished/i.test(raw) ? 'Semi Furnished'
-    : /fully furnished|furnished/i.test(raw) ? 'Furnished'
+    : /fully furnished|furnished/i.test(raw) ? 'Fully Furnished'
+    : /unfurnished/i.test(raw) ? 'Unfurnished'
     : null;
   const category = /commercial|office|retail|showroom|warehouse|industrial/i.test(lower) ? 'COMMERCIAL'
     : /residential|bhk|bedroom|apartment|flat|villa|penthouse/i.test(lower) ? 'RESIDENTIAL' : null;
@@ -51,7 +69,7 @@ function parseWhatsAppListing(rawText) {
   const source = /co[- ]?broker|brokerage|broker side|broker|agent/i.test(lower) ? 'Broker'
     : /direct owner|owner direct|by owner|no brokerage/i.test(lower) ? 'Direct Owner' : null;
 
-  const fields = { title, location, area, price, phone, floor, parking, furnishing, category, transactionType, source };
+  const fields = { title, building, propertyType, configuration, brokerage, negotiable, location, area, price, phone, floor, parking, furnishing, category, transactionType, source };
   const required = ['title', 'location', 'area', 'price'];
   const missingFields = required.filter(key => !fields[key]);
   const extractedCount = Object.values(fields).filter(Boolean).length;
