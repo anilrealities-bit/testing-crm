@@ -14443,13 +14443,7 @@ body.dark-mode #modalPropDetails.modal-overlay.active,body.dark-mode #modalPropD
 
 
 
-<style id="bnr-property-details-ivory-body-clear">
-/* Approved change: keep the shared navy Property Details header intact and
-   clear only the ivory content area of the Property Details popup. */
-html body #modalPropDetails > .modal-box > :not(:first-child) {
-  display: none !important;
-}
-</style>
+
 
 </body>
 </html>`;
@@ -25737,13 +25731,13 @@ html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important
 </style>
 
 <style id="bnr-inventory-accordion-layout-fix-v1">
-#modalPropDetails>.modal-box>.bnr-dossier-property-heading{display:block!important;margin:0 0 10px!important;padding:12px 14px!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#071A36!important;color:#FFFFFF!important;box-shadow:none!important}
-#modalPropDetails>.modal-box>.bnr-dossier-property-heading h3{color:#F3C66A!important}
-#modalPropDetails>.modal-box>.bnr-dossier-property-heading p{color:#E2E8F0!important}
-#modalPropDetails>.modal-box>.bnr-dossier-property-heading #dossierStatusBadge{background:#DCFCE7!important;color:#166534!important;border:1px solid #86EFAC!important}
-#modalPropDetails>.modal-box>.bnr-dossier-hero-card{display:block!important;width:100%!important;margin:0 0 10px!important;padding:0!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#FFF9EE!important;box-shadow:0 2px 8px rgba(7,31,67,.06)!important;overflow:hidden!important}
-#modalPropDetails>.modal-box>.bnr-dossier-quick-status{display:flex!important;grid-template-columns:none!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;margin:0 0 10px!important;padding:9px 12px!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#FCF8F0!important;color:#071F43!important}
-#modalPropDetails>.modal-box>.bnr-dossier-accordion-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-property-heading{display:block!important;margin:0 0 10px!important;padding:12px 14px!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#071A36!important;color:#FFFFFF!important;box-shadow:none!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-property-heading h3{color:#F3C66A!important;margin:0 0 4px!important;font-size:17px!important;line-height:1.25!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-property-heading p,html body #modalPropDetails>.modal-box>.bnr-dossier-property-heading #dossierPropSubtitle{color:#E2E8F0!important;font:500 12px/1.35 inherit!important;margin:0!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-property-heading #dossierStatusBadge{background:#DCFCE7!important;color:#166534!important;border:1px solid #86EFAC!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-hero-card{display:block!important;width:100%!important;margin:0 0 10px!important;padding:0!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#FFF9EE!important;box-shadow:0 2px 8px rgba(7,31,67,.06)!important;overflow:hidden!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-quick-status{display:flex!important;grid-template-columns:none!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;margin:0 0 10px!important;padding:9px 12px!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#FCF8F0!important;color:#071F43!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-accordion-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #modalPropDetails .bnr-dossier-accordion{display:block!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:1px solid #D9A441!important;border-radius:12px!important;background:#FCF8F0!important;color:#071F43!important;overflow:hidden!important;box-shadow:none!important}
 #modalPropDetails .bnr-dossier-accordion-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:46px!important;margin:0!important;padding:12px 13px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#071F43!important;text-align:left!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important;pointer-events:auto!important;position:relative!important;z-index:1!important;touch-action:manipulation!important}
 #modalPropDetails .bnr-dossier-accordion-trigger:active{background:rgba(217,164,65,.12)!important}
@@ -25751,8 +25745,8 @@ html body #modalPropDetails>.modal-box::-webkit-scrollbar{display:none!important
 #modalPropDetails .bnr-dossier-accordion-panel[hidden]{display:none!important}
 #modalPropDetails .bnr-dossier-accordion-panel:not([hidden]){display:block!important;visibility:visible!important}
 #modalPropDetails .bnr-dossier-accordion-panel .bnr-dossier-rows{display:block!important;padding:5px 12px 9px!important}
-#modalPropDetails>.modal-box>.bnr-dossier-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important;margin:12px 0 0!important;padding:2px 0 calc(10px + env(safe-area-inset-bottom,0px))!important;border:0!important;background:transparent!important;box-shadow:none!important}
-#modalPropDetails>.modal-box>.bnr-dossier-actions button{width:100%!important;min-width:0!important;min-height:44px!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important;margin:12px 0 0!important;padding:2px 0 calc(10px + env(safe-area-inset-bottom,0px))!important;border:0!important;background:transparent!important;box-shadow:none!important}
+html body #modalPropDetails>.modal-box>.bnr-dossier-actions button{width:100%!important;min-width:0!important;min-height:44px!important}
 </style>
 
 </body>
