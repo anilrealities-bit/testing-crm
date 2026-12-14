@@ -530,7 +530,8 @@ function verifyPasswordResetOtp(identifier, otp, newPassword) {
   if (!/^\d{6}$/.test(String(otp))) return { success: false, error: 'Enter the 6-digit OTP from the Admin mailbox.' };
   if (String(newPassword).length < 8) return { success: false, error: 'New password must be at least 8 characters long.' };
 
-  const user = findPasswordResetAccount(loadAccounts(), identifier);
+  const accounts = loadAccounts();
+  const user = findPasswordResetAccount(accounts, identifier);
   if (!user) return { success: false, error: 'Account could not be verified.' };
 
   const record = passwordResetOtps.get(user.id);
@@ -574,16 +575,6 @@ function verifyPasswordResetOtp(identifier, otp, newPassword) {
     employeeId: user.id
   });
   return { success: true, message: 'Password reset successful. You can now sign in with your new password.' };
-}
-
-function getPendingResetRequests(adminRole) {
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') {
-    return { success: false, error: 'Unauthorized.' };
-  }
-  return {
-    success: true,
-    requests: loadResetRequests()
-  };
 }
 
 // Backward-compatible guards for legacy Admin reset panel/API routes.
