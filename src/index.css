@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-950: #040F22;
+    --navy-900: #071F43;
+    --navy-850: #0C2856;
+    --navy-800: #12346E;
+    --gold-600: #C49033;
+    --gold-500: #D9A441;
+    --gold-400: #E6B85C;
+    --gold-100: #FAF4E8;
+    --gold-50:  #FDFBF7;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}

@@ -1,14 +1,28 @@
 {
-  "name": "bombay-nest-crm-web",
+  "name": "bombay-nest-realities-crm",
   "version": "1.0.0",
-  "description": "Bombay Nest Realities CRM - Responsive Safari Web Preview",
+  "description": "Bombay Nest Realities Enterprise Luxury Real Estate CRM - React SPA",
   "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
     "start": "node web/server.js",
-    "test:persistence": "node --test tests/bnr_data_safety_export.test.js tests/persistence_adapter.test.js tests/property_inventory_store.test.js tests/supabase_session_store.test.js tests/auth_store_supabase_session.test.js tests/lead_creation_contract.test.js tests/lead_workflow_contract.test.js tests/canonical_lead_schema_contract.test.js tests/canonical_lead_api.test.js tests/lead_reconciliation_preview.test.js tests/lead_reconciliation_route.test.js tests/central_lead_snapshot.test.js",
-    "test:ai": "node --test tests/bnr_ai_engine.test.js",
-    "test:quality": "node tests/bnr_quality_gate.test.js && node -e \"const engine = require('./web/notification_engine.js'); if (!engine.pushDelivery || typeof engine.pushDelivery.vapidKeys !== 'function') throw new Error('Missing notificationEngine.pushDelivery.vapidKeys export');\""
+    "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "dependencies": {
-    "bcryptjs": "^3.0.3"
+    "@google/genai": "latest",
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^1.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.5.3",
+    "vite": "^5.3.4"
   }
 }
