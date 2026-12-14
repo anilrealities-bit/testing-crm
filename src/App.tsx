@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Building2, Users, PhoneCall, Clock, BarChart3, Bot, Shield, LogOut, 
+  Building2, Users, PhoneCall, Clock, BarChart3, Shield, LogOut, 
   Search, Filter, Plus, CheckCircle2, AlertTriangle, Send, RefreshCw, 
   FileText, Download, Upload, Eye, Check, X, Lock, Mail, ChevronRight,
   TrendingUp, Calendar, MapPin, Award, MessageSquare, Phone
@@ -29,7 +29,7 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
 
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'inventory' | 'leads' | 'updates' | 'whatsapp' | 'reports' | 'ai'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'inventory' | 'leads' | 'updates' | 'whatsapp' | 'reports'>('dashboard');
   const [darkMode, setDarkMode] = useState(false);
   const [properties, setProperties] = useState(INITIAL_PROPERTIES);
   const [leads, setLeads] = useState(INITIAL_LEADS);
@@ -191,7 +191,6 @@ export default function App() {
           { id: 'updates', label: '2-Hr Updates', icon: Clock },
           { id: 'whatsapp', label: 'WhatsApp Inbox', icon: MessageSquare },
           { id: 'reports', label: 'Reports & Analytics', icon: FileText },
-          { id: 'ai', label: 'Gemini AI Matchmaker', icon: Bot },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -269,10 +268,6 @@ export default function App() {
                   <button onClick={() => setActiveTab('updates')} className="w-full text-left p-3 rounded-lg bg-[#071F43] text-white text-xs font-semibold hover:bg-[#0C2856] flex items-center justify-between">
                     <span>Log 2-Hour Site Visit Update</span>
                     <Clock className="w-4 h-4 text-[#D9A441]" />
-                  </button>
-                  <button onClick={() => setActiveTab('ai')} className="w-full text-left p-3 rounded-lg bg-[#071F43] text-white text-xs font-semibold hover:bg-[#0C2856] flex items-center justify-between">
-                    <span>Gemini AI Property Matchmaker</span>
-                    <Bot className="w-4 h-4 text-[#D9A441]" />
                   </button>
                 </div>
               </div>
@@ -489,34 +484,6 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'ai' && (
-          <div className="space-y-6 max-w-2xl mx-auto">
-            <div className={`p-6 rounded-xl border ${darkMode ? 'bg-[#0A1A36] border-[#D9A441]/20' : 'bg-white border-slate-200'}`}>
-              <div className="flex items-center space-x-3 mb-4">
-                <Bot className="w-8 h-8 text-[#D9A441]" />
-                <div>
-                  <h2 className="font-cinzel text-xl font-bold">Gemini AI Property Matchmaker</h2>
-                  <p className="text-xs text-slate-500">AI-powered South Mumbai luxury property curation & client requirement analysis</p>
-                </div>
-              </div>
-
-              <textarea 
-                placeholder="Describe client requirements (e.g., 4 BHK sea-facing apartment in Worli or Nariman Point, budget 40 Cr)..." 
-                rows={4}
-                className={`w-full p-3 rounded-lg text-xs border mb-4 ${darkMode ? 'bg-[#040F22] border-slate-700 text-white' : 'bg-slate-50 border-slate-300'}`}
-                defaultValue="Looking for 4 BHK ultra-luxury sea view apartment in Worli with private elevator and minimum 3 car parks, budget 50 Cr."
-              />
-
-              <button 
-                onClick={() => alert("Gemini AI Matchmaker Recommendation: Imperial Towers Penthouse (Tardeo) & Lodha Altus Sea View Residence (Worli) match 98% of client requirements.")}
-                className="w-full bg-gradient-to-r from-[#C49033] to-[#D9A441] text-[#040F22] font-bold py-3 rounded-lg text-xs uppercase tracking-wider shadow-lg flex items-center justify-center space-x-2"
-              >
-                <Bot className="w-4 h-4" />
-                <span>Run Gemini AI Curation</span>
-              </button>
-            </div>
-          </div>
-        )}
       </main>
     </div>
   );
