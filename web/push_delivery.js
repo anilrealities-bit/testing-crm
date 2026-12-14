@@ -112,7 +112,7 @@ async function send(subscription, payload) {
   }
   if (response.status === 404 || response.status === 410) return { expired: true };
   if (!response.ok) {
-    const providerMessage = (await response.text()).replace(/[\\r\\n\\t]+/g, ' ').slice(0, 180);
+    const providerMessage = (await response.text()).replace(/[\r\n\t]+/g, ' ').slice(0, 180);
     const providerError = new Error('Push provider rejected delivery (' + response.status + ')' +
       (providerMessage ? ': ' + providerMessage : '.'));
     providerError.statusCode = response.status;
