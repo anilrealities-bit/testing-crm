@@ -1207,7 +1207,7 @@ const server = http.createServer(async (req, res) => {
           const payload = JSON.parse(body || '{}');
           const recordType = String(payload.recordType || '').trim().toLowerCase();
           const permissions = await bnrControl.get();
-          const allowed = recordType === 'lead' ? bnrControl.can(deleteSession, permissions, 'leads', 'delete') : (['ADMIN','ROOT_ADMIN'].includes(String(deleteSession.role||'').toUpperCase().replace(/[\\s-]+/g,'_')));
+          const allowed = recordType === 'lead' ? bnrControl.can(deleteSession, permissions, 'leads', 'delete') : (['ADMIN','ROOT_ADMIN'].includes(String(deleteSession.role||'').toUpperCase().replace(/[\s-]+/g,'_')));
           if (!allowed) { res.writeHead(403, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify({ok:false,error:'Access denied: delete permission is not enabled for your account.'})); return; }
           const ids = Array.isArray(payload.ids) ? [...new Set(payload.ids.map(id => String(id || '').trim()).filter(Boolean))] : [];
           if (!['lead', 'property', 'team'].includes(recordType) || !ids.length || ids.length > 5000 || ids.some(id => id.length > 180)) {
@@ -3475,7 +3475,13 @@ verifyButton.addEventListener('click',async()=>{
     // Handle assets from /assets/ or /public/assets/ (with HTTP Range support for iOS Safari video)
     if (pathname.startsWith('/assets/')) {
       const relativeAsset = pathname.replace(/^\/assets\//, '');
-      const assetPath = path.join(PUBLIC_DIR, 'assets', relativeAsset);
+      const assetsRoot = path.resolve(PUBLIC_DIR, 'assets') + path.sep;
+      const assetPath = path.resolve(PUBLIC_DIR, 'assets', relativeAsset);
+      if (!assetPath.startsWith(assetsRoot)) {
+        res.writeHead(404, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' });
+        res.end('Not Found');
+        return;
+      }
       if (fs.existsSync(assetPath) && fs.statSync(assetPath).isFile()) {
         const stat = fs.statSync(assetPath);
         const ext = path.extname(assetPath).toLowerCase();
