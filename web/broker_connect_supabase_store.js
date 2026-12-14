@@ -78,7 +78,14 @@ async function save(input) {
   return broker;
 }
 async function setPermissions(values = {}) {
-  const entries = Object.entries({ managerCanEdit: values.managerCanEdit !== false, associateCanEdit: values.associateCanEdit === true });
+  const settingsToSave = {
+    managerCanEdit: values.managerCanEdit !== false,
+    associateCanEdit: values.associateCanEdit === true
+  };
+  if (typeof values.managerCanDelete === 'boolean') {
+    settingsToSave.managerCanDelete = values.managerCanDelete;
+  }
+  const entries = Object.entries(settingsToSave);
   for (const [setting_key, enabled] of entries) {
     await request('/broker_connect_settings?on_conflict=setting_key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ setting_key, setting_value: { enabled }, updated_at: new Date().toISOString() }) });
   }
