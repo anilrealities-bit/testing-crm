@@ -37,6 +37,22 @@
     return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   }
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || '');
+  }
+  function blockedPermissionMessage() {
+    const site = (window.location && window.location.host) || 'this CRM website';
+    if (isAndroid()) {
+      if (isStandalone()) {
+        return 'Android has blocked notifications for the installed Bombay Nest app. Open Android Settings → Apps → Bombay Nest → Notifications → Allow notifications. If Bombay Nest is not listed, open Chrome → Settings → Site settings → Notifications → ' + site + ' → Allow. Then reopen BNR CRM and tap Enable Notifications.';
+      }
+      return 'Chrome on Android has blocked notifications for ' + site + '. Open Chrome → ⋮ → Settings → Site settings → Notifications → ' + site + ' → Allow. Also check Android Settings → Apps → Chrome → Notifications → Allow notifications. Then return to BNR CRM and tap Enable Notifications.';
+    }
+    if (isIOS()) {
+      return 'iPhone has blocked notifications for this web app. Open Settings → Apps → Bombay Nest → Notifications, turn on Allow Notifications, then return to the Bombay Nest Home Screen app.';
+    }
+    return 'This browser has blocked notifications for this CRM website. Open your browser settings → Site settings → Notifications, allow this website, then return to BNR CRM and tap Enable Notifications.';
+  }
   function isStandalone() {
     return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
       navigator.standalone === true;
@@ -95,7 +111,7 @@
       let permission = Notification.permission;
       if (permission === 'default') permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        if (permission === 'denied') throw new Error('iPhone has already blocked this web app. Open Settings → Apps → Bombay Nest → Notifications, turn on Allow Notifications, then return to the Bombay Nest Home Screen app.');
+        if (permission === 'denied') throw new Error(blockedPermissionMessage());
         throw new Error('Notification permission was not granted. Please retry.');
       }
       const [key, registration] = await Promise.all([serverKey(), registrationReady()]);
@@ -129,7 +145,7 @@
         show('This browser cannot receive push notifications. Open BNR CRM in a supported browser or installed app.'); return;
       }
       if (Notification.permission === 'denied') {
-        show('iPhone has blocked notifications for this web app. Open Settings → Apps → Bombay Nest → Notifications and turn on Allow Notifications.'); return;
+        show(blockedPermissionMessage()); return;
       }
       if (Notification.permission !== 'granted') {
         show('Tap Enable Notifications and allow the iPhone permission prompt to register this device.'); return;
