@@ -10711,6 +10711,7 @@ Owner Direct"></textarea>
   <div class="modal-overlay" id="modalEditProp">
     <div class="modal-box bnr-lux-edit-shell">
       <header class="top-app-bar bnr-lux-edit-header">
+        <!-- Same global CRM header structure, with form-specific IDs and close action -->
         <div class="header-brand-col">
           <div class="reference-logo-wrap">
             <img src="/assets/aistudio/BNR_Logo_Transparent.png" alt="Logo" class="reference-header-logo">
@@ -10719,17 +10720,23 @@ Owner Direct"></textarea>
             <div class="header-brand-title">BOMBAY NEST</div>
             <div class="header-brand-sub-title">REALITIES</div>
           </div>
+          <div class="bnr-header-dossier-title" aria-live="polite">
+            <span>Edit Property</span>
+            <small>Inventory Listing</small>
+          </div>
         </div>
         <div class="header-profile-capsule">
-          <span class="role-badge-pill">Admin</span>
+          <span class="role-badge-pill" id="editPropHeaderRoleBadge">Admin</span>
           <div class="header-profile-user">
             <span class="user-gold-icon">👤</span>
-            <span>Admin</span>
+            <span id="editPropHeaderUserName">Admin</span>
           </div>
+          <span id="editPropHeaderUserDisplay" style="display:none;">• Admin</span>
         </div>
         <div class="header-action-cluster">
           <button class="btn-header-icon" title="Notifications & Priority Reminders" onclick="openNotificationsOrPriorityActivities()">
             <span style="font-size:20px;">🔔</span>
+            <span class="badge-notif-count" id="editPropHeaderNotifBadge" style="display:none;"></span>
           </button>
           <button class="btn-header-icon" title="Settings & Preferences" onclick="navigateTab('settings')">
             <span style="font-size:20px;">⚙️</span>
