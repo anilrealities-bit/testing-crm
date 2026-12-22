@@ -2116,7 +2116,6 @@ verifyButton.addEventListener('click',async()=>{
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          let emailStatus = 'ACCEPTED';
           try {
             await brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
@@ -2125,16 +2124,27 @@ verifyButton.addEventListener('click',async()=>{
               html: credentialEmail.html
             });
           } catch (emailError) {
-            emailStatus = 'PENDING_RETRY_REQUIRED';
-            console.warn('[BNR_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            console.warn('[BNR_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] rolling back new account; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, accountRolledBack: !!rollback.success, error: rollback.success
+              ? 'Credential email could not be delivered to the Admin mailbox. Employee account creation was rolled back.'
+              : 'Credential email failed and the new account could not be safely rolled back. Contact Admin.' }));
+            return;
           }
           res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee ID created. Temporary credentials were sent to the Admin mailbox.' : 'Employee ID created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED' }, message: 'Employee ID created. Temporary credentials were sent to the Admin mailbox.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
-            console.warn('[BNR_EMPLOYEE_REGISTRATION_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
-            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee ID created successfully. Admin credential email needs retry.' }));
+            console.warn('[BNR_EMPLOYEE_REGISTRATION_POST_CREATE_ERROR] rolling back new account:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            let rollback = { success: false };
+            try { rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email); } catch (rollbackError) {
+              console.warn('[BNR_EMPLOYEE_REGISTRATION_ROLLBACK_FAILED]', String(rollbackError && rollbackError.message ? rollbackError.message : 'Unknown rollback error').slice(0, 220));
+            }
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, accountRolledBack: !!rollback.success, error: rollback.success
+              ? 'Employee registration could not be completed. The new account was rolled back.'
+              : 'Employee registration failed and the new account could not be safely rolled back. Contact Admin.' }));
             return;
           }
           res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -2168,7 +2178,6 @@ verifyButton.addEventListener('click',async()=>{
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          let emailStatus = 'ACCEPTED';
           try {
             await brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
@@ -2177,16 +2186,27 @@ verifyButton.addEventListener('click',async()=>{
               html: credentialEmail.html
             });
           } catch (emailError) {
-            emailStatus = 'PENDING_RETRY_REQUIRED';
-            console.warn('[BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            console.warn('[BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] rolling back new account; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, accountRolledBack: !!rollback.success, error: rollback.success
+              ? 'Credential email could not be delivered to the Admin mailbox. Employee account creation was rolled back.'
+              : 'Credential email failed and the new account could not be safely rolled back. Contact Admin.' }));
+            return;
           }
           res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee created; temporary credentials were sent to the Admin mailbox.' : 'Employee created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED' }, message: 'Employee created; temporary credentials were sent to the Admin mailbox.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
-            console.warn('[BNR_ADMIN_EMPLOYEE_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
-            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee created successfully. Admin credential email needs retry.' }));
+            console.warn('[BNR_ADMIN_EMPLOYEE_POST_CREATE_ERROR] rolling back new account:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            let rollback = { success: false };
+            try { rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email); } catch (rollbackError) {
+              console.warn('[BNR_ADMIN_EMPLOYEE_ROLLBACK_FAILED]', String(rollbackError && rollbackError.message ? rollbackError.message : 'Unknown rollback error').slice(0, 220));
+            }
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: false, accountRolledBack: !!rollback.success, error: rollback.success
+              ? 'Employee creation could not be completed. The new account was rolled back.'
+              : 'Employee creation failed and the new account could not be safely rolled back. Contact Admin.' }));
             return;
           }
           res.writeHead(400, { 'Content-Type': 'application/json' });
