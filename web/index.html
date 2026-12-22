@@ -6706,7 +6706,6 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 }
 #modalEditProp>.modal-box>div:first-child button:after{content:"×";font-size:22px!important;line-height:1!important}
 #modalEditProp>.modal-box>input#editPropId{display:none!important}
-#modalEditProp>.modal-box>div:nth-of-type(2){display:none!important}
 #modalEditProp .input-field-group{margin-bottom:8px!important;gap:4px!important}
 #modalEditProp .input-label{margin-bottom:3px!important;font-size:11px!important}
 #modalEditProp .select-input,#modalEditProp .text-input{min-height:40px!important;padding:8px 10px!important;font-size:13px!important}
@@ -6719,7 +6718,6 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
  box-shadow:0 -4px 14px rgba(0,0,0,.25)!important;display:flex!important;gap:8px!important
 }
 #modalEditProp>.modal-box>div:last-child button:first-child{width:100%!important;min-height:42px!important;font-size:13px!important}
-#modalEditProp>.modal-box>div:last-child button:last-child{display:none!important}
 @media(min-width:641px){
  #modalEditProp>.modal-box{border:1px solid var(--gold-500)!important;border-radius:0 0 14px 14px!important}
 }
@@ -10663,18 +10661,11 @@ Owner Direct"></textarea>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">
         <div>
           <h3 style="font-size: 16px; font-weight: 800; color: var(--navy-900); margin:0;">✏️ Edit Property Information</h3>
-          <p style="font-size: 11px; color: var(--text-muted); margin: 2px 0 0 0;" id="editPropSubheader">Modify specifications or move between compartments</p>
         </div>
         <button onclick="closeModal('modalEditProp')" style="background:transparent; border:none; font-size:18px; cursor:pointer; color:var(--text-muted);">✕</button>
       </div>
 
       <input type="hidden" id="editPropId">
-
-      <!-- Dynamic Compartment Reassignment Banner -->
-      <div style="background: rgba(217, 164, 65, 0.12); border: 1px solid rgba(217, 164, 65, 0.35); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
-        <span style="font-size: 12px; font-weight: 700; color: var(--navy-900);">Active Compartment:</span>
-        <span id="editPropCompartmentPreview" style="font-size: 11px; font-weight: 800; background: #071F43; color: #FFFFFF; padding: 3px 10px; border-radius: 12px; border: 1px solid #D9A441;">Residential Outright</span>
-      </div>
 
       <div class="settings-grid-row">
         <div class="input-field-group">
@@ -10811,7 +10802,6 @@ Owner Direct"></textarea>
 
       <div style="display: flex; gap: 10px; margin-top: 14px;">
         <button class="btn-gold" style="flex: 1;" onclick="saveEditedProperty()">💾 Save Changes</button>
-        <button class="btn-header-action" style="flex: 1; justify-content: center;" onclick="closeModal('modalEditProp')">Cancel</button>
       </div>
     </div>
   </div>
