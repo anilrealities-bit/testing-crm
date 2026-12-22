@@ -6587,6 +6587,24 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 
 
 
+<style id="bnr-inventory-horizontal-rows-final-override">
+/* Higher-specificity final override: keep the two inventory choices as compact full-width rows. */
+#viewInventory .inv-grid-2x2.bnr-inventory-primary-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:8px!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto minmax(112px,32%)!important;align-items:center!important;column-gap:10px!important;row-gap:0!important;width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;padding:8px 12px!important;box-sizing:border-box!important;overflow:hidden!important;border-radius:12px!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .inv-cat-icon{font-size:23px!important;line-height:1!important;margin:0!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .inv-cat-title{font-size:14px!important;font-weight:800!important;line-height:1.2!important;white-space:nowrap!important;margin:0!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .inv-cat-count{font-size:18px!important;line-height:1!important;margin:0!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .bnr-inventory-type-label{display:none!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .bnr-inventory-type-select{display:block!important;width:100%!important;height:40px!important;min-height:40px!important;padding:7px 24px 7px 9px!important;box-sizing:border-box!important}
+#viewInventory .inv-cat-card.bnr-inventory-primary-card .btn-cat-view{display:none!important}
+@media(max-width:600px){
+ #viewInventory .inv-grid-2x2.bnr-inventory-primary-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #viewInventory .inv-cat-card.bnr-inventory-primary-card{grid-template-columns:27px minmax(0,1fr) auto minmax(108px,38%)!important;column-gap:8px!important;height:64px!important;min-height:64px!important;max-height:64px!important;padding:8px 10px!important}
+ #viewInventory .inv-cat-card.bnr-inventory-primary-card .inv-cat-title{font-size:13px!important}
+ #viewInventory .inv-cat-card.bnr-inventory-primary-card .inv-cat-count{font-size:17px!important}
+ #viewInventory .inv-cat-card.bnr-inventory-primary-card .bnr-inventory-type-select{height:40px!important;min-height:40px!important;font-size:11px!important}
+}
+</style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
