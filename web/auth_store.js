@@ -356,8 +356,8 @@ function authenticateUser(identifier, password) {
 
 // Phase 2 & 3: Admin-Controlled Employee Creation
 function createEmployeeAccount(adminRole, { name, role, email, phone }) {
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') {
-    return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
+  if (!['admin', 'ADMIN', 'PUBLIC_REGISTRATION'].includes(String(adminRole || ''))) {
+    return { success: false, error: 'Access Denied: Employee account creation is not permitted.' };
   }
 
   if (!name || !name.trim()) return { success: false, error: 'Employee Full Name is required.' };
@@ -667,7 +667,7 @@ async function authenticateUserDurable(identifier, password) {
 
 async function createEmployeeAccountDurable(adminRole, { name, role, email, phone }) {
   if (!supabaseEmployeeStore.isConfigured()) return createEmployeeAccount(adminRole, { name, role, email, phone });
-  if (adminRole !== 'admin' && adminRole !== 'ADMIN') return { success: false, error: 'Access Denied: Only Root Admin can create employee accounts.' };
+  if (!['admin', 'ADMIN', 'PUBLIC_REGISTRATION'].includes(String(adminRole || ''))) return { success: false, error: 'Access Denied: Employee account creation is not permitted.' };
   if (!name || !name.trim()) return { success: false, error: 'Employee Full Name is required.' };
   if (!['MANAGER', 'SALES_AGENT'].includes(role)) return { success: false, error: 'Role must be either Manager or Associate (SALES_AGENT).' };
   if (!email || !email.includes('@')) return { success: false, error: 'Valid registered email address is required.' };
