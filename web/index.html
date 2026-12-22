@@ -10765,7 +10765,7 @@ Owner Direct"></textarea>
         <div class="bnr-lux-url-row"><input type="text" id="editPropImageUrlInput" class="text-input" placeholder="Paste additional photo URL"><button type="button" onclick="addEditPropImageUrl()">Add URL</button></div>
       </div>
 
-      <div class="bnr-lux-footer"><button class="btn-gold" onclick="saveEditedProperty()">Save Changes</button></div>
+      <div class="bnr-lux-footer"><button class="btn-gold" onclick="saveEditedProperty()">Update Changes</button></div>
     </div>
   </div>
 
@@ -14334,6 +14334,13 @@ body.dark-mode #modalPropDetails.modal-overlay.active,body.dark-mode #modalPropD
 
 
 
+
+<style id="bnr-inventory-update-footer-fixed-v1">
+/* Keep the navy action strip and Update Changes button pinned to the viewport bottom. */
+html body #modalEditProp .bnr-lux-footer{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:99999!important;width:100%!important;max-width:640px!important;margin:0 auto!important;padding:9px 14px calc(9px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;background:#071F43!important;border-top:1px solid #D9A441!important;box-shadow:0 -4px 16px rgba(6,24,50,.28)!important;display:block!important}
+html body #modalEditProp .bnr-lux-footer .btn-gold{display:flex!important;width:100%!important;min-height:46px!important;align-items:center!important;justify-content:center!important;margin:0!important;background:linear-gradient(110deg,#D9A441,#F3C66A)!important;color:#061832!important;border:1px solid #B88A2E!important;border-radius:10px!important;font-size:14px!important;font-weight:900!important}
+html body #modalEditProp>.bnr-lux-edit-shell{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+</style>
 </body>
 </html>`;
   reportWindow.document.open();
