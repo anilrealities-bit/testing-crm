@@ -21843,7 +21843,8 @@ Contact: +91 98200 18559 Direct Owner`;
       normalizePropertyRecord(prop);
 
       document.getElementById('editPropId').value = prop.id;
-      document.getElementById('editPropSubheader').textContent = `Editing: ${prop.title} (${prop.id})`;
+      const editPropSubheader = document.getElementById('editPropSubheader');
+      if (editPropSubheader) editPropSubheader.textContent = `Editing: ${prop.title} (${prop.id})`;
       document.getElementById('editPropCategory').value = (prop.category || 'RESIDENTIAL').toUpperCase();
       document.getElementById('editPropTransType').value = (prop.transactionType || 'OUTRIGHT').toUpperCase();
       updateEditPropTypeOptions(prop.propertyType || '');
