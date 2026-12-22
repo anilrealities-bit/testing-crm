@@ -8723,42 +8723,30 @@ body > .bnr-notif-panel .bnr-notif-panel-foot button{border:0;background:none;co
             <button class="act-pill active inv-all-filter" id="btnAllInventory" type="button" onclick="resetInventoryFilterToAll()" title="Reset category filter and show all inventory">All Inventory</button>
           </div>
 
-        <!-- 4. FOUR INVENTORY CATEGORY CARDS IN 2-COLUMN × 2-ROW GRID (2 × 2) -->
-        <div class="inv-grid-2x2" id="inventoryCategoryGrid">
-          <!-- Card A: Commercial Lease -->
-          <div class="inv-cat-card" id="catCard_commercial_lease" onclick="selectInventoryCompartment('commercial_lease')">
+        <!-- Two primary property cards: Commercial and Residential -->
+        <div class="inv-grid-2x2 bnr-inventory-primary-grid" id="inventoryCategoryGrid">
+          <div class="inv-cat-card bnr-inventory-primary-card" id="catCard_commercial" onclick="selectInventoryCategoryFromCard('COMMERCIAL')">
             <span class="inv-cat-icon">🏙️</span>
-            <div class="inv-cat-title">Commercial<br>Lease</div>
-            <div class="inv-cat-count" id="invCountCL">25</div>
-            <div class="inv-cat-desc">Properties available for rent / lease</div>
-            <button class="btn-cat-view" type="button">View Inventory →</button>
+            <div class="inv-cat-title">Commercial</div>
+            <div class="inv-cat-count" id="invCountCommercial">0</div>
+            <label class="bnr-inventory-type-label" for="invTypeCommercial">Property Type</label>
+            <select class="bnr-inventory-type-select" id="invTypeCommercial" aria-label="Commercial property type" onclick="event.stopPropagation()" onchange="selectInventoryCategoryType('COMMERCIAL', this.value)">
+              <option value="LEASE">Lease</option>
+              <option value="OUTRIGHT">Outright</option>
+            </select>
+            <button class="btn-cat-view" type="button" onclick="event.stopPropagation();selectInventoryCategoryFromCard('COMMERCIAL')">View Inventory →</button>
           </div>
 
-          <!-- Card B: Commercial Outright -->
-          <div class="inv-cat-card" id="catCard_commercial_outright" onclick="selectInventoryCompartment('commercial_outright')">
-            <span class="inv-cat-icon">🏛️</span>
-            <div class="inv-cat-title">Commercial<br>Outright</div>
-            <div class="inv-cat-count" id="invCountCO">25</div>
-            <div class="inv-cat-desc">Properties available for sale</div>
-            <button class="btn-cat-view" type="button">View Inventory →</button>
-          </div>
-
-          <!-- Card C: Residential Lease -->
-          <div class="inv-cat-card" id="catCard_residential_lease" onclick="selectInventoryCompartment('residential_lease')">
+          <div class="inv-cat-card bnr-inventory-primary-card" id="catCard_residential" onclick="selectInventoryCategoryFromCard('RESIDENTIAL')">
             <span class="inv-cat-icon">🏠</span>
-            <div class="inv-cat-title">Residential<br>Lease</div>
-            <div class="inv-cat-count" id="invCountRL">26</div>
-            <div class="inv-cat-desc">Residential properties for rent</div>
-            <button class="btn-cat-view" type="button">View Inventory →</button>
-          </div>
-
-          <!-- Card D: Residential Outright -->
-          <div class="inv-cat-card" id="catCard_residential_outright" onclick="selectInventoryCompartment('residential_outright')">
-            <span class="inv-cat-icon">🔑</span>
-            <div class="inv-cat-title">Residential<br>Outright</div>
-            <div class="inv-cat-count" id="invCountRO">28</div>
-            <div class="inv-cat-desc">Residential properties for sale</div>
-            <button class="btn-cat-view" type="button">View Inventory →</button>
+            <div class="inv-cat-title">Residential</div>
+            <div class="inv-cat-count" id="invCountResidential">0</div>
+            <label class="bnr-inventory-type-label" for="invTypeResidential">Property Type</label>
+            <select class="bnr-inventory-type-select" id="invTypeResidential" aria-label="Residential property type" onclick="event.stopPropagation()" onchange="selectInventoryCategoryType('RESIDENTIAL', this.value)">
+              <option value="LEASE">Lease</option>
+              <option value="OUTRIGHT">Outright</option>
+            </select>
+            <button class="btn-cat-view" type="button" onclick="event.stopPropagation();selectInventoryCategoryFromCard('RESIDENTIAL')">View Inventory →</button>
           </div>
         </div>
 
@@ -13897,6 +13885,20 @@ th{background:#eef2f7}
 #viewLeads .bnr-leads-search-wrap input{flex:1;min-width:0;width:100%;min-height:44px;border:0;outline:0;background:transparent;color:var(--text-main);font-size:13px}
 #viewLeads .bnr-leads-search-wrap input::placeholder{color:var(--text-muted)}
 #viewLeads .bnr-leads-search-wrap button{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:8px;background:rgba(217,164,65,.14);color:var(--gold-600);font-size:21px}
+</style>
+
+
+<style id="bnr-inventory-two-primary-cards-v1">
+#viewInventory .bnr-inventory-primary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0 0 14px!important}
+#viewInventory .bnr-inventory-primary-card{min-width:0!important;min-height:0!important;padding:13px!important;gap:7px!important;cursor:pointer!important;border-radius:14px!important}
+#viewInventory .bnr-inventory-primary-card .inv-cat-icon{font-size:25px!important;margin:0!important}
+#viewInventory .bnr-inventory-primary-card .inv-cat-title{font-size:14px!important;margin:0!important}
+#viewInventory .bnr-inventory-primary-card .inv-cat-count{font-size:23px!important;margin:0!important}
+#viewInventory .bnr-inventory-type-label{display:block!important;margin-top:2px!important;color:var(--text-muted)!important;font-size:10px!important;font-weight:800!important;letter-spacing:.35px!important;text-transform:uppercase!important}
+#viewInventory .bnr-inventory-type-select{display:block!important;width:100%!important;min-width:0!important;min-height:39px!important;padding:8px 10px!important;border:1px solid var(--gold-500)!important;border-radius:9px!important;background:var(--navy-900)!important;color:#fff!important;font:700 12px 'Plus Jakarta Sans',sans-serif!important;outline:none!important}
+#viewInventory .bnr-inventory-primary-card .btn-cat-view{min-height:38px!important;margin-top:2px!important;padding:8px!important;border-radius:9px!important}
+body.dark-mode #viewInventory .bnr-inventory-type-select{background:#071F43!important;color:#fff!important}
+@media(max-width:600px){#viewInventory .bnr-inventory-primary-grid{gap:9px!important}#viewInventory .bnr-inventory-primary-card{padding:10px!important}#viewInventory .bnr-inventory-primary-card .inv-cat-title{font-size:12px!important}#viewInventory .bnr-inventory-primary-card .inv-cat-count{font-size:21px!important}#viewInventory .bnr-inventory-type-select{min-height:38px!important;font-size:11px!important}#viewInventory .bnr-inventory-primary-card .btn-cat-view{font-size:10px!important}}
 </style>
 
 </head>
@@ -19700,21 +19702,35 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
         .replace(/'/g, '&#039;');
     }
 
-    // 3. Compartment Selection Navigation (Redesigned 2x2 Grid + All Inventory Toggle)
+    // 3. Two primary category cards with Lease / Outright dropdowns.
+    function selectInventoryCategoryFromCard(category) {
+      const select = document.getElementById(category === 'COMMERCIAL' ? 'invTypeCommercial' : 'invTypeResidential');
+      selectInventoryCategoryType(category, select ? select.value : 'LEASE');
+    }
+
+    function selectInventoryCategoryType(category, transactionType) {
+      const normalizedCategory = String(category || '').toUpperCase();
+      const normalizedType = String(transactionType || 'LEASE').toUpperCase() === 'OUTRIGHT' ? 'OUTRIGHT' : 'LEASE';
+      const compKey = (normalizedCategory === 'COMMERCIAL' ? 'commercial' : 'residential') + '_' + normalizedType.toLowerCase();
+      selectInventoryCompartment(compKey);
+    }
+
     function selectInventoryCompartment(compKey) {
       currentInventoryCompartment = compKey;
       currentInventoryPage = 1;
       inventoryPageSize = 10000;
 
-      // Update 2x2 category cards active state
-      document.querySelectorAll('.inv-cat-card').forEach(card => card.classList.remove('active'));
-      const activeCard = document.getElementById('catCard_' + compKey);
-      if (activeCard) activeCard.classList.add('active');
+      document.querySelectorAll('.bnr-inventory-primary-card').forEach(card => card.classList.remove('active'));
+      if (compKey !== 'all') {
+        const category = compKey.startsWith('commercial_') ? 'commercial' : 'residential';
+        const activeCard = document.getElementById('catCard_' + category);
+        if (activeCard) activeCard.classList.add('active');
+        const typeSelect = document.getElementById(category === 'commercial' ? 'invTypeCommercial' : 'invTypeResidential');
+        if (typeSelect) typeSelect.value = compKey.endsWith('_outright') ? 'OUTRIGHT' : 'LEASE';
+      }
 
-      // Update All Inventory toggle button
       const btnAll = document.getElementById('btnAllInventory');
       if (btnAll) btnAll.classList.toggle('active', compKey === 'all');
-
       renderInventoryModule();
     }
 
@@ -19732,8 +19748,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
       const clearBtn = document.getElementById('invGlobalSearchClear');
       if (clearBtn) clearBtn.style.display = 'none';
 
-      // Unselect all 4 category cards
-      document.querySelectorAll('.inv-cat-card').forEach(card => card.classList.remove('active'));
+      // Clear selected category; retain Lease as the default dropdown choice.
+      document.querySelectorAll('.bnr-inventory-primary-card').forEach(card => card.classList.remove('active'));
+      const commercialType = document.getElementById('invTypeCommercial');
+      const residentialType = document.getElementById('invTypeResidential');
+      if (commercialType) commercialType.value = 'LEASE';
+      if (residentialType) residentialType.value = 'LEASE';
 
       // Mark All Inventory button active
       const btnAll = document.getElementById('btnAllInventory');
@@ -20092,17 +20112,12 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
 
     // 7. Main Render Function for Inventory Module (Live Counts, Search & Results)
     function renderInventoryModule() {
-      // 1. Update Live Compartment Counts on 2x2 Cards
+      // 1. Update live totals on the two primary category cards.
       const counts = getCompartmentCounts();
-      const elCL = document.getElementById('invCountCL');
-      const elCO = document.getElementById('invCountCO');
-      const elRL = document.getElementById('invCountRL');
-      const elRO = document.getElementById('invCountRO');
-
-      if (elCL) elCL.textContent = counts.commercial_lease;
-      if (elCO) elCO.textContent = counts.commercial_outright;
-      if (elRL) elRL.textContent = counts.residential_lease;
-      if (elRO) elRO.textContent = counts.residential_outright;
+      const elCommercial = document.getElementById('invCountCommercial');
+      const elResidential = document.getElementById('invCountResidential');
+      if (elCommercial) elCommercial.textContent = counts.commercial_lease + counts.commercial_outright;
+      if (elResidential) elResidential.textContent = counts.residential_lease + counts.residential_outright;
 
       // Update legacy elements if present
       const cAll = document.getElementById('countComp_all');
