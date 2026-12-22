@@ -6764,6 +6764,16 @@ body.dark-mode .dashboard-content-scroll .modal-dialog,
 @media(max-width:380px){#modalEditProp .bnr-lux-photo-wrap{height:185px!important}#modalEditProp .bnr-lux-brand{font-size:8px!important;letter-spacing:.6px!important}#modalEditProp .bnr-lux-brand img{width:32px!important;height:32px!important}#modalEditProp .bnr-lux-content{padding:11px 9px!important}#modalEditProp .bnr-lux-grid{gap:0 7px!important}}
 @media(min-width:641px){#modalEditProp>.bnr-lux-edit-shell{border-left:1px solid #D9A441!important;border-right:1px solid #D9A441!important}}
 </style>
+
+<style id="bnr-inventory-fixed-header-scroll-body-v2">
+/* Inventory edit: fixed header/footer with a dedicated scrolling content region. */
+html body #modalEditProp.modal-overlay{position:fixed!important;inset:0!important;height:100dvh!important;min-height:100dvh!important;padding:0!important;overflow:hidden!important;align-items:stretch!important;justify-content:center!important}
+html body #modalEditProp>.bnr-lux-edit-shell{position:relative!important;display:flex!important;flex-direction:column!important;width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0 auto!important;padding:calc(64px + env(safe-area-inset-top,0px)) 0 calc(68px + env(safe-area-inset-bottom,0px))!important;overflow:hidden!important;box-sizing:border-box!important}
+html body #modalEditProp .bnr-lux-edit-header{position:absolute!important;top:env(safe-area-inset-top,0px)!important;left:0!important;right:0!important;flex:0 0 64px!important}
+html body #modalEditProp .bnr-lux-scroll-area{display:block!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important}
+html body #modalEditProp .bnr-lux-footer{position:absolute!important;left:0!important;right:0!important;bottom:env(safe-area-inset-bottom,0px)!important;top:auto!important;flex:0 0 auto!important;z-index:99999!important}
+html body #modalEditProp>.bnr-lux-edit-shell{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
+</style>
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -10708,6 +10718,7 @@ Owner Direct"></textarea>
         </div>
         <button type="button" class="bnr-lux-cancel" onclick="closeModal('modalEditProp')">Cancel</button>
       </div>
+      <div class="bnr-lux-scroll-area">
       <input type="hidden" id="editPropId">
 
       <div class="bnr-lux-photo-wrap">
@@ -10763,6 +10774,8 @@ Owner Direct"></textarea>
           </div>
         </section>
         <div class="bnr-lux-url-row"><input type="text" id="editPropImageUrlInput" class="text-input" placeholder="Paste additional photo URL"><button type="button" onclick="addEditPropImageUrl()">Add URL</button></div>
+      </div>
+
       </div>
 
       <div class="bnr-lux-footer"><button class="btn-gold" onclick="saveEditedProperty()">Update Changes</button></div>
