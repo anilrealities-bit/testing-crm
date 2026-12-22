@@ -10711,7 +10711,7 @@ Owner Direct"></textarea>
       <input type="hidden" id="editPropId">
 
       <div class="bnr-lux-photo-wrap">
-        <img id="editPropHeroImage" src="" alt="Property photograph" onerror="this.src='${LUXURY_FALLBACK_IMAGES[0]}'">
+        <img id="editPropHeroImage" src="" alt="Property photograph" onerror="this.style.display='none'">
         <div class="bnr-lux-photo-count" id="editPropPhotoCount">PROPERTY PHOTOS</div>
         <div class="bnr-lux-photo-title"><span id="editPropHeroTitle">Property</span><small id="editPropHeroLocation">South Mumbai</small></div>
       </div>
@@ -20322,7 +20322,7 @@ async function exportControlAccessExcel(){await loadControlAccessHistory();const
                          ${isSelected ? 'checked' : ''} onchange="togglePropSelection('${p.id}', this.checked)">
                 </div>
               ` : ''}
-              <img src="${mainImg}" alt="${escapeHtml(p.title)}" class="luxury-prop-thumb" loading="lazy" onerror="this.src='${LUXURY_FALLBACK_IMAGES[0]}'">
+              <img src="${mainImg}" alt="${escapeHtml(p.title)}" class="luxury-prop-thumb" loading="lazy" onerror="this.style.display='none'">
               <div class="luxury-prop-content">
                 <div class="luxury-prop-title-row">
                   <span class="luxury-prop-icon">${catIcon}</span>
