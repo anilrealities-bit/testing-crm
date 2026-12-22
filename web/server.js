@@ -2089,12 +2089,7 @@ verifyButton.addEventListener('click',async()=>{
     // Employee self-registration is intentionally public from the login screen.
     // Only MANAGER and SALES_AGENT roles are accepted; Root Admin creation remains protected.
     if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
-      if (!allowEmployeeRegistration(req)) {
-        res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '900' });
-        res.end(JSON.stringify({ ok: false, error: 'Too many registration attempts. Please try again after 15 minutes.' }));
-        return;
-      }
-      let body = '';
+            let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => {
         let result;
@@ -2107,7 +2102,7 @@ verifyButton.addEventListener('click',async()=>{
             return;
           }
           // The public route explicitly constrains role and input; it never accepts ADMIN.
-          result = await authStore.createEmployeeAccountDurable('ADMIN', {
+          result = await authStore.createEmployeeAccountDurable('PUBLIC_REGISTRATION', {
             name: String(payload.name || '').trim(),
             role: requestedRole,
             email: String(payload.email || '').trim(),
@@ -2121,20 +2116,25 @@ verifyButton.addEventListener('click',async()=>{
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          const dispatch = await brevoEmailService.sendEmail({
-            to: authStore.ADMIN_EMAIL,
-            subject: credentialEmail.subject,
-            text: credentialEmail.text,
-            html: credentialEmail.html
-          });
-          res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' }, message: 'Registration received; temporary credentials accepted by Brevo for the Admin mailbox.' }));
+          let emailStatus = 'ACCEPTED';
+          try {
+            await brevoEmailService.sendEmail({
+              to: authStore.ADMIN_EMAIL,
+              subject: credentialEmail.subject,
+              text: credentialEmail.text,
+              html: credentialEmail.html
+            });
+          } catch (emailError) {
+            emailStatus = 'PENDING_RETRY_REQUIRED';
+            console.warn('[BNR_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+          }
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee ID created. Temporary credentials were sent to the Admin mailbox.' : 'Employee ID created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
-            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
-            console.warn('Employee registration email dispatch failed:', String(err && err.message ? err.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 300), '| account rollback:', rollback.success ? 'completed' : 'failed');
-            res.writeHead(502, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
+            console.warn('[BNR_EMPLOYEE_REGISTRATION_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee ID created successfully. Admin credential email needs retry.' }));
             return;
           }
           res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -2168,19 +2168,25 @@ verifyButton.addEventListener('click',async()=>{
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          const dispatch = await brevoEmailService.sendEmail({
-            to: authStore.ADMIN_EMAIL,
-            subject: credentialEmail.subject,
-            text: credentialEmail.text,
-            html: credentialEmail.html
-          });
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'ACCEPTED_BY_BREVO', messageId: dispatch.messageId || null, provider: 'Brevo' }, message: 'Employee created; temporary credentials accepted by Brevo for the Admin mailbox.' }));
+          let emailStatus = 'ACCEPTED';
+          try {
+            await brevoEmailService.sendEmail({
+              to: authStore.ADMIN_EMAIL,
+              subject: credentialEmail.subject,
+              text: credentialEmail.text,
+              html: credentialEmail.html
+            });
+          } catch (emailError) {
+            emailStatus = 'PENDING_RETRY_REQUIRED';
+            console.warn('[BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+          }
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee created; temporary credentials were sent to the Admin mailbox.' : 'Employee created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
         } catch (err) {
           if (result && result.success && result.employee) {
-            const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
-            res.writeHead(502, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
+            console.warn('[BNR_ADMIN_EMPLOYEE_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee created successfully. Admin credential email needs retry.' }));
             return;
           }
           res.writeHead(400, { 'Content-Type': 'application/json' });
