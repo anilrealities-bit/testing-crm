@@ -6774,6 +6774,45 @@ html body #modalEditProp .bnr-lux-scroll-area{display:block!important;flex:1 1 a
 html body #modalEditProp .bnr-lux-footer{position:absolute!important;left:0!important;right:0!important;bottom:env(safe-area-inset-bottom,0px)!important;top:auto!important;flex:0 0 auto!important;z-index:99999!important}
 html body #modalEditProp>.bnr-lux-edit-shell{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 </style>
+
+<style id="bnr-inventory-edit-use-original-crm-chrome-v1">
+/* Inventory Edit Property only: reuse the CRM's real top app bar and replace bottom navigation with one save action. */
+html body.bnr-inventory-edit-open .top-app-bar{
+  display:flex!important;position:fixed!important;top:env(safe-area-inset-top,0px)!important;
+  left:0!important;right:0!important;width:100%!important;max-width:100%!important;
+  margin:0!important;z-index:10001!important;box-sizing:border-box!important;
+}
+html body.bnr-inventory-edit-open .bnr-header-dossier-close{display:flex!important;}
+html body.bnr-inventory-edit-open .mobile-bottom-nav{display:none!important;}
+html body.bnr-inventory-edit-open #modalEditProp>.bnr-lux-edit-shell{
+  padding-top:calc(64px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;
+}
+html body.bnr-inventory-edit-open #modalEditProp .bnr-lux-footer{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  top:auto!important;width:100%!important;max-width:640px!important;margin:0 auto!important;
+  min-height:70px!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;background:#061832!important;
+  border-top:1px solid #D9A441!important;box-shadow:0 -5px 18px rgba(6,24,50,.3)!important;
+  z-index:10000!important;
+}
+html body.bnr-inventory-edit-open #modalEditProp .bnr-inventory-update-3d{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:min(280px,78vw)!important;min-height:48px!important;padding:0 30px!important;
+  border:1px solid #FFE5A0!important;border-radius:999px!important;
+  color:#071F43!important;font-size:14px!important;font-weight:900!important;letter-spacing:.35px!important;
+  background:linear-gradient(180deg,#FFF0B8 0%,#F3C66A 38%,#D9A441 100%)!important;
+  box-shadow:0 5px 0 #91651E,0 8px 16px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.85)!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45)!important;cursor:pointer!important;
+  transition:transform .12s ease,box-shadow .12s ease!important;
+}
+html body.bnr-inventory-edit-open #modalEditProp .bnr-inventory-update-3d:active{
+  transform:translateY(4px)!important;
+  box-shadow:0 1px 0 #91651E,0 3px 8px rgba(0,0,0,.24),inset 0 2px 3px rgba(255,255,255,.7)!important;
+}
+</style>
+
 </head>
 <body>
   <!-- Toast Notification Container for One-Tap Feedback -->
@@ -10710,14 +10749,7 @@ Owner Direct"></textarea>
   <!-- MODAL 2B: LUXURY NAVY + GOLD EDIT PROPERTY -->
   <div class="modal-overlay" id="modalEditProp">
     <div class="modal-box bnr-lux-edit-shell">
-      <div class="bnr-lux-edit-header">
-        <button type="button" class="bnr-lux-back" onclick="closeModal('modalEditProp')" aria-label="Back to Inventory">‹</button>
-        <div class="bnr-lux-brand">
-          <img src="/assets/aistudio/BNR_Logo_Transparent.png" alt="BNR">
-          <span> BOMBAY NEST <b>REALITIES</b></span>
-        </div>
-        <button type="button" class="bnr-lux-cancel" onclick="closeModal('modalEditProp')">Cancel</button>
-      </div>
+      <!-- The original CRM top app bar is mounted here while this form is open. -->
       <div class="bnr-lux-scroll-area">
       <input type="hidden" id="editPropId">
 
@@ -10778,7 +10810,9 @@ Owner Direct"></textarea>
 
       </div>
 
-      <div class="bnr-lux-footer"><button class="btn-gold" onclick="saveEditedProperty()">Update Changes</button></div>
+      <div class="bnr-lux-footer bnr-inventory-edit-action-footer">
+        <button type="button" class="bnr-inventory-update-3d" onclick="saveEditedProperty()">Update Changes</button>
+      </div>
     </div>
   </div>
 
@@ -21872,6 +21906,8 @@ Contact: +91 98200 18559 Direct Owner`;
 
       renderEditPropPhotosGallery();
       updateEditPropCompartmentPreview();
+      document.body.classList.add('bnr-inventory-edit-open');
+      mountSharedDossierHeader();
       document.getElementById('modalEditProp')?.classList.add('active');
     }
 
@@ -22706,6 +22742,11 @@ Contact: +91 98200 18559 Direct Owner`;
     }
 
     function closeActiveDossier() {
+      const inventoryEditModal = document.getElementById('modalEditProp');
+      if (inventoryEditModal && inventoryEditModal.classList.contains('active')) {
+        closeModal('modalEditProp');
+        return;
+      }
       const propertyModal = document.getElementById('modalPropDetails');
       if (propertyModal && propertyModal.classList.contains('active')) {
         closeModal('modalPropDetails');
@@ -22717,6 +22758,10 @@ Contact: +91 98200 18559 Direct Owner`;
     function closeModal(id) { 
       const el = document.getElementById(id);
       if (el) el.classList.remove('active');
+      if (id === 'modalEditProp') {
+        document.body.classList.remove('bnr-inventory-edit-open');
+        restoreSharedDossierHeader();
+      }
       if (id === 'modalLeadDetails') activeDossierLeadId = null;
       if (id === 'modalLeadDetails' || id === 'modalPropDetails') {
         const leadStillOpen = document.getElementById('modalLeadDetails')?.classList.contains('active');
