@@ -1011,22 +1011,8 @@ async function requireAdminSession(req, res) {
 // In-memory OTP request throttling for the development service. The counters
 // are intentionally separate from account data and contain no OTP or password.
 const passwordResetRequestLimits = new Map();
-const employeeRegistrationLimits = new Map();
-function allowEmployeeRegistration(req) {
-  const now = Date.now();
-  const windowMs = 15 * 60 * 1000;
-  for (const [key, value] of employeeRegistrationLimits) {
-    if (now - value.startedAt >= windowMs) employeeRegistrationLimits.delete(key);
-  }
-  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
-  const key = crypto.createHash('sha256').update(ip).digest('hex');
-  const entry = employeeRegistrationLimits.get(key) || { startedAt: now, count: 0 };
-  if (entry.count >= 10) return false;
-  entry.count += 1;
-  employeeRegistrationLimits.set(key, entry);
-  return true;
-}
+// Employee ID registration is deliberately public: no login, device, IP,
+// allowlist, or per-IP registration permission gate is applied here.
 function allowPasswordResetRequest(req, identifier) {
   const now = Date.now();
   const windowMs = 15 * 60 * 1000;
