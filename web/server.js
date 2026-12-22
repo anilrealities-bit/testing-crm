@@ -2132,7 +2132,7 @@ verifyButton.addEventListener('click',async()=>{
         } catch (err) {
           if (result && result.success && result.employee) {
             const rollback = await authStore.rollbackNewEmployeeAccountDurable(result.employee.id, result.employee.email);
-            console.warn('Employee registration email failed; account rollback:', rollback.success ? 'completed' : 'failed');
+            console.warn('Employee registration email dispatch failed:', String(err && err.message ? err.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 300), '| account rollback:', rollback.success ? 'completed' : 'failed');
             res.writeHead(502, { 'Content-Type': 'application/json' });
             res.end(JSON.stringify({ ok: false, code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED', error: rollback.success ? 'Admin email could not be accepted. The new account was rolled back; please retry.' : 'Email failed and account rollback failed. Check the employee list before retrying.' }));
             return;
