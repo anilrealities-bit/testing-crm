@@ -6,7 +6,11 @@ const SENDER_NAME = 'Bombay Nest Realities';
 const API_HOST = 'api.brevo.com';
 
 function titanSmtpConfigured() {
-  return Boolean(process.env.TITAN_SMTP_HOST && process.env.TITAN_SMTP_USER && process.env.TITAN_SMTP_PASS);
+  return Boolean(
+    String(process.env.TITAN_SMTP_HOST || '').trim() &&
+    String(process.env.TITAN_SMTP_USER || '').trim() &&
+    String(process.env.TITAN_SMTP_PASS || '')
+  );
 }
 
 function getStatus() {
@@ -184,27 +188,82 @@ function sendTestEmail() {
   });
 }
 
-/** Verifies the Brevo API key without exposing the secret or account response. */
+/** Verifies Brevo API authentication and classifies IP authorization errors without exposing secrets. */
 function verifyApiKey() {
   const apiKey = process.env.BREVO_API_KEY || '';
-  if (!apiKey) return Promise.resolve({ configured: false, valid: false, category: 'MISSING_KEY', keyFormat: 'NO_KEY' });
+  if (!apiKey) return Promise.resolve({ configured: false, valid: false, category: 'MISSING_KEY' });
   const keyFormat = apiKey.startsWith('xkeysib-') ? 'API_V3_PREFIX_MATCH' : 'NOT_API_V3_PREFIX';
   const whitespace = apiKey !== apiKey.trim() ? 'EDGE_WHITESPACE_PRESENT' : 'NO_EDGE_WHITESPACE';
   return new Promise((resolve, reject) => {
     const req = https.request({ hostname: API_HOST, port: 443, path: '/v3/smtp/templates', method: 'GET', headers: { accept: 'application/json', 'api-key': apiKey }, timeout: 12000 }, res => {
-      res.resume();
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', chunk => { if (body.length < 4096) body += chunk; });
       res.on('end', () => {
         const status = Number(res.statusCode || 0);
+        let providerMessage = '';
+        try {
+          const parsed = body ? JSON.parse(body) : {};
+          providerMessage = String(parsed.message || parsed.code || '');
+        } catch (_) {}
+        const ipBlocked = status === 401 && /unrecogni[sz]ed.{0,60}ip|ip.{0,60}not authori[sz]ed|unauthori[sz]ed ip/i.test(providerMessage);
         if (status >= 200 && status < 300) resolve({ configured: true, valid: true, category: 'AUTHENTICATED', httpStatus: status, keyFormat, whitespace });
-        else if (status === 401) resolve({ configured: true, valid: false, category: 'UNAUTHORIZED_KEY', httpStatus: status, keyFormat, whitespace });
+        else if (ipBlocked) resolve({ configured: true, valid: false, category: 'IP_NOT_AUTHORIZED', httpStatus: status, keyFormat, whitespace });
+        else if (status === 401) resolve({ configured: true, valid: false, category: 'INVALID_OR_RESTRICTED_KEY', httpStatus: status, keyFormat, whitespace });
         else if (status === 403) resolve({ configured: true, valid: false, category: 'FORBIDDEN', httpStatus: status, keyFormat, whitespace });
         else resolve({ configured: true, valid: false, category: 'PROVIDER_HTTP_ERROR', httpStatus: status, keyFormat, whitespace });
       });
     });
-    req.on('error', err => reject(new Error(err && err.code === 'ETIMEDOUT' ? 'Brevo account verification timed out.' : 'Brevo account verification network error.')));
+    req.on('error', err => resolve({ configured: true, valid: false, category: err && err.code === 'ETIMEDOUT' ? 'TIMEOUT' : 'NETWORK_ERROR' }));
     req.on('timeout', () => req.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })));
     req.end();
   });
 }
 
-module.exports = { SENDER_EMAIL, getStatus, sendEmail, sendTestEmail, verifyApiKey };
+/**
+ * Performs a TLS + SMTP AUTH LOGIN handshake only. It sends no email and never
+ * returns or logs the SMTP host, username, password, or raw provider response.
+ */
+async function verifyTitanSmtp() {
+  if (!titanSmtpConfigured()) return { configured: false, valid: false, category: 'NOT_CONFIGURED' };
+  const host = String(process.env.TITAN_SMTP_HOST || '').trim();
+  const port = Number(process.env.TITAN_SMTP_PORT || 465);
+  const username = String(process.env.TITAN_SMTP_USER || '').trim();
+  const password = String(process.env.TITAN_SMTP_PASS || '');
+  if (port !== 465) return { configured: true, valid: false, category: 'UNSUPPORTED_PORT', port };
+  const socket = tls.connect({ host, port, servername: host, rejectUnauthorized: true });
+  socket.setTimeout(15000, () => socket.destroy(Object.assign(new Error('SMTP verification timed out.'), { code: 'ETIMEDOUT' })));
+  try {
+    await new Promise((resolve, reject) => {
+      socket.once('secureConnect', resolve);
+      socket.once('error', reject);
+    });
+    const greeting = await readSmtpReply(socket);
+    if (greeting.code !== 220) return { configured: true, valid: false, category: 'SMTP_GREETING_REJECTED', smtpCode: greeting.code };
+    await smtpCommand(socket, 'EHLO bnr-crm.local', 250);
+    await smtpCommand(socket, 'AUTH LOGIN', 334);
+    await smtpCommand(socket, Buffer.from(username).toString('base64'), 334);
+    await smtpCommand(socket, Buffer.from(password).toString('base64'), 235);
+    return { configured: true, valid: true, category: 'AUTHENTICATED', transport: 'SMTP_TLS', port };
+  } catch (error) {
+    const message = String(error && error.message ? error.message : '');
+    const smtpCode = (message.match(/(?:command|received)\s*\(?([245]\d\d)\)?/i) || [])[1];
+    const category = error && error.code === 'ETIMEDOUT' ? 'TIMEOUT'
+      : error && error.code === 'ENOTFOUND' ? 'DNS_ERROR'
+      : error && error.code === 'ECONNREFUSED' ? 'CONNECTION_REFUSED'
+      : /certificate|tls|ssl/i.test(message) ? 'TLS_ERROR'
+      : smtpCode === '535' || smtpCode === '534' ? 'AUTH_REJECTED'
+      : smtpCode ? 'SMTP_REJECTED'
+      : 'SMTP_CONNECTION_ERROR';
+    return { configured: true, valid: false, category, ...(smtpCode ? { smtpCode: Number(smtpCode) } : {}) };
+  } finally {
+    socket.end();
+  }
+}
+
+async function verifyProviders() {
+  const [brevo, titan] = await Promise.all([verifyApiKey(), verifyTitanSmtp()]);
+  return { brevo, titan };
+}
+
+module.exports = { SENDER_EMAIL, getStatus, sendEmail, sendTestEmail, verifyApiKey, verifyTitanSmtp, verifyProviders };
