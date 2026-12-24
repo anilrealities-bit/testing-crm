@@ -3673,5 +3673,12 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log(`Bombay Nest Realities Web Preview server running on http://0.0.0.0:${PORT}`);
   processDueCentralNotifications();
   setInterval(processDueCentralNotifications, 15 * 1000).unref();
-  // No automatic email test on server startup.
+
+  // One safe startup diagnostic: validates Brevo auth and Titan SMTP login only.
+  // It never sends an email and never logs provider credentials or raw responses.
+  setTimeout(() => {
+    brevoEmailService.verifyProviders()
+      .then(status => console.info('[BNR_EMAIL_PROVIDER_AUDIT]', JSON.stringify(status)))
+      .catch(() => console.warn('[BNR_EMAIL_PROVIDER_AUDIT]', JSON.stringify({ category: 'DIAGNOSTIC_FAILED' })));
+  }, 1500).unref();
 });
