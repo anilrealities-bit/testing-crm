@@ -13,13 +13,22 @@ function titanSmtpConfigured() {
   );
 }
 
+// Render Free web services cannot open outbound SMTP ports 25/465/587.
+// Keep the fallback off unless an SMTP-capable host/plan is explicitly enabled.
+function titanSmtpEnabled() {
+  return titanSmtpConfigured() && String(process.env.BNR_ENABLE_TITAN_SMTP || '').trim().toLowerCase() === 'true';
+}
+
 function getStatus() {
+  const brevoConfigured = Boolean(process.env.BREVO_API_KEY);
+  const smtpEnabled = titanSmtpEnabled();
   return {
-    configured: Boolean(process.env.BREVO_API_KEY) || titanSmtpConfigured(),
-    provider: process.env.BREVO_API_KEY ? 'Brevo with Titan SMTP fallback' : (titanSmtpConfigured() ? 'Titan SMTP' : 'Not configured'),
-    transport: process.env.BREVO_API_KEY ? 'HTTPS with SMTP fallback' : 'SMTP',
+    configured: brevoConfigured || smtpEnabled,
+    provider: brevoConfigured ? (smtpEnabled ? 'Brevo HTTPS with Titan SMTP fallback' : 'Brevo HTTPS API') : (smtpEnabled ? 'Titan SMTP' : 'Not configured'),
+    transport: brevoConfigured ? (smtpEnabled ? 'HTTPS with SMTP fallback' : 'HTTPS') : (smtpEnabled ? 'SMTP' : 'Not configured'),
     senderEmail: SENDER_EMAIL,
-    fallbackConfigured: titanSmtpConfigured()
+    fallbackConfigured: titanSmtpConfigured(),
+    fallbackEnabled: smtpEnabled
   };
 }
 
@@ -169,7 +178,7 @@ async function sendEmail({ to, subject, text, html }) {
     try { return await sendViaBrevo({ to, subject, text, html }); }
     catch (error) { brevoError = error; }
   }
-  if (titanSmtpConfigured()) {
+  if (titanSmtpEnabled()) {
     try { return await sendViaTitanSMTP({ to, subject, text, html }); }
     catch (smtpError) {
       throw new Error('Brevo delivery failed: ' + (brevoError ? brevoError.message : 'API key unavailable') + '; Titan SMTP fallback failed: ' + smtpError.message);
@@ -226,6 +235,7 @@ function verifyApiKey() {
  */
 async function verifyTitanSmtp() {
   if (!titanSmtpConfigured()) return { configured: false, valid: false, category: 'NOT_CONFIGURED' };
+  if (!titanSmtpEnabled()) return { configured: true, valid: false, category: 'DISABLED_FOR_RENDER_FREE_PLAN' };
   const host = String(process.env.TITAN_SMTP_HOST || '').trim();
   const port = Number(process.env.TITAN_SMTP_PORT || 465);
   const username = String(process.env.TITAN_SMTP_USER || '').trim();
