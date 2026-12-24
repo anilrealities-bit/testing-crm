@@ -1039,6 +1039,39 @@ function allowPasswordResetRequest(req, identifier) {
   return true;
 }
 
+// Remove a newly-created employee and its credential row whenever the Admin email
+// was not accepted. Verify absence by immutable ID; retry one transient storage failure.
+async function rollbackEmployeeCreationSafely(result, logPrefix) {
+  const employee = result && result.employee;
+  if (!employee || !employee.id || !employee.email) {
+    return { success: false, error: 'New employee identity is unavailable for safe cleanup.' };
+  }
+
+  let lastError = 'Employee cleanup could not be confirmed.';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const rollback = await authStore.rollbackNewEmployeeAccountDurable(employee.id, employee.email);
+      if (rollback && rollback.success) return { success: true };
+      lastError = rollback && rollback.error ? rollback.error : lastError;
+    } catch (error) {
+      lastError = String(error && error.message ? error.message : 'Unknown cleanup error').slice(0, 220);
+      console.warn('[' + logPrefix + '_ROLLBACK_ATTEMPT_FAILED]', 'attempt ' + attempt + ':', lastError);
+    }
+
+    try {
+      const remaining = await authStore.getAccountDurable(employee.id);
+      if (!remaining) return { success: true, alreadyAbsent: true };
+      lastError = 'Employee record still exists after cleanup attempt ' + attempt + '.';
+    } catch (verifyError) {
+      lastError = String(verifyError && verifyError.message ? verifyError.message : 'Cleanup verification failed').slice(0, 220);
+      console.warn('[' + logPrefix + '_ROLLBACK_VERIFY_FAILED]', lastError);
+    }
+  }
+
+  console.error('[' + logPrefix + '_ROLLBACK_UNCONFIRMED]', lastError);
+  return { success: false, error: lastError };
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = url.parse(req.url || '/', true);
@@ -2072,10 +2105,10 @@ verifyButton.addEventListener('click',async()=>{
       return;
     }
 
-    // Employee self-registration is intentionally public from the login screen.
-    // Only MANAGER and SALES_AGENT roles are accepted; Root Admin creation remains protected.
+    // Public self-registration: no login, IP, device, fingerprint, or existing-device allowlist.
+    // Keep the public role boundary; Root Admin creation remains protected.
     if (pathname === '/api/auth/register-employee' && req.method === 'POST') {
-            let body = '';
+      let body = '';
       req.on('data', chunk => { body += chunk; if (body.length > 20000) req.destroy(); });
       req.on('end', async () => {
         let result;
@@ -2087,7 +2120,6 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: 'Only Manager or Associate registration is permitted.' }));
             return;
           }
-          // The public route explicitly constrains role and input; it never accepts ADMIN.
           result = await authStore.createEmployeeAccountDurable('PUBLIC_REGISTRATION', {
             name: String(payload.name || '').trim(),
             role: requestedRole,
@@ -2099,11 +2131,12 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
+
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          let emailStatus = 'ACCEPTED';
           try {
+            // The only credential recipient is the Admin mailbox from auth_store.
             await brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
               subject: credentialEmail.subject,
@@ -2111,19 +2144,43 @@ verifyButton.addEventListener('click',async()=>{
               html: credentialEmail.html
             });
           } catch (emailError) {
-            emailStatus = 'PENDING_RETRY_REQUIRED';
-            console.warn('[BNR_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
-          }
-          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee ID created. Temporary credentials were sent to the Admin mailbox.' : 'Employee ID created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
-        } catch (err) {
-          if (result && result.success && result.employee) {
-            console.warn('[BNR_EMPLOYEE_REGISTRATION_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
-            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee ID created successfully. Admin credential email needs retry.' }));
+            console.warn('[BNR_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] rolling back new account; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            const rollback = await rollbackEmployeeCreationSafely(result, 'BNR_EMPLOYEE_CREDENTIAL_EMAIL');
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED',
+              accountRolledBack: !!rollback.success,
+              error: rollback.success
+                ? 'Admin credential email could not be accepted. The new employee account and temporary credentials were removed; no account was retained. Please retry after email delivery is working.'
+                : 'Admin credential email failed and CRM could not confirm removal of the temporary employee record. Do not retry until Admin verifies the Employee List.'
+            }));
             return;
           }
-          res.writeHead(400, { 'Content-Type': 'application/json' });
+
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({
+            ok: true,
+            employee: result.employee,
+            emailDispatch: { admin: 'ACCEPTED' },
+            message: 'Employee ID created. Credentials were accepted by the Admin email provider.'
+          }));
+        } catch (err) {
+          if (result && result.success && result.employee) {
+            console.warn('[BNR_EMPLOYEE_REGISTRATION_POST_CREATE_ERROR] cleaning up unfinalized account:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            const rollback = await rollbackEmployeeCreationSafely(result, 'BNR_EMPLOYEE_REGISTRATION');
+            res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'ACCOUNT_FINALIZATION_FAILED' : 'ACCOUNT_CLEANUP_UNCONFIRMED',
+              accountRolledBack: !!rollback.success,
+              error: rollback.success
+                ? 'Employee registration could not be completed. The temporary account and credentials were removed; no account was retained.'
+                : 'Employee registration failed and CRM could not confirm account cleanup. Do not retry until Admin verifies the Employee List.'
+            }));
+            return;
+          }
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to register employee.' }));
         }
       });
@@ -2151,10 +2208,10 @@ verifyButton.addEventListener('click',async()=>{
             res.end(JSON.stringify({ ok: false, error: result.error }));
             return;
           }
+
           const credentialEmail = employeeCredentialEmail.buildEmployeeCredentialEmail(
             result.employee, result.temporaryPassword, new Date()
           );
-          let emailStatus = 'ACCEPTED';
           try {
             await brevoEmailService.sendEmail({
               to: authStore.ADMIN_EMAIL,
@@ -2163,19 +2220,43 @@ verifyButton.addEventListener('click',async()=>{
               html: credentialEmail.html
             });
           } catch (emailError) {
-            emailStatus = 'PENDING_RETRY_REQUIRED';
-            console.warn('[BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] account retained; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
-          }
-          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-          res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: emailStatus }, message: emailStatus === 'ACCEPTED' ? 'Employee created; temporary credentials were sent to the Admin mailbox.' : 'Employee created successfully. Admin credential email could not be delivered; the account has not been rolled back.' }));
-        } catch (err) {
-          if (result && result.success && result.employee) {
-            console.warn('[BNR_ADMIN_EMPLOYEE_POST_CREATE_ERROR] account retained:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
-            res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-            res.end(JSON.stringify({ ok: true, employee: result.employee, emailDispatch: { admin: 'PENDING_RETRY_REQUIRED' }, message: 'Employee created successfully. Admin credential email needs retry.' }));
+            console.warn('[BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL_FAILED] rolling back new account; provider:', String(emailError && emailError.message ? emailError.message : 'Unknown provider error').replace(/[^ ]+@[^ ]+/g, '[email]').slice(0, 240));
+            const rollback = await rollbackEmployeeCreationSafely(result, 'BNR_ADMIN_EMPLOYEE_CREDENTIAL_EMAIL');
+            res.writeHead(rollback.success ? 502 : 500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'EMAIL_DISPATCH_FAILED' : 'EMAIL_FAILED_ROLLBACK_FAILED',
+              accountRolledBack: !!rollback.success,
+              error: rollback.success
+                ? 'Admin credential email could not be accepted. The new employee account and temporary credentials were removed; no account was retained. Please retry after email delivery is working.'
+                : 'Admin credential email failed and CRM could not confirm removal of the temporary employee record. Do not retry until Admin verifies the Employee List.'
+            }));
             return;
           }
-          res.writeHead(400, { 'Content-Type': 'application/json' });
+
+          res.writeHead(201, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+          res.end(JSON.stringify({
+            ok: true,
+            employee: result.employee,
+            emailDispatch: { admin: 'ACCEPTED' },
+            message: 'Employee created. Credentials were accepted by the Admin email provider.'
+          }));
+        } catch (err) {
+          if (result && result.success && result.employee) {
+            console.warn('[BNR_ADMIN_EMPLOYEE_POST_CREATE_ERROR] cleaning up unfinalized account:', String(err && err.message ? err.message : 'Unknown error').slice(0, 220));
+            const rollback = await rollbackEmployeeCreationSafely(result, 'BNR_ADMIN_EMPLOYEE');
+            res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+            res.end(JSON.stringify({
+              ok: false,
+              code: rollback.success ? 'ACCOUNT_FINALIZATION_FAILED' : 'ACCOUNT_CLEANUP_UNCONFIRMED',
+              accountRolledBack: !!rollback.success,
+              error: rollback.success
+                ? 'Employee creation could not be completed. The temporary account and credentials were removed; no account was retained.'
+                : 'Employee creation failed and CRM could not confirm account cleanup. Do not retry until Admin verifies the Employee List.'
+            }));
+            return;
+          }
+          res.writeHead(400, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
           res.end(JSON.stringify({ ok: false, error: err.message || 'Unable to create employee account.' }));
         }
       });
